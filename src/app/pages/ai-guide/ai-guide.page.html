@@ -1,20 +1,37 @@
 <div class="doc">
   <app-page-header
     section="Guía para IA"
-    subtitle="Todo lo que un agente necesita para usar la librería: imports, selectores, props y errores comunes. Descárgala o cópiala y agrégala al contexto de tu agente."
+    subtitle="Todo lo que un agente necesita para usar la librería: imports, selectores, props y errores comunes. Léela aquí, o descárgala y agrégala al contexto de tu agente."
   />
 
   <div class="mx-auto hs-measure px-5 pt-5 pb-7 sm:px-10">
-    <div class="mb-4 flex flex-wrap gap-3">
-      <ui-button (click)="download()">
+    <div class="flex flex-wrap items-center gap-3">
+      <ui-button [disabled]="!source()" (click)="download()">
         Descargar .md<app-icon name="download" [size]="15" />
       </ui-button>
-      <ui-button variant="outline" (click)="copyAll()">
+      <ui-button variant="outline" [disabled]="!source()" (click)="copyAll()">
         <span aria-live="polite">{{ copied() ? 'Copiado' : 'Copiar todo' }}</span>
         <app-icon [name]="copied() ? 'check' : 'copy'" [size]="15" />
       </ui-button>
+      @if (components().length) {
+        <ui-combobox
+          class="w-full sm:ml-auto sm:w-60"
+          placeholder="Ir a un componente"
+          [options]="components()"
+          [(value)]="target"
+          (valueChange)="goTo($event)"
+        />
+      }
     </div>
 
-    <app-code-block [code]="content()" lang="markdown" [filename]="fileName" maxHeight="60vh" />
+    @if (failed()) {
+      <ui-alert class="mt-8 block" type="error" title="No se pudo cargar la guía">
+        Revisa tu conexión y vuelve a abrir esta página.
+      </ui-alert>
+    } @else if (source()) {
+      <app-markdown class="mt-8" [blocks]="blocks()" />
+    } @else {
+      <p class="doc-p mt-8" role="status">Cargando…</p>
+    }
   </div>
 </div>
