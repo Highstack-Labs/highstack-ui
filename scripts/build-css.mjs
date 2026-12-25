@@ -2,10 +2,10 @@
  * Compiles the library's Tailwind stylesheet.
  *
  * Output is written to projects/highstack/ui/styles.css (a generated file,
- * gitignored). ng-packagr then copies it into the published package as an
- * asset (see ng-package.json), so EVERY build includes it in dist.
+ * gitignored). The library build then copies it into the published package
+ * as an asset (see angular.json), so EVERY build includes it in dist.
  *
- * Must run BEFORE `ng build @highstack/ui` — ng-packagr cleans dist on each
+ * Must run BEFORE `ng build @highstack/ui` — the builder cleans dist on each
  * build, so the CSS has to exist as a source asset when ng build runs.
  */
 import postcss from 'postcss';

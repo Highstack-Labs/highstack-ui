@@ -9,7 +9,7 @@ npm start          # Dev server at http://localhost:4200 (auto-reloads)
 npm run build      # Production build → dist/
 npm run watch      # Dev build with watch mode
 npm test           # Run unit tests with Vitest via Angular CLI
-npm run build:lib  # Compile styles.css + ng-packagr → dist/highstack/ui (publishable)
+npm run build:lib  # Compile styles.css + library → dist/highstack/ui (publishable)
 ng generate component <name>   # Scaffold a new component
 ng generate service <name>     # Scaffold a new service
 ```
@@ -36,7 +36,7 @@ The same applies to `AI-USAGE-GUIDE.md`: edit the root copy, then `cp` it to
 - **App config**: `src/app/app.config.ts` — registers providers (router, error listeners)
 - **Routing**: `src/app/app.routes.ts` — add routes here; `<router-outlet>` is in the root `App` component
 - **Styles (showcase)**: `src/styles.css` imports Tailwind (`@import "tailwindcss"`); PostCSS is configured via `.postcssrc.json` using `@tailwindcss/postcss`
-- **Styles (library)**: `projects/highstack/ui/styles/index.css` is the source; `scripts/build-css.mjs` compiles it to `projects/highstack/ui/styles.css` (generated, gitignored) which ng-packagr ships as an asset. Global CSS that consumers need — anything that can't be expressed as a utility class on the component — goes in **both** stylesheets.
+- **Styles (library)**: `projects/highstack/ui/styles/index.css` is the source; `scripts/build-css.mjs` compiles it to `projects/highstack/ui/styles.css` (generated, gitignored) which the library build ships as an asset (`assets` in `angular.json`). Global CSS that consumers need — anything that can't be expressed as a utility class on the component — goes in **both** stylesheets.
 - **Testing**: Vitest (not Karma/Jest) with Angular's `TestBed`; spec files live alongside their source files. `src/test-setup.ts` runs first (wired via `setupFiles` in `angular.json`) and stubs browser APIs jsdom lacks, e.g. `IntersectionObserver`.
 
 ### Key conventions

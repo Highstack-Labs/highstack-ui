@@ -43,7 +43,6 @@
     "@angular/compiler-cli": "^22.3.4",
     "@tailwindcss/postcss": "^4.3.5",
     "jsdom": "^31.3.0",
-    "ng-packagr": "^22.3.0",
     "postcss": "^8.5.35",
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3",
