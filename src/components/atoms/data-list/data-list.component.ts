@@ -1,14 +1,13 @@
 import {
   Component,
-  DestroyRef,
   ElementRef,
   booleanAttribute,
   computed,
   inject,
   input,
-  signal,
   viewChild,
 } from '@angular/core';
+import { injectCopier } from '../../shared/clipboard';
 import { CONTROL_FOCUS } from '../../shared/field-styles';
 import { PANEL_DIVIDER } from '../../shared/panel-styles';
 import { IconComponent } from '../icon/icon.component';
@@ -17,9 +16,6 @@ import { iconCheck, iconCopy } from '../icon/icons';
 export type DataListLayout = 'row' | 'stacked';
 export type DataListSize = 'sm' | 'md';
 export type DataListColumns = 1 | 2 | 3;
-
-/** Cuánto dura la palomita después de copiar (ms). */
-const COPIED_FOR = 1600;
 
 /**
  * Lista de datos de una ficha: el nombre de cada dato y su valor. Para un cliente, una factura o un
@@ -84,26 +80,13 @@ export class DataItemComponent {
 
   private readonly list = inject(DataListComponent);
   private readonly valueRef = viewChild.required<ElementRef<HTMLElement>>('content');
-  private timer?: ReturnType<typeof setTimeout>;
+  private readonly copier = injectCopier();
 
   protected readonly text = computed(() => String(this.value() ?? ''));
-  protected readonly copied = signal(false);
+  protected readonly copied = this.copier.copied;
 
-  constructor() {
-    inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
-  }
-
-  protected async copy() {
-    const text = this.text() || this.valueRef().nativeElement.textContent?.trim() || '';
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch {
-      // Sin permiso o fuera de HTTPS: no se copió, así que no se muestra la palomita.
-      return;
-    }
-    this.copied.set(true);
-    clearTimeout(this.timer);
-    this.timer = setTimeout(() => this.copied.set(false), COPIED_FOR);
+  protected copy() {
+    this.copier.copy(this.text() || this.valueRef().nativeElement.textContent?.trim() || '');
   }
 
   private readonly small = computed(() => this.list.size() === 'sm');

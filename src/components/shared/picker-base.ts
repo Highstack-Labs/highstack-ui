@@ -14,18 +14,13 @@ import {
   viewChild,
 } from '@angular/core';
 import { ControlValueAccessor } from '@angular/forms';
+import { FieldBase } from './field-base';
 import { containsTarget } from './overlay-container';
 import { positionOverlay } from './overlay-position';
 import { trackOverlay, visibleBottom } from './overlay-track';
 import { PANEL_FLOAT, PANEL_SURFACE } from './panel-styles';
 
-export type PickerSize = 'sm' | 'md' | 'lg';
-
-/** Forma laxa de un error de validación (Signal Forms entrega { kind, message? }). */
-interface PickerValidationError {
-  kind?: string;
-  message?: string;
-}
+export type { FieldSize as PickerSize } from './field-base';
 
 /** Signal Forms escribe `undefined` en min y max; dentro siempre son string. */
 const limit = (value: string | undefined) => value ?? '';
@@ -38,16 +33,10 @@ const limit = (value: string | undefined) => value ?? '';
  * panel con `#panel`.
  */
 @Directive({ host: { class: 'block', '(focusout)': 'onFocusOut($event)' } })
-export abstract class PickerBase implements ControlValueAccessor {
+export abstract class PickerBase extends FieldBase<string> implements ControlValueAccessor {
   /** El valor elegido, o `''` si no hay. */
   readonly value = model<string>('');
 
-  readonly label = input<string>('');
-  readonly hint = input<string>('');
-  /** Mensaje de error manual; gana sobre los de Signal Forms. */
-  readonly error = input<string>('');
-  readonly name = input<string>('');
-  readonly size = input<PickerSize>('md');
   /** Muestra la × que borra lo elegido. */
   readonly clearable = input(true, { transform: booleanAttribute });
   readonly locale = input<string>('es-MX');
@@ -56,13 +45,6 @@ export abstract class PickerBase implements ControlValueAccessor {
   readonly max = input('', { transform: limit });
   /** `[mín, máx]` en un solo input, para usar con `[formField]`, que no deja poner min ni max. */
   readonly bounds = input<readonly [string, string]>();
-
-  readonly disabled = input(false, { transform: booleanAttribute });
-  readonly readonly = input(false, { transform: booleanAttribute });
-  readonly required = input(false, { transform: booleanAttribute });
-  readonly invalid = input(false, { transform: booleanAttribute });
-  readonly touched = input(false, { transform: booleanAttribute });
-  readonly errors = input<readonly PickerValidationError[]>([]);
 
   /** Lo que se lee en el campo. */
   protected abstract readonly text: Signal<string>;
@@ -79,9 +61,6 @@ export abstract class PickerBase implements ControlValueAccessor {
   private readonly injector = inject(Injector);
   private readonly panelRef = viewChild<ElementRef<HTMLElement>>('panel');
 
-  private readonly cvaDisabled = signal(false);
-  protected readonly isDisabled = computed(() => this.disabled() || this.cvaDisabled());
-  protected readonly editable = computed(() => !this.isDisabled() && !this.readonly());
   protected readonly canClear = computed(
     () => this.clearable() && this.editable() && !!this.text(),
   );
@@ -94,6 +73,7 @@ export abstract class PickerBase implements ControlValueAccessor {
     'relative flex shrink-0 cursor-pointer items-center text-[var(--color-muted-foreground)] transition-colors after:absolute after:-inset-1 hover:text-[var(--color-foreground)] disabled:cursor-not-allowed';
 
   constructor() {
+    super();
     afterRenderEffect(() => this.open() && this.place());
     trackOverlay(this.open, () => this.place());
   }
@@ -188,20 +168,7 @@ export abstract class PickerBase implements ControlValueAccessor {
     this.input()?.focus();
   }
 
-  // --- ControlValueAccessor ---
-  private onChange: (value: string) => void = () => {};
-  private onTouched: () => void = () => {};
-
   writeValue(value: unknown): void {
     this.value.set(this.normalize(value));
-  }
-  registerOnChange(fn: (value: string) => void): void {
-    this.onChange = fn;
-  }
-  registerOnTouched(fn: () => void): void {
-    this.onTouched = fn;
-  }
-  setDisabledState(isDisabled: boolean): void {
-    this.cvaDisabled.set(isDisabled);
   }
 }
