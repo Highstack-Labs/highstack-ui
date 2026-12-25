@@ -28,7 +28,7 @@
     </button>
   </div>
 
-  <table role="grid" (keydown)="onKeydown($event)" class="border-collapse">
+  <table #grid role="grid" tabindex="-1" (keydown)="onKeydown($event)" class="border-collapse outline-none">
     <thead>
       <tr>
         @for (w of weekdays(); track $index) {

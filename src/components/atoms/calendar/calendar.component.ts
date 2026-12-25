@@ -1,4 +1,15 @@
-import { Component, computed, input, linkedSignal, model } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  Injector,
+  afterNextRender,
+  computed,
+  inject,
+  input,
+  linkedSignal,
+  model,
+  viewChild,
+} from '@angular/core';
 import {
   addDays,
   addMonths,
@@ -53,6 +64,9 @@ export class CalendarComponent {
           : `${PANEL_ITEM_HOVER} cursor-pointer`;
     return [base, today, state].join(' ');
   }
+
+  private readonly injector = inject(Injector);
+  private readonly gridRef = viewChild.required<ElementRef<HTMLElement>>('grid');
 
   /** Fecha seleccionada en ISO 'YYYY-MM-DD', o '' si no hay. */
   readonly value = model<string>('');
@@ -200,9 +214,19 @@ export class CalendarComponent {
    * llegar al 1° del mes siguiente obligaría a usar el mouse.
    */
   private moveFocus(iso: string) {
+    const grid = this.gridRef().nativeElement;
+    // Si el día enfocado desaparece al cambiar de mes, el foco se perdería y el panel que contiene
+    // el calendario lo leería como una salida. La cuadrícula lo guarda mientras tanto.
+    grid.focus({ preventScroll: true });
+
     this.focused.set(iso);
     const target = startOfMonth(iso);
     if (target !== this.month()) this.month.set(target);
+
+    afterNextRender(
+      () => grid.querySelector<HTMLElement>(`[data-date="${iso}"]`)?.focus({ preventScroll: true }),
+      { injector: this.injector },
+    );
   }
 
   /** Para el aria-label de cada día: '15 de julio de 2026', no '15/07/2026'. */

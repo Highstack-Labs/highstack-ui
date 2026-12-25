@@ -54,33 +54,16 @@
     [style.pointerEvents]="ready() ? 'auto' : 'none'"
     [class]="panelClasses"
   >
-    <div class="flex gap-1 p-1.5">
-      @for (col of columns(); track col.kind) {
-        <div
-          data-column
-          role="listbox"
-          [attr.data-kind]="col.kind"
-          [attr.aria-label]="col.label"
-          class="flex max-h-56 flex-col gap-0.5 overflow-y-auto p-0.5 [scrollbar-width:none]"
-        >
-          @for (opt of col.options; track opt.value) {
-            <button
-              type="button"
-              role="option"
-              [attr.data-value]="opt.value"
-              [attr.aria-selected]="opt.selected"
-              [attr.aria-disabled]="opt.disabled || null"
-              [disabled]="opt.disabled"
-              [tabindex]="opt.selected ? 0 : -1"
-              (click)="pick(col.kind, opt.value)"
-              [class]="optionClasses(opt)"
-            >
-              {{ opt.label }}
-            </button>
-          }
-        </div>
-      }
-    </div>
+    <ui-time-columns
+      class="p-1.5"
+      [value]="value()"
+      [locale]="locale()"
+      [hourFormat]="hourFormat()"
+      [showSeconds]="showSeconds()"
+      [minuteStep]="minuteStep()"
+      [isDisabled]="isTimeDisabled"
+      (picked)="commit($event)"
+    />
 
     <!--
       Pie: elegir en una columna NO cierra el panel (faltan los minutos), así que

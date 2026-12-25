@@ -196,3 +196,27 @@ describe('CalendarComponent — teclado', () => {
     expect(fixture.componentInstance.value()).toBe('2026-07-14');
   });
 });
+
+describe('CalendarComponent — foco', () => {
+  it('las flechas mueven el foco de verdad, también al cruzar de mes', () => {
+    const fixture = create({ value: '2026-07-31' });
+    document.body.appendChild(fixture.nativeElement);
+    const day = (iso: string) => fixture.nativeElement.querySelector(`[data-date="${iso}"]`);
+    day('2026-07-31').focus();
+
+    const lost = vi.fn();
+    fixture.nativeElement.addEventListener('focusout', (event: FocusEvent) => {
+      if (!event.relatedTarget) lost();
+    });
+    for (const [key, iso] of [
+      ['ArrowRight', '2026-08-01'],
+      ['PageDown', '2026-09-01'],
+    ]) {
+      document.activeElement!.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+      fixture.detectChanges();
+      expect(document.activeElement).toBe(day(iso));
+    }
+    expect(lost).not.toHaveBeenCalled();
+    fixture.nativeElement.remove();
+  });
+});
