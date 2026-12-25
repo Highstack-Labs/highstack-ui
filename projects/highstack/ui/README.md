@@ -101,7 +101,7 @@ export class MiComponente {}
 
 ## Formularios
 
-Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Select, Combobox, Segmented, Datepicker, File Upload**) soportan tres formas de enlace sobre la misma fuente de verdad:
+Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Select, Combobox, Segmented, Datepicker, File Upload, Slider**) soportan tres formas de enlace sobre la misma fuente de verdad:
 
 ```html
 <!-- a) Two-way simple -->
@@ -116,7 +116,7 @@ Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Selec
 <ui-input [formField]="form.email" />
 ```
 
-Input, Textarea, Select, Segmented y Datepicker usan `value` (string); Combobox usa `value` (string, o `string[]` con `multiple`); File Upload usa `value` (`File[]`); Checkbox y Switch usan `checked` (boolean); Radio usa `value` en el **grupo**.
+Input, Textarea, Select, Segmented y Datepicker usan `value` (string); Combobox usa `value` (string, o `string[]` con `multiple`); File Upload usa `value` (`File[]`); Slider usa `value` (`number`, o `[desde, hasta]` con `range`); Checkbox y Switch usan `checked` (boolean); Radio usa `value` en el **grupo**.
 
 ### Errores y textos de ayuda
 
@@ -269,6 +269,30 @@ Outputs: `(filesAdded)` → `File[]`, `(fileRemoved)` → `File`, `(filesRejecte
 | `size`    | `'sm' \| 'md'`  | `'md'`  |
 
 Más `label`, `description`, `disabled`, `required`.
+
+### `<ui-slider>`
+
+Selector deslizante de un valor o, con `range`, de un rango.
+
+```html
+<ui-slider label="Volumen" showValue [(value)]="volumen" />
+<ui-slider label="Precio" range showValue [max]="500" [step]="10" [(value)]="precio" />
+```
+
+| Prop          | Tipo                                             | Default  |
+| ------------- | ------------------------------------------------ | -------- |
+| `value`       | `number`, o `[desde, hasta]` con `range` (model) | `0`      |
+| `range`       | `boolean`                                        | `false`  |
+| `min`, `max`  | `number`                                         | `0`, `100` |
+| `step`        | `number`                                         | `1`      |
+| `bounds`      | `[mín, máx]`, alternativa a `min` y `max`        | —        |
+| `showValue`   | `boolean`                                        | `false`  |
+| `formatValue` | `(value: number) => string`                      | `String` |
+| `size`        | `'sm' \| 'md' \| 'lg'`                           | `'md'`   |
+| `label`, `hint`, `error`            | `string`                   | `''`     |
+| `disabled`, `readonly`, `required`  | `boolean`                  | `false`  |
+
+Con `[formField]` no se pueden poner `[min]` ni `[max]` en la plantilla: un valor simple los toma de los validadores `min()` y `max()`, y un rango usa `[bounds]`.
 
 ### `<ui-radio-group>` + `<ui-radio>`
 
@@ -884,7 +908,7 @@ Pon `decorative="false"` si el separador divide grupos con significado semántic
 ## Índice de exports
 
 ```
-ButtonComponent, InputComponent, TextareaComponent, FileUploadComponent, FileUploadState (tipo), FileRejection (tipo), LabelComponent, CheckboxComponent, SwitchComponent,
+ButtonComponent, InputComponent, TextareaComponent, FileUploadComponent, FileUploadState (tipo), FileRejection (tipo), LabelComponent, CheckboxComponent, SwitchComponent, SliderComponent,
 RadioGroupComponent, RadioComponent, SegmentedComponent, SelectComponent, OptionComponent, ComboboxComponent, ComboboxOption (tipo),
 CalendarComponent, DatepickerComponent,
 BadgeComponent, AvatarComponent, AvatarGroupComponent,

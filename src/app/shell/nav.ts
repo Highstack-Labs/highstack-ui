@@ -14,7 +14,7 @@ export interface NavGroup {
 }
 
 /** Componentes recién agregados. Al dejar de ser novedad, basta con quitarlos de aquí. */
-const NEW = ['Combobox', 'File Upload', 'Empty State'];
+const NEW = ['Combobox', 'File Upload', 'Empty State', 'Slider'];
 
 const atom = (label: string): NavItem => ({
   label,
@@ -45,6 +45,7 @@ export const NAV: NavGroup[] = [
       'Checkbox',
       'Radio',
       'Switch',
+      'Slider',
       'Phone Input',
       'File Upload',
       'Calendar',

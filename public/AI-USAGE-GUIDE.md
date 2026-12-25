@@ -81,7 +81,7 @@ O manual:
 
 ## 3. Cómo funcionan los FORMULARIOS (importante)
 
-Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Select, Combobox, Segmented, Datepicker, Timepicker, Timezone Select, File Upload**) soportan **3 formas** de enlace, todas sobre la misma fuente de verdad:
+Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Select, Combobox, Segmented, Datepicker, Timepicker, Timezone Select, File Upload, Slider**) soportan **3 formas** de enlace, todas sobre la misma fuente de verdad:
 
 ```html
 <!-- a) Two-way simple -->
@@ -96,7 +96,7 @@ Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Selec
 <ui-input [formField]="form.email" />
 ```
 
-- Input/Textarea/Select/Segmented usan `value` (string). Combobox usa `value` (string, o `string[]` con `multiple`). File Upload usa `value` (`File[]`, siempre lista). Checkbox/Switch usan `checked` (boolean). Radio usa `value` en el **grupo**.
+- Input/Textarea/Select/Segmented usan `value` (string). Combobox usa `value` (string, o `string[]` con `multiple`). File Upload usa `value` (`File[]`, siempre lista). Slider usa `value` (`number`, o `[desde, hasta]` con `range`). Checkbox/Switch usan `checked` (boolean). Radio usa `value` en el **grupo**.
 
 **Errores y textos de ayuda** — mismo contrato en Input, Textarea, Select, Combobox, Checkbox, Radio (en el grupo) y Segmented:
 
@@ -230,6 +230,22 @@ marcar(archivo: File, estado: FileUploadState) {
 
 ```html
 <ui-switch label="Notificaciones" [(checked)]="notif" />
+```
+
+### Slider
+`SliderComponent` · `<ui-slider>`
+- Selector deslizante de un valor o, con `range`, de un rango. Teclado, ratón y dedo.
+- **El valor es un `number` y, con `range`, una lista `[desde, hasta]`.** Con `range`, un valor vacío (`[]` o `null`) abarca todo.
+- `value` (model), `range`, `min` (def. `0`), `max` (def. `100`), `step` (def. `1`, admite decimales), `bounds` (`[mín, máx]`), `showValue`, `formatValue` (`(v: number) => string`), `label`, `hint`, `error`, `size` (`'sm'|'md'|'lg'`), `id`, `disabled`, `readonly`, `required`, `invalid`, `touched`, `errors`.
+- **Con `[formField]` Angular no deja poner `[min]`/`[max]` en la plantilla.** En un valor simple salen solos de los validadores `min()` y `max()` del schema; en un rango usa `[bounds]="[0, 500]"`.
+- `value` cambia mientras se arrastra: si cada cambio dispara una petición, ponle tú un debounce.
+- Forms: `[(value)]`, `[formField]`, `formControlName`, `ngModel`.
+
+```html
+<ui-slider label="Volumen" showValue [(value)]="volumen" />
+<!-- dinero = (v: number) => '$' + v;  precio = signal([100, 400]) -->
+<ui-slider label="Precio" range showValue [max]="500" [step]="10" [formatValue]="dinero" [(value)]="precio" />
+<ui-slider label="Precio" range [bounds]="[0, 500]" [formField]="form.precio" />
 ```
 
 ### Radio
@@ -736,7 +752,7 @@ cols: TableColumn[] = [
 ## 6. Lista rápida de imports (todos desde `@highstacklabs2026/ui`)
 
 ```
-ButtonComponent, InputComponent, TextareaComponent, PhoneInputComponent, FileUploadComponent, FileUploadState (tipo), FileRejection (tipo), LabelComponent, CheckboxComponent, SwitchComponent,
+ButtonComponent, InputComponent, TextareaComponent, PhoneInputComponent, FileUploadComponent, FileUploadState (tipo), FileRejection (tipo), LabelComponent, CheckboxComponent, SwitchComponent, SliderComponent,
 RadioGroupComponent, RadioComponent, SegmentedComponent, SelectComponent, OptionComponent, ComboboxComponent, ComboboxOption (tipo),
 CalendarComponent, DatepickerComponent, TimepickerComponent, TimezoneSelectComponent,
 BadgeComponent, AvatarComponent, AvatarGroupComponent,

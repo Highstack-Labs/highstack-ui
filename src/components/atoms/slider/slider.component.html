@@ -1,0 +1,65 @@
+@if (label() || showValue()) {
+  <div class="flex items-baseline justify-between gap-3">
+    @if (label()) {
+      <ui-label [for]="id()" [required]="required()">{{ label() }}</ui-label>
+    }
+    @if (showValue()) {
+      <!-- Cada tirador ya anuncia su valor: aquí solo se ve. -->
+      <span
+        data-value
+        aria-hidden="true"
+        class="mb-1.5 ml-auto text-sm text-[var(--color-muted-foreground)] tabular-nums"
+        >{{ valueText() }}</span
+      >
+    }
+  </div>
+}
+
+<!-- `mousedown` anulado: si no, el navegador le quitaría el foco al tirador recién enfocado. -->
+<div
+  data-slider
+  [class]="rootClasses()"
+  (mousedown)="$event.preventDefault()"
+  (pointerdown)="onPointerDown($event)"
+  (pointermove)="onPointerMove($event)"
+  (pointerup)="onPointerEnd()"
+  (pointercancel)="onPointerEnd()"
+>
+  <div #track [class]="trackClasses()"></div>
+  <div [class]="fillClasses()" [style.left]="fillLeft()" [style.right]="fillRight()"></div>
+
+  @for (thumb of thumbs(); track $index) {
+    <!-- `contents` limita `peer` a cada pareja de campo y tirador. -->
+    <div class="contents">
+      <!-- min, max y step van antes que value: el navegador recorta el valor al recibirlo. -->
+      <input
+        #native
+        type="range"
+        class="peer pointer-events-none absolute inset-0 size-full opacity-0"
+        [id]="$first ? id() : id() + '-to'"
+        [min]="thumb.min"
+        [max]="thumb.max"
+        [step]="step()"
+        [value]="thumb.value"
+        [disabled]="!editable()"
+        [attr.aria-label]="thumb.name"
+        [attr.aria-valuetext]="thumb.text"
+        [attr.aria-invalid]="hasError() || null"
+        [attr.aria-describedby]="describedById()"
+        (input)="onNativeInput($event, $index)"
+        (blur)="onTouched()"
+      />
+      <span data-thumb [class]="thumbClasses()" [style.left]="thumb.left"></span>
+    </div>
+  }
+</div>
+
+@if (errorMessage()) {
+  <p [id]="describedById()" class="mt-1.5 text-xs text-[var(--color-destructive)]">
+    {{ errorMessage() }}
+  </p>
+} @else if (hint()) {
+  <p [id]="describedById()" class="mt-1.5 text-xs text-[var(--color-muted-foreground)]">
+    {{ hint() }}
+  </p>
+}

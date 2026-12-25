@@ -28,6 +28,7 @@ import {
   OptionComponent,
   SelectComponent,
 } from '../../../components/atoms/select/select.component';
+import { SliderComponent } from '../../../components/atoms/slider/slider.component';
 import {
   TableCellDirective,
   TableComponent,
@@ -67,6 +68,7 @@ import { Product, ProductMarkComponent } from '../../shared/brand/product-mark.c
     PhoneInputComponent,
     ProductMarkComponent,
     SelectComponent,
+    SliderComponent,
     TableCellDirective,
     TableComponent,
     TextareaComponent,
@@ -97,6 +99,10 @@ export class DemoCustomersComponent {
   readonly count = computed(() => this.customers().length);
   protected readonly query = signal('');
   protected readonly status = signal('todos');
+  protected readonly maxAmount = 500;
+  /** Rango de lo que paga cada cliente al mes. */
+  protected readonly amounts = signal<readonly number[]>([0, this.maxAmount]);
+  protected readonly money = (value: number) => `$${value}`;
   protected readonly page = signal(1);
   protected readonly pageSize = signal(5);
   protected readonly selected = signal(0);
@@ -104,9 +110,12 @@ export class DemoCustomersComponent {
   protected readonly filtered = computed(() => {
     const q = this.query().trim().toLowerCase();
     const status = this.status();
+    const [from, to] = this.amounts();
     return this.customers().filter(
       (c) =>
         (status === 'todos' || c.status === status) &&
+        c.amount >= from &&
+        c.amount <= to &&
         `${c.name} ${c.company}`.toLowerCase().includes(q),
     );
   });
@@ -136,6 +145,15 @@ export class DemoCustomersComponent {
 
   protected filter(kind: 'query' | 'status', value: string) {
     this[kind].set(value);
+    this.onFiltered();
+  }
+
+  protected filterAmounts(value: readonly number[]) {
+    this.amounts.set(value);
+    this.onFiltered();
+  }
+
+  private onFiltered() {
     this.page.set(1);
     // Sin resultados la tabla desaparece, y con ella lo que estaba marcado.
     if (!this.filtered().length) this.selected.set(0);
@@ -144,6 +162,7 @@ export class DemoCustomersComponent {
   protected clearFilters() {
     this.filter('query', '');
     this.filter('status', 'todos');
+    this.filterAmounts([0, this.maxAmount]);
   }
 
   protected save() {

@@ -67,6 +67,10 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/atoms/switch/switch.page').then((m) => m.SwitchPage),
       },
       {
+        path: 'atoms/slider',
+        loadComponent: () => import('./pages/atoms/slider/slider.page').then((m) => m.SliderPage),
+      },
+      {
         path: 'atoms/radio',
         loadComponent: () => import('./pages/atoms/radio/radio.page').then((m) => m.RadioPage),
       },

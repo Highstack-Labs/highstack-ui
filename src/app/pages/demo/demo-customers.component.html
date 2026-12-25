@@ -14,6 +14,18 @@
       <ui-option value="prueba">En prueba</ui-option>
       <ui-option value="pausado">Pausados</ui-option>
     </ui-select>
+    <ui-slider
+      class="w-full sm:w-52"
+      size="sm"
+      label="Al mes"
+      range
+      showValue
+      [max]="maxAmount"
+      [step]="10"
+      [formatValue]="money"
+      [value]="amounts()"
+      (valueChange)="filterAmounts($event)"
+    />
     <p class="ml-auto text-xs text-[var(--color-muted-foreground)]" aria-live="polite">
       {{ selected() ? selected() + ' seleccionados' : filtered().length + ' clientes' }}
     </p>
@@ -76,10 +88,7 @@
       [totalPages]="totalPages()"
     />
   } @else {
-    <ui-empty-state
-      title="Ningún cliente coincide"
-      description="Prueba con otra búsqueda o estado."
-    >
+    <ui-empty-state title="Ningún cliente coincide" description="Prueba con otros filtros.">
       <app-icon slot="icon" name="search" />
       <ui-button size="sm" variant="outline" (click)="clearFilters()">Quitar filtros</ui-button>
     </ui-empty-state>

@@ -23,6 +23,9 @@ export const CONTROL_TRACK =
   'border-[length:var(--hairline,1px)] bg-linear-to-b from-[color-mix(in_oklab,var(--color-background),var(--color-foreground)_13%)] to-[color-mix(in_oklab,var(--color-background),var(--color-foreground)_4%)] shadow-[inset_0_1px_3px_rgb(0_0_0/0.128),0_1px_0_color-mix(in_oklab,var(--color-background),transparent_40%)]';
 export const CONTROL_PIECE =
   'bg-[image:radial-gradient(70%_60%_at_35%_0%,rgb(255_255_255/0.4),transparent),linear-gradient(color-mix(in_oklab,var(--color-primary),white_18%),var(--color-primary)_60%,color-mix(in_oklab,var(--color-primary),black_12%))] text-[var(--color-primary-foreground)] shadow-[inset_0_0.5px_0_rgb(255_255_255/0.4),0_1px_2px_rgb(0_0_0/0.24),0_2px_4px_-1px_rgb(0_0_0/0.2)]';
+/** Tirador de ui-slider: la pieza clara del switch apagado, igual en claro y en oscuro. */
+export const CONTROL_KNOB =
+  'border-[length:var(--hairline,1px)] border-black/12 bg-linear-to-b from-white to-[oklch(0.94_0.004_286)] shadow-[inset_0_1px_0_rgb(255_255_255/0.6),0_1px_1px_rgb(0_0_0/0.112),0_2px_5px_rgb(0_0_0/0.224)]';
 
 /**
  * Foco de teclado de los controles pequeños: una línea fina separada, sin halo. Los que tienen

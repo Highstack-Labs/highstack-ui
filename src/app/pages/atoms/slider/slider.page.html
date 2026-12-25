@@ -1,0 +1,177 @@
+<div class="doc">
+  <app-page-header
+    section="Slider"
+    subtitle="Elige un número o un rango deslizando, con ratón, dedo o teclado."
+  />
+
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
+        <!-- Instalación -->
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">Importa el componente en tu archivo TypeScript:</p>
+          </div>
+          <app-code-block [code]="importExample" lang="typescript" />
+        </section>
+
+        <!-- Básico -->
+        <app-demo-block
+          tray
+          id="basic"
+          title="Básico"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-sm">
+            <ui-slider
+              label="Volumen"
+              showValue
+              hint="También con las flechas."
+              [(value)]="volume"
+            />
+          </div>
+        </app-demo-block>
+
+        <app-demo-block
+          id="fondo-blanco"
+          title="Sobre fondo blanco"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-sm space-y-6">
+            <ui-slider label="Volumen" showValue [value]="40" />
+            <ui-slider label="Horario" range showValue [max]="24" [value]="[9, 18]" />
+          </div>
+        </app-demo-block>
+
+        <!-- Rango -->
+        <app-demo-block tray id="range" title="Rango" [code]="rangeCode" class="block scroll-mt-20">
+          <div class="w-full max-w-sm">
+            <ui-slider
+              range
+              showValue
+              label="Precio"
+              [max]="500"
+              [step]="10"
+              [formatValue]="money"
+              [(value)]="price"
+            />
+          </div>
+        </app-demo-block>
+
+        <!-- Paso y límites -->
+        <app-demo-block
+          tray
+          id="step"
+          title="Límites, paso y decimales"
+          [code]="stepCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-sm space-y-6">
+            <ui-slider
+              label="Temperatura"
+              showValue
+              [min]="-10"
+              [max]="40"
+              [step]="5"
+              [value]="20"
+            />
+            <ui-slider label="Opacidad" showValue [max]="1" [step]="0.05" [value]="0.75" />
+          </div>
+        </app-demo-block>
+
+        <!-- Tamaños -->
+        <app-demo-block
+          tray
+          id="sizes"
+          title="Tamaños"
+          [code]="sizesCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-sm space-y-5">
+            @for (size of sizes; track size) {
+              <ui-slider [size]="size" [value]="50" />
+            }
+          </div>
+        </app-demo-block>
+
+        <!-- Estados -->
+        <app-demo-block
+          tray
+          id="states"
+          title="Estados"
+          [code]="statesCode"
+          class="block scroll-mt-20"
+        >
+          <div class="grid w-full max-w-xl gap-6 sm:grid-cols-2">
+            <ui-slider label="Con error" error="Baja de 80" [value]="90" />
+            <ui-slider label="Deshabilitado" disabled [value]="60" />
+          </div>
+        </app-demo-block>
+
+        <!-- Signal Forms -->
+        <section id="signal-forms" class="space-y-6 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Signal Forms</h2>
+            <p class="doc-p mt-1">
+              Los límites salen de los validadores <code class="font-mono text-xs">min()</code> y
+              <code class="font-mono text-xs">max()</code>. En un rango, ponlos con
+              <code class="font-mono text-xs">[bounds]</code>.
+            </p>
+          </div>
+          <div class="hs-stage hs-tray p-6 sm:p-8">
+            <div class="w-full max-w-sm space-y-6">
+              <ui-slider label="Descuento" showValue [formField]="signalForm.discount" />
+              <ui-slider
+                range
+                showValue
+                label="Edad"
+                [bounds]="[18, 90]"
+                [formField]="signalForm.ages"
+              />
+            </div>
+          </div>
+          <div class="flex flex-col gap-y-4">
+            <app-code-block [code]="signalFormsCode" lang="typescript" />
+            <app-code-block [code]="signalFormsTemplate" lang="html" />
+          </div>
+        </section>
+
+        <!-- Reactive Forms -->
+        <section id="reactive-forms" class="space-y-6 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Reactive Forms</h2>
+            <p class="doc-p mt-1">
+              Funciona con <code class="font-mono text-xs">[formControl]</code> y
+              <code class="font-mono text-xs">[(ngModel)]</code>.
+            </p>
+          </div>
+          <div class="hs-stage hs-tray p-6 sm:p-8">
+            <div class="w-full max-w-sm">
+              <ui-slider label="Prioridad" [min]="1" [max]="5" [formControl]="reactiveCtrl" />
+              <p class="mt-3 text-xs text-[var(--color-muted-foreground)]">
+                Valor: <span class="font-mono">{{ reactiveCtrl.value }}</span>
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-col gap-y-4">
+            <app-code-block [code]="reactiveFormsCode" lang="typescript" />
+            <app-code-block [code]="reactiveFormsTemplate" lang="html" />
+          </div>
+        </section>
+
+        <!-- API -->
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" />
+          <p class="text-xs text-[var(--color-muted-foreground)]">
+            Teclado: las flechas mueven un paso, AvPág y RePág avanzan más, Inicio y Fin van a los
+            extremos.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
