@@ -61,6 +61,19 @@
           </div>
         </app-demo-block>
 
+        <app-demo-block
+          tray
+          id="sizes"
+          title="Tamaños"
+          [code]="sizesCode"
+          class="block scroll-mt-20"
+        >
+          <div class="flex flex-wrap items-start justify-center gap-6">
+            <ui-calendar size="sm" [(value)]="enIngles" />
+            <ui-calendar [(value)]="enIngles" />
+          </div>
+        </app-demo-block>
+
         <!-- API -->
         <section id="api" class="space-y-3 scroll-mt-20">
           <h2 class="doc-h2">Referencia de API</h2>

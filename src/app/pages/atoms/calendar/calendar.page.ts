@@ -41,6 +41,7 @@ export class CalendarPage implements AfterViewInit {
     { id: 'basic', label: 'Básico' },
     { id: 'restricciones', label: 'Restricciones' },
     { id: 'locale', label: 'Idioma' },
+    { id: 'sizes', label: 'Tamaños' },
     { id: 'api', label: 'API' },
   ];
 
@@ -79,8 +80,15 @@ soloEntreSemana = (iso: string) => {
 <!-- O se fuerza el inicio de semana (0 = domingo) -->
 <ui-calendar [(value)]="fecha" [weekStartsOn]="1" />`;
 
+  readonly sizesCode = `<ui-calendar size="sm" [(value)]="fecha" />
+<ui-calendar [(value)]="fecha" />
+
+<!-- Un campo pequeño abre su calendario pequeño -->
+<ui-datepicker size="sm" label="Fecha" [(value)]="fecha" />`;
+
   protected readonly apiRows: ApiRow[] = [
     ['value', "string ISO 'YYYY-MM-DD' (model)", "''"],
+    ['size', "'sm' | 'md'", "'md'"],
     ['month', 'string ISO (mes inicial)', 'del value, o hoy'],
     ['locale', 'string', "'es-MX'"],
     ['weekStartsOn', 'number (0 = domingo)', 'del locale'],

@@ -1,6 +1,7 @@
 export type ToastType = 'info' | 'success' | 'warning' | 'error';
 /** `soft`: tarjeta teñida del color del tipo. `plain`: tarjeta clara con el ícono a color. */
 export type ToastVariant = 'soft' | 'plain';
+export type ToastSize = 'sm' | 'md';
 export type ToastPosition =
   'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right';
 
@@ -12,6 +13,7 @@ export interface ToastAction {
 export interface ToastOptions {
   type?: ToastType;
   variant?: ToastVariant;
+  size?: ToastSize;
   title?: string;
   message: string;
   /** ms antes de cerrarse solo; 0 = no auto-cerrar. */
@@ -24,6 +26,7 @@ export interface Toast {
   id: number;
   type: ToastType;
   variant: ToastVariant;
+  size: ToastSize;
   title?: string;
   message: string;
   action?: ToastAction;

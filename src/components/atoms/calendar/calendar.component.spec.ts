@@ -219,4 +219,16 @@ describe('CalendarComponent — foco', () => {
     expect(lost).not.toHaveBeenCalled();
     fixture.nativeElement.remove();
   });
+
+  it('en pequeño encoge los días y sus encabezados por igual', () => {
+    const fixture = create({ month: '2026-07-01' });
+    const sizes = () => {
+      const head = fixture.nativeElement.querySelector('[data-weekday]');
+      return [days(fixture)[0], head].map((el) => el.className.match(/(?:^| )(size-\d+)/)?.[1]);
+    };
+    expect(sizes()).toEqual(['size-9', 'size-9']);
+    fixture.componentRef.setInput('size', 'sm');
+    fixture.detectChanges();
+    expect(sizes()).toEqual(['size-7', 'size-7']);
+  });
 });

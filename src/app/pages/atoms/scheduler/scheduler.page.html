@@ -36,6 +36,16 @@
           <ui-scheduler class="w-full" view="month" [events]="events()" />
         </app-demo-block>
 
+        <app-demo-block
+          tray
+          id="sizes"
+          title="Tamaños"
+          [code]="sizesCode"
+          class="block scroll-mt-20"
+        >
+          <ui-scheduler class="w-full" size="sm" [events]="events()" />
+        </app-demo-block>
+
         <section id="api" class="space-y-3 scroll-mt-20">
           <h2 class="doc-h2">Referencia de API</h2>
           <app-api-table [rows]="apiRows" />

@@ -82,6 +82,7 @@ export class KanbanPage implements AfterViewInit {
     { id: 'instalacion', label: 'Instalación' },
     { id: 'basic', label: 'Básico' },
     { id: 'custom', label: 'Tarjetas a tu medida' },
+    { id: 'sizes', label: 'Tamaños' },
     { id: 'api', label: 'API' },
   ];
 
@@ -104,9 +105,12 @@ columnas = signal<readonly KanbanColumn[]>([
   </ng-template>
 </ui-kanban>`;
 
+  readonly sizesCode = `<ui-kanban size="sm" ariaLabel="Tareas" [(columns)]="columnas" />`;
+
   protected readonly apiRows: ApiRow[] = [
     ['columns', 'KanbanColumn[]: { id, title, cards, limit? } (model, requerido)', '—'],
     ['ariaLabel', 'string (requerido)', '—'],
+    ['size', "'sm' | 'md'", "'md'"],
     ['readonly', 'boolean', 'false'],
     ['emptyMessage', 'string', `'Sin tarjetas'`],
     ['<ng-template let-card>', 'contenido de cada tarjeta', 'su título'],

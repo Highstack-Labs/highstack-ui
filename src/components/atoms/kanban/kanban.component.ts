@@ -22,6 +22,8 @@ import { KanbanCard, KanbanColumn, KanbanPlace, findCard, moveCard } from './kan
 
 export type { KanbanCard, KanbanColumn } from './kanban';
 
+export type KanbanSize = 'sm' | 'md';
+
 /** Un movimiento ya hecho: de dónde a dónde. */
 export interface KanbanMove {
   card: KanbanCard;
@@ -55,7 +57,8 @@ let nextId = 0;
   selector: 'ui-kanban',
   templateUrl: './kanban.component.html',
   imports: [NgTemplateOutlet, OverlayPortalDirective],
-  host: { class: 'block' },
+  // `relative`: ancla los textos ocultos, que si no alargarían la página entera.
+  host: { class: 'relative block' },
 })
 export class KanbanComponent {
   readonly columns = model.required<readonly KanbanColumn[]>();
@@ -64,6 +67,7 @@ export class KanbanComponent {
   /** Solo se mira: las tarjetas no se mueven. */
   readonly readonly = input(false, { transform: booleanAttribute });
   readonly emptyMessage = input<string>('Sin tarjetas');
+  readonly size = input<KanbanSize>('md');
 
   /** Una tarjeta cambió de sitio. */
   readonly moved = output<KanbanMove>();
@@ -309,11 +313,23 @@ export class KanbanComponent {
 
   // --- Clases ---
 
-  protected readonly columnClasses =
-    'flex w-64 shrink-0 flex-col rounded-2xl bg-[color-mix(in_oklab,oklch(0.55_0.07_286)_8%,transparent)] p-2 sm:w-auto sm:min-w-56 sm:flex-1';
+  protected readonly small = computed(() => this.size() === 'sm');
+  protected readonly columnClasses = computed(
+    () =>
+      `flex shrink-0 flex-col bg-[color-mix(in_oklab,oklch(0.55_0.07_286)_8%,transparent)] sm:w-auto sm:flex-1 ${this.small() ? 'w-52 rounded-xl p-1.5 sm:min-w-44' : 'w-64 rounded-2xl p-2 sm:min-w-56'}`,
+  );
+  private readonly cardSize = computed(() =>
+    this.small() ? 'rounded-lg p-2 text-xs' : 'rounded-xl p-3 text-sm',
+  );
   // `select-none`: arrastrar seleccionaría el texto de todo el tablero.
-  protected readonly cardClasses = `rounded-xl p-3 text-sm select-none [-webkit-touch-callout:none] ${PANEL_SURFACE} ${PANEL_REST} ${CONTROL_FOCUS}`;
-  protected readonly ghostClasses = `pointer-events-none fixed top-0 left-0 rotate-2 cursor-grabbing rounded-xl p-3 text-sm [--panel-lift:10%] ${PANEL_SURFACE} shadow-[0_18px_36px_-12px_rgb(16_16_30/0.4)]`;
+  protected readonly cardClasses = computed(
+    () =>
+      `${this.cardSize()} select-none [-webkit-touch-callout:none] ${PANEL_SURFACE} ${PANEL_REST} ${CONTROL_FOCUS}`,
+  );
+  protected readonly ghostClasses = computed(
+    () =>
+      `pointer-events-none fixed top-0 left-0 rotate-2 cursor-grabbing ${this.cardSize()} [--panel-lift:10%] ${PANEL_SURFACE} shadow-[0_18px_36px_-12px_rgb(16_16_30/0.4)]`,
+  );
   protected isOver({ cards, limit }: KanbanColumn): boolean {
     return limit !== undefined && cards.length > limit;
   }

@@ -88,6 +88,7 @@ export class TimeColumnsComponent {
   /** Hora en 24h, `'HH:mm'` o `'HH:mm:ss'`; `''` si no hay. */
   readonly value = input.required<string>();
   readonly locale = input.required<string>();
+  readonly size = input<'sm' | 'md'>('md');
   readonly hourFormat = input<HourFormat>('auto');
   readonly showSeconds = input(false, { transform: booleanAttribute });
   readonly minuteStep = input(5);
@@ -100,7 +101,7 @@ export class TimeColumnsComponent {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   protected optionClasses(opt: TimeOption): string {
-    const base = `shrink-0 rounded-[10px] px-3 py-1.5 text-sm tabular-nums transition-colors ${CONTROL_FOCUS}`;
+    const base = `shrink-0 ${this.size() === 'sm' ? 'rounded-lg px-2.5 py-1 text-xs' : 'rounded-[10px] px-3 py-1.5 text-sm'} tabular-nums transition-colors ${CONTROL_FOCUS}`;
     const state = opt.selected
       ? `${CONTROL_PIECE} font-medium`
       : opt.disabled

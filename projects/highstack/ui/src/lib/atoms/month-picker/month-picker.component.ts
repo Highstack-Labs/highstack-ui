@@ -197,14 +197,21 @@ export class MonthPickerComponent extends PickerBase {
 
   // --- Clases ---
 
-  protected readonly navClasses = `size-8 ${PANEL_ROUND_KEY}`;
-  protected readonly headingClasses = `flex h-8 cursor-pointer items-center gap-1 rounded-[10px] px-2.5 text-sm font-semibold tabular-nums ${PANEL_ITEM_HOVER} ${CONTROL_FOCUS}`;
+  private readonly small = computed(() => this.size() === 'sm');
+  protected readonly bodyClasses = computed(() => (this.small() ? 'w-52 p-2.5' : 'w-64 p-3'));
+  protected readonly navClasses = computed(
+    () => `${this.small() ? 'size-7' : 'size-8'} ${PANEL_ROUND_KEY}`,
+  );
+  protected readonly headingClasses = computed(
+    () =>
+      `flex cursor-pointer items-center gap-1 px-2.5 font-semibold tabular-nums ${this.small() ? 'h-7 rounded-lg text-xs' : 'h-8 rounded-[10px] text-sm'} ${PANEL_ITEM_HOVER} ${CONTROL_FOCUS}`,
+  );
 
   protected cellClasses(cell: PeriodCell): string {
-    const base = `h-10 w-full rounded-[10px] text-sm capitalize transition-colors ${CONTROL_FOCUS}`;
+    const base = `w-full ${this.small() ? 'h-8 rounded-lg text-xs' : 'h-10 rounded-[10px] text-sm'} capitalize transition-colors ${CONTROL_FOCUS}`;
     // El actual lleva un punto, igual que hoy en el calendario.
     const mark = cell.current
-      ? 'relative after:absolute after:bottom-1 after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-current'
+      ? `relative after:absolute after:left-1/2 after:-translate-x-1/2 after:rounded-full after:bg-current ${this.small() ? 'after:bottom-0.5 after:size-[3px]' : 'after:bottom-1 after:size-1'}`
       : '';
     const state = cell.selected
       ? `cursor-pointer font-medium ${CONTROL_PIECE}`

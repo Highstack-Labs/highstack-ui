@@ -32,11 +32,12 @@ import { PlacedEvent, SchedulerEvent, eventsOn, placeDay } from './schedule';
 
 export type { SchedulerColor, SchedulerEvent } from './schedule';
 export type SchedulerView = 'month' | 'week' | 'day';
+export type SchedulerSize = 'sm' | 'md';
 
 /** Cuántos eventos caben en un día de la vista de mes. */
 const PER_DAY = 3;
 /** Alto de una hora (rem). */
-const HOUR = 3;
+const HOUR: Record<SchedulerSize, number> = { sm: 2.25, md: 3 };
 
 /**
  * Agenda con vista de mes, semana y día. Los eventos que coinciden se reparten el ancho, y las horas
@@ -71,6 +72,7 @@ export class SchedulerComponent {
   readonly locale = input<string>('es-MX');
   readonly weekStartsOn = input<number | undefined>(undefined);
   readonly hourFormat = input<HourFormat>('auto');
+  readonly size = input<SchedulerSize>('md');
 
   readonly eventSelect = output<SchedulerEvent>();
   /** Clic en un hueco: `'YYYY-MM-DDTHH:mm'`. */
@@ -78,7 +80,8 @@ export class SchedulerComponent {
 
   protected readonly iconPrev = iconChevronLeft;
   protected readonly iconNext = iconChevronRight;
-  protected readonly hourHeight = HOUR;
+  protected readonly small = computed(() => this.size() === 'sm');
+  protected readonly hourHeight = computed(() => HOUR[this.size()]);
   protected readonly perDay = PER_DAY;
   protected readonly views = [
     { value: 'month', label: 'Mes' },
@@ -180,7 +183,7 @@ export class SchedulerComponent {
 
   /** Posición vertical en rem de un minuto del día. */
   private offset(minutes: number): number {
-    return (minutes / 60 - this.range().from) * HOUR;
+    return (minutes / 60 - this.range().from) * this.hourHeight();
   }
   protected box({ from, to, lane, lanes }: PlacedEvent) {
     return {
@@ -196,6 +199,11 @@ export class SchedulerComponent {
     const { from, to } = this.range();
     return minutes >= from * 60 && minutes <= to * 60 ? this.offset(minutes) : null;
   });
+
+  /** Si en el alto del evento cabe ese número de líneas, además del título. */
+  protected fits({ from, to }: PlacedEvent, lines: number): boolean {
+    return ((to - from) / 60) * this.hourHeight() >= 0.75 + 1.5 * lines;
+  }
 
   protected time(value: string): string {
     return formatTimeForDisplay(value.slice(-5), {
@@ -246,10 +254,15 @@ export class SchedulerComponent {
   protected readonly surfaceClasses = `overflow-hidden rounded-2xl ${PANEL_SURFACE} ${PANEL_REST}`;
   protected readonly lineClasses = PANEL_DIVIDER;
   protected eventClasses(event: SchedulerEvent): string {
-    return `cursor-pointer overflow-hidden rounded-lg text-left text-xs ${TONE[event.color ?? 'primary']} ${TONE_SOFT} ${TONE_TEXT} ${CONTROL_FOCUS}`;
+    return `cursor-pointer overflow-hidden rounded-lg text-left ${this.small() ? 'text-[0.6875rem] leading-[0.9375rem]' : 'text-xs'} ${TONE[event.color ?? 'primary']} ${TONE_SOFT} ${TONE_TEXT} ${CONTROL_FOCUS}`;
+  }
+  /** Los eventos cortos centran su única línea: con relleno arriba y abajo se cortaría. */
+  protected boxClasses(item: PlacedEvent): string {
+    const inset = !this.fits(item, 1) ? 'justify-center' : this.small() ? 'py-0.5' : 'py-1';
+    return `absolute flex flex-col ${this.small() ? 'px-1.5' : 'px-2'} ${inset}`;
   }
   protected numberClasses(isToday: boolean): string {
-    return `inline-flex size-7 cursor-pointer items-center justify-center rounded-full text-xs font-medium tabular-nums transition-colors ${CONTROL_FOCUS} ${isToday ? 'bg-[var(--color-primary)] text-[var(--color-primary-foreground)]' : 'hover:bg-[color-mix(in_oklab,var(--color-foreground)_7%,transparent)]'}`;
+    return `inline-flex ${this.small() ? 'size-6 text-[0.6875rem]' : 'size-7 text-xs'} cursor-pointer items-center justify-center rounded-full font-medium tabular-nums transition-colors ${CONTROL_FOCUS} ${isToday ? 'bg-[var(--color-primary)] text-[var(--color-primary-foreground)]' : 'hover:bg-[color-mix(in_oklab,var(--color-foreground)_7%,transparent)]'}`;
   }
   protected readonly moreClasses = `cursor-pointer rounded-md px-1.5 text-left text-[0.6875rem] text-[var(--color-muted-foreground)] hover:text-[var(--color-foreground)] ${CONTROL_FOCUS}`;
 }

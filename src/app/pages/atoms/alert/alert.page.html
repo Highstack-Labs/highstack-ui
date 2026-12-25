@@ -70,6 +70,24 @@
           </div>
         </app-demo-block>
 
+        <app-demo-block
+          tray
+          id="sizes"
+          title="Tamaños"
+          [code]="sizesCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full space-y-3">
+            <ui-alert size="sm" type="warning" closable>Tu prueba termina en 5 días.</ui-alert>
+            <ui-alert size="sm" type="success" variant="plain" title="Cambios guardados">
+              Tu perfil se actualizó correctamente.
+            </ui-alert>
+            <ui-alert type="success" variant="plain" title="Cambios guardados">
+              Tu perfil se actualizó correctamente.
+            </ui-alert>
+          </div>
+        </app-demo-block>
+
         <!-- API -->
         <section id="api" class="space-y-3 scroll-mt-20">
           <h2 class="doc-h2">Referencia de API</h2>

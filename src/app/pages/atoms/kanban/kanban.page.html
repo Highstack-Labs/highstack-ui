@@ -41,6 +41,16 @@
           </ui-kanban>
         </app-demo-block>
 
+        <app-demo-block
+          tray
+          id="sizes"
+          title="Tamaños"
+          [code]="sizesCode"
+          class="block scroll-mt-20"
+        >
+          <ui-kanban class="w-full" size="sm" ariaLabel="Tareas, compacto" [(columns)]="tasks" />
+        </app-demo-block>
+
         <section id="api" class="space-y-3 scroll-mt-20">
           <h2 class="doc-h2">Referencia de API</h2>
           <app-api-table [rows]="apiRows" />

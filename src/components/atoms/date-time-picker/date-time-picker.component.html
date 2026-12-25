@@ -57,6 +57,7 @@
     <div class="max-h-[calc(100dvh-1rem)] overflow-y-auto rounded-[inherit]">
       <div class="flex max-sm:flex-col">
         <ui-calendar
+          [size]="size() === 'sm' ? 'sm' : 'md'"
           [class]="calendarClasses"
           [value]="date()"
           [month]="date() ? '' : startDate()"
@@ -68,7 +69,8 @@
           (valueChange)="pickDate($event)"
         />
         <ui-time-columns
-          [class]="timeClasses"
+          [size]="size() === 'sm' ? 'sm' : 'md'"
+          [class]="timeClasses()"
           [value]="time()"
           [locale]="locale()"
           [hourFormat]="hourFormat()"
@@ -84,7 +86,9 @@
         <p class="text-xs text-[var(--color-muted-foreground)]" aria-live="polite">
           {{ text() || 'Elige el día y la hora.' }}
         </p>
-        <button type="button" data-action="done" [class]="doneClasses" (click)="close()">Listo</button>
+        <button type="button" data-action="done" [class]="doneClasses" (click)="close()">
+          Listo
+        </button>
       </div>
     </div>
   </div>

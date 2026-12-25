@@ -337,21 +337,35 @@ export class DateRangePickerComponent implements ControlValueAccessor {
     'flex size-5 shrink-0 cursor-pointer items-center justify-center text-[var(--color-muted-foreground)] transition-colors hover:text-[var(--color-foreground)] disabled:pointer-events-none';
 
   protected readonly panelClasses = `pointer-events-auto fixed max-w-[calc(100vw-1rem)] outline-none transition-opacity duration-100 starting:opacity-0 motion-reduce:transition-none ${TONE.primary} ${PANEL_SURFACE} ${PANEL_FLOAT}`;
-  protected readonly navClasses = `absolute top-0 size-8 ${PANEL_ROUND_KEY}`;
+  private readonly small = computed(() => this.size() === 'sm');
+  protected readonly bodyClasses = computed(() => (this.small() ? 'p-2.5' : 'p-3.5'));
+  protected readonly navClasses = computed(
+    () => `absolute top-0 ${this.small() ? 'size-7' : 'size-8'} ${PANEL_ROUND_KEY}`,
+  );
+  protected readonly headingClasses = computed(
+    () =>
+      `text-center font-semibold first-letter:uppercase ${this.small() ? 'mb-1 text-xs leading-7' : 'mb-2 text-sm leading-8'}`,
+  );
+  /** Lado de cada día; también el de su columna y el de los huecos. */
+  protected readonly cellSize = computed(() => (this.small() ? 'size-7' : 'size-9'));
+  protected readonly weekdayClasses = computed(
+    () =>
+      `text-center font-normal text-[var(--color-muted-foreground)] capitalize ${this.cellSize()} ${this.small() ? 'text-[0.6875rem]' : 'text-xs'}`,
+  );
 
   protected readonly presetsClasses = computed(() =>
     this.sidePresets()
-      ? `flex w-40 shrink-0 flex-col gap-0.5 border-r-[length:var(--hairline,1px)] p-2 ${PANEL_DIVIDER}`
+      ? `flex ${this.small() ? 'w-32' : 'w-40'} shrink-0 flex-col gap-0.5 border-r-[length:var(--hairline,1px)] p-2 ${PANEL_DIVIDER}`
       : `flex gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border-b-[length:var(--hairline,1px)] p-2 ${PANEL_DIVIDER}`,
   );
   protected presetClasses(active: boolean) {
-    return `shrink-0 cursor-pointer text-left whitespace-nowrap disabled:pointer-events-none disabled:opacity-40 ${CONTROL_FOCUS} ${PANEL_ITEM} ${active ? `font-medium ${PANEL_ITEM_ACTIVE}` : PANEL_ITEM_HOVER}`;
+    return `shrink-0 cursor-pointer text-left whitespace-nowrap disabled:pointer-events-none disabled:opacity-40 ${CONTROL_FOCUS} ${PANEL_ITEM} ${this.small() ? 'py-1.5! text-xs!' : ''} ${active ? `font-medium ${PANEL_ITEM_ACTIVE}` : PANEL_ITEM_HOVER}`;
   }
 
   protected dayClasses(day: RangeDay): string {
-    const base = `size-9 rounded-[10px] text-sm transition-colors ${CONTROL_FOCUS}`;
+    const base = `${this.cellSize()} ${this.small() ? 'rounded-lg text-xs' : 'rounded-[10px] text-sm'} transition-colors ${CONTROL_FOCUS}`;
     const mark = day.isToday
-      ? 'relative after:absolute after:bottom-1 after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-current'
+      ? `relative after:absolute after:left-1/2 after:-translate-x-1/2 after:rounded-full after:bg-current ${this.small() ? 'after:bottom-0.5 after:size-[3px]' : 'after:bottom-1 after:size-1'}`
       : '';
     const state = day.edge
       ? `cursor-pointer font-medium ${CONTROL_PIECE}`

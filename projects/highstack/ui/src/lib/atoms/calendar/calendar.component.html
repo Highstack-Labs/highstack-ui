@@ -1,19 +1,17 @@
-<div
-  [class]="panelClasses"
->
-  <div class="flex items-center justify-between gap-2 pb-3">
+<div [class]="panelClasses()">
+  <div [class]="headerClasses()">
     <button
       type="button"
       data-nav="prev"
       (click)="shiftMonth(-1)"
       [attr.aria-label]="'Mes anterior'"
-      [class]="navClasses"
+      [class]="navClasses()"
     >
       <ui-icon [icon]="iconChevronLeft" size="14" />
     </button>
 
     <!-- El mes se anuncia al cambiar: sin esto, navegar con flechas es mudo. -->
-    <div aria-live="polite" class="text-sm font-semibold first-letter:uppercase text-[var(--color-foreground)]">
+    <div aria-live="polite" [class]="headingClasses()">
       {{ heading() }}
     </div>
 
@@ -22,22 +20,23 @@
       data-nav="next"
       (click)="shiftMonth(1)"
       [attr.aria-label]="'Mes siguiente'"
-      [class]="navClasses"
+      [class]="navClasses()"
     >
       <ui-icon [icon]="iconChevronRight" size="14" />
     </button>
   </div>
 
-  <table #grid role="grid" tabindex="-1" (keydown)="onKeydown($event)" class="border-collapse outline-none">
+  <table
+    #grid
+    role="grid"
+    tabindex="-1"
+    (keydown)="onKeydown($event)"
+    class="border-collapse outline-none"
+  >
     <thead>
       <tr>
         @for (w of weekdays(); track $index) {
-          <th
-            data-weekday
-            scope="col"
-            [attr.abbr]="w"
-            class="size-9 text-center text-xs font-normal capitalize text-[var(--color-muted-foreground)]"
-          >
+          <th data-weekday scope="col" [attr.abbr]="w" [class]="weekdayClasses()">
             {{ w }}
           </th>
         }

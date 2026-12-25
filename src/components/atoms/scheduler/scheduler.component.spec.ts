@@ -101,4 +101,19 @@ describe('SchedulerComponent', () => {
     expect(scheduler.view()).toBe('day');
     expect(scheduler.date()).toBe('2026-08-14');
   });
+
+  it('en pequeño los eventos siguen alineados con su hora', () => {
+    const inputs = {
+      view: 'day',
+      startHour: 8,
+      endHour: 12,
+      events: [event('a', '14T10:00', '14T11:00')],
+    };
+    const top = (size: string) => {
+      const el: HTMLElement = create({ ...inputs, size }).fixture.nativeElement;
+      return el.querySelector<HTMLElement>('[data-day] button')!.style.top;
+    };
+    expect(top('md')).toBe('6rem'); // dos horas de 3rem
+    expect(top('sm')).toBe('4.5rem'); // dos horas de 2.25rem
+  });
 });

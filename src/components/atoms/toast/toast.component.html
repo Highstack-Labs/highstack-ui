@@ -19,6 +19,6 @@
   </div>
 
   <button type="button" (click)="close.emit()" aria-label="Cerrar" [class]="closeClasses()">
-    <ui-icon [icon]="iconClose" />
+    <ui-icon [icon]="iconClose" [size]="small() ? 13 : 16" />
   </button>
 </div>

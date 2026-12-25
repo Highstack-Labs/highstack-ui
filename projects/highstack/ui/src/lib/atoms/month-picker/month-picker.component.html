@@ -54,11 +54,11 @@
     (keydown)="onPanelKeydown($event)"
     (focusout)="onFocusOut($event)"
   >
-    <div class="w-64 p-3">
+    <div [class]="bodyClasses()">
       <div class="flex items-center justify-between gap-2 pb-2.5">
         <button
           type="button"
-          [class]="navClasses"
+          [class]="navClasses()"
           [attr.aria-label]="view() === 'months' ? 'Año anterior' : 'Años anteriores'"
           (click)="shift(-1)"
         >
@@ -66,16 +66,23 @@
         </button>
         <button
           type="button"
-          [class]="headingClasses"
+          [class]="headingClasses()"
           (click)="show(view() === 'months' ? 'years' : 'months')"
         >
           <span aria-live="polite">{{ heading() }}</span>
-          <span class="sr-only">{{ view() === 'months' ? 'Elegir año' : 'Volver a los meses' }}</span>
-          <ui-icon [icon]="iconChevronDown" size="12" [class.rotate-180]="view() === 'years'" class="transition-transform motion-reduce:transition-none" />
+          <span class="sr-only">{{
+            view() === 'months' ? 'Elegir año' : 'Volver a los meses'
+          }}</span>
+          <ui-icon
+            [icon]="iconChevronDown"
+            size="12"
+            [class.rotate-180]="view() === 'years'"
+            class="transition-transform motion-reduce:transition-none"
+          />
         </button>
         <button
           type="button"
-          [class]="navClasses"
+          [class]="navClasses()"
           [attr.aria-label]="view() === 'months' ? 'Año siguiente' : 'Años siguientes'"
           (click)="shift(1)"
         >

@@ -32,6 +32,7 @@ export class AlertPage implements AfterViewInit {
     { id: 'solid', label: 'Sólido' },
     { id: 'title', label: 'Con título' },
     { id: 'closable', label: 'Cerrable' },
+    { id: 'sizes', label: 'Tamaños' },
     { id: 'api', label: 'API' },
   ];
 
@@ -65,9 +66,13 @@ export class AlertPage implements AfterViewInit {
   Recarga para aplicar la actualización.
 </ui-alert>`;
 
+  readonly sizesCode = `<ui-alert size="sm" type="warning" closable>Tu prueba termina en 5 días.</ui-alert>
+<ui-alert type="success" title="Cambios guardados">Tu perfil se actualizó.</ui-alert>`;
+
   protected readonly apiRows: ApiRow[] = [
     ['type', "'info' | 'success' | 'warning' | 'error'", "'info'"],
     ['variant', "'soft' | 'plain' | 'solid'", "'soft'"],
+    ['size', "'sm' | 'md'", "'md'"],
     ['title', 'string', '—'],
     ['closable', 'boolean', 'false'],
     ['(close)', 'EventEmitter<void>', '—'],

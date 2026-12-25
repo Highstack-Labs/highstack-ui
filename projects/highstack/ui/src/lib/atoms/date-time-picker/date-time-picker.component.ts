@@ -182,7 +182,11 @@ export class DateTimePickerComponent extends PickerBase {
   /** El calendario trae su propio marco; aquí el marco es el del panel. */
   protected readonly calendarClasses =
     '[&>div]:rounded-none [&>div]:border-0 [&>div]:bg-transparent max-sm:mx-auto';
-  protected readonly timeClasses = `justify-center p-3 [--time-height:8.5rem] max-sm:border-t-[length:var(--hairline,1px)] sm:border-l-[length:var(--hairline,1px)] sm:[--time-height:18.5rem] ${PANEL_DIVIDER}`;
+  /** En pantallas anchas, las horas van al lado y miden lo mismo que el calendario. */
+  protected readonly timeClasses = computed(
+    () =>
+      `justify-center [--time-height:8.5rem] max-sm:border-t-[length:var(--hairline,1px)] sm:border-l-[length:var(--hairline,1px)] ${this.size() === 'sm' ? 'p-2 sm:[--time-height:14.5rem]' : 'p-3 sm:[--time-height:18.5rem]'} ${PANEL_DIVIDER}`,
+  );
   protected readonly footerClasses = `flex items-center justify-between gap-3 border-t-[length:var(--hairline,1px)] py-2.5 pr-3 pl-4 ${PANEL_DIVIDER}`;
   protected readonly doneClasses = `shrink-0 cursor-pointer rounded-lg px-3 py-1 text-xs font-medium ${CONTROL_PIECE} ${CONTROL_FOCUS}`;
 }

@@ -18,6 +18,7 @@ export type AlertType = 'info' | 'success' | 'warning' | 'error';
  * `solid`: relleno pleno.
  */
 export type AlertVariant = 'soft' | 'plain' | 'solid';
+export type AlertSize = 'sm' | 'md';
 
 const FINISH: Record<AlertVariant, string> = {
   soft: `${NOTICE_SOFT} ${NOTICE_SOFT_REST}`,
@@ -40,16 +41,18 @@ export class AlertComponent {
 
   readonly type = input<AlertType>('info');
   readonly variant = input<AlertVariant>('soft');
+  readonly size = input<AlertSize>('md');
   readonly title = input<string>('');
   readonly closable = input(false, { transform: booleanAttribute });
 
   readonly close = output<void>();
 
   protected readonly plain = computed(() => this.variant() === 'plain');
+  protected readonly small = computed(() => this.size() === 'sm');
 
   protected readonly hostClasses = computed(
     () =>
-      `flex items-start gap-3 rounded-[18px] py-3 pr-3 pl-3.5 text-sm ${NOTICE_TONE[this.type()]} ${FINISH[this.variant()]}`,
+      `flex items-start ${this.small() ? 'gap-2 rounded-[14px] py-1.5 pr-2 pl-2.5 text-xs' : 'gap-3 rounded-[18px] py-3 pr-3 pl-3.5 text-sm'} ${NOTICE_TONE[this.type()]} ${FINISH[this.variant()]}`,
   );
 
   protected readonly bodyClasses = computed(() => {
@@ -59,6 +62,6 @@ export class AlertComponent {
 
   protected readonly closeClasses = computed(
     () =>
-      `flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-[color-mix(in_oklab,currentColor_10%,transparent)] ${CONTROL_FOCUS} ${this.plain() ? 'text-[var(--color-muted-foreground)] hover:text-[var(--color-foreground)]' : ''}`,
+      `flex ${this.small() ? 'size-5' : 'size-6'} shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-[color-mix(in_oklab,currentColor_10%,transparent)] ${CONTROL_FOCUS} ${this.plain() ? 'text-[var(--color-muted-foreground)] hover:text-[var(--color-foreground)]' : ''}`,
   );
 }

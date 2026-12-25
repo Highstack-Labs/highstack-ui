@@ -49,6 +49,7 @@
     [class]="panelClasses"
   >
     <ui-calendar
+      [size]="size() === 'sm' ? 'sm' : 'md'"
       [value]="value()"
       (valueChange)="onCalendarPick($event)"
       [locale]="locale()"

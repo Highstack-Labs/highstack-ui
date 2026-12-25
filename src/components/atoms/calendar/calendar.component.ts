@@ -28,6 +28,8 @@ import { PANEL_ITEM_HOVER, PANEL_ROUND_KEY, PANEL_SURFACE } from '../../shared/p
 import { IconComponent } from '../icon/icon.component';
 import { iconChevronLeft, iconChevronRight } from '../icon/icons';
 
+export type CalendarSize = 'sm' | 'md';
+
 /** Una celda del grid, ya resuelta para el template. */
 export interface CalendarDay {
   iso: string;
@@ -52,14 +54,32 @@ export class CalendarComponent {
   protected readonly iconChevronLeft = iconChevronLeft;
   protected readonly iconChevronRight = iconChevronRight;
 
-  protected readonly panelClasses = `inline-block rounded-2xl p-3.5 ${PANEL_SURFACE}`;
-  protected readonly navClasses = `size-8 ${PANEL_ROUND_KEY}`;
+  readonly size = input<CalendarSize>('md');
+  private readonly small = computed(() => this.size() === 'sm');
+
+  protected readonly panelClasses = computed(
+    () => `inline-block rounded-2xl ${this.small() ? 'p-2.5' : 'p-3.5'} ${PANEL_SURFACE}`,
+  );
+  protected readonly headerClasses = computed(
+    () => `flex items-center justify-between gap-2 ${this.small() ? 'pb-1.5' : 'pb-3'}`,
+  );
+  protected readonly headingClasses = computed(
+    () =>
+      `font-semibold first-letter:uppercase text-[var(--color-foreground)] ${this.small() ? 'text-xs' : 'text-sm'}`,
+  );
+  protected readonly navClasses = computed(
+    () => `${this.small() ? 'size-7' : 'size-8'} ${PANEL_ROUND_KEY}`,
+  );
+  protected readonly weekdayClasses = computed(
+    () =>
+      `text-center font-normal capitalize text-[var(--color-muted-foreground)] ${this.small() ? 'size-7 text-[0.6875rem]' : 'size-9 text-xs'}`,
+  );
 
   protected dayClasses(day: CalendarDay): string {
-    const base = `size-9 rounded-[10px] text-sm transition-colors ${CONTROL_FOCUS}`;
+    const base = `${this.small() ? 'size-7 rounded-lg text-xs' : 'size-9 rounded-[10px] text-sm'} transition-colors ${CONTROL_FOCUS}`;
     // Hoy lleva un punto bajo el número: un contorno competiría con el día elegido.
     const today = day.isToday
-      ? 'relative after:absolute after:bottom-1 after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-current'
+      ? `relative after:absolute after:left-1/2 after:-translate-x-1/2 after:rounded-full after:bg-current ${this.small() ? 'after:bottom-0.5 after:size-[3px]' : 'after:bottom-1 after:size-1'}`
       : '';
     const state = day.selected
       ? `${CONTROL_PIECE} font-medium`

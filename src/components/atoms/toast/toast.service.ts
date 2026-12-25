@@ -38,6 +38,7 @@ export class ToastService {
       id,
       type: opts.type ?? 'info',
       variant: opts.variant ?? 'soft',
+      size: opts.size ?? 'md',
       title: opts.title,
       message: opts.message,
       action: opts.action,

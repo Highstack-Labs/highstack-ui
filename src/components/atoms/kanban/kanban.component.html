@@ -1,17 +1,23 @@
 <div
   data-board
   role="group"
-  class="ui-scroll flex items-start gap-3 overflow-x-auto pb-1"
+  class="ui-scroll flex items-start overflow-x-auto pb-1"
+  [class]="small() ? 'gap-2' : 'gap-3'"
   [attr.aria-label]="ariaLabel()"
 >
   @for (column of shown(); track column.id) {
     <section
-      [class]="columnClasses"
+      [class]="columnClasses()"
       [attr.data-column]="column.id"
       [attr.aria-label]="column.title"
     >
-      <div class="flex items-center gap-2 px-1.5 pt-1 pb-2.5">
-        <h3 class="truncate text-sm font-semibold">{{ column.title }}</h3>
+      <div
+        class="flex items-center gap-2 px-1.5"
+        [class]="small() ? 'pt-0.5 pb-1.5' : 'pt-1 pb-2.5'"
+      >
+        <h3 class="truncate font-semibold" [class]="small() ? 'text-xs' : 'text-sm'">
+          {{ column.title }}
+        </h3>
         <span
           class="text-xs tabular-nums"
           [class]="
@@ -26,7 +32,7 @@
           }
         </span>
       </div>
-      <ul class="flex min-h-12 flex-col gap-2">
+      <ul class="flex min-h-12 flex-col" [class]="small() ? 'gap-1.5' : 'gap-2'">
         @for (card of column.cards; track card.id) {
           <li>
             <div
@@ -35,7 +41,7 @@
               [attr.aria-roledescription]="readonly() ? null : 'tarjeta que se puede mover'"
               [attr.aria-describedby]="readonly() ? null : helpId"
               [attr.data-card]="card.id"
-              [class]="cardClasses"
+              [class]="cardClasses()"
               [class.cursor-grab]="!readonly()"
               [class.cursor-pointer]="readonly()"
               [class.opacity-40]="ghost() && lifted()?.id === card.id"
@@ -53,7 +59,8 @@
           </li>
         } @empty {
           <li
-            class="flex h-14 items-center justify-center rounded-xl border border-dashed border-[color-mix(in_oklab,var(--color-foreground)_18%,transparent)] text-xs text-[var(--color-muted-foreground)]"
+            [class]="small() ? 'h-12 rounded-lg' : 'h-14 rounded-xl'"
+            class="flex items-center justify-center border border-dashed border-[color-mix(in_oklab,var(--color-foreground)_18%,transparent)] text-xs text-[var(--color-muted-foreground)]"
           >
             {{ emptyMessage() }}
           </li>
@@ -74,7 +81,7 @@
     <div
       uiOverlayPortal
       aria-hidden="true"
-      [class]="ghostClasses"
+      [class]="ghostClasses()"
       [style.width.px]="g.width"
       [style.translate]="g.x + 'px ' + g.y + 'px'"
     >

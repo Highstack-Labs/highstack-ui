@@ -1,15 +1,31 @@
 <div class="mb-3 flex flex-wrap items-center gap-2">
-  <ui-button variant="outline" size="sm" (click)="goToday()">Hoy</ui-button>
-  <ui-button variant="ghost" size="icon" aria-label="Anterior" (click)="move(-1)">
+  <ui-button variant="outline" [size]="small() ? 'xs' : 'sm'" (click)="goToday()">Hoy</ui-button>
+  <ui-button
+    variant="ghost"
+    [size]="small() ? 'xs' : 'icon'"
+    aria-label="Anterior"
+    (click)="move(-1)"
+  >
     <ui-icon [icon]="iconPrev" />
   </ui-button>
-  <ui-button variant="ghost" size="icon" aria-label="Siguiente" (click)="move(1)">
+  <ui-button
+    variant="ghost"
+    [size]="small() ? 'xs' : 'icon'"
+    aria-label="Siguiente"
+    (click)="move(1)"
+  >
     <ui-icon [icon]="iconNext" />
   </ui-button>
-  <h2 class="text-sm font-semibold first-letter:uppercase" aria-live="polite">{{ heading() }}</h2>
+  <h2
+    class="font-semibold first-letter:uppercase"
+    [class]="small() ? 'text-xs' : 'text-sm'"
+    aria-live="polite"
+  >
+    {{ heading() }}
+  </h2>
   <ui-segmented
     class="ml-auto"
-    size="sm"
+    [size]="small() ? 'xs' : 'sm'"
     [options]="views"
     [value]="view()"
     (valueChange)="onView($event)"
@@ -26,8 +42,8 @@
       }
       @for (cell of month(); track cell.day) {
         <div
-          class="min-h-20 min-w-0 border-t-[length:var(--hairline,1px)] p-1 not-nth-[7n+1]:border-l-[length:var(--hairline,1px)] sm:min-h-26"
-          [class]="lineClasses"
+          class="min-w-0 border-t-[length:var(--hairline,1px)] p-1 not-nth-[7n+1]:border-l-[length:var(--hairline,1px)]"
+          [class]="lineClasses + (small() ? ' min-h-16 sm:min-h-20' : ' min-h-20 sm:min-h-26')"
           (click)="slotSelect.emit(cell.day + 'T00:00')"
         >
           <button
@@ -67,7 +83,7 @@
     </div>
   } @else {
     <!-- En pantallas angostas la semana se desplaza de lado. -->
-    <div class="ui-scroll overflow-x-auto">
+    <div class="ui-scroll overflow-x-auto overflow-y-hidden">
       <div [class.min-w-2xl]="view() === 'week'">
         <div class="flex pl-14">
           @for (column of columns(); track column.day) {
@@ -91,13 +107,13 @@
         <div
           class="relative flex border-t-[length:var(--hairline,1px)]"
           [class]="lineClasses"
-          [style.height.rem]="hours().length * hourHeight"
+          [style.height.rem]="hours().length * hourHeight()"
         >
           <div aria-hidden="true" class="w-14 shrink-0">
             @for (h of hours(); track h.hour) {
               <div
                 class="pt-0.5 pr-2 text-right text-[0.6875rem] whitespace-nowrap text-[var(--color-muted-foreground)] tabular-nums"
-                [style.height.rem]="hourHeight"
+                [style.height.rem]="hourHeight()"
               >
                 {{ h.label }}
               </div>
@@ -115,13 +131,13 @@
                   aria-hidden="true"
                   class="not-first:border-t-[length:var(--hairline,1px)]"
                   [class]="lineClasses"
-                  [style.height.rem]="hourHeight"
+                  [style.height.rem]="hourHeight()"
                 ></div>
               }
               @for (item of column.events; track item.event.id) {
                 <button
                   type="button"
-                  [class]="eventClasses(item.event) + ' absolute flex flex-col px-2 py-1'"
+                  [class]="eventClasses(item.event) + ' ' + boxClasses(item)"
                   [style.top]="box(item).top"
                   [style.height]="box(item).height"
                   [style.left]="box(item).left"
@@ -130,12 +146,12 @@
                   (click)="eventSelect.emit(item.event); $event.stopPropagation()"
                 >
                   <span class="truncate font-medium">{{ item.event.title }}</span>
-                  @if (item.to - item.from >= 45) {
+                  @if (fits(item, 1)) {
                     <span class="truncate">
                       {{ time(item.event.start) }} – {{ time(item.event.end) }}
                     </span>
                   }
-                  @if (item.event.detail && item.to - item.from >= 75) {
+                  @if (item.event.detail && fits(item, 2)) {
                     <span class="truncate">{{ item.event.detail }}</span>
                   }
                 </button>

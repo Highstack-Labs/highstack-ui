@@ -53,6 +53,9 @@ export class ToastPage implements AfterViewInit {
     this.toast.error('No se pudo conectar con el servidor.');
   }
   /** Muestra los cuatro tipos a la vez, para comparar un estilo con otro. */
+  showSmall() {
+    this.toast.success('Tus cambios se guardaron.', { size: 'sm' });
+  }
   showVariant(variant: ToastVariant) {
     this.toast.error('Inténtalo de nuevo más tarde.', { variant, title: 'Algo salió mal' });
     this.toast.info('Versión 2.1.0 lista para instalar.', {
@@ -91,7 +94,10 @@ this.toast.error('Algo salió mal');`;
 this.toast.success('Transacción n.º 14402.', { title: 'Pago procesado' });
 
 // Claro: solo el ícono lleva color
-this.toast.success('Transacción n.º 14402.', { title: 'Pago procesado', variant: 'plain' });`;
+this.toast.success('Transacción n.º 14402.', { title: 'Pago procesado', variant: 'plain' });
+
+// Pequeño
+this.toast.success('Tus cambios se guardaron.', { size: 'sm' });`;
 
   readonly titleCode = `this.toast.success('Tu perfil se actualizó.', { title: 'Guardado' });`;
 
@@ -110,6 +116,7 @@ this.toast.setPosition('top-right');`;
     ['show', '(opts: ToastOptions) => number', '—'],
     ['dismiss', '(id: number) => void', '—'],
     ['opts.variant', "'soft' | 'plain'", "'soft'"],
+    ['opts.size', "'sm' | 'md'", "'md'"],
     ['opts.duration', 'number (ms; 0 = no cierra)', '5000'],
     ['opts.action', '{ label, handler }', '—'],
     ['setPosition', 'top/bottom-left/center/right', "'bottom-right'"],

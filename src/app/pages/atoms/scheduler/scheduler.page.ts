@@ -66,6 +66,7 @@ export class SchedulerPage implements AfterViewInit {
     { id: 'instalacion', label: 'Instalación' },
     { id: 'basic', label: 'Básico' },
     { id: 'month', label: 'Vista de mes' },
+    { id: 'sizes', label: 'Tamaños' },
     { id: 'api', label: 'API' },
   ];
 
@@ -88,10 +89,13 @@ citas = signal<SchedulerEvent[]>([
 
   readonly monthCode = `<ui-scheduler view="month" [events]="citas()" />`;
 
+  readonly sizesCode = `<ui-scheduler size="sm" [events]="citas()" />`;
+
   protected readonly apiRows: ApiRow[] = [
     ['events', 'SchedulerEvent[]: { id, title, start, end, color?, detail? }', '[]'],
     ['date', `string 'YYYY-MM-DD' (model)`, 'hoy'],
     ['view', `'month' | 'week' | 'day' (model)`, `'week'`],
+    ['size', "'sm' | 'md'", "'md'"],
     ['startHour / endHour', 'number: horas visibles', '8 / 19'],
     ['slotMinutes', 'number: a qué se ajusta un clic', '30'],
     ['hourFormat', `12 | 24 | 'auto'`, `'auto'`],

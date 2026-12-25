@@ -73,13 +73,13 @@
         </div>
       }
 
-      <div class="p-3.5">
+      <div [class]="bodyClasses()">
         <div class="relative flex justify-center gap-6">
           <button
             type="button"
             data-nav="prev"
             aria-label="Mes anterior"
-            [class]="navClasses + ' left-0'"
+            [class]="navClasses() + ' left-0'"
             (click)="shiftMonth(-1)"
           >
             <ui-icon [icon]="iconChevronLeft" size="14" />
@@ -88,7 +88,7 @@
             type="button"
             data-nav="next"
             aria-label="Mes siguiente"
-            [class]="navClasses + ' right-0'"
+            [class]="navClasses() + ' right-0'"
             (click)="shiftMonth(1)"
           >
             <ui-icon [icon]="iconChevronRight" size="14" />
@@ -96,10 +96,7 @@
 
           @for (month of months(); track month.month) {
             <div>
-              <p
-                aria-live="polite"
-                class="mb-2 text-center text-sm leading-8 font-semibold first-letter:uppercase"
-              >
+              <p aria-live="polite" [class]="headingClasses()">
                 {{ month.heading }}
               </p>
               <table
@@ -111,10 +108,7 @@
                 <thead>
                   <tr>
                     @for (name of weekdays(); track $index) {
-                      <th
-                        scope="col"
-                        class="size-9 text-center text-xs font-normal text-[var(--color-muted-foreground)] capitalize"
-                      >
+                      <th scope="col" [class]="weekdayClasses()">
                         {{ name }}
                       </th>
                     }
@@ -146,7 +140,7 @@
                             </button>
                           </td>
                         } @else {
-                          <td class="size-9 p-0"></td>
+                          <td class="p-0" [class]="cellSize()"></td>
                         }
                       }
                     </tr>
