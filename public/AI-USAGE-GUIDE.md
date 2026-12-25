@@ -451,6 +451,18 @@ zona = signal(getLocalTimezone());
 </ui-card>
 ```
 
+### Stat (tarjeta de métrica)
+`StatComponent` · `<ui-stat>`
+- Un número, cuánto cambió y, opcional, una mini gráfica. Ya es una tarjeta: no la metas dentro de `ui-card`.
+- `label` (**requerido**), `value` (**requerido**, `string` ya escrito o `number`, que se formatea), `change` (`number`, en porcentaje), `changeLabel` («vs. mes pasado»), `lowerIsBetter`, `data` (`number[]`, del más viejo al más nuevo), `dataLabels` (`string[]`), `formatData` (`(v: number) => string`), `loading`, `locale` (def. `'es-MX'`). Slot `[slot=icon]`.
+- **El color del cambio dice si es bueno, no si sube.** En tickets, gastos o tiempos pon `lowerIsBetter`, o bajar saldrá en rojo.
+- `change` es el número solo (`12`), sin signo `+` ni `%`: los pone el componente.
+
+```html
+<ui-stat label="Ingresos" value="$1,930" [change]="12" changeLabel="vs. mes pasado" [data]="[12, 15, 14, 19]" />
+<ui-stat label="Tickets abiertos" [value]="17" [change]="-3" lowerIsBetter />
+```
+
 ### Modal
 `ModalComponent` + subcomponentes · `<ui-modal>` + `<ui-modal-header>`, `<ui-modal-title>`, `<ui-modal-description>`, `<ui-modal-content>`, `<ui-modal-footer>`
 - Modal: `[(open)]` (model boolean, controla abrir/cerrar), `size` (`'sm'|'md'|'lg'|'xl'|'full'`, def. `'md'`), `closeOnBackdrop` (def. `true`), `closeOnEscape` (def. `true`), `showClose` (def. `true`), `ariaLabel`.
@@ -806,7 +818,7 @@ ButtonComponent, InputComponent, NumberInputComponent, TextareaComponent, PhoneI
 RadioGroupComponent, RadioComponent, SegmentedComponent, SelectComponent, OptionComponent, ComboboxComponent, ComboboxOption (tipo),
 CalendarComponent, DatepickerComponent, DateRangePickerComponent, DateRange (tipo), DateRangePreset (tipo), commonDateRanges, TimepickerComponent, TimezoneSelectComponent,
 BadgeComponent, AvatarComponent, AvatarGroupComponent,
-CardComponent, CardHeaderComponent, CardTitleComponent, CardDescriptionComponent, CardContentComponent, CardFooterComponent,
+CardComponent, CardHeaderComponent, CardTitleComponent, CardDescriptionComponent, CardContentComponent, CardFooterComponent, StatComponent,
 ModalComponent, ModalHeaderComponent, ModalTitleComponent, ModalDescriptionComponent, ModalContentComponent, ModalFooterComponent,
 DrawerComponent, DrawerHeaderComponent, DrawerTitleComponent, DrawerDescriptionComponent, DrawerContentComponent, DrawerFooterComponent,
 PopoverComponent, PopoverTriggerDirective, SeparatorComponent,

@@ -182,6 +182,10 @@ export const routes: Routes = [
         path: 'atoms/command',
         loadComponent: () => import('./pages/atoms/command/command.page').then((m) => m.CommandPage),
       },
+      {
+        path: 'atoms/stat',
+        loadComponent: () => import('./pages/atoms/stat/stat.page').then((m) => m.StatPage),
+      },
     ],
   },
 ];

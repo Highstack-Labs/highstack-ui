@@ -42,6 +42,7 @@ export * from './lib/atoms/radio/radio.component';
 export * from './lib/atoms/segmented/segmented.component';
 export * from './lib/atoms/select/select.component';
 export * from './lib/atoms/slider/slider.component';
+export * from './lib/atoms/stat/stat.component';
 export * from './lib/atoms/stepper/stepper.component';
 export * from './lib/atoms/table/table.types';
 export * from './lib/atoms/table/table.component';

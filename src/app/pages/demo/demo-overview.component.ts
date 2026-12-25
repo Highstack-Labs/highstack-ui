@@ -1,4 +1,4 @@
-import { Component, input, signal } from '@angular/core';
+import { Component, computed, input, signal } from '@angular/core';
 import {
   AccordionComponent,
   AccordionItemComponent,
@@ -8,7 +8,6 @@ import {
   AvatarComponent,
   AvatarGroupComponent,
 } from '../../../components/atoms/avatar/avatar.component';
-import { BadgeComponent } from '../../../components/atoms/badge/badge.component';
 import { ButtonComponent } from '../../../components/atoms/button/button.component';
 import {
   CardComponent,
@@ -17,16 +16,17 @@ import {
   CardHeaderComponent,
   CardTitleComponent,
 } from '../../../components/atoms/card/card.component';
+import { addDays } from '../../../components/atoms/calendar/date-utils';
 import {
   DateRangePickerComponent,
   commonDateRanges,
 } from '../../../components/atoms/date-range-picker/date-range-picker.component';
 import {
   LoadingOverlayComponent,
-  ProgressComponent,
   ProgressRingComponent,
 } from '../../../components/atoms/loading/loading.component';
 import { SeparatorComponent } from '../../../components/atoms/separator/separator.component';
+import { StatComponent } from '../../../components/atoms/stat/stat.component';
 import { StepperComponent } from '../../../components/atoms/stepper/stepper.component';
 import { SwitchComponent } from '../../../components/atoms/switch/switch.component';
 import { PRODUCTS } from './demo-data';
@@ -41,7 +41,6 @@ import { BrandLockupComponent } from '../../shared/brand/product-mark.component'
     AlertComponent,
     AvatarComponent,
     AvatarGroupComponent,
-    BadgeComponent,
     BrandLockupComponent,
     ButtonComponent,
     CardComponent,
@@ -51,9 +50,9 @@ import { BrandLockupComponent } from '../../shared/brand/product-mark.component'
     CardTitleComponent,
     DateRangePickerComponent,
     LoadingOverlayComponent,
-    ProgressComponent,
     ProgressRingComponent,
     SeparatorComponent,
+    StatComponent,
     StepperComponent,
     SwitchComponent,
   ],
@@ -67,11 +66,52 @@ export class DemoOverviewComponent {
   protected readonly period = signal({ start: this.ranges[2].start, end: this.ranges[2].end });
   protected readonly showNotice = signal(true);
 
-  protected readonly stats = [
-    { label: 'Ingresos', value: '$1,930', trend: '+12 %', up: true, progress: 78 },
-    { label: 'Clientes activos', value: '248', trend: '+5 %', up: true, progress: 62 },
-    { label: 'Tickets abiertos', value: '17', trend: '−3 %', up: false, progress: 24 },
-  ];
+  /** Cuántos días abarca el periodo; cada uno es un punto de las gráficas. */
+  private readonly length = computed(() => {
+    const { start, end } = this.period();
+    return Math.round((Date.parse(end) - Date.parse(start)) / 86_400_000) + 1;
+  });
+  protected readonly days = computed(() =>
+    Array.from({ length: this.length() }, (_, i) =>
+      new Date(`${addDays(this.period().start, i)}T00:00`).toLocaleDateString('es-MX', {
+        day: 'numeric',
+        month: 'short',
+      }),
+    ),
+  );
+  /** Datos inventados, pero siempre los mismos para el mismo periodo. */
+  protected readonly stats = computed(() => {
+    const income = series(this.length(), 64, 0.35);
+    const customers = series(this.length(), 240, 0.04);
+    const tickets = series(this.length(), 19, 0.25);
+    const money = (value: number) => `$${value.toLocaleString('es-MX')}`;
+    const plain = { format: String, lowerIsBetter: false, changeLabel: 'vs. periodo anterior' };
+    return [
+      {
+        ...plain,
+        label: 'Ingresos',
+        value: money(income.reduce((sum, day) => sum + day, 0)),
+        change: 12,
+        data: income,
+        format: money,
+      },
+      {
+        ...plain,
+        label: 'Clientes activos',
+        value: customers.at(-1)!,
+        change: 5,
+        data: customers,
+      },
+      {
+        ...plain,
+        label: 'Tickets abiertos',
+        value: tickets.at(-1)!,
+        change: -3,
+        data: tickets,
+        lowerIsBetter: true,
+      },
+    ];
+  });
 
   protected readonly step = signal(2);
   protected readonly steps = [
@@ -86,4 +126,12 @@ export class DemoOverviewComponent {
     { who: 'Iván Peña', what: 'subió 3 documentos', when: 'Hace 40 min' },
     { who: 'Ana Ruiz', what: 'agendó una llamada', when: 'Ayer' },
   ];
+}
+
+/** Serie con subidas y bajadas alrededor de `base`; `swing` es cuánto se aleja. */
+function series(length: number, base: number, swing: number): number[] {
+  return Array.from({ length }, (_, i) => {
+    const wave = Math.sin(i * 0.7 + base) * 0.6 + Math.sin(i * 1.9) * 0.4;
+    return Math.round(base * (1 + wave * swing + (i / length) * 0.1));
+  });
 }

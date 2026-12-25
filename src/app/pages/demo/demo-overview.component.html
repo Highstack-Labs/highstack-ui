@@ -28,17 +28,17 @@
     variant="bars"
   >
     <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-      @for (s of stats; track s.label) {
-        <ui-card>
-          <ui-card-content class="space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <p class="text-xs text-[var(--color-muted-foreground)]">{{ s.label }}</p>
-              <ui-badge size="sm" [color]="s.up ? 'success' : 'warning'">{{ s.trend }}</ui-badge>
-            </div>
-            <p class="text-2xl font-semibold tracking-tight tabular-nums">{{ s.value }}</p>
-            <ui-progress size="sm" [value]="s.progress" />
-          </ui-card-content>
-        </ui-card>
+      @for (s of stats(); track s.label) {
+        <ui-stat
+          [label]="s.label"
+          [value]="s.value"
+          [change]="s.change"
+          [changeLabel]="s.changeLabel"
+          [lowerIsBetter]="s.lowerIsBetter"
+          [data]="s.data"
+          [dataLabels]="days()"
+          [formatData]="s.format"
+        />
       }
       <ui-card>
         <ui-card-content class="flex h-full items-center gap-4">

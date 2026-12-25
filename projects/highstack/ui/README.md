@@ -521,6 +521,30 @@ Output `(remove)`. Slot `[slot=icon]`.
 
 Exporta `CardComponent` + `Card{Header,Title,Description,Content,Footer}Component`.
 
+### `<ui-stat>`
+
+Tarjeta de métrica: un número, cuánto cambió y, opcional, una mini gráfica de su historia.
+
+```html
+<ui-stat label="Ingresos" value="$1,930" [change]="12" changeLabel="vs. mes pasado" [data]="[12, 15, 14, 19]" />
+<ui-stat label="Tickets abiertos" [value]="17" [change]="-3" lowerIsBetter />
+```
+
+| Prop            | Tipo                              | Default   |
+| --------------- | --------------------------------- | --------- |
+| `label`         | `string` (**requerido**)          | —         |
+| `value`         | `string \| number` (**requerido**) | —         |
+| `change`        | `number`, en porcentaje           | —         |
+| `changeLabel`   | `string`                          | `''`      |
+| `lowerIsBetter` | `boolean`                         | `false`   |
+| `data`          | `number[]`                        | `[]`      |
+| `dataLabels`    | `string[]`                        | `[]`      |
+| `formatData`    | `(value: number) => string`       | —         |
+| `loading`       | `boolean`                         | `false`   |
+| `locale`        | `string`                          | `'es-MX'` |
+
+El color del cambio dice si es bueno o malo, no si sube o baja: con `lowerIsBetter`, bajar es verde. Slot `[slot=icon]`.
+
 ### `<ui-modal>`
 
 Ventana modal con overlay, animación de entrada/salida, bloqueo del scroll del body, cierre con `Escape` / clic en el fondo y accesibilidad básica. Se controla con un signal vía `[(open)]`.
@@ -977,7 +1001,7 @@ ButtonComponent, InputComponent, NumberInputComponent, TextareaComponent, FileUp
 RadioGroupComponent, RadioComponent, SegmentedComponent, SelectComponent, OptionComponent, ComboboxComponent, ComboboxOption (tipo),
 CalendarComponent, DatepickerComponent, DateRangePickerComponent, DateRange (tipo), DateRangePreset (tipo), commonDateRanges,
 BadgeComponent, AvatarComponent, AvatarGroupComponent,
-CardComponent, CardHeaderComponent, CardTitleComponent, CardDescriptionComponent, CardContentComponent, CardFooterComponent,
+CardComponent, CardHeaderComponent, CardTitleComponent, CardDescriptionComponent, CardContentComponent, CardFooterComponent, StatComponent,
 ModalComponent, ModalHeaderComponent, ModalTitleComponent, ModalDescriptionComponent, ModalContentComponent, ModalFooterComponent,
 DrawerComponent, DrawerHeaderComponent, DrawerTitleComponent, DrawerDescriptionComponent, DrawerContentComponent, DrawerFooterComponent,
 PopoverComponent, PopoverTriggerDirective, SeparatorComponent,

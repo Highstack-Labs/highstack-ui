@@ -1,0 +1,103 @@
+<div class="flex items-center gap-2 text-sm text-[var(--color-muted-foreground)]">
+  <span aria-hidden="true" class="contents"><ng-content select="[slot=icon]" /></span>
+  <span class="min-w-0 truncate">{{ label() }}</span>
+</div>
+
+@if (loading()) {
+  <span role="status" class="sr-only">Cargando</span>
+  <ui-skeleton class="mt-2.5" width="60%" height="1.75rem" />
+  <ui-skeleton class="mt-3" width="40%" height="1rem" />
+} @else {
+  <p class="mt-1.5 text-2xl leading-8 font-semibold tracking-tight">{{ text() }}</p>
+
+  @if (trend(); as trend) {
+    <div class="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
+      <ui-badge data-change size="sm" [color]="trend.color">
+        <svg
+          slot="icon"
+          aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg"
+          width="10"
+          height="10"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path [attr.d]="trend.icon" />
+        </svg>
+        {{ trend.text }}
+      </ui-badge>
+      @if (changeLabel()) {
+        <span class="text-xs text-[var(--color-muted-foreground)]">{{ changeLabel() }}</span>
+      }
+    </div>
+  }
+
+  @if (line()) {
+    <!-- El relleno deja sitio para el punto y agranda la zona donde se puede señalar. -->
+    <div
+      data-chart
+      class="relative -mx-1 mt-auto touch-pan-y px-1 pt-5 pb-1"
+      (pointermove)="onPoint($event)"
+      (pointerdown)="onPoint($event)"
+      (pointerleave)="onLeave()"
+      (pointercancel)="onLeave()"
+    >
+      <div class="relative h-10">
+        <svg
+          role="img"
+          [attr.aria-label]="summary()"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          class="size-full overflow-visible"
+        >
+          <defs>
+            <linearGradient [attr.id]="gradientId" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="var(--color-primary)" stop-opacity="0.18" />
+              <stop offset="1" stop-color="var(--color-primary)" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <path [attr.d]="line() + 'V110H0Z'" [attr.fill]="'url(#' + gradientId + ')'" />
+          <!-- La línea va atenuada; el color pleno queda para el punto actual. -->
+          <path
+            [attr.d]="line()"
+            fill="none"
+            stroke="color-mix(in oklab, var(--color-primary) 60%, var(--color-muted-foreground))"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            vector-effect="non-scaling-stroke"
+          />
+        </svg>
+        @if (marker(); as marker) {
+          <span
+            data-marker
+            aria-hidden="true"
+            class="pointer-events-none absolute size-2 -translate-1/2 rounded-full bg-[var(--color-primary)] shadow-[0_0_0_2px_var(--color-background)]"
+            [style.left.%]="marker.x"
+            [style.top.%]="marker.y"
+          ></span>
+          @if (pointing()) {
+            <!-- Se corre lo mismo que avanza el punto, así nunca se sale de la tarjeta. -->
+            <span
+              data-tooltip
+              aria-hidden="true"
+              [class]="tooltipClasses"
+              [style.left.%]="marker.x"
+              [style.translate]="'-' + marker.x + '%'"
+            >
+              @if (marker.label) {
+                <span class="mr-1.5 text-[var(--color-muted-foreground)]">{{ marker.label }}</span>
+              }
+              <span class="font-medium">{{ marker.text }}</span>
+            </span>
+          }
+        }
+      </div>
+    </div>
+  }
+}

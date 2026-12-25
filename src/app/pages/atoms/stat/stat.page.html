@@ -1,0 +1,142 @@
+<div class="doc">
+  <app-page-header
+    section="Stat"
+    subtitle="Una métrica en una tarjeta: el número, cuánto cambió y su historia en una mini gráfica."
+  />
+
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
+        <!-- Instalación -->
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">Importa el componente en tu archivo TypeScript:</p>
+          </div>
+          <app-code-block [code]="importExample" lang="typescript" />
+        </section>
+
+        <!-- Básico -->
+        <app-demo-block
+          tray
+          id="basic"
+          title="Básico"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <div class="grid w-full gap-4 sm:grid-cols-3">
+            <ui-stat label="Ingresos" value="$1,930" [change]="12" changeLabel="vs. mes pasado" />
+            <ui-stat
+              label="Clientes activos"
+              [value]="1248"
+              [change]="0"
+              changeLabel="sin cambios"
+            />
+            <ui-stat
+              label="Conversión"
+              value="3.4 %"
+              [change]="-1.2"
+              changeLabel="vs. mes pasado"
+            />
+          </div>
+        </app-demo-block>
+
+        <!-- Gráfica -->
+        <app-demo-block
+          tray
+          id="chart"
+          title="Con mini gráfica"
+          [code]="chartCode"
+          class="block scroll-mt-20"
+        >
+          <div class="grid w-full gap-4 sm:grid-cols-2">
+            <ui-stat
+              label="Ventas de la semana"
+              value="$8,420"
+              changeLabel="vs. semana pasada"
+              [change]="18"
+              [data]="sales"
+              [dataLabels]="days"
+              [formatData]="money"
+            />
+            <ui-stat
+              label="Visitas"
+              changeLabel="vs. semana pasada"
+              [value]="5310"
+              [change]="-4"
+              [data]="visits"
+              [dataLabels]="days"
+            />
+          </div>
+        </app-demo-block>
+
+        <app-demo-block
+          id="fondo-blanco"
+          title="Sobre fondo blanco"
+          [code]="chartCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-xs">
+            <ui-stat
+              label="Visitas"
+              [value]="5310"
+              [change]="6"
+              [data]="visits"
+              [dataLabels]="days"
+            />
+          </div>
+        </app-demo-block>
+
+        <!-- Bajar es bueno -->
+        <app-demo-block
+          tray
+          id="lower"
+          title="Cuando bajar es bueno"
+          [code]="lowerCode"
+          class="block scroll-mt-20"
+        >
+          <div class="grid w-full gap-4 sm:grid-cols-2">
+            <ui-stat
+              label="Tickets abiertos"
+              lowerIsBetter
+              changeLabel="vs. ayer"
+              [value]="17"
+              [change]="-3"
+            />
+            <ui-stat
+              label="Tiempo de respuesta"
+              value="2.4 h"
+              lowerIsBetter
+              changeLabel="vs. ayer"
+              [change]="8"
+            />
+          </div>
+        </app-demo-block>
+
+        <!-- Ícono y carga -->
+        <app-demo-block
+          tray
+          id="icon"
+          title="Ícono y carga"
+          [code]="iconCode"
+          class="block scroll-mt-20"
+        >
+          <div class="grid w-full gap-4 sm:grid-cols-2">
+            <ui-stat label="Equipo" [value]="8" [change]="14" changeLabel="este trimestre">
+              <app-icon slot="icon" name="team" [size]="16" />
+            </ui-stat>
+            <ui-stat label="Mensajes" value="" loading>
+              <app-icon slot="icon" name="message" [size]="16" />
+            </ui-stat>
+          </div>
+        </app-demo-block>
+
+        <!-- API -->
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" />
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
