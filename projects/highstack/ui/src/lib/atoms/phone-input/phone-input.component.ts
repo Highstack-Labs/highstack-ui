@@ -36,7 +36,7 @@ import {
   toE164,
 } from './phone-utils';
 import { BY_ISO2 } from './country-codes';
-import { FIELD_EDGE, FIELD_WELL } from '../../shared/field-styles';
+import { FIELD_EDGE, FIELD_NO_ZOOM, FIELD_WELL } from '../../shared/field-styles';
 import {
   PANEL_FLOAT,
   PANEL_ITEM,
@@ -93,6 +93,7 @@ let nextId = 0;
   ],
 })
 export class PhoneInputComponent implements ControlValueAccessor {
+  protected readonly noZoom = FIELD_NO_ZOOM;
   protected readonly iconChevronDown = iconChevronDown;
 
   protected readonly panelClasses = `fixed w-72 max-w-[calc(100vw-2rem)] outline-none ${PANEL_SURFACE} ${PANEL_FLOAT}`;

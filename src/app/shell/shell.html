@@ -73,7 +73,7 @@
     <!-- Contenido -->
     <main #content id="app-content" class="min-w-0 flex-1 overflow-y-auto" [class.is-wide]="wide()">
       <div
-        class="sticky top-0 z-20 flex h-14 items-center gap-3 bg-linear-to-b from-[var(--hs-window)] from-70% to-transparent px-4 sm:px-8"
+        class="sticky top-0 z-20 flex h-14 items-center gap-2 sm:gap-3 bg-linear-to-b from-[var(--hs-window)] from-70% to-transparent px-4 sm:px-8"
       >
         <ui-button
           variant="outline"
@@ -86,15 +86,15 @@
         </ui-button>
 
         @if (page(); as page) {
-          <ui-breadcrumb class="min-w-0">
+          <ui-breadcrumb class="min-w-0 [&>ol]:flex-nowrap">
             <ui-breadcrumb-item class="max-sm:hidden" [link]="page.groupRoute">{{
               page.group
             }}</ui-breadcrumb-item>
-            <ui-breadcrumb-item>{{ page.label }}</ui-breadcrumb-item>
+            <ui-breadcrumb-item class="min-w-0 [&>a]:truncate">{{ page.label }}</ui-breadcrumb-item>
           </ui-breadcrumb>
         }
 
-        <div class="ml-auto flex items-center gap-2.5">
+        <div class="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2.5">
           <ui-button
             variant="outline"
             size="icon"

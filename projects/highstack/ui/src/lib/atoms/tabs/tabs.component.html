@@ -1,5 +1,10 @@
-<!-- Si no caben, la barra se desplaza. El margen negativo evita recortar sombras y foco. -->
-<div class="-m-1.5 overflow-x-auto p-1.5 [scrollbar-width:none]">
+<!-- Si no caben, la barra se desplaza y el borde se desvanece hacia donde hay más. El margen negativo evita recortar sombras y foco. -->
+<div
+  #bar
+  class="-m-1.5 overflow-x-auto p-1.5 [scrollbar-width:none]"
+  [style.mask-image]="fade()"
+  (scroll)="measureEdges()"
+>
   <div role="tablist" [class]="listClasses()">
     @if (indicator(); as at) {
       <span

@@ -33,6 +33,18 @@ describe('PaginationComponent', () => {
     expect(create({ totalPages: 20, page: 1 }).labels()).toEqual(['1', '2', '…', '20']);
   });
 
+  it('en pantallas angostas deja la primera, la actual y la última', () => {
+    const wide = window.matchMedia;
+    window.matchMedia = () =>
+      ({ matches: true, addEventListener: () => {}, removeEventListener: () => {} }) as never;
+    try {
+      expect(create({ totalPages: 20, page: 10 }).labels()).toEqual(['1', '…', '10', '…', '20']);
+      expect(create({ totalPages: 5 }).labels()).toEqual(['1', '2', '3', '4', '5']);
+    } finally {
+      window.matchMedia = wide;
+    }
+  });
+
   it('marca la página actual y se mueve con las flechas y los números', () => {
     const { el, arrow, click, pager } = create({ totalPages: 5, page: 4 });
     expect(el.querySelector('[aria-current=page]')?.textContent?.trim()).toBe('4');

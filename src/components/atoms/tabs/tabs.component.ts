@@ -60,6 +60,17 @@ export class TabsComponent {
 
   private readonly buttons = viewChildren<ElementRef<HTMLButtonElement>>('tabButton');
 
+  private readonly bar = viewChild.required<ElementRef<HTMLElement>>('bar');
+
+  /** Si quedan pestañas fuera de la vista a cada lado. */
+  private readonly before = signal(false);
+  private readonly after = signal(false);
+  protected readonly fade = computed(() =>
+    this.before() || this.after()
+      ? `linear-gradient(to right, ${this.before() ? 'transparent, #000 2rem' : '#000'}, ${this.after() ? '#000 calc(100% - 2rem), transparent' : '#000'})`
+      : null,
+  );
+
   /** Posición del indicador dentro de la barra; null hasta poder medirla. */
   protected readonly indicator = signal<{ left: number; width: number } | null>(null);
   /** El primer posicionamiento es inmediato; a partir de ahí se desliza. */
@@ -79,14 +90,36 @@ export class TabsComponent {
       this.value();
       this.variant();
       const buttons = this.buttons();
-      untracked(() => this.measure());
+      untracked(() => {
+        this.measure();
+        this.reveal();
+      });
+      resize?.observe(this.bar().nativeElement);
       for (const b of buttons) resize?.observe(b.nativeElement);
       onCleanup(() => resize?.disconnect());
     });
     inject(DestroyRef).onDestroy(() => resize?.disconnect());
   }
 
+  protected measureEdges() {
+    const { scrollLeft, clientWidth, scrollWidth } = this.bar().nativeElement;
+    this.before.set(scrollLeft > 1);
+    this.after.set(scrollLeft + clientWidth < scrollWidth - 1);
+  }
+
+  /** Si la barra se desplaza, centra la pestaña activa. */
+  private reveal() {
+    const bar = this.bar().nativeElement;
+    const at = this.indicator();
+    if (!at || bar.scrollWidth <= bar.clientWidth) return;
+    bar.scrollTo({
+      left: at.left - (bar.clientWidth - at.width) / 2,
+      behavior: this.sliding() ? 'smooth' : 'auto',
+    });
+  }
+
   private measure() {
+    this.measureEdges();
     const index = this.tabs().findIndex((t) => t.value() === this.value());
     const button = this.buttons()[index]?.nativeElement;
     // Sin ancho (oculto, p. ej. dentro de otro panel): se mide cuando aparezca.

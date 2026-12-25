@@ -82,12 +82,16 @@
       }
     </div>
   } @else {
-    <!-- En pantallas angostas la semana se desplaza de lado. -->
-    <div class="ui-scroll overflow-x-auto overflow-y-hidden">
-      <div [class.min-w-2xl]="view() === 'week'">
-        <div class="flex pl-14">
+    <!-- En pantallas angostas la semana se desplaza de lado, con las horas fijas a la izquierda. -->
+    <div #scroller class="ui-scroll overflow-x-auto overflow-y-hidden">
+      <div [class.min-w-136]="view() === 'week'">
+        <div class="flex">
+          <div
+            aria-hidden="true"
+            class="sticky left-0 z-10 w-14 shrink-0 bg-[var(--surface)]"
+          ></div>
           @for (column of columns(); track column.day) {
-            <div class="flex flex-1 flex-col items-center py-2">
+            <div class="flex min-w-0 flex-1 flex-col items-center py-2">
               <span class="text-xs text-[var(--color-muted-foreground)] capitalize">{{
                 column.weekday
               }}</span>
@@ -109,7 +113,7 @@
           [class]="lineClasses"
           [style.height.rem]="hours().length * hourHeight()"
         >
-          <div aria-hidden="true" class="w-14 shrink-0">
+          <div aria-hidden="true" class="sticky left-0 z-10 w-14 shrink-0 bg-[var(--surface)]">
             @for (h of hours(); track h.hour) {
               <div
                 class="pt-0.5 pr-2 text-right text-[0.6875rem] whitespace-nowrap text-[var(--color-muted-foreground)] tabular-nums"

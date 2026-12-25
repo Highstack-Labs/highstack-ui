@@ -1,12 +1,15 @@
 import {
   Component,
   DestroyRef,
+  ElementRef,
+  afterRenderEffect,
   computed,
   inject,
   input,
   model,
   output,
   signal,
+  viewChild,
 } from '@angular/core';
 import { CONTROL_FOCUS } from '../../shared/field-styles';
 import { PANEL_DIVIDER, PANEL_REST, PANEL_SURFACE } from '../../shared/panel-styles';
@@ -36,6 +39,8 @@ export type SchedulerSize = 'sm' | 'md';
 
 /** Cuántos eventos caben en un día de la vista de mes. */
 const PER_DAY = 3;
+/** Ancho de la columna de horas (`w-14`), en px. */
+const HOURS_WIDTH = 56;
 /** Alto de una hora (rem). */
 const HOUR: Record<SchedulerSize, number> = { sm: 2.25, md: 3 };
 
@@ -89,12 +94,28 @@ export class SchedulerComponent {
     { value: 'day', label: 'Día' },
   ];
 
+  private readonly scroller = viewChild<ElementRef<HTMLElement>>('scroller');
+
   /** Se actualiza cada minuto, para mover la línea de la hora actual. */
   private readonly now = signal(new Date());
 
   constructor() {
     const timer = setInterval(() => this.now.set(new Date()), 60_000);
     inject(DestroyRef).onDestroy(() => clearInterval(timer));
+
+    // Si la semana no cabe, empieza en el día elegido. Al observar el tamaño, también acierta cuando
+    // la agenda estaba oculta.
+    afterRenderEffect((onCleanup) => {
+      const box = this.scroller()?.nativeElement;
+      const index = this.weekDays().indexOf(this.date());
+      if (!box || this.view() !== 'week' || typeof ResizeObserver !== 'function') return;
+      const observer = new ResizeObserver(() => {
+        const day = box.querySelectorAll<HTMLElement>('[data-day]')[index];
+        if (day) box.scrollLeft = day.offsetLeft - HOURS_WIDTH;
+      });
+      observer.observe(box);
+      onCleanup(() => observer.disconnect());
+    });
   }
 
   private readonly weekStart = computed(

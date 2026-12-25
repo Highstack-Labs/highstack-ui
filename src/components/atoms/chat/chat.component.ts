@@ -17,7 +17,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { CONTROL_FOCUS, FIELD_EDGE, FIELD_WELL } from '../../shared/field-styles';
+import { CONTROL_FOCUS, FIELD_EDGE, FIELD_NO_ZOOM, FIELD_WELL } from '../../shared/field-styles';
 import { PANEL_ROUND_KEY, PANEL_SURFACE } from '../../shared/panel-styles';
 import { TONE, TONE_SOLID } from '../../shared/tone-styles';
 import { AvatarComponent } from '../avatar/avatar.component';
@@ -212,6 +212,6 @@ export class ChatComponent {
   );
   protected readonly boxClasses = computed(
     () =>
-      `ui-scroll max-h-32 min-w-0 flex-1 resize-none border-0 bg-transparent text-[var(--color-foreground)] outline-none placeholder:text-[var(--color-muted-foreground)] disabled:cursor-not-allowed ${this.small() ? 'px-2 py-2 text-xs leading-4' : 'px-2.5 py-2 text-sm leading-5'}`,
+      `ui-scroll max-h-32 min-w-0 flex-1 resize-none border-0 bg-transparent text-[var(--color-foreground)] outline-none placeholder:text-[var(--color-muted-foreground)] disabled:cursor-not-allowed ${FIELD_NO_ZOOM} ${this.small() ? 'px-2 py-2 text-xs leading-4' : 'px-2.5 py-2 text-sm leading-5'}`,
   );
 }

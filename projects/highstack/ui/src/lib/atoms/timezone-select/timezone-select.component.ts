@@ -12,7 +12,7 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { LabelComponent } from '../label/label.component';
-import { FIELD_EDGE, FIELD_WELL } from '../../shared/field-styles';
+import { FIELD_EDGE, FIELD_NO_ZOOM, FIELD_WELL } from '../../shared/field-styles';
 import {
   ModalComponent,
   ModalHeaderComponent,
@@ -91,6 +91,7 @@ let nextId = 0;
   ],
 })
 export class TimezoneSelectComponent implements ControlValueAccessor {
+  protected readonly noZoom = FIELD_NO_ZOOM;
   protected readonly iconCheck = iconCheck;
   protected readonly iconClock = iconClock;
 

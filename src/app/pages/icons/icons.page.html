@@ -62,7 +62,9 @@
                   group.icons.length
                 }}</span>
               </h3>
-              <ul class="grid grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))] gap-1">
+              <ul
+                class="grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-1 sm:grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))]"
+              >
                 @for (item of group.icons; track item.name) {
                   <li>
                     <button

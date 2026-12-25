@@ -1,4 +1,14 @@
-import { Component, booleanAttribute, computed, input, model, numberAttribute } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  booleanAttribute,
+  computed,
+  inject,
+  input,
+  model,
+  numberAttribute,
+  signal,
+} from '@angular/core';
 import { SelectComponent, OptionComponent } from '../select/select.component';
 import { CONTROL_FOCUS, CONTROL_PIECE, SEGMENT_KEY } from '../../shared/field-styles';
 import { PANEL_ITEM_HOVER } from '../../shared/panel-styles';
@@ -10,16 +20,19 @@ export type PaginationSize = 'sm' | 'md' | 'lg';
 
 /** Token de elipsis en la lista de páginas. */
 const GAP = '…' as const;
+/** Por debajo de este ancho (el `sm` de Tailwind) no caben las páginas vecinas. */
+const NARROW = 640;
 
 /**
  * Paginación. Two-way `[(page)]` (1-based). Modo 'numbers' (con elipsis) o
- * 'compact' ('Página X de Y'). Selector opcional de items por página.
+ * 'compact' ('Página X de Y'). En el móvil, 'numbers' deja solo la primera, la
+ * actual y la última. Selector opcional de items por página.
  */
 @Component({
   selector: 'ui-pagination',
   templateUrl: './pagination.component.html',
   imports: [IconComponent, SelectComponent, OptionComponent],
-  host: { role: 'navigation', 'aria-label': 'Paginación', class: 'flex items-center gap-3 flex-wrap' },
+  host: { role: 'navigation', 'aria-label': 'Paginación', class: 'flex max-w-full items-center gap-3 flex-wrap' },
 })
 export class PaginationComponent {
   protected readonly iconChevronLeft = iconChevronLeft;
@@ -39,7 +52,7 @@ export class PaginationComponent {
   protected readonly arrowClasses = `inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[10px] disabled:pointer-events-none disabled:opacity-40 ${SEGMENT_KEY} ${CONTROL_FOCUS}`;
 
   protected pageClasses(p: number): string {
-    const base = `inline-flex cursor-pointer items-center justify-center rounded-[10px] font-medium tabular-nums transition-colors ${CONTROL_FOCUS}`;
+    const base = `inline-flex min-w-0 cursor-pointer items-center justify-center rounded-[10px] font-medium tabular-nums transition-colors ${CONTROL_FOCUS}`;
     return p === this.page() ? `${base} ${CONTROL_PIECE}` : `${base} ${PANEL_ITEM_HOVER}`;
   }
 
@@ -48,15 +61,27 @@ export class PaginationComponent {
   protected readonly canPrev = computed(() => this.page() > 1 && !this.disabled());
   protected readonly canNext = computed(() => this.page() < this.totalPages() && !this.disabled());
 
-  /** Lista de páginas visibles con elipsis: 1 … 4 5 6 … 20 */
+  private readonly narrow = signal(false);
+
+  constructor() {
+    const query = window.matchMedia?.(`(max-width: ${NARROW - 1}px)`);
+    if (!query) return;
+    const update = () => this.narrow.set(query.matches);
+    update();
+    query.addEventListener('change', update);
+    inject(DestroyRef).onDestroy(() => query.removeEventListener('change', update));
+  }
+
+  /** Lista de páginas visibles con elipsis: 1 … 4 5 6 … 20, o 1 … 5 … 20 en el móvil. */
   protected readonly pages = computed<(number | typeof GAP)[]>(() => {
     const total = this.totalPages();
     const current = this.page();
-    if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+    const around = this.narrow() ? 0 : 1;
+    if (total <= 5 + 2 * around) return Array.from({ length: total }, (_, i) => i + 1);
 
     const result: (number | typeof GAP)[] = [1];
-    const start = Math.max(2, current - 1);
-    const end = Math.min(total - 1, current + 1);
+    const start = Math.max(2, current - around);
+    const end = Math.min(total - 1, current + around);
     if (start > 2) result.push(GAP);
     for (let i = start; i <= end; i++) result.push(i);
     if (end < total - 1) result.push(GAP);

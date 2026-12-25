@@ -11,7 +11,7 @@ import {
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FieldBase, FieldSize } from '../../shared/field-base';
 import { FieldMessageComponent } from '../../shared/field-message.component';
-import { FIELD_EDGE, FIELD_WELL } from '../../shared/field-styles';
+import { FIELD_EDGE, FIELD_NO_ZOOM, FIELD_WELL } from '../../shared/field-styles';
 import { normalizeText } from '../../shared/text-search';
 import { BadgeComponent } from '../badge/badge.component';
 import { LabelComponent } from '../label/label.component';
@@ -42,6 +42,7 @@ let nextId = 0;
   ],
 })
 export class TagInputComponent extends FieldBase<string[]> implements ControlValueAccessor {
+  protected readonly noZoom = FIELD_NO_ZOOM;
   readonly value = model<string[]>([]);
   readonly placeholder = input<string>('Agrega una etiqueta');
   /** Cuántas caben como mucho; 0 es sin límite. */

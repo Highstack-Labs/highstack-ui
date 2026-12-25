@@ -31,8 +31,8 @@
       <!-- `dark`: la barra es grafito en los dos modos, como piden los logos de producto. -->
       <ui-navbar class="dark bg-[#1c1c24]!" ariaLabel="App" (menu)="menuOpen.set(true)">
         <ui-dropdown slot="brand">
-          <ui-button uiDropdownTrigger variant="ghost">
-            <app-brand-lockup class="text-base sm:text-xl" [product]="product()" />
+          <ui-button uiDropdownTrigger variant="ghost" class="max-sm:-mx-2 max-sm:[&_button]:px-2">
+            <app-brand-lockup class="text-sm sm:text-xl" [product]="product()" />
             <ui-icon [icon]="icons.expand" size="12" />
           </ui-button>
           <ui-dropdown-label>Tus productos</ui-dropdown-label>
@@ -54,6 +54,7 @@
 
         <ui-button
           slot="actions"
+          class="max-[22.5rem]:hidden"
           size="icon"
           variant="ghost"
           uiTooltip="Buscar"

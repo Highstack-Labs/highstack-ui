@@ -1,4 +1,4 @@
-<div class="flex items-center gap-1">
+<div class="flex max-w-full min-w-0 items-center gap-1">
   <!-- Prev -->
   <button
     type="button"
@@ -17,7 +17,7 @@
   } @else {
     @for (p of pages(); track $index) {
       @if (isGap(p)) {
-        <span class="inline-flex items-center justify-center text-[var(--color-muted-foreground)]" [class]="btnSize()">{{ gap }}</span>
+        <span class="inline-flex min-w-0 items-center justify-center text-[var(--color-muted-foreground)]" [class]="btnSize()">{{ gap }}</span>
       } @else {
         <button
           type="button"

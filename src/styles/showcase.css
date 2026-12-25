@@ -146,6 +146,13 @@
     color: var(--hs-muted);
     transition: color 0.12s ease;
   }
+  /* Con el dedo hace falta más alto para no tocar el de al lado. */
+  @media (width < 64rem) {
+    .hs-nav-item {
+      min-height: 2.5rem;
+      font-size: 0.875rem;
+    }
+  }
   .hs-nav-item:hover {
     color: var(--hs-text);
     background: color-mix(in srgb, var(--hs-text) 5%, transparent);
@@ -292,8 +299,12 @@
   /* En móvil, una demo más ancha que la pantalla se desplaza dentro de su caja. */
   @media (width < 40rem) {
     .hs-stage {
-      justify-content: safe center;
+      /* Gana a la utilidad `justify-center`: sin `safe`, lo que sobra a la izquierda no se alcanza. */
+      justify-content: safe center !important;
       overflow-x: auto;
+    }
+    .hs-stage > * {
+      max-width: 100%;
     }
   }
 

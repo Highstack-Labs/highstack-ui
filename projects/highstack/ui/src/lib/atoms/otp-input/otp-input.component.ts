@@ -114,7 +114,8 @@ let nextId = 0;
       }
     }
   `,
-  host: { class: 'block' },
+  // En una fila flex, sin esto las casillas no llegarían a encogerse.
+  host: { class: 'block min-w-0 max-w-full' },
   providers: [
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => OtpInputComponent), multi: true },
   ],

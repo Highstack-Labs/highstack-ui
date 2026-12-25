@@ -136,8 +136,10 @@ export class WeeklyHoursComponent extends FieldBase<WeeklyHours> implements Cont
   }
 
   protected readonly fieldSize = computed(() => (this.size() === 'lg' ? 'md' : 'sm'));
+  // En un contenedor muy angosto se va el reloj: la hora completa importa más, y toda la caja abre.
   protected readonly timeClasses = computed(
-    () => `shrink-0 ${this.size() === 'lg' ? 'w-30' : 'w-25'}`,
+    () =>
+      `min-w-0 shrink @max-3xs:[&_button]:hidden @max-3xs:[&_ui-input>div]:px-1.5 ${this.size() === 'lg' ? 'w-32' : 'w-27'}`,
   );
   protected readonly listClasses = computed(
     () =>
@@ -145,7 +147,7 @@ export class WeeklyHoursComponent extends FieldBase<WeeklyHours> implements Cont
   );
   protected readonly rowClasses = computed(
     () =>
-      `flex flex-wrap items-start gap-x-3 gap-y-2 not-first:border-t-[length:var(--hairline,1px)] ${this.size() === 'sm' ? 'px-3 py-2' : 'px-4 py-3'} ${PANEL_DIVIDER}`,
+      `flex flex-wrap items-start gap-x-3 gap-y-2 not-first:border-t-[length:var(--hairline,1px)] ${this.size() === 'sm' ? 'px-3 py-2' : 'px-4 py-3 @max-3xs:px-3'} ${PANEL_DIVIDER}`,
   );
 
   writeValue(value: WeeklyHours | null): void {

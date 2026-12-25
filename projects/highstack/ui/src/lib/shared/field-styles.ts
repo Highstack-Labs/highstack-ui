@@ -13,6 +13,12 @@ export const FIELD_WELL =
   'border-[length:var(--hairline,1px)] bg-[var(--color-background)] shadow-[inset_0_1px_2px_rgb(0_0_0/0.03)]';
 
 /**
+ * iOS acerca la página al enfocar un campo con letra de menos de 16 px. Solo ahí se sube el tamaño:
+ * la condición la cumple únicamente Safari de iPhone y iPad.
+ */
+export const FIELD_NO_ZOOM = 'supports-[-webkit-touch-callout:none]:text-[16px]';
+
+/**
  * Los controles se arman con dos piezas: un hueco hundido (CONTROL_SOCKET) y una pieza con
  * volumen dentro (CONTROL_PIECE, el mismo material brillante de ui-button).
  */

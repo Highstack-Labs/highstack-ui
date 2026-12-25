@@ -18,7 +18,7 @@
   @for (row of days(); track row.day) {
     <div role="group" [attr.aria-label]="row.name" [class]="rowClasses()">
       <ui-switch
-        class="flex h-8 w-32 items-center"
+        class="flex h-8 items-center @lg:w-32"
         size="sm"
         [label]="row.name"
         [checked]="row.ranges.length > 0"
@@ -26,7 +26,10 @@
         (checkedChange)="toggle(row.day, $event)"
       />
 
-      <div class="min-w-0 flex-1 basis-full space-y-2 @max-lg:order-last @lg:basis-64">
+      <div
+        class="min-w-0 flex-1 space-y-2 @lg:basis-64"
+        [class]="row.ranges.length ? 'basis-full @max-lg:order-last' : ''"
+      >
         @for (range of row.ranges; track $index) {
           <div class="flex items-center gap-1.5">
             <ui-timepicker
@@ -66,7 +69,9 @@
             }
           </div>
         } @empty {
-          <p class="text-sm leading-8 text-[var(--color-muted-foreground)]">Cerrado</p>
+          <p class="text-sm leading-8 @max-lg:text-right text-[var(--color-muted-foreground)]">
+            Cerrado
+          </p>
         }
         @if (row.error) {
           <p role="alert" class="text-xs text-[var(--color-destructive)]">{{ row.error }}</p>

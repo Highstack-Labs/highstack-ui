@@ -84,7 +84,7 @@ export class NavbarComponent {
     const place = this.sticky()
       ? `sticky z-30 ${this.variant() === 'floating' ? 'top-2.5' : 'top-0'}`
       : '';
-    return `flex h-14 items-center gap-3 px-3 sm:px-5 ${surface} ${place}`;
+    return `flex h-14 items-center gap-2 px-3 sm:gap-3 sm:px-5 ${surface} ${place}`;
   });
 }
 

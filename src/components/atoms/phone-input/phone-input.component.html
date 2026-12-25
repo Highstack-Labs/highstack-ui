@@ -76,7 +76,7 @@
           [placeholder]="searchPlaceholder()"
           [value]="search()"
           (input)="onSearch($any($event.target).value)"
-          [class]="searchClasses"
+          [class]="searchClasses + ' ' + noZoom"
           class="h-8 w-full rounded-[10px] px-2.5 text-sm text-[var(--color-foreground)] outline-none placeholder:text-[var(--color-muted-foreground)]"
         />
       </div>

@@ -12,7 +12,7 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { LabelComponent } from '../label/label.component';
-import { FIELD_EDGE, FIELD_WELL } from '../../shared/field-styles';
+import { FIELD_EDGE, FIELD_NO_ZOOM, FIELD_WELL } from '../../shared/field-styles';
 
 interface TextareaValidationError {
   kind?: string;
@@ -78,7 +78,7 @@ export class TextareaComponent implements ControlValueAccessor {
 
   protected readonly fieldClasses = computed(() => {
     const base =
-      `block w-full rounded-xl ${FIELD_WELL} px-3 py-2 text-sm text-[var(--color-foreground)] placeholder:text-[var(--color-muted-foreground)] transition-[color,background-color,border-color,box-shadow,opacity] outline-none resize-y disabled:cursor-not-allowed`;
+      `block w-full rounded-xl ${FIELD_WELL} px-3 py-2 text-sm ${FIELD_NO_ZOOM} text-[var(--color-foreground)] placeholder:text-[var(--color-muted-foreground)] transition-[color,background-color,border-color,box-shadow,opacity] outline-none resize-y disabled:cursor-not-allowed`;
     const state = this.hasError()
       ? 'border-[var(--color-destructive)] focus:shadow-[0_1px_2px_rgb(0_0_0/0.035),0_3px_8px_-3px_rgb(0_0_0/0.07)]'
       : `${FIELD_EDGE} focus:border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_32%)] focus:shadow-[0_1px_2px_rgb(0_0_0/0.035),0_3px_8px_-3px_rgb(0_0_0/0.07)]`;

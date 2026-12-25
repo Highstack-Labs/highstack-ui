@@ -1004,6 +1004,7 @@ this.toast.show({ type: 'info', message: 'Eliminado', action: { label: 'Deshacer
 `PaginationComponent` · `<ui-pagination>`
 - `page` (model, **1-based**), `totalPages` (number), `variant` (`'numbers'|'compact'`), `size` (`'sm'|'md'|'lg'`, def. `'md'` — `sm` compacta botones, fuente e íconos).
 - Opcional items por página: `pageSize` (model), `pageSizeOptions` (number[]). `disabled`: boolean, útil mientras carga la página.
+- Por debajo de 640 px, `numbers` deja solo la primera página, la actual y la última. No hace falta cambiar a `compact` en el móvil.
 
 ```html
 <ui-pagination [(page)]="page" [totalPages]="20" />
