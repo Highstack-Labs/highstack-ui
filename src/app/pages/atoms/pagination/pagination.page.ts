@@ -63,6 +63,7 @@ export class PaginationPage implements AfterViewInit {
     ['totalPages', 'number', '1'],
     ['variant', "'numbers' | 'compact'", "'numbers'"],
     ['size', "'sm' | 'md' | 'lg'", "'md'"],
+    ['disabled', 'boolean', 'false'],
     ['pageSize / pageSizeOptions', 'number (model) / number[]', '10 / []'],
   ];
 }

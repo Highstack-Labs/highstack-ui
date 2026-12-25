@@ -98,6 +98,7 @@ export class TimepickerPage implements AfterViewInit {
   readonly basicCode = `<ui-timepicker
   label="Hora de la cita"
   [(value)]="hora"
+  typeable
   hint="Puedes escribirla o elegirla."
 />
 
@@ -161,6 +162,7 @@ form = form(this.model, (path) => {
     ['value', "string 'HH:mm' | 'HH:mm:ss' (model)", "''"],
     ['label / hint / error / placeholder', 'string', "''"],
     ['size', "'sm' | 'md' | 'lg'", "'md'"],
+    ['typeable', 'boolean: también se puede escribir', 'false'],
     ['disabled / readonly / required', 'boolean', 'false'],
     ['hourFormat', "12 | 24 | 'auto'", "'auto'"],
     ['showSeconds', 'boolean', 'false'],

@@ -1,5 +1,5 @@
 <div class="doc">
-  <app-page-header section="Datepicker" subtitle="Campo de fecha que se puede teclear o elegir desde un calendario, con soporte para Signal Forms y Reactive Forms." />
+  <app-page-header section="Datepicker" subtitle="Campo de fecha que se elige desde un calendario, o también se teclea si lo activas, con soporte para Signal Forms y Reactive Forms." />
 
   <div class="py-7">
     <div class="mx-auto hs-measure px-5 sm:px-10">
@@ -23,7 +23,7 @@
         <!-- Básico -->
         <app-demo-block tray id="basic" title="Básico" [code]="basicCode" class="block scroll-mt-20">
           <div class="w-full max-w-xs">
-            <ui-datepicker label="Fecha de nacimiento" [(value)]="fecha" hint="Puedes escribirla o elegirla." />
+            <ui-datepicker label="Fecha de nacimiento" typeable [(value)]="fecha" hint="Puedes escribirla o elegirla." />
             <p class="mt-3 text-xs text-[var(--color-muted-foreground)]">
               Valor: <span class="font-mono">{{ fecha() || '—' }}</span>
             </p>
@@ -103,7 +103,7 @@
           <h2 class="doc-h2">Referencia de API</h2>
           <app-api-table [rows]="apiRows" />
           <p class="text-xs text-[var(--color-muted-foreground)]">
-            El orden al teclear lo define el locale (dd/mm/aaaa en es-MX, mm/dd/aaaa en en-US).
+            Con <code class="font-mono text-xs">typeable</code> también se escribe, y el orden lo define el locale (dd/mm/aaaa en es-MX, mm/dd/aaaa en en-US).
             Los errores de formato solo aparecen al salir del campo, nunca mientras se escribe.
           </p>
         </section>

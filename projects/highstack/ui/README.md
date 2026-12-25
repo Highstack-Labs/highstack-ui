@@ -183,6 +183,8 @@ El mensaje se renderiza debajo del control (en Radio, debajo del grupo). Con Rea
 | `label`, `hint`, `error`, `placeholder`, `name`, `id` | `string`                           | `''`     |
 | `disabled`, `readonly`, `required`                    | `boolean`                          | `false`  |
 | `passwordToggle` | `boolean` (ojito para `type="password"`)                                  | `true`   |
+| `inputMode`, `autocomplete` | `string`: teclado del móvil y autocompletado del navegador    | `''`     |
+| `aria-label`     | `string`: nombre, cuando no hay `label` a la vista                      | `''`     |
 | `invalid`, `touched`, `errors`                        | estado de validación               | —        |
 
 Slots: `[slot=prefix]` y `[slot=suffix]` para íconos.
@@ -262,6 +264,31 @@ Etiqueta suelta para controles propios. `<ui-input>`, `<ui-textarea>` y `<ui-sel
 | `autoGrow` | `boolean` (crece con el contenido) | `false` |
 
 Más `label`, `hint`, `error`, `placeholder`, `disabled`, `readonly`, `required` y el contrato de validación.
+
+### `<ui-phone-input>`
+
+- Campo de teléfono: compone `ui-input` con un botón de bandera + prefijo en el slot `prefix` y un panel buscable con los ~240 países.
+- **El valor es un string en E.164: `'+593987654321'`, o `''` si está vacío. NUNCA un objeto, ni el país y el número en campos separados.** El país se deriva del prefijo al leer.
+- El país inicial sale de la región del `locale` (`'es-EC'` → 🇪🇨; `'es'` sin región → sin país), y `defaultCountry` gana si se pasa. Los nombres de país salen de `Intl`: no hay nada hardcodeado.
+- `value` (model), `label`, `hint`, `error`, `placeholder`, `name`, `id`, `size` (`'sm'|'md'|'lg'`), `disabled`, `readonly`, `required`, `invalid`, `touched`, `errors`, `locale` (def. `'es-MX'`), `defaultCountry` (ISO2), `countries` (`readonly string[]`, lista blanca), `preferredCountries` (`readonly string[]`, fijados arriba), `searchPlaceholder` (def. `'Buscar país'`). Output: `countryChange` (ISO2).
+- Forms: `[(value)]`, `[formField]`, `formControlName`, `ngModel`.
+- Se puede **teclear el número nacional o pegar uno internacional** (`+34600111222`, `0034600111222`): al pegar, el país se re-detecta. Cambiar de país conserva los dígitos ya tecleados.
+- **La validación es de longitud y dígitos, no de reglas de operadora**: `+593000000000` pasa. Para más rigor, valida en el servidor. El agrupado visual (`98 765 4321`) y los errores de longitud aparecen al salir del campo, nunca mientras se escribe.
+- **El campo muestra el error de longitud, pero no bloquea nada: cerrar el botón de envío es del formulario.** Para eso está `checkE164(value)`, que resuelve el país desde el prefijo y devuelve `PhoneProblem` (`'ok' | 'empty' | 'no-country' | 'too-short' | 'too-long'`) para los ~240 países. No te copies la tabla de longitudes.
+
+```ts
+import { checkE164 } from '@highstacklabs2026/ui';
+
+readonly telefono = signal('');
+protected readonly puedeEnviar = computed(() => checkE164(this.telefono()) === 'ok');
+```
+
+```html
+<ui-phone-input label="Teléfono" locale="es-EC" [(value)]="telefono" hint="Elige el país o pega el número." />
+<ui-phone-input label="Teléfono" defaultCountry="MX" [preferredCountries]="['MX','US','EC']" [(value)]="telefono" />
+<ui-phone-input label="Teléfono" [countries]="['EC','CO','PE']" (countryChange)="pais.set($event)" [(value)]="telefono" />
+<ui-phone-input label="Teléfono" [formField]="form.telefono" />
+```
 
 ### `<ui-otp-input>`
 
@@ -482,6 +509,7 @@ Cuadrícula de un mes para elegir una fecha. Se puede embeber suelto, sin campo 
 | Prop            | Tipo                          | Default   |
 | --------------- | ----------------------------- | --------- |
 | `value`         | `string` ISO (model)            | `''`      |
+| `size`          | `'sm' \| 'md'`                 | `'md'`    |
 | `month`         | `string` ISO (mes inicial)      | del `value`, o hoy |
 | `locale`        | `string`                        | `'es-MX'` |
 | `weekStartsOn`  | `number` (`0` = domingo)        | del locale |
@@ -493,16 +521,18 @@ Los nombres de mes/día y el inicio de semana salen de `Intl`: no hay texto hard
 
 ### `<ui-datepicker>`
 
-Campo de fecha: compone `<ui-input>` (campo, label y mensaje) con `<ui-calendar>` (panel flotante). Se puede **teclear o elegir**; el orden al teclear lo define el locale (`dd/mm/aaaa` en es-MX, `mm/dd/aaaa` en en-US).
+Campo de fecha: compone `<ui-input>` (campo, label y mensaje) con `<ui-calendar>` (panel flotante). **Por defecto se elige, no se teclea:** un clic en cualquier parte de la caja abre el calendario. Con `typeable` también se puede escribir, en el orden del locale (`dd/mm/aaaa` en es-MX, `mm/dd/aaaa` en en-US).
 
 ```html
-<ui-datepicker label="Fecha de nacimiento" [(value)]="fecha" hint="Puedes escribirla o elegirla." />
+<ui-datepicker label="Fecha de nacimiento" typeable [(value)]="fecha" hint="Puedes escribirla o elegirla." />
 <ui-datepicker label="Cita" min="2026-08-01" max="2026-12-31" [formControl]="ctrl" />
 ```
 
-Acepta los props de formulario (`value` model ISO, `label`, `hint`, `error`, `placeholder`, `name`, `id`, `size`, `disabled`, `readonly`, `required`, `invalid`, `touched`, `errors`) **más** los del calendario (`locale`, `weekStartsOn`, `min`, `max`, `disabledDates`, `dateDisabled`).
+Acepta los props de formulario (`value` model ISO, `label`, `hint`, `error`, `placeholder`, `name`, `id`, `size`, `disabled`, `readonly`, `required`, `invalid`, `touched`, `errors`) **más** `typeable` y los del calendario (`locale`, `weekStartsOn`, `min`, `max`, `disabledDates`, `dateDisabled`).
 
-Los errores de formato aparecen solo al salir del campo, nunca mientras se escribe. El panel se voltea solo si no cabe en el viewport.
+Los errores de formato (solo posibles con `typeable`) aparecen al salir del campo, nunca mientras se escribe. El panel se voltea solo si no cabe en el viewport.
+
+> **`size="sm"` en un campo de fecha u hora** achica también el panel que abre.
 
 ### `<ui-date-range-picker>`
 
@@ -555,7 +585,7 @@ Mes y año: el periodo de un reporte, una nómina o un vencimiento. El valor es 
 <ui-month-picker label="Reporte" min="2026-01" max="2026-12" [monthDisabled]="cerrado" [formControl]="ctrl" />
 ```
 
-Props: `min`, `max`, `bounds`, `monthDisabled` (`(month) => boolean`), `clearable`, `locale`, más las comunes de los campos.
+Props: `min`, `max`, `bounds`, `monthDisabled` (`(month) => boolean`), `clearable`, `placeholder`, `locale`, más las comunes de los campos.
 
 ### `<ui-date-time-picker>`
 
@@ -569,6 +599,7 @@ Fecha y hora en un solo campo. El valor es un string `'YYYY-MM-DDTHH:mm'`, sin z
 
 | Prop            | Tipo                                             | Default     |
 | --------------- | ------------------------------------------------ | ----------- |
+| `placeholder`   | `string`                                         | `'Elige fecha y hora'` |
 | `defaultTime`   | `'HH:mm'`: la que se propone al elegir el día    | la actual   |
 | `minuteStep`    | `number`                                         | `5`         |
 | `hourFormat`    | `12 \| 24 \| 'auto'`                             | `'auto'`    |
@@ -578,6 +609,51 @@ Fecha y hora en un solo campo. El valor es un string `'YYYY-MM-DDTHH:mm'`, sin z
 | `timeDisabled`  | `(dateTime: string) => boolean` (valor completo) | —           |
 
 **Comunes de un campo** (Mask Input, Tag Input, Rating, Color Picker, Rich Text, Month Picker, Date Time Picker): `label`, `hint`, `error`, `name`, `id`, `size` (`'sm'|'md'|'lg'`), `disabled`, `readonly`, `required`, `invalid`, `touched`, `errors`. Forms: `[(value)]`, `[formField]`, `formControlName`, `ngModel`.
+
+### `<ui-timepicker>`
+
+- Campo de hora: compone `ui-input` (campo, label y mensaje) con un panel de columnas (horas | minutos | [segundos] | AM·PM).
+- **El valor es un string en 24h `'HH:mm'` (o `'HH:mm:ss'` con `showSeconds`), o `''` si no hay hora. NUNCA un `Date`.** El formato de 12 horas con AM/PM es solo presentación: lo que ve el formulario no cambia.
+- **Por defecto NO se teclea: se elige.** Toda la caja es el trigger — un clic en cualquier parte abre el panel, igual que un `ui-select`.
+- Con **`typeable`** se recupera el campo de texto y su parseo: acepta `9`, `930`, `9:30`, `9:30 pm`, `9 PM`, `21:30`, `9:30:15`.
+- `value` (model), `label`, `hint`, `error`, `placeholder`, `name`, `id`, `size` (`'sm'|'md'|'lg'`), `typeable` (def. `false`), `disabled`, `readonly`, `required`, `invalid`, `touched`, `errors`, `locale` (def. `'es-MX'`), `hourFormat` (`12 | 24 | 'auto'`, def. `'auto'`), `showSeconds`, `minuteStep` (def. `5`), `min`, `max` (`'HH:mm[:ss]'`), `disabledTimes` (`readonly string[]`), `timeDisabled` (`(iso: string) => boolean`).
+- Sin `label` a la vista, dale nombre con `aria-label`.
+- `hourFormat: 'auto'` deriva el formato del locale (es-MX → 12h, es-ES → 24h). El texto de AM/PM sale de `Intl`: no hay nada hardcodeado.
+- Forms: `[(value)]`, `[formField]`, `formControlName`, `ngModel`.
+- Teclado: sin `typeable`, Enter, Espacio o ↓ abren el panel. `readonly` sigue significando campo inerte.
+- Los errores de formato (solo posibles con `typeable`) aparecen al salir del campo, nunca mientras se escribe.
+- **Elegir en una columna NO cierra el panel** (a diferencia del datepicker): faltan los minutos. Se cierra con Escape, clic afuera, Tab afuera o el botón "Listo". El pie tiene también "Ahora".
+
+```html
+<ui-timepicker label="Hora de la cita" [(value)]="hora" />
+<ui-timepicker label="Hora de entrada" [typeable]="true" [(value)]="hora" hint="Puedes escribirla o elegirla." />
+<ui-timepicker label="Turno" [hourFormat]="24" [minuteStep]="15" [(value)]="hora" />
+<ui-timepicker label="Cita" min="09:00" max="18:00" [formField]="form.cita" />
+<ui-timepicker label="Marca" [showSeconds]="true" [formControl]="ctrl" />
+```
+
+### `<ui-timezone-select>`
+
+- Selector de zona horaria: un trigger como el del `ui-select` que abre un **modal** con buscador y la lista completa de zonas, agrupada por región.
+- **El valor es el identificador IANA (`'America/Bogota'`), o `''` si no hay zona. NUNCA un offset ni un `Date`.**
+- La lista sale del runtime (`Intl.supportedValuesOf('timeZone')`): ~420 zonas, cero peso en el bundle y siempre al día. El desfase se calcula en vivo, con el horario de verano ya aplicado.
+- **Las etiquetas se derivan del id: sin tilde y sin país** (`Bogota`, no `Bogotá, Colombia`). Se busca por ciudad, por región (en inglés o español) y por desfase (`gmt-5` o `gmt-05:00`); por país NO.
+- `value` (model), `label`, `hint`, `error`, `placeholder`, `id`, `size` (`'sm'|'md'|'lg'`), `modalTitle` (def. `'Zona horaria'`), `searchPlaceholder`, `grouped` (def. `true`), `disabled`, `required`, `invalid`, `touched`, `errors`.
+- Forms: `[(value)]`, `[formField]`, `formControlName`, `ngModel`.
+- Teclado: el foco se queda en el buscador y la opción activa se señala con `aria-activedescendant`. ↑/↓, PageUp/PageDown, Home/End mueven; Enter elige; Escape cierra.
+- Utilidades exportadas: `getLocalTimezone()`, `toTimezoneOption(id)`, `listTimezones()`, `filterTimezones()`, `groupByRegion()`, `getTimezoneOffsetMinutes(id, date)`, `formatOffset(min)`.
+
+```html
+<ui-timezone-select label="Zona horaria" [(value)]="zona" />
+<ui-timezone-select label="Zona horaria" [grouped]="false" [formField]="form.zona" />
+<ui-timezone-select label="¿Dónde estás?" modalTitle="Elige tu zona" [formControl]="ctrl" />
+```
+
+```ts
+// Arrancar en la zona del propio dispositivo:
+import { getLocalTimezone } from '@highstacklabs2026/ui';
+zona = signal(getLocalTimezone());
+```
 
 ### `<ui-tag-input>`
 
@@ -601,7 +677,7 @@ Fecha y hora en un solo campo. El valor es un string `'YYYY-MM-DDTHH:mm'`, sin z
 
 ### `<ui-color-picker>`
 
-- **El valor es un string `'#rrggbb'` en minúsculas, o `''`.** Sin transparencia. `presets` (`string[]`), `clearable`, y las comunes de un campo.
+- **El valor es un string `'#rrggbb'` en minúsculas, o `''`.** Sin transparencia. `presets` (`string[]`), `clearable`, `placeholder`, y las comunes de un campo.
 
 ```html
 <ui-color-picker label="Color" [presets]="['#6d5ef5', '#0f8f6f']" [(value)]="color" />
@@ -629,6 +705,7 @@ Fecha y hora en un solo campo. El valor es un string `'YYYY-MM-DDTHH:mm'`, sin z
 | `color`     | `'primary' \| 'secondary' \| 'info' \| 'success' \| 'warning' \| 'destructive'` | `'primary'` |
 | `size`      | `'sm' \| 'md'`                                                      | `'md'`      |
 | `dot`, `removable` | `boolean`                                                    | `false`     |
+| `removeLabel` | `string`: nombre del botón de quitar                              | `'Quitar'`  |
 
 Output `(remove)`. Slot `[slot=icon]`.
 
@@ -1271,7 +1348,7 @@ Outputs: `(sortChange)` → `{ field, direction }`, `(selectionChange)` → `T[]
 
 ### `<ui-kanban>`
 
-- `columns` (model **requerido**, `KanbanColumn[]`: `{ id, title, cards, limit? }`; cada tarjeta lleva `{ id, title }` y los datos que quieras), `ariaLabel` (**requerido**), `readonly`, `emptyMessage`, outputs `(moved)` (`{ card, from, to }`) y `(cardSelect)`.
+- `columns` (model **requerido**, `KanbanColumn[]`: `{ id, title, cards, limit? }`; cada tarjeta lleva `{ id, title }` y los datos que quieras), `ariaLabel` (**requerido**), `size` (`'sm'|'md'`), `readonly`, `emptyMessage`, outputs `(moved)` (`{ card, from, to }`) y `(cardSelect)`.
 - El contenido de la tarjeta va en `<ng-template let-card>`. Los `id` de tarjeta son únicos en todo el tablero.
 - Ya funciona con ratón, dedo y teclado: no añadas otra librería de arrastre.
 
@@ -1283,7 +1360,7 @@ Outputs: `(sortChange)` → `{ field, direction }`, `(selectionChange)` → `T[]
 
 ### `<ui-scheduler>`
 
-- Mes, semana y día. `events` (`SchedulerEvent[]`: `{ id, title, start, end, color?, detail? }`), `date` (model), `view` (model: `'month'|'week'|'day'`), `startHour`, `endHour`, `slotMinutes`, `hourFormat`, `weekStartsOn`, `locale`, outputs `(eventSelect)` y `(slotSelect)`.
+- Mes, semana y día. `events` (`SchedulerEvent[]`: `{ id, title, start, end, color?, detail? }`), `date` (model), `view` (model: `'month'|'week'|'day'`), `size` (`'sm'|'md'`), `startHour`, `endHour`, `slotMinutes`, `hourFormat`, `weekStartsOn`, `locale`, outputs `(eventSelect)` y `(slotSelect)`.
 - **`start` y `end` son strings `'YYYY-MM-DDTHH:mm'`, hora de pared. NUNCA `Date` ni ISO con `Z`.** Es el mismo formato de `ui-date-time-picker`.
 - Pon también un botón de «Nueva cita»: los huecos no se alcanzan con el teclado.
 
@@ -1372,6 +1449,7 @@ async guardar(recorte: ImageCropperComponent) {
 | `size`            | `'sm' \| 'md' \| 'lg'`     | `'md'`      |
 | `pageSize`        | `number` (model, opcional)   | —           |
 | `pageSizeOptions` | `number[]`                   | `[]`        |
+| `disabled`        | `boolean`                    | `false`     |
 
 ### Loading: `<ui-spinner>`, `<ui-skeleton>`, `<ui-progress>`, `<ui-progress-ring>`, `<ui-loading-overlay>`
 
@@ -1431,10 +1509,11 @@ Pon `decorative="false"` si el separador divide grupos con significado semántic
 ## Índice de exports
 
 ```
-ButtonComponent, InputComponent, NumberInputComponent, OtpInputComponent, TextareaComponent, FileUploadComponent, FileUploadState (tipo), FileRejection (tipo), LabelComponent, CheckboxComponent, SwitchComponent, SliderComponent,
+ButtonComponent, ButtonGroupComponent, ChatComponent, ChatMessage (tipo), InputComponent, PhoneInputComponent, checkE164, NumberInputComponent, OtpInputComponent, TextareaComponent, FileUploadComponent, FileUploadState (tipo), FileRejection (tipo), LabelComponent, CheckboxComponent, SwitchComponent, SliderComponent,
 RadioGroupComponent, RadioComponent, SegmentedComponent, SelectComponent, OptionComponent, ComboboxComponent, ComboboxOption (tipo),
 IconComponent, IconData (tipo), IconLook (tipo), icon* (constantes: iconPlus, iconSearch…),
-CalendarComponent, DatepickerComponent, DateRangePickerComponent, DateRange (tipo), DateRangePreset (tipo), commonDateRanges, MonthPickerComponent, DateTimePickerComponent,
+CalendarComponent, DatepickerComponent, DateRangePickerComponent, DateRange (tipo), DateRangePreset (tipo), commonDateRanges, MonthPickerComponent, DateTimePickerComponent, TimepickerComponent, TimezoneSelectComponent, getLocalTimezone,
+WeeklyHoursComponent, WeeklyHours (tipo), weeklyHoursErrors, ImageCropperComponent, CropOptions (tipo),
 BadgeComponent, AvatarComponent, AvatarGroupComponent,
 CardComponent, CardHeaderComponent, CardTitleComponent, CardDescriptionComponent, CardContentComponent, CardFooterComponent, StatComponent, BarChartComponent, LineChartComponent, DonutChartComponent, ChartSeries (tipo), DonutSegment (tipo),
 ModalComponent, ModalHeaderComponent, ModalTitleComponent, ModalDescriptionComponent, ModalContentComponent, ModalFooterComponent,

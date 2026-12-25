@@ -103,6 +103,7 @@ export class AvatarPage implements AfterViewInit {
   protected readonly apiRows: ApiRow[] = [
     ['avatar · src', 'string', '—'],
     ['avatar · name', 'string (genera iniciales)', '—'],
+    ['avatar · alt', 'string: describe la foto', '—'],
     ['avatar · size', "'xs' | 'sm' | 'md' | 'lg' | 'xl'", "'md'"],
     ['avatar · shape', "'circle' | 'square'", "'circle'"],
     ['avatar · status', "'online' | 'offline' | 'away' | 'busy' | null", 'null'],

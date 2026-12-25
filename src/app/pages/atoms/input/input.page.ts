@@ -157,6 +157,9 @@ form = new FormGroup({
     ['disabled', 'boolean', 'false'],
     ['readonly', 'boolean', 'false'],
     ['required', 'boolean', 'false'],
+    ['passwordToggle', 'boolean: el ojito de type="password"', 'true'],
+    ['inputMode / autocomplete', 'string: teclado del móvil y autocompletado', '—'],
+    ['aria-label', 'string: nombre, si no hay label a la vista', '—'],
     ['[slot=prefix] / [slot=suffix]', 'content projection (íconos)', '—'],
   ];
 }

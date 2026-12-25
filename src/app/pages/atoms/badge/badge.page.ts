@@ -105,6 +105,7 @@ export class BadgePage implements AfterViewInit {
     ['size', "'sm' | 'md'", "'md'"],
     ['dot', 'boolean', 'false'],
     ['removable', 'boolean', 'false'],
+    ['removeLabel', 'string: nombre del botón de quitar', "'Quitar'"],
     ['(remove)', 'EventEmitter<void>', '—'],
     ['[slot=icon]', 'content projection (ícono)', '—'],
   ];

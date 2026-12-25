@@ -171,6 +171,7 @@ Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Selec
 - `value` (model, string), `type` (`'text'|'email'|'password'|'number'|'search'|'tel'|'url'`), `size` (`'sm'|'md'|'lg'`)
 - `label`, `hint`, `error`, `placeholder`, `name`, `id`: string
 - `disabled`, `readonly`, `required`, `passwordToggle` (def. true): boolean
+- `inputMode` (teclado del móvil: `'numeric'`, `'decimal'`…), `autocomplete` (`'email'`, `'one-time-code'`…) y `aria-label`, para cuando no hay `label` a la vista.
 - `invalid`, `touched`, `errors`: estado de validación
 - Slots: `[slot=prefix]`, `[slot=suffix]` (íconos).
 
@@ -436,7 +437,7 @@ async guardar(recorte: ImageCropperComponent) {
 
 ### Color Picker
 `ColorPickerComponent` · `<ui-color-picker>`
-- **El valor es un string `'#rrggbb'` en minúsculas, o `''`.** Sin transparencia. `presets` (`string[]`), `clearable`, y las comunes de un campo.
+- **El valor es un string `'#rrggbb'` en minúsculas, o `''`.** Sin transparencia. `presets` (`string[]`), `clearable`, `placeholder` (def. `'Elige un color'`), y las comunes de un campo.
 
 ```html
 <ui-color-picker label="Color" [presets]="['#6d5ef5', '#0f8f6f']" [(value)]="color" />
@@ -510,6 +511,7 @@ async guardar(recorte: ImageCropperComponent) {
 - **Por defecto NO se teclea: se elige.** Toda la caja es el trigger — un clic en cualquier parte abre el panel, igual que un `ui-select`.
 - Con **`typeable`** se recupera el campo de texto y su parseo: acepta `9`, `930`, `9:30`, `9:30 pm`, `9 PM`, `21:30`, `9:30:15`.
 - `value` (model), `label`, `hint`, `error`, `placeholder`, `name`, `id`, `size` (`'sm'|'md'|'lg'`), `typeable` (def. `false`), `disabled`, `readonly`, `required`, `invalid`, `touched`, `errors`, `locale` (def. `'es-MX'`), `hourFormat` (`12 | 24 | 'auto'`, def. `'auto'`), `showSeconds`, `minuteStep` (def. `5`), `min`, `max` (`'HH:mm[:ss]'`), `disabledTimes` (`readonly string[]`), `timeDisabled` (`(iso: string) => boolean`).
+- Sin `label` a la vista, dale nombre con `aria-label`.
 - `hourFormat: 'auto'` deriva el formato del locale (es-MX → 12h, es-ES → 24h). El texto de AM/PM sale de `Intl`: no hay nada hardcodeado.
 - Forms: `[(value)]`, `[formField]`, `formControlName`, `ngModel`.
 - Teclado: sin `typeable`, Enter, Espacio o ↓ abren el panel. `readonly` sigue significando campo inerte.
@@ -614,7 +616,7 @@ export class Demo {
 `BadgeComponent` · `<ui-badge>`
 - `variant`: `'soft'` (def., teñido) | `'plain'` (claro; solo el punto o el ícono lleva color) | `'solid'` | `'outline'` | `'glass'` (sobre imágenes)
 - `color`: `'primary' | 'secondary' | 'info' | 'success' | 'warning' | 'destructive'` (def. `'primary'`)
-- `size`: `'sm' | 'md'` · `dot`, `removable`: boolean · output `(remove)` · slot `[slot=icon]`.
+- `size`: `'sm' | 'md'` · `dot`, `removable`: boolean · `removeLabel` (nombre del botón de quitar, def. `'Quitar'`) · output `(remove)` · slot `[slot=icon]`.
 
 ```html
 <ui-badge color="success" variant="soft" [dot]="true">Activo</ui-badge>
@@ -996,7 +998,7 @@ this.toast.show({ type: 'info', message: 'Eliminado', action: { label: 'Deshacer
 ### Pagination
 `PaginationComponent` · `<ui-pagination>`
 - `page` (model, **1-based**), `totalPages` (number), `variant` (`'numbers'|'compact'`), `size` (`'sm'|'md'|'lg'`, def. `'md'` — `sm` compacta botones, fuente e íconos).
-- Opcional items por página: `pageSize` (model), `pageSizeOptions` (number[]).
+- Opcional items por página: `pageSize` (model), `pageSizeOptions` (number[]). `disabled`: boolean, útil mientras carga la página.
 
 ```html
 <ui-pagination [(page)]="page" [totalPages]="20" />

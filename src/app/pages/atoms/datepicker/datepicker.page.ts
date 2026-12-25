@@ -64,6 +64,7 @@ export class DatepickerPage implements AfterViewInit {
   readonly basicCode = `<ui-datepicker
   label="Fecha de nacimiento"
   [(value)]="fecha"
+  typeable
   hint="Puedes escribirla o elegirla."
 />
 
@@ -97,6 +98,7 @@ form = form(this.model, (path) => {
     ['value', "string ISO 'YYYY-MM-DD' (model)", "''"],
     ['label / hint / error / placeholder', 'string', "''"],
     ['size', "'sm' | 'md' | 'lg'", "'md'"],
+    ['typeable', 'boolean: también se puede escribir', 'false'],
     ['disabled / readonly / required', 'boolean', 'false'],
     ['locale', 'string', "'es-MX'"],
     ['weekStartsOn', 'number (0 = domingo)', 'del locale'],
