@@ -5,6 +5,7 @@ import {
   BreadcrumbItemComponent,
 } from '../../../components/atoms/breadcrumb/breadcrumb.component';
 import { ButtonComponent } from '../../../components/atoms/button/button.component';
+import { ButtonGroupComponent } from '../../../components/atoms/button-group/button-group.component';
 import { CommandComponent, CommandItem } from '../../../components/atoms/command/command.component';
 import {
   DropdownComponent,
@@ -31,6 +32,7 @@ import { PageHeaderComponent } from '../../shared/page-header/page-header.compon
 import { DemoAgendaComponent } from './demo-agenda.component';
 import { DemoCustomersComponent } from './demo-customers.component';
 import { CUSTOMERS, DemoSize, PRODUCTS } from './demo-data';
+import { DemoMessagesComponent } from './demo-messages.component';
 import { DemoOverviewComponent } from './demo-overview.component';
 import { DemoSalesComponent } from './demo-sales.component';
 import { DemoSettingsComponent } from './demo-settings.component';
@@ -49,9 +51,11 @@ import {
     BreadcrumbComponent,
     BreadcrumbItemComponent,
     ButtonComponent,
+    ButtonGroupComponent,
     CommandComponent,
     DemoAgendaComponent,
     DemoCustomersComponent,
+    DemoMessagesComponent,
     DemoOverviewComponent,
     DemoSalesComponent,
     DemoSettingsComponent,
@@ -84,9 +88,9 @@ export class DemoPage {
     { value: 'sm', label: 'Pequeño' },
   ];
   protected readonly size = signal<DemoSize>('md');
-  /** Las piezas sin `size` (tarjetas, indicadores, botones de ícono) se compactan desde aquí. */
+  /** Las piezas sin `size` (tarjetas, indicadores) se compactan desde aquí. */
   protected readonly compact =
-    '[&_ui-card]:gap-3 [&_ui-card]:py-4 [&_ui-card-header]:px-4 [&_ui-card-content]:px-4 [&_ui-card-footer]:px-4 [&_ui-card-title]:text-sm [&_ui-card-description]:text-xs [&_ui-stat]:p-4 [&_.ui-btn.size-9]:size-8';
+    '[&_ui-card]:gap-3 [&_ui-card]:py-4 [&_ui-card-header]:px-4 [&_ui-card-content]:px-4 [&_ui-card-footer]:px-4 [&_ui-card-title]:text-sm [&_ui-card-description]:text-xs [&_ui-stat]:p-4';
 
   protected readonly tab = signal('resumen');
   protected readonly creating = signal(false);
@@ -106,6 +110,7 @@ export class DemoPage {
     resumen: 'chart',
     clientes: 'team',
     ventas: 'layers',
+    mensajes: 'message',
     agenda: 'calendar',
     ajustes: 'shield',
   };
@@ -115,6 +120,7 @@ export class DemoPage {
     { id: 'resumen', label: 'Resumen', group: 'Ir a' },
     { id: 'clientes', label: 'Clientes', group: 'Ir a' },
     { id: 'ventas', label: 'Ventas', group: 'Ir a', keywords: 'tablero negocios' },
+    { id: 'mensajes', label: 'Mensajes', group: 'Ir a', keywords: 'chat conversación' },
     { id: 'agenda', label: 'Agenda', group: 'Ir a', keywords: 'citas calendario' },
     { id: 'ajustes', label: 'Ajustes', group: 'Ir a', keywords: 'perfil plan avisos' },
     ...CUSTOMERS.map((c) => ({
@@ -144,6 +150,6 @@ export class DemoPage {
   }
 
   protected say(message: string) {
-    this.toast.info(message, { variant: 'plain' });
+    this.toast.info(message, { variant: 'plain', size: this.size() });
   }
 }

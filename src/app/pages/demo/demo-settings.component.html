@@ -10,7 +10,7 @@
           <ui-avatar
             [size]="size() === 'sm' ? 'md' : 'lg'"
             shape="square"
-            src="/hs-avatar.svg"
+            [src]="logo()"
             alt="Logo de Highstack Labs"
           />
           <div>
@@ -24,7 +24,7 @@
           accept="image/*"
           [maxSize]="2 * 1024 * 1024"
           [states]="uploads.states()"
-          (filesAdded)="uploads.start($event)"
+          (filesAdded)="frame($event)"
           (fileRemoved)="uploads.cancel($event)"
         />
         <div class="grid gap-3 sm:grid-cols-2">
@@ -68,6 +68,16 @@
         />
         <ui-separator />
         <ui-checkbox [size]="size()" label="Recibir novedades de producto" [checked]="true" />
+      </ui-card-content>
+    </ui-card>
+
+    <ui-card>
+      <ui-card-header>
+        <ui-card-title>Horario de atención</ui-card-title>
+        <ui-card-description>Cuándo pueden agendar contigo.</ui-card-description>
+      </ui-card-header>
+      <ui-card-content>
+        <ui-weekly-hours [size]="size()" [weekStartsOn]="1" [(value)]="hours" />
       </ui-card-content>
     </ui-card>
 
@@ -137,4 +147,22 @@
       (completed)="verify($event)"
     />
   </ui-modal-content>
+</ui-modal>
+
+<ui-modal size="sm" [open]="!!framing()" (openChange)="$event || framing.set(null)">
+  <ui-modal-header>
+    <ui-modal-title>Encuadra tu logo</ui-modal-title>
+    <ui-modal-description>Arrástralo y acércalo hasta que quede bien.</ui-modal-description>
+  </ui-modal-header>
+  <ui-modal-content>
+    @if (framing(); as file) {
+      <ui-image-cropper #cropper ariaLabel="Encuadre de tu logo" [src]="file" />
+    }
+  </ui-modal-content>
+  <ui-modal-footer>
+    <ui-button [size]="size()" variant="outline-destructive" (click)="framing.set(null)"
+      >Cancelar</ui-button
+    >
+    <ui-button [size]="size()" (click)="useLogo()">Usar</ui-button>
+  </ui-modal-footer>
 </ui-modal>

@@ -105,6 +105,6 @@ export class DemoAgendaComponent {
     this.selectDay(day);
     this.title.set('');
     this.customer.set('');
-    this.toast.success(title, { title: 'Cita agendada' });
+    this.toast.success(title, { title: 'Cita agendada', size: this.size() });
   }
 }

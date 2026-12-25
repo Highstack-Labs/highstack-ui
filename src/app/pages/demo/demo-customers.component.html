@@ -78,7 +78,11 @@
         </ng-template>
         <ng-template tableCell="id" let-row="row">
           <ui-dropdown align="end">
-            <ui-button uiDropdownTrigger size="icon" variant="ghost">
+            <ui-button
+              uiDropdownTrigger
+              [size]="size() === 'sm' ? 'icon-sm' : 'icon'"
+              variant="ghost"
+            >
               <app-icon name="more" [size]="16" />
               <span class="sr-only">Acciones de {{ row.name }}</span>
             </ui-button>

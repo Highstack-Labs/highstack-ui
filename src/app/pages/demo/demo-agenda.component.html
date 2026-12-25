@@ -3,7 +3,7 @@
 >
   <!-- En pantallas muy angostas el calendario se desplaza dentro de su caja. -->
   <div class="max-w-full overflow-x-auto rounded-2xl max-lg:mx-auto">
-    <ui-calendar [value]="day()" (valueChange)="selectDay($event)" />
+    <ui-calendar [size]="size()" [value]="day()" (valueChange)="selectDay($event)" />
   </div>
 
   <ui-card>

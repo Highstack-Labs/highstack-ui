@@ -1,6 +1,7 @@
 <div class="space-y-5">
   @if (showNotice()) {
     <ui-alert
+      [size]="size()"
       variant="plain"
       type="warning"
       title="Tu prueba termina en 5 días"

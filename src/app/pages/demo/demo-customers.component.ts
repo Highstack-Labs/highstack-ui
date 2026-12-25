@@ -240,7 +240,10 @@ export class DemoCustomersComponent {
       this.company.set('');
       this.tags.set([]);
       this.amount.set(0);
-      this.toast.success(`${customer.name} ya está en tu lista.`, { title: 'Cliente creado' });
+      this.toast.success(`${customer.name} ya está en tu lista.`, {
+        title: 'Cliente creado',
+        size: this.size(),
+      });
     }, 900);
   }
 
@@ -278,12 +281,13 @@ export class DemoCustomersComponent {
     const before = this.customers();
     this.customers.set(before.filter((c) => c.id !== customer.id));
     this.toast.info(`${customer.name} salió de tu lista.`, {
+      size: this.size(),
       title: 'Cliente eliminado',
       action: { label: 'Deshacer', handler: () => this.customers.set(before) },
     });
   }
 
   protected notify(message: string) {
-    this.toast.info(message, { variant: 'plain' });
+    this.toast.info(message, { variant: 'plain', size: this.size() });
   }
 }

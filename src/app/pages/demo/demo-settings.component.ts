@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, input, signal } from '@angular/core';
+import { Component, DestroyRef, inject, input, signal, viewChild } from '@angular/core';
 import { AvatarComponent } from '../../../components/atoms/avatar/avatar.component';
 import { ButtonComponent } from '../../../components/atoms/button/button.component';
 import {
@@ -11,6 +11,7 @@ import {
 } from '../../../components/atoms/card/card.component';
 import { CheckboxComponent } from '../../../components/atoms/checkbox/checkbox.component';
 import { FileUploadComponent } from '../../../components/atoms/file-upload/file-upload.component';
+import { ImageCropperComponent } from '../../../components/atoms/image-cropper/image-cropper.component';
 import { InputComponent } from '../../../components/atoms/input/input.component';
 import { LabelComponent } from '../../../components/atoms/label/label.component';
 import { LoadingOverlayComponent } from '../../../components/atoms/loading/loading.component';
@@ -33,6 +34,10 @@ import { TextareaComponent } from '../../../components/atoms/textarea/textarea.c
 import { TimezoneSelectComponent } from '../../../components/atoms/timezone-select/timezone-select.component';
 import { TimepickerComponent } from '../../../components/atoms/timepicker/timepicker.component';
 import { ToastService } from '../../../components/atoms/toast/toast.service';
+import {
+  WeeklyHours,
+  WeeklyHoursComponent,
+} from '../../../components/atoms/weekly-hours/weekly-hours.component';
 import { FakeUploads } from '../../shared/fake-uploads';
 import { DemoSize } from './demo-data';
 
@@ -50,6 +55,7 @@ import { DemoSize } from './demo-data';
     CardTitleComponent,
     CheckboxComponent,
     FileUploadComponent,
+    ImageCropperComponent,
     InputComponent,
     LabelComponent,
     LoadingOverlayComponent,
@@ -67,6 +73,7 @@ import { DemoSize } from './demo-data';
     TextareaComponent,
     TimepickerComponent,
     TimezoneSelectComponent,
+    WeeklyHoursComponent,
   ],
   templateUrl: './demo-settings.component.html',
 })
@@ -85,14 +92,42 @@ export class DemoSettingsComponent {
   protected readonly draft = signal('Pro');
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => this.uploads.destroy());
+    inject(DestroyRef).onDestroy(() => {
+      this.uploads.destroy();
+      URL.revokeObjectURL(this.logo());
+    });
+  }
+
+  protected readonly hours = signal<WeeklyHours>(
+    Object.fromEntries([1, 2, 3, 4, 5].map((day) => [day, [{ start: '09:00', end: '18:00' }]])),
+  );
+
+  // --- Logo ---
+  protected readonly logo = signal('/hs-avatar.svg');
+  /** El archivo que se está encuadrando; `null` con el modal cerrado. */
+  protected readonly framing = signal<File | null>(null);
+  private readonly cropper = viewChild<ImageCropperComponent>('cropper');
+
+  protected frame(files: readonly File[]) {
+    this.framing.set(files[0] ?? null);
+  }
+
+  protected async useLogo() {
+    const file = this.framing();
+    const cropper = this.cropper();
+    if (!file || !cropper?.ready()) return;
+    const image = await cropper.crop({ width: 256 });
+    URL.revokeObjectURL(this.logo());
+    this.logo.set(URL.createObjectURL(image));
+    this.framing.set(null);
+    this.uploads.start([file]);
   }
 
   protected save() {
     this.saving.set(true);
     setTimeout(() => {
       this.saving.set(false);
-      this.toast.success('Tus cambios se guardaron.');
+      this.toast.success('Tus cambios se guardaron.', { size: this.size() });
     }, 1200);
   }
 
@@ -106,7 +141,7 @@ export class DemoSettingsComponent {
     this.twoStep.set(on);
     // Encenderla pide el código; si se cierra sin él, el interruptor vuelve atrás.
     if (on) this.codeOpen.set(true);
-    else this.toast.info('La verificación en dos pasos está apagada.');
+    else this.toast.info('La verificación en dos pasos está apagada.', { size: this.size() });
   }
 
   protected verify(code: string) {
@@ -124,6 +159,7 @@ export class DemoSettingsComponent {
     this.verified = true;
     this.codeOpen.set(false);
     this.toast.success('Tu cuenta ahora pide un código al entrar.', {
+      size: this.size(),
       title: 'Verificación activa',
     });
   }
@@ -144,6 +180,9 @@ export class DemoSettingsComponent {
   protected applyPlan() {
     this.plan.set(this.draft());
     this.planOpen.set(false);
-    this.toast.success(`Ahora tienes el plan ${this.plan()}.`, { title: 'Plan actualizado' });
+    this.toast.success(`Ahora tienes el plan ${this.plan()}.`, {
+      title: 'Plan actualizado',
+      size: this.size(),
+    });
   }
 }

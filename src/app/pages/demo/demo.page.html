@@ -79,12 +79,30 @@
             <h2 class="text-xl font-semibold tracking-tight">Buenos días, Sara</h2>
           </div>
           <div class="flex gap-2">
-            <ui-button size="icon" variant="outline" uiTooltip="Actualizar" (click)="refresh()">
+            <ui-button
+              [size]="size() === 'sm' ? 'icon-sm' : 'icon'"
+              variant="outline"
+              uiTooltip="Actualizar"
+              (click)="refresh()"
+            >
               <app-icon name="refresh" [size]="16" /><span class="sr-only">Actualizar</span>
             </ui-button>
-            <ui-button [size]="size()" (click)="newCustomer()"
-              ><app-icon name="plus" [size]="15" />Nuevo cliente</ui-button
-            >
+            <ui-button-group ariaLabel="Crear">
+              <ui-button [size]="size()" (click)="newCustomer()"
+                ><app-icon name="plus" [size]="15" />Nuevo cliente</ui-button
+              >
+              <ui-dropdown align="end">
+                <ui-button
+                  uiDropdownTrigger
+                  aria-label="Crear otra cosa"
+                  [size]="size() === 'sm' ? 'icon-sm' : 'icon'"
+                >
+                  <app-icon class="rotate-90" name="chevron" [size]="12" />
+                </ui-button>
+                <ui-dropdown-item (select)="tab.set('agenda')">Nueva cita</ui-dropdown-item>
+                <ui-dropdown-item (select)="tab.set('mensajes')">Nuevo mensaje</ui-dropdown-item>
+              </ui-dropdown>
+            </ui-button-group>
           </div>
         </div>
 
@@ -99,7 +117,11 @@
           </ui-tab>
           <ui-tab value="ventas" label="Ventas">
             <ui-icon slot="icon" [icon]="iconKanban" size="15" />
-            <app-demo-sales />
+            <app-demo-sales [size]="size()" />
+          </ui-tab>
+          <ui-tab value="mensajes" label="Mensajes">
+            <app-icon slot="icon" name="message" [size]="15" />
+            <app-demo-messages [size]="size()" />
           </ui-tab>
           <ui-tab value="agenda" label="Agenda">
             <app-icon slot="icon" name="calendar" [size]="15" />

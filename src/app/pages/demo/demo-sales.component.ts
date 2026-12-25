@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { AvatarComponent } from '../../../components/atoms/avatar/avatar.component';
 import { BadgeColor, BadgeComponent } from '../../../components/atoms/badge/badge.component';
 import {
@@ -7,6 +7,7 @@ import {
   KanbanMove,
 } from '../../../components/atoms/kanban/kanban.component';
 import { ToastService } from '../../../components/atoms/toast/toast.service';
+import { DemoSize } from './demo-data';
 
 interface Deal {
   id: string;
@@ -27,6 +28,7 @@ interface Deal {
       de etapa.
     </p>
     <ui-kanban
+      [size]="size()"
       ariaLabel="Ventas por etapa"
       [(columns)]="stages"
       (moved)="onMoved($event)"
@@ -34,7 +36,10 @@ interface Deal {
     >
       <ng-template let-card>
         <p class="font-medium">{{ card.title }}</p>
-        <div class="mt-2.5 flex items-center justify-between gap-2">
+        <div
+          class="flex items-center justify-between gap-2"
+          [class]="size() === 'sm' ? 'mt-1.5' : 'mt-2.5'"
+        >
           <ui-badge size="sm" variant="plain" dot [color]="card.color">{{ card.tag }}</ui-badge>
           <span class="flex items-center gap-2 text-xs tabular-nums">
             {{ '$' + card.amount }}<ui-avatar size="xs" [name]="card.owner" />
@@ -45,6 +50,7 @@ interface Deal {
   `,
 })
 export class DemoSalesComponent {
+  readonly size = input<DemoSize>('md');
   private readonly toast = inject(ToastService);
 
   protected readonly stages = signal<readonly KanbanColumn[]>([
@@ -90,7 +96,10 @@ export class DemoSalesComponent {
 
   protected onMoved({ card, from, to }: KanbanMove) {
     if (to.column === 'ganada' && from.column !== 'ganada') {
-      this.toast.success(`${card.title} ya es cliente.`, { title: 'Venta ganada' });
+      this.toast.success(`${card.title} ya es cliente.`, {
+        title: 'Venta ganada',
+        size: this.size(),
+      });
     }
   }
 }
