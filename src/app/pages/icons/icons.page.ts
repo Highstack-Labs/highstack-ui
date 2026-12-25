@@ -1,6 +1,12 @@
 import { AfterViewInit, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 
+import { BadgeComponent } from '../../../components/atoms/badge/badge.component';
 import { ButtonComponent } from '../../../components/atoms/button/button.component';
+import {
+  DropdownComponent,
+  DropdownItemComponent,
+  DropdownTriggerDirective,
+} from '../../../components/atoms/dropdown/dropdown.component';
 import { EmptyStateComponent } from '../../../components/atoms/empty-state/empty-state.component';
 import { IconComponent, IconLook } from '../../../components/atoms/icon/icon.component';
 import * as highstack from '../../../components/atoms/icon/highstack-icons';
@@ -32,9 +38,13 @@ const normalize = (text: string) =>
   selector: 'app-icons-page',
   imports: [
     ApiTableComponent,
+    BadgeComponent,
     ButtonComponent,
     CodeBlockComponent,
     DemoBlockComponent,
+    DropdownComponent,
+    DropdownItemComponent,
+    DropdownTriggerDirective,
     EmptyStateComponent,
     IconComponent,
     InputComponent,
@@ -89,13 +99,19 @@ export class IconsPage implements AfterViewInit {
   }
 
   private readonly sections: PageSection[] = [
-    { id: 'instalacion', label: 'Instalación' },
+    { id: 'instalacion', label: 'Cómo usarlos' },
     { id: 'set', label: 'El set' },
     { id: 'highstack', label: 'Highstack Labs' },
     { id: 'line', label: 'Línea' },
     { id: 'soft', label: 'Suave' },
+    { id: 'components', label: 'En los componentes' },
+    { id: 'color', label: 'Color' },
     { id: 'inherit', label: 'Sobre color' },
     { id: 'sizes', label: 'Tamaños' },
+    { id: 'data', label: 'Según un dato' },
+    { id: 'a11y', label: 'Lectores de pantalla' },
+    { id: 'own', label: 'Un icono tuyo' },
+    { id: 'errors', label: 'Si algo no sale' },
     { id: 'api', label: 'API' },
   ];
 
@@ -114,6 +130,110 @@ export class IconsPage implements AfterViewInit {
 export class Ejemplo {
   protected readonly iconPlus = iconPlus;
 }`;
+
+  readonly groupExample = `import { IconComponent, iconPlus, iconSearch, iconTrash } from '@highstacklabs2026/ui';
+
+@Component({
+  imports: [IconComponent],
+  template: \`
+    <ui-icon [icon]="icons.add" />
+    <ui-icon [icon]="icons.search" />
+  \`,
+})
+export class Ejemplo {
+  protected readonly icons = { add: iconPlus, search: iconSearch, remove: iconTrash };
+}`;
+
+  // --- En los demás componentes ---
+  protected readonly view = signal('lista');
+  protected readonly views: SegmentedOption[] = [
+    { value: 'lista', label: 'Lista', icon: set.iconList },
+    { value: 'tablero', label: 'Tablero', icon: set.iconKanban },
+  ];
+  protected readonly places: ApiRow[] = [
+    ['ui-button', 'Dentro, antes o después del texto'],
+    ['ui-input, ui-mask-input', 'Con slot="prefix" o slot="suffix"'],
+    ['ui-dropdown-item, ui-dropdown-sub', 'Con slot="icon"'],
+    ['ui-tab, ui-sidebar-item, ui-navbar-item', 'Con slot="icon"'],
+    ['ui-badge, ui-stat, ui-timeline-item, ui-empty-state', 'Con slot="icon"'],
+    ['ui-segmented, ui-tree', 'En sus datos: { label: "Lista", icon: iconList }'],
+    ['ui-command', 'En una plantilla: <ng-template let-item>'],
+  ];
+  readonly componentsCode = `<!-- Con slot="icon" -->
+<ui-dropdown-item><ui-icon slot="icon" [icon]="iconEdit" />Editar</ui-dropdown-item>
+<ui-badge color="success"><ui-icon slot="icon" [icon]="iconCheck" size="12" />Pagado</ui-badge>
+
+<!-- En los datos -->
+<ui-segmented [options]="vistas" [(value)]="vista" />
+
+vistas: SegmentedOption[] = [
+  { value: 'lista', label: 'Lista', icon: iconList },
+  { value: 'tablero', label: 'Tablero', icon: iconKanban },
+];`;
+
+  readonly colorCode = `<!-- En línea toma el color del texto que lo rodea -->
+<span><ui-icon [icon]="iconInfo" size="20" /> El del texto</span>
+
+<!-- O el que le des con tus clases -->
+<ui-icon [icon]="iconWarning" size="20" class="text-red-600" />
+
+<!-- El suave usa el color del tema -->
+<ui-icon [icon]="iconTeam" look="soft" size="22" />`;
+
+  readonly dataExample = `import { IconData, iconCreditCard, iconFile, iconTruck } from '@highstacklabs2026/ui';
+
+const ICONOS: Record<string, IconData> = { pago: iconCreditCard, envio: iconTruck };
+
+// Con uno de reserva, por si llega un valor que no esperabas
+protected iconoDe(tipo: string): IconData {
+  return ICONOS[tipo] ?? iconFile;
+}
+
+// <ui-icon [icon]="iconoDe(movimiento.tipo)" />`;
+
+  readonly a11yExample = `<!-- Con texto: no hay que hacer nada -->
+<ui-button><ui-icon [icon]="iconPlus" /> Nuevo cliente</ui-button>
+
+<!-- Botón de solo icono: el nombre va en el botón -->
+<ui-button size="icon" variant="ghost" aria-label="Eliminar"><ui-icon [icon]="iconTrash" /></ui-button>
+
+<!-- Suelto y con significado -->
+<ui-icon [icon]="iconVerified" label="Cuenta verificada" />`;
+
+  // --- Uno propio ---
+  protected readonly ownIcon: set.IconData = {
+    body: 'M12 3.25 19.5 7.6v8.8L12 20.75 4.5 16.4V7.6Z',
+    detail: 'M12 9v6M9 12h6',
+  };
+  readonly ownCode = `import { IconData } from '@highstacklabs2026/ui';
+
+export const iconModulo: IconData = {
+  body: 'M12 3.25 19.5 7.6v8.8L12 20.75 4.5 16.4V7.6Z',
+  detail: 'M12 9v6M9 12h6',
+};
+
+<ui-icon [icon]="iconModulo" />
+<ui-icon [icon]="iconModulo" look="soft" size="28" />`;
+
+  protected readonly problems: ApiRow[] = [
+    [
+      '«Property iconPlus does not exist»',
+      'Falta en la clase: protected readonly iconPlus = iconPlus;',
+    ],
+    [
+      '«Type string is not assignable to type IconData»',
+      'Escribe [icon]="iconPlus", con corchetes. Sin ellos se envía el nombre, no el icono.',
+    ],
+    ['«ui-icon is not a known element»', 'Agrega IconComponent a los imports del componente.'],
+    [
+      'No cambia de tamaño',
+      'Algunos componentes ponen el suyo, como el menú lateral, para que todos queden iguales.',
+    ],
+    [
+      'La app pesa más de lo esperado',
+      'No uses import * as: carga los 261. Importa cada icono por su nombre.',
+    ],
+  ];
 
   /** Acentos de la guía de marca 4.3 (13-Productos/Nombres.md). */
   protected readonly products = [

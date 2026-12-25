@@ -10,12 +10,28 @@
         <!-- Instalación -->
         <section id="instalacion" class="space-y-4 scroll-mt-20">
           <div>
-            <h2 class="doc-h2">Instalación</h2>
+            <h2 class="doc-h2">Cómo usarlos</h2>
             <p class="doc-p mt-1">
               Cada icono es una constante: tu app solo carga los que importes.
             </p>
           </div>
+          <ol class="doc-p list-decimal space-y-1.5 pl-5">
+            <li>Busca el icono en el set de abajo y presiónalo: se copia su nombre.</li>
+            <li>
+              Impórtalo junto a <code class="doc-code">IconComponent</code> y ponlo en la clase,
+              porque la plantilla solo ve lo que está ahí.
+            </li>
+            <li>
+              Pásalo a <code class="doc-code">ui-icon</code> con corchetes:
+              <code class="doc-code">[icon]="iconPlus"</code>.
+            </li>
+          </ol>
           <app-code-block [code]="importExample" lang="typescript" />
+          <p class="doc-p">
+            Si usas varios, júntalos en un objeto. La plantilla queda más clara y no repites una
+            línea por cada uno:
+          </p>
+          <app-code-block [code]="groupExample" lang="typescript" />
         </section>
 
         <!-- Galería -->
@@ -126,6 +142,55 @@
           </div>
         </app-demo-block>
 
+        <!-- En los demás componentes -->
+        <app-demo-block
+          tray
+          id="components"
+          title="En los demás componentes"
+          [code]="componentsCode"
+          class="block scroll-mt-20"
+        >
+          <ui-dropdown>
+            <ui-button uiDropdownTrigger variant="outline">
+              Acciones <ui-icon [icon]="set.iconChevronDown" size="12" />
+            </ui-button>
+            <ui-dropdown-item>
+              <ui-icon slot="icon" [icon]="set.iconEdit" />Editar
+            </ui-dropdown-item>
+            <ui-dropdown-item destructive>
+              <ui-icon slot="icon" [icon]="set.iconTrash" />Eliminar
+            </ui-dropdown-item>
+          </ui-dropdown>
+          <ui-badge color="success">
+            <ui-icon slot="icon" [icon]="set.iconCheck" size="12" />Pagado
+          </ui-badge>
+          <ui-segmented [options]="views" [(value)]="view" />
+        </app-demo-block>
+        <app-api-table
+          class="mt-4! block"
+          [headers]="['Componente', 'Dónde va el icono']"
+          [rows]="places"
+        />
+
+        <!-- Color -->
+        <app-demo-block id="color" title="Color" [code]="colorCode" class="block scroll-mt-20">
+          <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 text-sm">
+            <span class="flex items-center gap-2">
+              <ui-icon [icon]="set.iconInfo" size="20" />El del texto
+            </span>
+            <span class="flex items-center gap-2">
+              <ui-icon
+                [icon]="set.iconWarning"
+                size="20"
+                class="text-[var(--color-destructive)]"
+              />Uno propio
+            </span>
+            <span class="flex items-center gap-2">
+              <ui-icon [icon]="set.iconTeam" look="soft" size="22" />El del tema
+            </span>
+          </div>
+        </app-demo-block>
+
         <!-- Sobre color -->
         <app-demo-block
           tray
@@ -158,6 +223,52 @@
             }
           </div>
         </app-demo-block>
+
+        <!-- Según un dato -->
+        <section id="data" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Elegirlo según un dato</h2>
+            <p class="doc-p mt-1">
+              Un dato trae texto, no un icono. Haz una lista que diga cuál le toca a cada valor.
+            </p>
+          </div>
+          <app-code-block [code]="dataExample" lang="typescript" />
+        </section>
+
+        <!-- Lectores de pantalla -->
+        <section id="a11y" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Para lectores de pantalla</h2>
+            <p class="doc-p mt-1">
+              Al lado de un texto, el icono es un adorno y no se lee. Si va solo, di qué significa:
+              en un botón, con el <code class="doc-code">aria-label</code> del botón; suelto, con
+              <code class="doc-code">label</code>.
+            </p>
+          </div>
+          <app-code-block [code]="a11yExample" lang="html" />
+        </section>
+
+        <!-- Uno propio -->
+        <app-demo-block id="own" title="Un icono tuyo" [code]="ownCode" class="block scroll-mt-20">
+          <div class="flex items-center gap-6">
+            <ui-icon [icon]="ownIcon" size="28" />
+            <ui-icon [icon]="ownIcon" look="soft" size="28" />
+            <ui-button><ui-icon [icon]="ownIcon" /> Nuevo módulo</ui-button>
+          </div>
+        </app-demo-block>
+        <p class="doc-p mt-4!">
+          Dibújalo en una cuadrícula de 24 × 24, solo con trazos.
+          <code class="doc-code">body</code> es la forma cerrada, que el estilo suave rellena;
+          <code class="doc-code">detail</code>, las líneas sueltas. Si ya tienes un
+          <code class="doc-code">svg</code>, también puedes ponerlo tal cual en cualquier espacio de
+          icono.
+        </p>
+
+        <!-- Errores -->
+        <section id="errors" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Si algo no sale</h2>
+          <app-api-table [headers]="['Qué pasa', 'Cómo se arregla']" [rows]="problems" />
+        </section>
 
         <!-- API -->
         <section id="api" class="space-y-3 scroll-mt-20">

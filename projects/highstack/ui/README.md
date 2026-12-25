@@ -558,9 +558,21 @@ Más `placeholder`, `label`, `hint`, `error`, `weekStartsOn`, `disabled`, `reado
 
 ### `<ui-icon>`
 
-```html
-<ui-button><ui-icon [icon]="iconPlus" /> Nuevo</ui-button>
-<ui-icon [icon]="iconTeam" look="soft" size="24" />
+Importa el icono, ponlo en la clase y pásalo con corchetes:
+
+```ts
+import { ButtonComponent, IconComponent, iconPlus, iconTeam } from '@highstacklabs2026/ui';
+
+@Component({
+  imports: [ButtonComponent, IconComponent],
+  template: `
+    <ui-button><ui-icon [icon]="icons.add" /> Nuevo</ui-button>
+    <ui-icon [icon]="icons.team" look="soft" size="24" />
+  `,
+})
+export class Ejemplo {
+  protected readonly icons = { add: iconPlus, team: iconTeam };
+}
 ```
 
 | Prop      | Tipo                  | Default  |
@@ -572,6 +584,30 @@ Más `placeholder`, `label`, `hint`, `error`, `weekStartsOn`, `disabled`, `reado
 | `label`   | `string`              | `''`     |
 
 Cada icono es una constante (`iconPlus`, `iconSearch`…): tu app solo carga los que importes. `line` es para controles; `soft`, con un relleno tenue del color del tema, luce desde 20 px. `inherit` hace que el suave use el color del texto, para ponerlo sobre un relleno de color. El set completo está en la página Iconos del sitio.
+
+Dónde va en cada componente:
+
+| Componente                                                    | Dónde                                      |
+| ------------------------------------------------------------- | ------------------------------------------ |
+| `ui-button`                                                   | Dentro, antes o después del texto          |
+| `ui-input`, `ui-mask-input`                                   | `slot="prefix"` o `slot="suffix"`          |
+| `ui-dropdown-item`, `ui-dropdown-sub`                         | `slot="icon"`                              |
+| `ui-tab`, `ui-sidebar-item`, `ui-navbar-item`                 | `slot="icon"`                              |
+| `ui-badge`, `ui-stat`, `ui-timeline-item`, `ui-empty-state`   | `slot="icon"`                              |
+| `ui-segmented`, `ui-tree`                                     | En sus datos: `{ label, icon: iconList }`  |
+| `ui-command`                                                  | En un `<ng-template let-item>`             |
+
+- **Color:** `line` toma el del texto; `soft`, el del tema.
+- **Solo icono en un botón:** el nombre va en el `aria-label` del botón. Suelto y con significado, usa `label`.
+- **Según un dato:** un mapa `Record<string, IconData>` con uno de reserva: `ICONOS[tipo] ?? iconFile`.
+- **Uno propio:** un objeto `IconData` en una cuadrícula de 24 × 24. `body` es la forma cerrada, que `soft` rellena, y `detail`, las líneas sueltas:
+
+```ts
+export const iconModulo: IconData = {
+  body: 'M12 3.25 19.5 7.6v8.8L12 20.75 4.5 16.4V7.6Z',
+  detail: 'M12 9v6M9 12h6',
+};
+```
 
 `iconHighstack` y los `iconHs…` (`iconHsCrm`, `iconHsCloud`…) llevan el símbolo de Highstack Labs. Son para productos de la empresa, desde 20 px y sin deformarlos.
 
