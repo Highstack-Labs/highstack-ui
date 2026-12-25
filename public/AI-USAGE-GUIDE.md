@@ -130,7 +130,7 @@ Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Selec
 ### Button
 `ButtonComponent` · `<ui-button>`
 - `variant`: `'default' | 'secondary' | 'destructive' | 'outline' | 'outline-destructive' | 'ghost' | 'link' | 'gradient' | 'glass' | 'success' | 'warning'` (def. `'default'`)
-- `size`: `'xs' | 'sm' | 'md' | 'lg' | 'icon'` (def. `'md'`)
+- `size`: `'xs' | 'sm' | 'md' | 'lg' | 'icon' | 'icon-sm'` (def. `'md'`)
 - `disabled`, `loading`, `pill`, `full`: boolean · `type`: `'button'|'submit'|'reset'`
 - Contenido proyectado (texto, íconos SVG).
 - `outline-destructive`: solo contorno con texto rojo. Es el botón de cancelar de modales y drawers.
@@ -139,6 +139,22 @@ Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Selec
 <ui-button variant="gradient" size="lg">Empezar</ui-button>
 <ui-button variant="outline" [loading]="cargando">Guardar</ui-button>
 <ui-button size="icon" variant="ghost" aria-label="Agregar"><ui-icon [icon]="iconPlus" /></ui-button>
+```
+
+### Button Group (y botón con menú)
+`ButtonGroupComponent` · `<ui-button-group>`
+- Une varios `ui-button` en una pieza. `ariaLabel` (qué reúne), `orientation` (`'horizontal' | 'vertical'`).
+- **Botón con menú:** pon un `ui-dropdown` al final, con un `ui-button` `size="icon"` (o `icon-sm`) como disparador.
+- Son acciones sueltas. Para elegir una opción entre varias usa `ui-segmented`.
+
+```html
+<ui-button-group ariaLabel="Guardar">
+  <ui-button (click)="guardar()">Guardar</ui-button>
+  <ui-dropdown align="end">
+    <ui-button uiDropdownTrigger size="icon" aria-label="Más opciones"><ui-icon [icon]="iconChevronDown" /></ui-button>
+    <ui-dropdown-item (select)="guardarCopia()">Guardar una copia</ui-dropdown-item>
+  </ui-dropdown>
+</ui-button-group>
 ```
 
 ### Copy Button
@@ -286,6 +302,23 @@ marcar(archivo: File, estado: FileUploadState) {
   [(value)]="archivos" [states]="avance()" (filesAdded)="subir($event)" (fileRemoved)="cancelar($event)" />
 ```
 
+### Image Cropper (recortar)
+`ImageCropperComponent` · `<ui-image-cropper>`
+- Encuadra una imagen antes de subirla. `src` (**requerido**: `File`, `Blob` o URL), `aspect` (ancho entre alto, def. `1`), `shape` (`'rect' | 'round'`; `round` solo cambia el marco), `zoom` (model), `maxZoom` (def. `4`), `ariaLabel`, output `(loadError)`.
+- **No emite el recorte:** pídelo con `crop({ width?, type?, quality? })`, que devuelve `Promise<Blob>`. Antes comprueba `ready()`.
+- Una URL de otro sitio solo se puede recortar si ese sitio manda CORS. Un archivo elegido por la persona funciona siempre.
+
+```html
+<ui-image-cropper #recorte shape="round" [src]="archivo()" />
+<ui-button [disabled]="!recorte.ready()" (click)="guardar(recorte)">Guardar</ui-button>
+```
+```ts
+async guardar(recorte: ImageCropperComponent) {
+  const foto = await recorte.crop({ width: 400 });
+  await this.api.subir(new File([foto], 'perfil.png', { type: foto.type }));
+}
+```
+
 ### Checkbox
 `CheckboxComponent` · `<ui-checkbox>`
 - `checked` (model, boolean), `label`, `description`, `hint`, `error`, `size` (`'sm'|'md'`), `disabled`, `required`, `indeterminate`.
@@ -377,6 +410,8 @@ marcar(archivo: File, estado: FileUploadState) {
 <ui-combobox label="Ciudad" [filter]="false" [loading]="buscando()" [options]="ciudades()" (searchChange)="buscar($event)" />
 ```
 
+**`size="sm"` en un selector de fecha u hora** achica también el panel que abre.
+
 **Comunes de un campo** (Mask Input, Tag Input, Rating, Color Picker, Rich Text, Month Picker, Date Time Picker): `label`, `hint`, `error`, `name`, `id`, `size` (`'sm'|'md'|'lg'`), `disabled`, `readonly`, `required`, `invalid`, `touched`, `errors`. Forms: `[(value)]`, `[formField]`, `formControlName`, `ngModel`.
 
 ### Tag Input (etiquetas libres)
@@ -411,7 +446,7 @@ marcar(archivo: File, estado: FileUploadState) {
 `CalendarComponent` · `<ui-calendar>`
 - Cuadrícula de un mes para elegir **una** fecha. Se puede embeber suelto (sin campo de texto).
 - **El valor es un string ISO `'YYYY-MM-DD'`, o `''` si no hay fecha. NUNCA un `Date`.**
-- `value` (model), `month` (mes inicial, ISO), `locale` (def. `'es-MX'`), `weekStartsOn` (`0` = domingo; por defecto sale del locale), `min`, `max` (ISO), `disabledDates` (`readonly string[]`), `dateDisabled` (`(iso: string) => boolean`).
+- `value` (model), `size` (`'sm'|'md'`), `month` (mes inicial, ISO), `locale` (def. `'es-MX'`), `weekStartsOn` (`0` = domingo; por defecto sale del locale), `min`, `max` (ISO), `disabledDates` (`readonly string[]`), `dateDisabled` (`(iso: string) => boolean`).
 - Los nombres de mes/día, el inicio de semana y el orden de los campos salen de `Intl`: no hay texto hardcodeado.
 - Teclado: ←/→ un día, ↑/↓ una semana, Inicio/Fin extremos de la semana, AvPág/RePág un mes (con Shift, un año), Enter selecciona.
 
@@ -525,6 +560,17 @@ marcar(archivo: File, estado: FileUploadState) {
 // Arrancar en la zona del propio dispositivo:
 import { getLocalTimezone } from '@highstacklabs2026/ui';
 zona = signal(getLocalTimezone());
+```
+
+### Weekly Hours (horario semanal)
+`WeeklyHoursComponent` · `<ui-weekly-hours>`
+- Horario de atención, con varios tramos por día. `value` (model), `defaultRange`, `minuteStep` (def. `15`), `hourFormat`, `weekStartsOn`, `locale` y los comunes de un campo.
+- **El valor es `WeeklyHours`: `{ [día]: { start, end }[] }`**, con días de `0` (domingo) a `6` y horas `'HH:mm'`. Un día que no está, está cerrado. Terminar a las `'00:00'` es hasta el final del día; un tramo no cruza la medianoche.
+- Marca los días con horas incompletas o tramos que se cruzan, pero **no bloquea el guardado**: comprueba `weeklyHoursErrors(value)`, que devuelve `{}` si todo vale.
+
+```html
+<ui-weekly-hours label="Horario" [(value)]="horario" />
+<!-- horario = signal<WeeklyHours>({ 1: [{ start: '09:00', end: '18:00' }] }); -->
 ```
 
 ### Icon
@@ -738,7 +784,7 @@ export class EditarUsuarioComponent {
 ### Alert
 `AlertComponent` · `<ui-alert>`
 - `type`: `'info' | 'success' | 'warning' | 'error'` (def. `'info'`)
-- `variant`: `'soft'` (def., teñida del color del tipo) | `'plain'` (clara; solo el ícono lleva color) | `'solid'` (relleno pleno) · `title`: string · `closable`: boolean · output `(close)` · cuerpo proyectado.
+- `variant`: `'soft'` (def., teñida del color del tipo) | `'plain'` (clara; solo el ícono lleva color) | `'solid'` (relleno pleno) · `size`: `'sm' | 'md'` (def. `'md'`) · `title`: string · `closable`: boolean · output `(close)` · cuerpo proyectado.
 
 ```html
 <ui-alert type="success" title="Guardado" [closable]="true" (close)="ocultar()">
@@ -817,7 +863,7 @@ export class EditarUsuarioComponent {
 ### Toast (servicio, sin setup)
 `ToastService` (inyectable, `providedIn: 'root'`). El contenedor se auto-monta.
 - `success/error/warning/info(message, opts?)` · `show(opts)` · `dismiss(id)` · `setPosition(pos)`.
-- `opts`: `{ type?, variant?, title?, message, duration? (ms, 0 = no auto-cierra), action?: { label, handler } }`.
+- `opts`: `{ type?, variant?, size? ('sm' | 'md'), title?, message, duration? (ms, 0 = no auto-cierra), action?: { label, handler } }`.
 - `variant`: `'soft'` (def., tarjeta teñida del color del tipo) o `'plain'` (tarjeta clara; solo el ícono lleva color).
 - Posiciones: `'top-left'|'top-center'|'top-right'|'bottom-left'|'bottom-center'|'bottom-right'` (def. `'bottom-right'`). `setPosition()` se llama normalmente una vez al inicio; si lo cambias en caliente, descarta los toasts visibles (no los reubica).
 
@@ -1060,7 +1106,7 @@ this.toast.show({ type: 'info', message: 'Eliminado', action: { label: 'Deshacer
 
 ### Kanban
 `KanbanComponent` · `<ui-kanban>`
-- `columns` (model **requerido**, `KanbanColumn[]`: `{ id, title, cards, limit? }`; cada tarjeta lleva `{ id, title }` y los datos que quieras), `ariaLabel` (**requerido**), `readonly`, `emptyMessage`, outputs `(moved)` (`{ card, from, to }`) y `(cardSelect)`.
+- `columns` (model **requerido**, `KanbanColumn[]`: `{ id, title, cards, limit? }`; cada tarjeta lleva `{ id, title }` y los datos que quieras), `ariaLabel` (**requerido**), `size` (`'sm'|'md'`), `readonly`, `emptyMessage`, outputs `(moved)` (`{ card, from, to }`) y `(cardSelect)`.
 - El contenido de la tarjeta va en `<ng-template let-card>`. Los `id` de tarjeta son únicos en todo el tablero.
 - Ya funciona con ratón, dedo y teclado: no añadas otra librería de arrastre.
 
@@ -1072,12 +1118,24 @@ this.toast.show({ type: 'info', message: 'Eliminado', action: { label: 'Deshacer
 
 ### Scheduler (agenda)
 `SchedulerComponent` · `<ui-scheduler>`
-- Mes, semana y día. `events` (`SchedulerEvent[]`: `{ id, title, start, end, color?, detail? }`), `date` (model), `view` (model: `'month'|'week'|'day'`), `startHour`, `endHour`, `slotMinutes`, `hourFormat`, `weekStartsOn`, `locale`, outputs `(eventSelect)` y `(slotSelect)`.
+- Mes, semana y día. `events` (`SchedulerEvent[]`: `{ id, title, start, end, color?, detail? }`), `date` (model), `view` (model: `'month'|'week'|'day'`), `size` (`'sm'|'md'`), `startHour`, `endHour`, `slotMinutes`, `hourFormat`, `weekStartsOn`, `locale`, outputs `(eventSelect)` y `(slotSelect)`.
 - **`start` y `end` son strings `'YYYY-MM-DDTHH:mm'`, hora de pared. NUNCA `Date` ni ISO con `Z`.** Es el mismo formato de `ui-date-time-picker`.
 - Pon también un botón de «Nueva cita»: los huecos no se alcanzan con el teclado.
 
 ```html
 <ui-scheduler [events]="citas()" (eventSelect)="abrir($event)" (slotSelect)="nueva($event)" />
+```
+
+### Chat
+`ChatComponent` · `<ui-chat>`
+- `messages` (`ChatMessage[]`: `{ id, text, at, mine?, author?, avatar?, status? }`), `typing` (quién escribe), `draft` (model), `busy`, `size` (`'sm'|'md'`), `disabled`, `readonly`, `placeholder`, `emptyMessage`, `ariaLabel`, `locale`; outputs `(send)` (el texto), `(retry)` y `(stop)`.
+- **No guarda nada:** en `(send)` agrega tú el mensaje a la lista. `at` es ISO; con `Z` se pasa a la hora local. `status`: `'sending' | 'sent' | 'read' | 'error'`.
+- **Ocupa el alto que le des** (`class="h-96"`, o `min-h-0 flex-1` en una columna).
+- Con una IA: `[busy]` mientras responde cambia el botón de enviar por el de detener. Actualiza el `text` del último mensaje para que la respuesta aparezca poco a poco.
+- `<ng-template let-message>` pinta tú el contenido; `[slot=actions]` son botones junto a la caja, y `[slot=top]` va antes del primer mensaje. El texto nunca se interpreta como HTML.
+
+```html
+<ui-chat class="h-96" [messages]="mensajes()" [typing]="escribe()" (send)="enviar($event)" />
 ```
 
 ### Gallery (imágenes)
@@ -1176,7 +1234,8 @@ cols: TableColumn[] = [
 ## 6. Lista rápida de imports (todos desde `@highstacklabs2026/ui`)
 
 ```
-ButtonComponent, InputComponent, NumberInputComponent, TextareaComponent, PhoneInputComponent, OtpInputComponent, FileUploadComponent, FileUploadState (tipo), FileRejection (tipo), LabelComponent, CheckboxComponent, SwitchComponent, SliderComponent,
+ButtonComponent, ButtonGroupComponent, ChatComponent, ChatMessage (tipo), ImageCropperComponent, WeeklyHoursComponent, WeeklyHours (tipo), weeklyHoursErrors,
+InputComponent, NumberInputComponent, TextareaComponent, PhoneInputComponent, OtpInputComponent, FileUploadComponent, FileUploadState (tipo), FileRejection (tipo), LabelComponent, CheckboxComponent, SwitchComponent, SliderComponent,
 RadioGroupComponent, RadioComponent, SegmentedComponent, SelectComponent, OptionComponent, ComboboxComponent, ComboboxOption (tipo),
 IconComponent, IconData (tipo), IconLook (tipo), icon* (constantes: iconPlus, iconSearch…),
 CalendarComponent, DatepickerComponent, DateRangePickerComponent, DateRange (tipo), DateRangePreset (tipo), commonDateRanges, MonthPickerComponent, DateTimePickerComponent, TimepickerComponent, TimezoneSelectComponent,

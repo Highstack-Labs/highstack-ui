@@ -2,7 +2,7 @@
 
 ## 2.0.0
 
-Rediseño completo de la librería, 31 componentes nuevos y modo oscuro revisado.
+Rediseño completo de la librería, 35 componentes nuevos y modo oscuro revisado.
 
 ### Antes de actualizar
 
@@ -16,17 +16,19 @@ Rediseño completo de la librería, 31 componentes nuevos y modo oscuro revisado
 
 ### Componentes nuevos
 
-- **Formularios:** Combobox, File Upload, Slider, Number Input, Mask Input, Tag Input, OTP Input, Date Range Picker, Month Picker, Date Time Picker, Color Picker, Rating y Rich Text.
-- **Datos:** Data List, Stat, Timeline, Tree, Kanban, Scheduler, Gallery, Filter Bar, y las gráficas de barras, líneas y dona.
+- **Formularios:** Combobox, File Upload, Slider, Number Input, Mask Input, Tag Input, OTP Input, Date Range Picker, Month Picker, Date Time Picker, Color Picker, Rating, Rich Text, Image Cropper y Weekly Hours.
+- **Datos:** Data List, Stat, Timeline, Tree, Kanban, Scheduler, Chat, Gallery, Filter Bar, y las gráficas de barras, líneas y dona.
 - **Navegación:** Navbar, Sidebar y Command.
-- **Otros:** Copy Button, Empty State, Notification Center e Icon, con más de 260 iconos.
+- **Otros:** Button Group, Copy Button, Empty State, Notification Center e Icon, con más de 260 iconos.
 
 ### Mejoras
 
 - **Tabla:** filtros por columna, detalle por fila, cabecera fija y modo `manual` para datos del servidor.
 - **Dropdown:** submenús, opciones marcables, clic derecho, y teclado completo.
 - **Tema Lavanda**, y nuevas variantes en Alert, Toast, Badge, Tabs, Tooltip, Stepper y Loading.
-- **`ui-input`:** `inputMode` y `autocomplete`.
+- **`ui-input`:** `inputMode` y `autocomplete`. También acepta `aria-label`, igual que `ui-timepicker`.
+- **Tamaño pequeño:** `size="sm"` en Calendar, Scheduler, Kanban, Alert y Toast. Los selectores de fecha y hora pequeños abren también un panel pequeño.
+- **`ui-button`:** tamaño `icon-sm`, para el botón pequeño de solo ícono.
 - **Barra de scroll:** clase `ui-scroll`, fina y a juego con el tema. En el `<body>` la usa toda la app; los paneles del kit ya la traen.
 - **Segmented y Tabs:** la opción elegida tiene más relieve y se distingue mejor de la pista.
 
@@ -37,3 +39,4 @@ Rediseño completo de la librería, 31 componentes nuevos y modo oscuro revisado
 - Las flechas mueven el foco de verdad en el calendario, y un clic en la etiqueta abre el selector.
 - Escape cierra una sola capa, y el foco no se sale de los diálogos.
 - Modal y Drawer toman su nombre accesible de su título.
+- Kanban, Table, Data List, Tag Input y Copy Button ya no alargan la página con sus textos para lectores de pantalla.

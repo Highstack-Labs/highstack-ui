@@ -160,7 +160,7 @@ El mensaje se renderiza debajo del control (en Radio, debajo del grupo). Con Rea
 | Prop       | Tipo                                                                                                              | Default     |
 | ---------- | ----------------------------------------------------------------------------------------------------------------- | ----------- |
 | `variant`  | `'default' \| 'secondary' \| 'destructive' \| 'outline' \| 'outline-destructive' \| 'ghost' \| 'link' \| 'gradient' \| 'glass' \| 'success' \| 'warning'` | `'default'` |
-| `size`     | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'icon'`                                                                          | `'md'`      |
+| `size`     | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'icon' \| 'icon-sm'`                                                                | `'md'`      |
 | `disabled` | `boolean`                                                                                                           | `false`     |
 | `loading`  | `boolean` (deshabilita y muestra spinner)                                                                           | `false`     |
 | `pill`     | `boolean` (bordes completamente redondeados)                                                                        | `false`     |
@@ -955,6 +955,7 @@ Ventana para ir a cualquier parte o hacer algo escribiendo. Se abre con ⌘K o C
 | ---------- | ----------------------------------------------- | -------- |
 | `type`     | `'info' \| 'success' \| 'warning' \| 'error'`   | `'info'` |
 | `variant`  | `'soft' \| 'plain' \| 'solid'`                  | `'soft'` |
+| `size`     | `'sm' \| 'md'`                                  | `'md'`   |
 | `title`    | `string`                                          | `''`     |
 | `closable` | `boolean`                                         | `false`  |
 
@@ -982,6 +983,7 @@ this.toast.show({
 - `success` / `error` / `warning` / `info(message, opts?)`, `show(opts)`, `dismiss(id)`, `setPosition(pos)`.
 - `opts`: `{ type?, variant?, title?, message, duration? (ms, 0 = no auto-cierra), action?: { label, handler } }`.
 - `variant`: `'soft'` (def., tarjeta teñida del color del tipo) o `'plain'` (tarjeta clara; solo el ícono lleva color).
+- `size`: `'md'` (def.) o `'sm'`.
 - Posiciones: `'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right'` (def. `'bottom-right'`). Llama a `setPosition()` una vez al inicio; cambiarla en caliente descarta los toasts visibles.
 
 ### `<ui-sidebar>` + `<ui-sidebar-group>` + `<ui-sidebar-item>`
@@ -1287,6 +1289,62 @@ Outputs: `(sortChange)` → `{ field, direction }`, `(selectionChange)` → `T[]
 
 ```html
 <ui-scheduler [events]="citas()" (eventSelect)="abrir($event)" (slotSelect)="nueva($event)" />
+```
+
+### `<ui-button-group>`
+
+- Une varios `ui-button` en una pieza. `ariaLabel` (qué reúne), `orientation` (`'horizontal' | 'vertical'`).
+- **Botón con menú:** pon un `ui-dropdown` al final, con un `ui-button` `size="icon"` (o `icon-sm`) como disparador.
+- Son acciones sueltas. Para elegir una opción entre varias usa `ui-segmented`.
+
+```html
+<ui-button-group ariaLabel="Guardar">
+  <ui-button (click)="guardar()">Guardar</ui-button>
+  <ui-dropdown align="end">
+    <ui-button uiDropdownTrigger size="icon" aria-label="Más opciones"><ui-icon [icon]="iconChevronDown" /></ui-button>
+    <ui-dropdown-item (select)="guardarCopia()">Guardar una copia</ui-dropdown-item>
+  </ui-dropdown>
+</ui-button-group>
+```
+
+### `<ui-chat>`
+
+- `messages` (`ChatMessage[]`: `{ id, text, at, mine?, author?, avatar?, status? }`), `typing` (quién escribe), `draft` (model), `busy`, `size` (`'sm'|'md'`), `disabled`, `readonly`, `placeholder`, `emptyMessage`, `ariaLabel`, `locale`; outputs `(send)` (el texto), `(retry)` y `(stop)`.
+- **No guarda nada:** en `(send)` agrega tú el mensaje a la lista. `at` es ISO; con `Z` se pasa a la hora local. `status`: `'sending' | 'sent' | 'read' | 'error'`.
+- **Ocupa el alto que le des** (`class="h-96"`, o `min-h-0 flex-1` en una columna).
+- Con una IA: `[busy]` mientras responde cambia el botón de enviar por el de detener. Actualiza el `text` del último mensaje para que la respuesta aparezca poco a poco.
+- `<ng-template let-message>` pinta tú el contenido; `[slot=actions]` son botones junto a la caja, y `[slot=top]` va antes del primer mensaje. El texto nunca se interpreta como HTML.
+
+```html
+<ui-chat class="h-96" [messages]="mensajes()" [typing]="escribe()" (send)="enviar($event)" />
+```
+
+### `<ui-image-cropper>`
+
+- Encuadra una imagen antes de subirla. `src` (**requerido**: `File`, `Blob` o URL), `aspect` (ancho entre alto, def. `1`), `shape` (`'rect' | 'round'`; `round` solo cambia el marco), `zoom` (model), `maxZoom` (def. `4`), `ariaLabel`, output `(loadError)`.
+- **No emite el recorte:** pídelo con `crop({ width?, type?, quality? })`, que devuelve `Promise<Blob>`. Antes comprueba `ready()`.
+- Una URL de otro sitio solo se puede recortar si ese sitio manda CORS. Un archivo elegido por la persona funciona siempre.
+
+```html
+<ui-image-cropper #recorte shape="round" [src]="archivo()" />
+<ui-button [disabled]="!recorte.ready()" (click)="guardar(recorte)">Guardar</ui-button>
+```
+```ts
+async guardar(recorte: ImageCropperComponent) {
+  const foto = await recorte.crop({ width: 400 });
+  await this.api.subir(new File([foto], 'perfil.png', { type: foto.type }));
+}
+```
+
+### `<ui-weekly-hours>`
+
+- Horario de atención, con varios tramos por día. `value` (model), `defaultRange`, `minuteStep` (def. `15`), `hourFormat`, `weekStartsOn`, `locale` y los comunes de un campo.
+- **El valor es `WeeklyHours`: `{ [día]: { start, end }[] }`**, con días de `0` (domingo) a `6` y horas `'HH:mm'`. Un día que no está, está cerrado. Terminar a las `'00:00'` es hasta el final del día; un tramo no cruza la medianoche.
+- Marca los días con horas incompletas o tramos que se cruzan, pero **no bloquea el guardado**: comprueba `weeklyHoursErrors(value)`, que devuelve `{}` si todo vale.
+
+```html
+<ui-weekly-hours label="Horario" [(value)]="horario" />
+<!-- horario = signal<WeeklyHours>({ 1: [{ start: '09:00', end: '18:00' }] }); -->
 ```
 
 ### `<ui-gallery>`
