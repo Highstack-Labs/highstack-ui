@@ -22,6 +22,7 @@ import {
   DateRangePickerComponent,
   commonDateRanges,
 } from '../../../components/atoms/date-range-picker/date-range-picker.component';
+import { LineChartComponent } from '../../../components/atoms/line-chart/line-chart.component';
 import {
   LoadingOverlayComponent,
   ProgressRingComponent,
@@ -55,6 +56,7 @@ import { BrandLockupComponent } from '../../shared/brand/product-mark.component'
     CardHeaderComponent,
     CardTitleComponent,
     DateRangePickerComponent,
+    LineChartComponent,
     LoadingOverlayComponent,
     ProgressRingComponent,
     StatComponent,
@@ -99,9 +101,21 @@ export class DemoOverviewComponent {
       }),
     ),
   );
+  protected readonly income = computed(() => [
+    {
+      name: 'Este periodo',
+      data: series(this.length(), 64, 0.35),
+      color: 'var(--color-primary)',
+    },
+    {
+      name: 'Anterior',
+      data: series(this.length(), 57, 0.3),
+      color: 'var(--color-muted-foreground)',
+    },
+  ]);
   /** Datos inventados, pero siempre los mismos para el mismo periodo. */
   protected readonly stats = computed(() => {
-    const income = series(this.length(), 64, 0.35);
+    const income = this.income()[0].data;
     const customers = series(this.length(), 240, 0.04);
     const tickets = series(this.length(), 19, 0.25);
     const money = this.money;

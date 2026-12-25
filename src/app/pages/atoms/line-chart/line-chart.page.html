@@ -1,0 +1,153 @@
+<div class="doc">
+  <app-page-header
+    section="Line Chart"
+    subtitle="Cómo cambia algo en el tiempo. Señala cualquier fecha, sin acertarle a la línea, o usa las flechas."
+  />
+
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
+        <!-- Instalación -->
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">
+              No trae tarjeta ni título: ponla dentro de una y dale el nombre que quieras.
+            </p>
+          </div>
+          <app-code-block [code]="importExample" lang="typescript" />
+        </section>
+
+        <!-- Básico -->
+        <app-demo-block
+          tray
+          id="basic"
+          title="Básico"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <ui-card class="w-full max-w-xl">
+            <ui-card-header>
+              <ui-card-title>Ingresos por mes</ui-card-title>
+            </ui-card-header>
+            <ui-card-content>
+              <ui-line-chart
+                ariaLabel="Ingresos por mes"
+                area
+                [categories]="months"
+                [series]="income"
+                [formatValue]="money"
+              />
+            </ui-card-content>
+          </ui-card>
+        </app-demo-block>
+
+        <!-- Varias series -->
+        <app-demo-block
+          tray
+          id="series"
+          title="Varias series"
+          [code]="seriesCode"
+          class="block scroll-mt-20"
+        >
+          <ui-card class="w-full max-w-xl">
+            <ui-card-content>
+              <ui-line-chart
+                ariaLabel="Visitas por producto"
+                [categories]="months"
+                [series]="products"
+              />
+            </ui-card-content>
+          </ui-card>
+        </app-demo-block>
+
+        <!-- Comparar -->
+        <app-demo-block
+          tray
+          id="compare"
+          title="Comparar con el periodo anterior"
+          [code]="compareCode"
+          class="block scroll-mt-20"
+        >
+          <ui-card class="w-full max-w-xl">
+            <ui-card-content>
+              <ui-line-chart
+                ariaLabel="Ingresos de este año y del anterior"
+                [categories]="months"
+                [series]="comparison"
+                [formatValue]="money"
+              />
+            </ui-card-content>
+          </ui-card>
+        </app-demo-block>
+
+        <!-- Eje ceñido y huecos -->
+        <app-demo-block
+          id="fondo-blanco"
+          title="Sobre fondo blanco, sin partir de cero"
+          [code]="rangeCode"
+          class="block scroll-mt-20"
+        >
+          <ui-line-chart
+            class="w-full max-w-xl"
+            ariaLabel="Clientes activos"
+            [fromZero]="false"
+            [height]="200"
+            [categories]="months"
+            [series]="customers"
+          />
+        </app-demo-block>
+
+        <app-demo-block
+          tray
+          id="gaps"
+          title="Datos que faltan"
+          [code]="gapsCode"
+          class="block scroll-mt-20"
+        >
+          <ui-card class="w-full max-w-xl">
+            <ui-card-content>
+              <ui-line-chart
+                ariaLabel="Temperatura del servidor"
+                [height]="180"
+                [categories]="months"
+                [series]="gaps"
+              />
+            </ui-card-content>
+          </ui-card>
+        </app-demo-block>
+
+        <!-- Muchos puntos -->
+        <app-demo-block
+          tray
+          id="many"
+          title="Muchos puntos"
+          [code]="manyCode"
+          class="block scroll-mt-20"
+        >
+          <ui-card class="w-full max-w-xl">
+            <ui-card-content>
+              <ui-line-chart
+                ariaLabel="Pedidos por día"
+                area
+                [height]="200"
+                [categories]="days"
+                [series]="orders"
+              />
+            </ui-card-content>
+          </ui-card>
+        </app-demo-block>
+
+        <!-- API -->
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" />
+          <p class="text-xs text-[var(--color-muted-foreground)]">
+            Cada serie es un <code class="font-mono">ChartSeries</code>: name, data (un valor por
+            categoría, o null si falta) y color (opcional).
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

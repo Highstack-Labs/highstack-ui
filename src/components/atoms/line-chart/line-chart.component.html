@@ -1,0 +1,139 @@
+@if (legend().length > 1) {
+  <ui-chart-legend line [items]="legend()" />
+}
+
+@if (empty() && loading()) {
+  <span role="status" class="sr-only">Cargando</span>
+  <ui-skeleton class="rounded-xl!" [height]="height() + 'px'" />
+} @else if (empty()) {
+  <p
+    class="flex items-center justify-center text-sm text-[var(--color-muted-foreground)]"
+    [style.height.px]="height()"
+  >
+    {{ emptyMessage() }}
+  </p>
+} @else {
+  <div
+    class="flex text-xs text-[var(--color-muted-foreground)] tabular-nums transition-opacity"
+    [class.opacity-50]="loading()"
+    [attr.aria-busy]="loading() || null"
+  >
+    <ui-chart-axis [ticks]="ticks()" [height]="height()" />
+
+    <div class="min-w-0 flex-1">
+      <div
+        #plot
+        role="img"
+        tabindex="0"
+        [attr.aria-label]="ariaLabel() + '. Muévete con las flechas para oír cada valor.'"
+        [class]="plotClasses"
+        [style.height.px]="height()"
+        (keydown)="onKeydown($event)"
+        (blur)="active.set(null)"
+        (pointerleave)="active.set(null)"
+      >
+        @for (tick of ticks(); track tick.value) {
+          <span
+            class="pointer-events-none absolute inset-x-0 border-t-[length:var(--hairline,1px)]"
+            [class]="
+              tick.value
+                ? 'border-[color-mix(in_oklab,var(--color-foreground)_9%,transparent)]'
+                : 'border-[color-mix(in_oklab,var(--color-foreground)_26%,transparent)]'
+            "
+            [style.bottom.%]="tick.at"
+          ></span>
+        }
+        @if (crosshair() !== null) {
+          <span
+            data-crosshair
+            class="pointer-events-none absolute inset-y-0 border-l-[length:var(--hairline,1px)] border-[color-mix(in_oklab,var(--color-foreground)_34%,transparent)]"
+            [style.left.%]="crosshair()"
+          ></span>
+        }
+
+        <svg
+          aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          [class]="drawingClasses"
+        >
+          @for (line of lines(); track $index) {
+            @if (area()) {
+              <defs>
+                <linearGradient [attr.id]="gradientId + '-' + $index" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" [attr.stop-color]="line.color" stop-opacity="0.2" />
+                  <stop offset="1" [attr.stop-color]="line.color" stop-opacity="0.02" />
+                </linearGradient>
+              </defs>
+              <path
+                data-area
+                [attr.d]="line.area"
+                [attr.fill]="'url(#' + gradientId + '-' + $index + ')'"
+              />
+            }
+            <path
+              data-line
+              [attr.d]="line.path"
+              fill="none"
+              [attr.stroke]="line.color"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              vector-effect="non-scaling-stroke"
+            />
+          }
+        </svg>
+
+        @for (marker of markers(); track $index) {
+          <!-- El aro del color de la superficie separa el punto de la línea que cruza. -->
+          <span
+            data-marker
+            class="pointer-events-none absolute size-2 -translate-1/2 rounded-full shadow-[0_0_0_2px_color-mix(in_oklab,var(--color-background),white_6%)]"
+            [style.background]="marker.color"
+            [style.left.%]="marker.x"
+            [style.top.%]="marker.y"
+          ></span>
+        }
+
+        <!-- Franjas invisibles: basta con estar en la fecha, no sobre la línea. -->
+        <div class="absolute inset-0 flex">
+          @for (category of categories(); track $index; let c = $index) {
+            <div
+              data-category
+              class="min-w-0 flex-1"
+              (pointerenter)="active.set(c)"
+              (pointerdown)="active.set(c)"
+            ></div>
+          }
+        </div>
+
+        @if (tooltip(); as tip) {
+          <!-- 12 px de aire entre la guía y el globo. -->
+          <ui-chart-tooltip
+            class="top-0 mx-3"
+            [readout]="tip"
+            [style.left.%]="tip.after ? crosshair() : null"
+            [style.right.%]="tip.after ? null : 100 - crosshair()!"
+          />
+        }
+      </div>
+
+      <div aria-hidden="true" class="mt-2 flex h-4">
+        @for (label of categoryLabels(); track $index) {
+          <span class="flex min-w-0 flex-1 justify-center leading-4 whitespace-nowrap">{{
+            label
+          }}</span>
+        }
+      </div>
+    </div>
+  </div>
+  <span role="status" class="sr-only">{{ status() }}</span>
+
+  <ui-chart-table
+    [caption]="ariaLabel()"
+    [columns]="names()"
+    [rows]="categories()"
+    [cells]="table()"
+  />
+}

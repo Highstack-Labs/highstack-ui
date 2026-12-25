@@ -929,6 +929,22 @@ Compara cantidades entre categorías. No trae tarjeta ni título visible.
 
 `ChartSeries`: `{ name, data, color? }`, con un valor por categoría o `null` si falta. Una serie usa el color del tema; varias, `--chart-1` a `--chart-6`, que puedes redefinir en tu CSS.
 
+### `<ui-line-chart>`
+
+Cómo cambia algo en el tiempo. Usa las mismas `categories` y `series` que `<ui-bar-chart>`.
+
+```html
+<!-- ingresos = [{ name: 'Ingresos', data: [1240, 1580, 1430] }] -->
+<ui-line-chart ariaLabel="Ingresos por mes" area [categories]="['Ene', 'Feb', 'Mar']" [series]="ingresos" />
+```
+
+| Prop       | Tipo      | Default |
+| ---------- | --------- | ------- |
+| `area`     | `boolean`, sombra bajo la línea | `false` |
+| `fromZero` | `boolean`, el eje empieza en cero | `true` |
+
+Más `ariaLabel`, `categories`, `series`, `height`, `formatValue`, `loading`, `emptyMessage` y `locale`, igual que en `<ui-bar-chart>`. Un `null` en los datos corta la línea.
+
 ### `<ui-timeline>` + `<ui-timeline-item>`
 
 La historia de un cliente, un pedido o un documento, suceso a suceso.
@@ -1064,7 +1080,7 @@ ButtonComponent, InputComponent, NumberInputComponent, OtpInputComponent, Textar
 RadioGroupComponent, RadioComponent, SegmentedComponent, SelectComponent, OptionComponent, ComboboxComponent, ComboboxOption (tipo),
 CalendarComponent, DatepickerComponent, DateRangePickerComponent, DateRange (tipo), DateRangePreset (tipo), commonDateRanges,
 BadgeComponent, AvatarComponent, AvatarGroupComponent,
-CardComponent, CardHeaderComponent, CardTitleComponent, CardDescriptionComponent, CardContentComponent, CardFooterComponent, StatComponent, BarChartComponent, ChartSeries (tipo),
+CardComponent, CardHeaderComponent, CardTitleComponent, CardDescriptionComponent, CardContentComponent, CardFooterComponent, StatComponent, BarChartComponent, LineChartComponent, ChartSeries (tipo),
 ModalComponent, ModalHeaderComponent, ModalTitleComponent, ModalDescriptionComponent, ModalContentComponent, ModalFooterComponent,
 DrawerComponent, DrawerHeaderComponent, DrawerTitleComponent, DrawerDescriptionComponent, DrawerContentComponent, DrawerFooterComponent,
 PopoverComponent, PopoverTriggerDirective, SeparatorComponent,

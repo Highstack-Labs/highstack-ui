@@ -198,6 +198,10 @@ export const routes: Routes = [
         path: 'atoms/bar-chart',
         loadComponent: () => import('./pages/atoms/bar-chart/bar-chart.page').then((m) => m.BarChartPage),
       },
+      {
+        path: 'atoms/line-chart',
+        loadComponent: () => import('./pages/atoms/line-chart/line-chart.page').then((m) => m.LineChartPage),
+      },
     ],
   },
 ];

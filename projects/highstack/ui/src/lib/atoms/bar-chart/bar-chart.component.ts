@@ -1,20 +1,14 @@
-import {
-  Component,
-  DestroyRef,
-  ElementRef,
-  afterNextRender,
-  booleanAttribute,
-  computed,
-  inject,
-  input,
-  linkedSignal,
-  signal,
-  viewChild,
-} from '@angular/core';
+import { Component, booleanAttribute, computed, input } from '@angular/core';
 import { SkeletonComponent } from '../loading/loading.component';
-import { ChartSeries, axisFormatter, labelStep, niceScale, seriesColor } from '../../shared/chart';
+import { axisFormatter, labelStep, niceScale } from '../../shared/chart';
+import { ChartBase } from '../../shared/chart-base';
+import {
+  ChartAxisComponent,
+  ChartLegendComponent,
+  ChartTableComponent,
+  ChartTooltipComponent,
+} from '../../shared/chart-parts.component';
 import { CONTROL_FOCUS } from '../../shared/field-styles';
-import { PANEL_FLOAT, PANEL_SURFACE } from '../../shared/panel-styles';
 
 /** Una barra, o un tramo de una barra apilada, en porcentaje del largo del eje. */
 interface Bar {
@@ -60,46 +54,22 @@ const ROW_AIR = 14;
 @Component({
   selector: 'ui-bar-chart',
   templateUrl: './bar-chart.component.html',
-  imports: [SkeletonComponent],
+  imports: [
+    ChartAxisComponent,
+    ChartLegendComponent,
+    ChartTableComponent,
+    ChartTooltipComponent,
+    SkeletonComponent,
+  ],
   host: { class: 'relative block' },
 })
-export class BarChartComponent {
-  /** Qué muestra la gráfica, para el lector de pantalla. El título visible lo pone la app. */
-  readonly ariaLabel = input.required<string>();
-  readonly categories = input.required<readonly string[]>();
-  /** Hasta 6 series; más allá los colores no se distinguirían. */
-  readonly series = input.required<readonly ChartSeries[]>();
-
+export class BarChartComponent extends ChartBase {
   /** Una barra por categoría con las series una sobre otra, en vez de lado a lado. */
   readonly stacked = input(false, { transform: booleanAttribute });
   /** Barras acostadas: mejor con nombres largos o para un ranking. */
   readonly horizontal = input(false, { transform: booleanAttribute });
   /** Escribe el valor en la punta de cada barra, si cabe. Con `stacked` es el total. */
   readonly showValues = input(false, { transform: booleanAttribute });
-  /** Alto de la zona de barras en px. Las horizontales crecen con las categorías. */
-  readonly height = input(240);
-  /** Cómo se escriben los valores: `(v) => '$' + v`. */
-  readonly formatValue = input<(value: number) => string>();
-  readonly locale = input<string>('es-MX');
-  readonly loading = input(false, { transform: booleanAttribute });
-  readonly emptyMessage = input<string>('Aún no hay datos');
-
-  private readonly plotRef = viewChild<ElementRef<HTMLElement>>('plot');
-  /** Ancho de la zona de barras; 0 mientras no se ha medido. */
-  private readonly width = signal(0);
-
-  protected readonly legend = computed(() =>
-    this.series().map(({ name }, i) => ({ name, color: seriesColor(this.series(), i) })),
-  );
-  protected readonly empty = computed(
-    () => !this.categories().length || !this.series().some((s) => s.data.some((v) => v !== null)),
-  );
-
-  /** Los valores de cada categoría, uno por serie. Un dato que no llegó cuenta como faltante. */
-  private readonly rows = computed(() =>
-    this.categories().map((_, c) => this.series().map((s) => s.data[c] ?? null)),
-  );
-
   // --- Escala ---
 
   protected readonly scale = computed(() =>
@@ -116,10 +86,6 @@ export class BarChartComponent {
     return ((value - min) / (max - min)) * 100;
   }
 
-  protected write(value: number): string {
-    return this.formatValue()?.(value) ?? value.toLocaleString(this.locale());
-  }
-
   protected readonly ticks = computed(() => {
     const format = this.formatValue() ?? axisFormatter(this.scale(), this.locale());
     const labels = this.scale().ticks.map(format);
@@ -130,11 +96,6 @@ export class BarChartComponent {
       label: i % step ? '' : labels[i],
     }));
   });
-
-  /** Los mismos datos, ya escritos, para la tabla del lector de pantalla. */
-  protected readonly table = computed(() =>
-    this.rows().map((row) => row.map((v) => (v === null ? 'Sin dato' : this.write(v)))),
-  );
 
   // --- Barras ---
 
@@ -243,69 +204,12 @@ export class BarChartComponent {
     'pointer-events-none absolute border-[color-mix(in_oklab,var(--color-foreground)_9%,transparent)]';
   protected readonly baselineClasses =
     'pointer-events-none absolute border-[color-mix(in_oklab,var(--color-foreground)_26%,transparent)]';
-  protected readonly tooltipClasses = `pointer-events-none absolute z-10 min-w-32 space-y-1 px-3 py-2 text-xs whitespace-nowrap ${PANEL_SURFACE} ${PANEL_FLOAT} rounded-xl!`;
 
-  // --- Señalar una categoría ---
-
-  /** Categoría señalada con el mouse, el dedo o las flechas. Se suelta si cambian los datos. */
-  protected readonly active = linkedSignal<readonly string[], number | null>({
-    source: this.categories,
-    computation: () => null,
-  });
-
-  protected readonly tooltip = computed(() => {
-    const index = this.active();
-    if (index === null) return null;
-    const row = this.rows()[index];
-    const count = this.categories().length;
-    return {
-      title: this.categories()[index],
-      rows: row.map((value, s) => ({
-        ...this.legend()[s],
-        text: value === null ? '—' : this.write(value),
-      })),
-      total: this.stacked() && row.length > 1 ? this.write(sum(row)) : null,
-      // Va al lado de la categoría que tiene más sitio, para no tapar sus barras.
-      after: index < count / 2,
-      from: (index / count) * 100,
-      to: ((index + 1) / count) * 100,
-    };
-  });
-  protected readonly status = computed(() => {
-    const tip = this.tooltip();
-    if (!tip) return '';
-    const values = tip.rows.map(({ name, text }) => `${name} ${text}`);
-    return `${tip.title}: ${[...values, ...(tip.total ? [`Total ${tip.total}`] : [])].join(', ')}`;
-  });
-
-  protected onKeydown(event: KeyboardEvent) {
-    const last = this.categories().length - 1;
-    const current = this.active();
-    const [next, previous] = this.horizontal()
-      ? ['ArrowDown', 'ArrowUp']
-      : ['ArrowRight', 'ArrowLeft'];
-
-    if (event.key === 'Escape' && current !== null) this.active.set(null);
-    else if (event.key === next)
-      this.active.set(current === null ? 0 : Math.min(last, current + 1));
-    else if (event.key === previous) {
-      this.active.set(current === null ? last : Math.max(0, current - 1));
-    } else if (event.key === 'Home') this.active.set(0);
-    else if (event.key === 'End') this.active.set(last);
-    else return;
-    event.preventDefault();
+  protected override total(row: readonly (number | null)[]) {
+    return this.stacked() && row.length > 1 ? sum(row) : null;
   }
-
-  constructor() {
-    const destroyRef = inject(DestroyRef);
-    // El ancho decide qué etiquetas caben. Sin ResizeObserver (pruebas) se pintan todas.
-    afterNextRender(() => {
-      if (typeof ResizeObserver === 'undefined') return;
-      const observer = new ResizeObserver(([entry]) => this.width.set(entry.contentRect.width));
-      const plot = this.plotRef()?.nativeElement;
-      if (plot) observer.observe(plot);
-      destroyRef.onDestroy(() => observer.disconnect());
-    });
+  protected override arrows(): readonly [string, string] {
+    return this.horizontal() ? ['ArrowDown', 'ArrowUp'] : super.arrows();
   }
 }
 

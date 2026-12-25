@@ -1,6 +1,7 @@
 import { Component, booleanAttribute, computed, input, signal } from '@angular/core';
 import { BadgeColor, BadgeComponent } from '../badge/badge.component';
 import { SkeletonComponent } from '../loading/loading.component';
+import { smoothPath } from '../../shared/chart';
 import { PANEL_FLOAT, PANEL_REST, PANEL_SURFACE } from '../../shared/panel-styles';
 
 // `relative`: ancla el texto oculto, que si no alargaría la página entera.
@@ -84,17 +85,7 @@ export class StatComponent {
       y: max === min ? 50 : 100 - ((value - min) / (max - min)) * 100,
     }));
   });
-  protected readonly line = computed(() =>
-    this.points()
-      .map(({ x, y }, i, all) => {
-        if (!i) return `M${x},${y}`;
-        const previous = all[i - 1];
-        // Curva suave que nunca pasa de los valores reales.
-        const middle = (previous.x + x) / 2;
-        return `C${middle},${previous.y} ${middle},${y} ${x},${y}`;
-      })
-      .join(''),
-  );
+  protected readonly line = computed(() => smoothPath(this.points()));
 
   private write(value: number) {
     return this.formatData()?.(value) ?? value.toLocaleString(this.locale());

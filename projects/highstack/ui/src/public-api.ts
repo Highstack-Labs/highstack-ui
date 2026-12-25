@@ -27,6 +27,7 @@ export * from './lib/atoms/input/input.component';
 export * from './lib/atoms/label/label.component';
 export * from './lib/atoms/popover/popover.component';
 export * from './lib/atoms/separator/separator.component';
+export * from './lib/atoms/line-chart/line-chart.component';
 export * from './lib/atoms/loading/loading.component';
 export * from './lib/atoms/modal/modal.component';
 export * from './lib/atoms/number-input/number-input.component';

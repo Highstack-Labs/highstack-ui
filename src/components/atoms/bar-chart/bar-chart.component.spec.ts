@@ -74,10 +74,10 @@ describe('BarChartComponent', () => {
 
   it('una serie usa el tema y no lleva leyenda; con varias hay leyenda y colores propios', () => {
     const one = create();
-    expect(one.el.querySelector('ul')).toBeNull();
+    expect(one.el.querySelector('ui-chart-legend')).toBeNull();
     expect(one.bars()[0].style.getPropertyValue('--bar')).toBe('var(--color-primary)');
     const two = create({ series: [SALES, { ...COSTS, color: 'red' }] });
-    expect(two.el.querySelector('ul')!.textContent).toContain('Gastos');
+    expect(two.el.querySelector('ui-chart-legend')!.textContent).toContain('Gastos');
     expect(
       two
         .bars()

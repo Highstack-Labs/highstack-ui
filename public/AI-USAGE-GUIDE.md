@@ -776,6 +776,20 @@ this.toast.show({ type: 'info', message: 'Eliminado', action: { label: 'Deshacer
 <ui-bar-chart ariaLabel="Ventas por producto" stacked showValues [categories]="meses" [series]="productos" />
 ```
 
+### Line Chart (líneas)
+`LineChartComponent` · `<ui-line-chart>`
+- Cómo cambia algo en el tiempo. Para comparar categorías sin orden usa `ui-bar-chart`.
+- Mismos inputs base que Bar Chart: `ariaLabel`, `categories` y `series` (**requeridos**), `height`, `formatValue`, `loading`, `emptyMessage`, `locale`. Además: `area` (sombra bajo la línea; mejor con una sola serie) y `fromZero` (def. `true`).
+- **`null` corta la línea**: úsalo para un dato que falta. No pongas `0`, que dibujaría una caída que no existió.
+- `[fromZero]="false"` ciñe el eje a los datos: útil para cambios pequeños en números grandes, pero los hace ver mayores.
+- Para comparar con el periodo anterior, dale a esa serie `color: 'var(--color-muted-foreground)'`.
+- No uses dos escalas distintas en la misma gráfica (dinero y porcentaje): haz dos gráficas.
+
+```html
+<!-- ingresos = [{ name: 'Ingresos', data: [1240, 1580, 1430] }] -->
+<ui-line-chart ariaLabel="Ingresos por mes" area [categories]="['Ene', 'Feb', 'Mar']" [series]="ingresos" [formatValue]="dinero" />
+```
+
 ### Timeline
 `TimelineComponent` + `TimelineItemComponent` · `<ui-timeline>` + `<ui-timeline-item>`
 - La historia de algo, suceso a suceso. Para un proceso con pasos fijos y uno activo usa `ui-stepper`.
@@ -858,7 +872,7 @@ ButtonComponent, InputComponent, NumberInputComponent, TextareaComponent, PhoneI
 RadioGroupComponent, RadioComponent, SegmentedComponent, SelectComponent, OptionComponent, ComboboxComponent, ComboboxOption (tipo),
 CalendarComponent, DatepickerComponent, DateRangePickerComponent, DateRange (tipo), DateRangePreset (tipo), commonDateRanges, TimepickerComponent, TimezoneSelectComponent,
 BadgeComponent, AvatarComponent, AvatarGroupComponent,
-CardComponent, CardHeaderComponent, CardTitleComponent, CardDescriptionComponent, CardContentComponent, CardFooterComponent, StatComponent, BarChartComponent, ChartSeries (tipo),
+CardComponent, CardHeaderComponent, CardTitleComponent, CardDescriptionComponent, CardContentComponent, CardFooterComponent, StatComponent, BarChartComponent, LineChartComponent, ChartSeries (tipo),
 ModalComponent, ModalHeaderComponent, ModalTitleComponent, ModalDescriptionComponent, ModalContentComponent, ModalFooterComponent,
 DrawerComponent, DrawerHeaderComponent, DrawerTitleComponent, DrawerDescriptionComponent, DrawerContentComponent, DrawerFooterComponent,
 PopoverComponent, PopoverTriggerDirective, SeparatorComponent,

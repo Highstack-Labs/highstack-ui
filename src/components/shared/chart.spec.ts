@@ -13,6 +13,12 @@ describe('niceScale', () => {
     expect(niceScale([9]).ticks.every(Number.isInteger)).toBe(true);
   });
 
+  it('sin partir de cero se ciñe a los datos', () => {
+    expect(niceScale([240, 262], false).ticks).toEqual([240, 245, 250, 255, 260, 265]);
+    expect(niceScale([50, 50], false).min).toBe(0);
+    expect(niceScale([], false).max).toBe(1);
+  });
+
   it('aguanta series vacías, en cero o solo negativas', () => {
     expect(niceScale([])).toEqual({ min: 0, max: 1, ticks: [0, 1] });
     expect(niceScale([0, 0]).max).toBe(1);

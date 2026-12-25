@@ -1,3 +1,5 @@
+import { WritableSignal } from '@angular/core';
+
 /** Piezas comunes de las gráficas: series, colores, escala y formato. */
 
 export interface ChartSeries {
@@ -25,13 +27,20 @@ export interface ChartScale {
   ticks: number[];
 }
 
-/** Escala de números redondos que siempre incluye el cero. `count` es cuántos tramos se buscan. */
-export function niceScale(values: readonly number[], count = 4): ChartScale {
-  const low = Math.min(0, ...values);
-  const high = Math.max(0, ...values);
-  if (low === high) return { min: 0, max: 1, ticks: [0, 1] };
+/** Tramos que se buscan en el eje. */
+const INTERVALS = 4;
 
-  const rough = (high - low) / count;
+/** Escala de números redondos. Incluye el cero, salvo que se pida lo contrario. */
+export function niceScale(values: readonly number[], fromZero = true): ChartScale {
+  const anchor = fromZero || !values.length ? [0] : [];
+  const low = Math.min(...anchor, ...values);
+  const high = Math.max(...anchor, ...values);
+  if (low === high) {
+    // Un solo valor: se le da sitio alrededor para que no quede en el borde.
+    return low ? niceScale([low, 0]) : { min: 0, max: 1, ticks: [0, 1] };
+  }
+
+  const rough = (high - low) / INTERVALS;
   const power = 10 ** Math.floor(Math.log10(rough));
   // Se acepta un paso algo menor al ideal: mejor un tramo más que un tercio del eje vacío.
   const factor = [1, 2, 2.5, 5, 10].find((f) => f * power >= rough * 0.8)!;
@@ -61,4 +70,37 @@ export function labelStep(labels: readonly string[], width: number): number {
   // 6.5 px por letra a este tamaño, más el aire entre una y otra.
   const needed = Math.max(...labels.map((label) => label.length)) * 6.5 + 10;
   return Math.max(1, Math.ceil((labels.length * needed) / width));
+}
+
+/** Flechas, Inicio, Fin y Escape sobre la gráfica. Escape sin nada señalado queda libre. */
+export function moveActive(
+  event: KeyboardEvent,
+  active: WritableSignal<number | null>,
+  count: number,
+  [next, previous]: readonly [next: string, previous: string],
+): void {
+  const last = count - 1;
+  const current = active();
+  const target: Record<string, number | null> = {
+    [next]: current === null ? 0 : Math.min(last, current + 1),
+    [previous]: current === null ? last : Math.max(0, current - 1),
+    Home: 0,
+    End: last,
+    ...(current === null ? {} : { Escape: null }),
+  };
+  if (!(event.key in target)) return;
+  event.preventDefault();
+  active.set(target[event.key]);
+}
+
+/** Línea suave por los puntos dados, que nunca pasa de los valores reales. */
+export function smoothPath(points: readonly { x: number; y: number }[]): string {
+  return points
+    .map(({ x, y }, i) => {
+      if (!i) return `M${x},${y}`;
+      const previous = points[i - 1];
+      const middle = (previous.x + x) / 2;
+      return `C${middle},${previous.y} ${middle},${y} ${x},${y}`;
+    })
+    .join('');
 }

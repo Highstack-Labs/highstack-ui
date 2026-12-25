@@ -54,6 +54,23 @@
 
   <ui-card>
     <ui-card-header>
+      <ui-card-title>Ingresos por día</ui-card-title>
+      <ui-card-description>El periodo elegido, junto al anterior.</ui-card-description>
+    </ui-card-header>
+    <ui-card-content>
+      <ui-line-chart
+        ariaLabel="Ingresos por día, junto al periodo anterior"
+        [height]="200"
+        [loading]="refreshing()"
+        [categories]="days()"
+        [series]="income()"
+        [formatValue]="money"
+      />
+    </ui-card-content>
+  </ui-card>
+
+  <ui-card>
+    <ui-card-header>
       <ui-card-title>Ventas por producto</ui-card-title>
       <ui-card-description>Los últimos seis meses, en dólares.</ui-card-description>
     </ui-card-header>
