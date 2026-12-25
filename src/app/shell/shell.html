@@ -55,6 +55,9 @@
                   <app-icon [name]="icon" [size]="15" />
                 }
                 {{ item.label }}
+                @if (item.isNew) {
+                  <ui-badge size="sm">New</ui-badge>
+                }
                 <app-icon name="chevron" [size]="12" class="hs-nav-chevron" />
               </a>
             }

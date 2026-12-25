@@ -1,4 +1,6 @@
+import { TestBed } from '@angular/core/testing';
 import { routes } from '../app.routes';
+import { PageHeaderComponent } from '../shared/page-header/page-header.component';
 import { NAV, filterNav } from './nav';
 
 describe('NAV', () => {
@@ -14,6 +16,17 @@ describe('NAV', () => {
   it('filtra sin distinguir mayúsculas ni acentos', () => {
     const labels = filterNav(NAV, 'GUIA').flatMap((g) => g.items.map((i) => i.label));
     expect(labels).toEqual(['Guía para IA']);
+  });
+
+  it('marca los componentes nuevos con «New» en su página', () => {
+    const badge = (section: string) => {
+      const fixture = TestBed.createComponent(PageHeaderComponent);
+      fixture.componentRef.setInput('section', section);
+      fixture.detectChanges();
+      return fixture.nativeElement.querySelector('ui-badge')?.textContent.trim();
+    };
+    expect(badge('Combobox')).toBe('New');
+    expect(badge('Select')).toBeUndefined();
   });
 
   it('omite los grupos sin resultados', () => {

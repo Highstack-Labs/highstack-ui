@@ -8,13 +8,14 @@ import {
   CardHeaderComponent,
   CardTitleComponent,
 } from '../../../components/atoms/card/card.component';
+import { ComboboxComponent } from '../../../components/atoms/combobox/combobox.component';
 import { DatepickerComponent } from '../../../components/atoms/datepicker/datepicker.component';
 import { InputComponent } from '../../../components/atoms/input/input.component';
 import { SkeletonComponent } from '../../../components/atoms/loading/loading.component';
 import { SegmentedComponent } from '../../../components/atoms/segmented/segmented.component';
 import { TimepickerComponent } from '../../../components/atoms/timepicker/timepicker.component';
 import { ToastService } from '../../../components/atoms/toast/toast.service';
-import { isoDay } from './demo-data';
+import { CUSTOMERS, isoDay } from './demo-data';
 
 interface Appointment {
   day: string;
@@ -34,6 +35,7 @@ interface Appointment {
     CardContentComponent,
     CardHeaderComponent,
     CardTitleComponent,
+    ComboboxComponent,
     DatepickerComponent,
     InputComponent,
     SegmentedComponent,
@@ -74,6 +76,12 @@ export class DemoAgendaComponent {
 
   // --- Nueva cita ---
   protected readonly kinds = ['Llamada', 'Equipo', 'Visita'].map((k) => ({ value: k, label: k }));
+  protected readonly customers = CUSTOMERS.map((c) => ({
+    value: c.name,
+    label: c.name,
+    description: c.company,
+  }));
+  protected readonly customer = signal('');
   protected readonly title = signal('');
   protected readonly date = signal(isoDay());
   protected readonly time = signal('11:00');
@@ -92,13 +100,15 @@ export class DemoAgendaComponent {
       this.toast.warning('Elige una fecha y una hora.');
       return;
     }
-    const title = this.title().trim() || 'Cita sin título';
+    const customer = this.customer();
+    const title = this.title().trim() || (customer ? `Cita con ${customer}` : 'Cita sin título');
     this.appointments.update((list) => [
       ...list,
       { day: this.date(), time: this.time(), title, kind: this.kind() },
     ]);
     this.selectDay(this.date());
     this.title.set('');
+    this.customer.set('');
     this.toast.success(title, { title: 'Cita agendada' });
   }
 }

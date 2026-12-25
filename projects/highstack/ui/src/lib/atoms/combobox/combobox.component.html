@@ -1,0 +1,209 @@
+@if (label()) {
+  <ui-label [for]="id()" [required]="required()">{{ label() }}</ui-label>
+}
+
+<div
+  #field
+  class="relative"
+  [class]="fieldClasses()"
+  (mousedown)="keepFocus($event)"
+  (click)="onFieldClick($event)"
+>
+  <div class="flex min-w-0 flex-1 flex-wrap items-center gap-1">
+    @if (tags().length) {
+      <!-- `contents`: la lista existe para el lector de pantalla sin alterar la fila. -->
+      <span role="list" aria-label="Elegidos" class="contents">
+        @for (tag of tags(); track tag.value; let i = $index) {
+          <span role="listitem" [class]="tagClasses()">
+            <span class="truncate">{{ tag.label }}</span>
+            <button
+              type="button"
+              data-tag
+              tabindex="-1"
+              [disabled]="!editable()"
+              [attr.aria-label]="'Quitar ' + tag.label"
+              [class]="removeClasses"
+              (click)="removeTag(i)"
+              (keydown)="onTagKeydown($event, i)"
+            >
+              <svg
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                width="10"
+                height="10"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </span>
+        }
+      </span>
+    }
+
+    <input
+      #box
+      type="text"
+      role="combobox"
+      autocomplete="off"
+      autocapitalize="none"
+      spellcheck="false"
+      aria-autocomplete="list"
+      aria-haspopup="listbox"
+      [id]="id()"
+      [placeholder]="tags().length ? '' : placeholder()"
+      [disabled]="isDisabled()"
+      [readonly]="readonly()"
+      [value]="text()"
+      [attr.aria-expanded]="open()"
+      [attr.aria-controls]="hasList() ? listboxId() : null"
+      [attr.aria-activedescendant]="activeId()"
+      [attr.aria-required]="required() || null"
+      [attr.aria-invalid]="hasError() || null"
+      [attr.aria-describedby]="describedById()"
+      [class]="boxClasses()"
+      (input)="onInput($event)"
+      (keydown)="onKeydown($event)"
+    />
+  </div>
+
+  @if (canClear()) {
+    <button
+      type="button"
+      data-clear
+      tabindex="-1"
+      aria-label="Borrar selección"
+      [class]="iconClasses"
+      (click)="clear()"
+    >
+      <svg
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </svg>
+    </button>
+  }
+  <button
+    type="button"
+    data-toggle
+    tabindex="-1"
+    aria-label="Mostrar opciones"
+    [disabled]="!editable()"
+    [class]="iconClasses"
+    (click)="toggle()"
+  >
+    <svg
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="transition-transform motion-reduce:transition-none"
+      [class.rotate-180]="open()"
+    >
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  </button>
+
+  <span role="status" class="sr-only">{{ status() }}</span>
+
+  @if (open()) {
+    <!-- `mousedown` anulado: elegir o desplazar la lista no debe quitarle el foco al campo. -->
+    <div
+      #panel
+      uiOverlayPortal
+      tabindex="-1"
+      [class]="panelClasses"
+      (mousedown)="$event.preventDefault()"
+    >
+      @if (loading()) {
+        <p
+          class="flex items-center justify-center gap-2 px-2.5 py-5 text-sm text-[var(--color-muted-foreground)]"
+        >
+          <ui-spinner size="sm" aria-hidden="true" />{{ loadingMessage() }}
+        </p>
+      } @else if (visible().length) {
+        <div
+          role="listbox"
+          [id]="listboxId()"
+          [attr.aria-label]="label() || placeholder()"
+          [attr.aria-multiselectable]="multiple() || null"
+        >
+          @for (option of visible(); track option.value; let i = $index) {
+            <div
+              role="option"
+              [id]="optionId(i)"
+              [attr.data-active]="i === activeIndex() ? '' : null"
+              [attr.aria-selected]="selectedValues().includes(option.value)"
+              [attr.aria-disabled]="option.disabled || null"
+              [class]="optionClasses(option, i)"
+              (mousemove)="activeIndex.set(i)"
+              (click)="choose(option)"
+            >
+              <span class="min-w-0 flex-1">
+                <span class="block truncate">{{ option.label }}</span>
+                @if (option.description) {
+                  <span class="block truncate text-xs text-[var(--color-muted-foreground)]">{{
+                    option.description
+                  }}</span>
+                }
+              </span>
+              @if (selectedValues().includes(option.value)) {
+                <svg
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="shrink-0 text-[var(--color-primary)]"
+                >
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              }
+            </div>
+          }
+        </div>
+      } @else {
+        <p class="px-2.5 py-5 text-center text-sm text-[var(--color-muted-foreground)]">
+          {{ emptyText() }}
+        </p>
+      }
+    </div>
+  }
+</div>
+
+@if (errorMessage()) {
+  <p [id]="describedById()" class="mt-1.5 text-xs text-[var(--color-destructive)]">
+    {{ errorMessage() }}
+  </p>
+} @else if (hint()) {
+  <p [id]="describedById()" class="mt-1.5 text-xs text-[var(--color-muted-foreground)]">
+    {{ hint() }}
+  </p>
+}

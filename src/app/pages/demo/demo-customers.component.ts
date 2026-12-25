@@ -3,6 +3,7 @@ import { AvatarComponent } from '../../../components/atoms/avatar/avatar.compone
 import { BadgeColor, BadgeComponent } from '../../../components/atoms/badge/badge.component';
 import { ButtonComponent } from '../../../components/atoms/button/button.component';
 import { CheckboxComponent } from '../../../components/atoms/checkbox/checkbox.component';
+import { ComboboxComponent } from '../../../components/atoms/combobox/combobox.component';
 import { DatepickerComponent } from '../../../components/atoms/datepicker/datepicker.component';
 import { DialogService } from '../../../components/atoms/dialog/dialog.service';
 import {
@@ -45,6 +46,7 @@ import { Product, ProductMarkComponent } from '../../shared/brand/product-mark.c
     BadgeComponent,
     ButtonComponent,
     CheckboxComponent,
+    ComboboxComponent,
     DatepickerComponent,
     DrawerComponent,
     DrawerContentComponent,
@@ -118,6 +120,15 @@ export class DemoCustomersComponent {
   protected readonly name = signal('');
   protected readonly company = signal('');
   protected readonly product = signal<string>('CRM');
+  protected readonly tagOptions = [
+    'Referido',
+    'Evento',
+    'Sitio web',
+    'Redes sociales',
+    'Prioritario',
+    'Empresa grande',
+  ].map((tag) => ({ value: tag, label: tag }));
+  protected readonly tags = signal<string[]>([]);
   protected readonly nameError = signal('');
   protected readonly saving = signal(false);
 
@@ -149,6 +160,7 @@ export class DemoCustomersComponent {
       this.page.set(1);
       this.name.set('');
       this.company.set('');
+      this.tags.set([]);
       this.toast.success(`${customer.name} ya está en tu lista.`, { title: 'Cliente creado' });
     }, 900);
   }

@@ -4,6 +4,8 @@ export interface NavItem {
   label: string;
   route: string;
   icon?: IconName;
+  /** Muestra la etiqueta «New» en el menú y en el título de su página. */
+  isNew?: boolean;
 }
 
 export interface NavGroup {
@@ -11,9 +13,13 @@ export interface NavGroup {
   items: NavItem[];
 }
 
+/** Componentes recién agregados. Al dejar de ser novedad, basta con quitarlos de aquí. */
+const NEW = ['Combobox'];
+
 const atom = (label: string): NavItem => ({
   label,
   route: `/atoms/${label.toLowerCase().replaceAll(' ', '-')}`,
+  isNew: NEW.includes(label),
 });
 
 /** Menú del showcase. El orden también define los enlaces anterior/siguiente. */
@@ -35,6 +41,7 @@ export const NAV: NavGroup[] = [
       'Textarea',
       'Label',
       'Select',
+      'Combobox',
       'Checkbox',
       'Radio',
       'Switch',

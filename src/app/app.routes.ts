@@ -107,6 +107,10 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/atoms/select/select.page').then((m) => m.SelectPage),
       },
       {
+        path: 'atoms/combobox',
+        loadComponent: () => import('./pages/atoms/combobox/combobox.page').then((m) => m.ComboboxPage),
+      },
+      {
         path: 'atoms/tabs',
         loadComponent: () => import('./pages/atoms/tabs/tabs.page').then((m) => m.TabsPage),
       },

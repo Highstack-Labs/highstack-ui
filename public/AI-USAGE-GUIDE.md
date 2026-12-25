@@ -81,7 +81,7 @@ O manual:
 
 ## 3. Cómo funcionan los FORMULARIOS (importante)
 
-Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Select, Segmented, Datepicker, Timepicker, Timezone Select**) soportan **3 formas** de enlace, todas sobre la misma fuente de verdad:
+Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Select, Combobox, Segmented, Datepicker, Timepicker, Timezone Select**) soportan **3 formas** de enlace, todas sobre la misma fuente de verdad:
 
 ```html
 <!-- a) Two-way simple -->
@@ -96,9 +96,9 @@ Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Selec
 <ui-input [formField]="form.email" />
 ```
 
-- Input/Textarea/Select/Segmented usan `value` (string). Checkbox/Switch usan `checked` (boolean). Radio usa `value` en el **grupo**.
+- Input/Textarea/Select/Segmented usan `value` (string). Combobox usa `value` (string, o `string[]` con `multiple`). Checkbox/Switch usan `checked` (boolean). Radio usa `value` en el **grupo**.
 
-**Errores y textos de ayuda** — mismo contrato en Input, Textarea, Select, Checkbox, Radio (en el grupo) y Segmented:
+**Errores y textos de ayuda** — mismo contrato en Input, Textarea, Select, Combobox, Checkbox, Radio (en el grupo) y Segmented:
 
 | Input | Para qué |
 |---|---|
@@ -245,6 +245,23 @@ protected readonly puedeEnviar = computed(() => checkE164(this.telefono()) === '
   <ui-option value="co">Colombia</ui-option>
   <ui-option value="ar" disabled>Argentina</ui-option>
 </ui-select>
+```
+
+### Combobox
+`ComboboxComponent` · `<ui-combobox>`
+- Select con búsqueda, de opción simple o múltiple. Data-driven: las opciones van en `options`, no como elementos hijos. Úsalo en vez de `ui-select` cuando la lista es larga o se eligen varias.
+- **El valor es un `string` (`''` si no hay nada) y, con `multiple`, un `string[]`.** Con `multiple`, inicializa el signal como `signal<string[]>([])`.
+- `value` (model), `options` (`ComboboxOption[]`), `multiple`, `placeholder`, `label`, `hint`, `error`, `size` (`'sm'|'md'|'lg'`), `clearable` (def. `true`, la × que borra), `loading`, `filter` (def. `true`), `emptyMessage`, `loadingMessage`, `id`, `disabled`, `readonly`, `required`, `invalid`, `touched`, `errors`. Output: `searchChange` (string).
+- `ComboboxOption`: `{ value, label, description?, disabled? }`. La búsqueda ignora acentos y mayúsculas, y mira `label` y `description`.
+- **Búsqueda en el servidor:** `[filter]="false"`, escucha `(searchChange)`, actualiza `options` y pasa `[loading]`. El componente no espera entre teclas (sin debounce): hazlo tú. Recuerda la etiqueta de lo elegido aunque la lista nueva no lo traiga.
+- Teclado: ↓/↑ abren y navegan, Enter elige, Escape cierra (solo la lista, no el modal que la contiene), Inicio/Fin, AvPág/RePág. Con `multiple`, Retroceso quita la última etiqueta y ←/→ las recorren.
+- Forms: `[(value)]`, `[formField]`, `formControlName`, `ngModel`. Para exigir al menos una opción en Signal Forms usa `minLength(path.x, 1)`.
+
+```html
+<!-- paises = [{ value: 'mx', label: 'México' }, { value: 'co', label: 'Colombia' }] -->
+<ui-combobox label="País" [options]="paises" [(value)]="pais" />
+<ui-combobox label="Mercados" multiple [options]="paises" [formField]="form.mercados" />
+<ui-combobox label="Ciudad" [filter]="false" [loading]="buscando()" [options]="ciudades()" (searchChange)="buscar($event)" />
 ```
 
 ### Calendar
@@ -675,7 +692,7 @@ cols: TableColumn[] = [
 - **Phone Input: el valor es un string E.164 (`'+593987654321'`), no un objeto ni dos campos.** Si necesitas el país aparte, escucha `countryChange` (te da el ISO2); no partas el string a mano. Si le pasas basura (`'+'`, un número) lo normaliza a `''`, y un número sin `+` se toma como número **nacional** del país actual.
 - **Phone Input: un número incompleto o demasiado largo llega igual a tu `value`.** El campo pinta el error al salir del foco, pero sigue publicando el E.164, así que si tu botón de envío solo comprueba "no está vacío", `+3499388394824` acaba en el back-end. Cierra el botón con `checkE164(value) === 'ok'`.
 - **Phone Input: con prefijos compartidos (`+1` → US/CA/PR, `+7` → RU/KZ) el valor siempre es correcto, pero la bandera puede no serlo.** Si el usuario eligió el país, su elección se respeta; un número que llega de fuera sin elección previa se muestra con el país principal (Estados Unidos, Rusia). Distinguirlos exige la metadata de operadoras que este componente evita a propósito.
-- **Un select / datepicker / timepicker / phone input / dropdown / popover dentro de un modal o un drawer se ve correctamente por encima, sin recortes.** No hay que hacer nada: sus paneles se montan en un contenedor `[data-ui-overlay-root]` a nivel de `<body>`. Si necesitas cambiar las capas, redefine los tokens `--z-modal` (1000), `--z-overlay` (1100) y `--z-toast` (1200) — no pongas `z-index` a mano en los componentes.
+- **Un select / combobox / datepicker / timepicker / phone input / dropdown / popover dentro de un modal o un drawer se ve correctamente por encima, sin recortes.** No hay que hacer nada: sus paneles se montan en un contenedor `[data-ui-overlay-root]` a nivel de `<body>`. Si necesitas cambiar las capas, redefine los tokens `--z-modal` (1000), `--z-overlay` (1100) y `--z-toast` (1200) — no pongas `z-index` a mano en los componentes.
 - **Radio/Select/Tabs/Dropdown/Accordion/Breadcrumb** son **compositional**: el contenedor (`ui-*-group`/`ui-*`) y los items deben importarse AMBOS y usarse juntos (los items se inyectan del padre por DI).
 
 ---
@@ -684,7 +701,7 @@ cols: TableColumn[] = [
 
 ```
 ButtonComponent, InputComponent, TextareaComponent, PhoneInputComponent, LabelComponent, CheckboxComponent, SwitchComponent,
-RadioGroupComponent, RadioComponent, SegmentedComponent, SelectComponent, OptionComponent,
+RadioGroupComponent, RadioComponent, SegmentedComponent, SelectComponent, OptionComponent, ComboboxComponent, ComboboxOption (tipo),
 CalendarComponent, DatepickerComponent, TimepickerComponent, TimezoneSelectComponent,
 BadgeComponent, AvatarComponent, AvatarGroupComponent,
 CardComponent, CardHeaderComponent, CardTitleComponent, CardDescriptionComponent, CardContentComponent, CardFooterComponent,

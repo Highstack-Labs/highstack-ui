@@ -101,7 +101,7 @@ export class MiComponente {}
 
 ## Formularios
 
-Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Select, Segmented, Datepicker**) soportan tres formas de enlace sobre la misma fuente de verdad:
+Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Select, Combobox, Segmented, Datepicker**) soportan tres formas de enlace sobre la misma fuente de verdad:
 
 ```html
 <!-- a) Two-way simple -->
@@ -116,11 +116,11 @@ Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Selec
 <ui-input [formField]="form.email" />
 ```
 
-Input, Textarea, Select, Segmented y Datepicker usan `value` (string); Checkbox y Switch usan `checked` (boolean); Radio usa `value` en el **grupo**.
+Input, Textarea, Select, Segmented y Datepicker usan `value` (string); Combobox usa `value` (string, o `string[]` con `multiple`); Checkbox y Switch usan `checked` (boolean); Radio usa `value` en el **grupo**.
 
 ### Errores y textos de ayuda
 
-Mismo contrato en Input, Textarea, Select, Datepicker, Checkbox, Segmented y Radio (en el grupo):
+Mismo contrato en Input, Textarea, Select, Combobox, Datepicker, Checkbox, Segmented y Radio (en el grupo):
 
 | Input                | Comportamiento                                                                            |
 | -------------------- | ----------------------------------------------------------------------------------------- |
@@ -284,6 +284,38 @@ Selección única con apariencia de botones conectados. Data-driven.
 | `disabled`, `required`                  | `boolean` | `false` |
 
 `<ui-option>`: `value` (**requerido**), `disabled`.
+
+### `<ui-combobox>`
+
+Select con búsqueda, de opción simple o múltiple. La búsqueda ignora acentos y mayúsculas.
+
+```html
+<!-- paises = [{ value: 'mx', label: 'México' }, { value: 'co', label: 'Colombia' }] -->
+<ui-combobox label="País" [options]="paises" [(value)]="pais" />
+<ui-combobox label="Mercados" multiple [options]="paises" [(value)]="mercados" />
+```
+
+| Prop          | Tipo                                  | Default |
+| ------------- | ------------------------------------- | ------- |
+| `value`       | `string`, o `string[]` con `multiple` (model) | `''` |
+| `options`     | `ComboboxOption[]`                    | `[]`    |
+| `multiple`    | `boolean`                             | `false` |
+| `size`        | `'sm' \| 'md' \| 'lg'`                | `'md'`  |
+| `clearable`   | `boolean` (la × que borra)            | `true`  |
+| `loading`     | `boolean`                             | `false` |
+| `filter`      | `boolean`                             | `true`  |
+| `placeholder`, `label`, `hint`, `error`, `emptyMessage`, `loadingMessage` | `string` | — |
+| `disabled`, `readonly`, `required` | `boolean`        | `false` |
+
+`ComboboxOption`: `{ value, label, description?, disabled? }`. Más `id` y el contrato de validación.
+
+Para buscar en el servidor pon `[filter]="false"`, escucha `(searchChange)` y actualiza `options` y `loading`:
+
+```html
+<ui-combobox [filter]="false" [loading]="buscando()" [options]="ciudades()" (searchChange)="buscar($event)" />
+```
+
+Teclado: ↓/↑ abren y navegan, Enter elige, Escape cierra. Con `multiple`, Retroceso quita la última etiqueta y ←/→ las recorren.
 
 ### `<ui-calendar>`
 
@@ -793,7 +825,7 @@ Pon `decorative="false"` si el separador divide grupos con significado semántic
 
 ```
 ButtonComponent, InputComponent, TextareaComponent, LabelComponent, CheckboxComponent, SwitchComponent,
-RadioGroupComponent, RadioComponent, SegmentedComponent, SelectComponent, OptionComponent,
+RadioGroupComponent, RadioComponent, SegmentedComponent, SelectComponent, OptionComponent, ComboboxComponent, ComboboxOption (tipo),
 CalendarComponent, DatepickerComponent,
 BadgeComponent, AvatarComponent, AvatarGroupComponent,
 CardComponent, CardHeaderComponent, CardTitleComponent, CardDescriptionComponent, CardContentComponent, CardFooterComponent,

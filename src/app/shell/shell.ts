@@ -14,6 +14,7 @@ import {
   BreadcrumbComponent,
   BreadcrumbItemComponent,
 } from '../../components/atoms/breadcrumb/breadcrumb.component';
+import { BadgeComponent } from '../../components/atoms/badge/badge.component';
 import { ButtonComponent } from '../../components/atoms/button/button.component';
 import {
   DropdownComponent,
@@ -41,6 +42,7 @@ const WIDE_KEY = 'hs-content-wide';
     RouterOutlet,
     RouterLink,
     RouterLinkActive,
+    BadgeComponent,
     BrandComponent,
     BrandLockupComponent,
     BreadcrumbComponent,

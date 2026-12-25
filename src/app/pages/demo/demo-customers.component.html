@@ -98,6 +98,13 @@
           <ui-option [value]="p.name">Highstack {{ p.name }}</ui-option>
         }
       </ui-select>
+      <ui-combobox
+        multiple
+        label="Etiquetas"
+        placeholder="Agrega etiquetas"
+        [options]="tagOptions"
+        [(value)]="tags"
+      />
       <ui-datepicker label="Primer contacto" />
       <ui-textarea label="Notas" placeholder="¿Qué necesita?" />
       <ui-checkbox label="Enviarle un correo de bienvenida" [checked]="true" />

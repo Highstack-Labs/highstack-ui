@@ -40,6 +40,12 @@
       <ui-card-title>Nueva cita</ui-card-title>
     </ui-card-header>
     <ui-card-content class="space-y-4">
+      <ui-combobox
+        label="Cliente"
+        placeholder="Busca por nombre o empresa"
+        [options]="customers"
+        [(value)]="customer"
+      />
       <ui-input label="Título" placeholder="Demo con un cliente" [(value)]="title" />
       <div class="grid gap-3 sm:grid-cols-2">
         <ui-datepicker label="Fecha" [(value)]="date" />
