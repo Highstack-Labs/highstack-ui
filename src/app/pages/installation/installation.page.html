@@ -100,6 +100,11 @@
         <h3 class="doc-h2">1. Instala el paquete</h3>
         <p class="doc-p mt-1 mb-3">En la raíz de tu proyecto Angular:</p>
         <app-code-block [code]="npmInstallCmd" lang="bash" />
+        <p class="doc-p mt-3 mb-3">
+          Necesitas <strong>Angular 22.3.4 o superior</strong>, porque las versiones anteriores
+          tienen vulnerabilidades conocidas. Si tu proyecto usa una anterior, súbela primero:
+        </p>
+        <app-code-block [code]="ngUpdateCmd" lang="bash" />
       </li>
       <li>
         <h3 class="doc-h2">2. Importa los estilos</h3>

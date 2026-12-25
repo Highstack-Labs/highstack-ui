@@ -52,6 +52,7 @@ export class InstallationPage {
   ];
 
   readonly npmInstallCmd = 'npm install @highstacklabs2026/ui';
+  readonly ngUpdateCmd = 'npx ng update @angular/core@22 @angular/cli@22';
 
   readonly importExample = `import { Component } from '@angular/core';
 import { ButtonComponent, BadgeComponent } from '@highstacklabs2026/ui';

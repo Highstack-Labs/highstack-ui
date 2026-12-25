@@ -21,6 +21,12 @@
 npm install @highstacklabs2026/ui
 ```
 
+**Versión mínima: Angular 22.3.4** (las anteriores tienen vulnerabilidades conocidas). La librería usa el Angular del proyecto, así que cada app debe subir el suyo. Si `npm install` da `ERESOLVE`, actualiza Angular; no uses `--legacy-peer-deps`:
+
+```bash
+npx ng update @angular/core@22 @angular/cli@22
+```
+
 **Estilos** (una sola vez, en tu `styles.css` global):
 
 ```css

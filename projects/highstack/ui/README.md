@@ -10,14 +10,25 @@ npm install @highstacklabs2026/ui
 
 ### Peer dependencies
 
-Requiere Angular 22+:
+Requiere Angular 22.3.4 o superior (dentro de la 22):
 
 ```jsonc
-"@angular/common": "^22.0.0",
-"@angular/core": "^22.0.0"
+"@angular/common": "^22.3.4",
+"@angular/core": "^22.3.4"
 ```
 
 Los componentes de formulario requieren además `@angular/forms`. Para Signal Forms (`[formField]`, experimental en Angular 22) se usa `@angular/forms/signals`.
+
+### Actualizar Angular en tu proyecto
+
+La versión mínima es **Angular 22.3.4**: las anteriores tienen vulnerabilidades conocidas. La librería usa el Angular de tu app, así que cada proyecto tiene que subir el suyo:
+
+```bash
+npx ng update @angular/core@22 @angular/cli@22
+npm audit
+```
+
+Si `npm install` falla con `ERESOLVE`, tu proyecto sigue en una versión anterior: actualiza Angular en lugar de usar `--legacy-peer-deps`.
 
 ## Configuración de estilos
 
@@ -818,7 +829,7 @@ provideHighstack, HighstackTheme (tipo), HighstackConfig (tipo)
 npm run build:lib
 ```
 
-Esto compila la librería con ng-packagr **y** genera `styles.css` (vía Tailwind) dentro del paquete. Los artefactos quedan en `dist/highstack/ui`.
+Esto compila la librería **y** genera `styles.css` (vía Tailwind) dentro del paquete. Los artefactos quedan en `dist/highstack/ui`.
 
 ### Publicar
 
