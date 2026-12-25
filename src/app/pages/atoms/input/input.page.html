@@ -1,14 +1,14 @@
-<div class="text-[var(--color-foreground)] font-sans antialiased">
+<div class="doc">
   <app-page-header section="Input" subtitle="Campo de texto con soporte para Signal Forms, Reactive Forms y ngModel." />
 
-  <div class="px-8 py-10">
-    <div class="mx-auto max-w-5xl">
-      <main class="space-y-24">
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
         <!-- Instalación -->
-        <section id="instalacion" class="space-y-4 scroll-mt-28">
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
           <div>
-            <h2 class="text-lg font-medium text-[var(--color-foreground)]">Instalación</h2>
-            <p class="mt-1 text-sm text-[var(--color-muted-foreground)]">
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">
               Importa el componente en tu archivo TypeScript:
             </p>
           </div>
@@ -16,18 +16,26 @@
         </section>
 
         <!-- Básico -->
-        <app-demo-block id="basic" title="Básico" [code]="basicCode" class="block scroll-mt-28">
+        <app-demo-block tray id="basic" title="Básico" [code]="basicCode" class="block scroll-mt-20">
           <div class="w-full max-w-sm">
             <ui-input placeholder="Escribe algo..." [(value)]="demoValue" />
           </div>
         </app-demo-block>
 
+        <app-demo-block id="fondo-blanco" title="Sobre fondo blanco" [code]="onWhiteCode" class="block scroll-mt-20">
+          <div class="w-full max-w-sm space-y-4">
+            <ui-input label="Nombre" placeholder="Nombre y apellido" />
+            <ui-input label="Correo" type="email" value="correo@" error="Escribe un correo válido" />
+            <ui-input label="Cuenta" value="No editable" [disabled]="true" />
+          </div>
+        </app-demo-block>
+
         <!-- Label y ayuda -->
-        <app-demo-block
+        <app-demo-block tray
           id="label-hint"
-          title="Label y ayuda"
+          title="Etiqueta y ayuda"
           [code]="labelCode"
-          class="block scroll-mt-28"
+          class="block scroll-mt-20"
         >
           <div class="w-full max-w-sm">
             <ui-input
@@ -40,7 +48,7 @@
         </app-demo-block>
 
         <!-- Con íconos -->
-        <app-demo-block id="icons" title="Con íconos" [code]="iconsCode" class="block scroll-mt-28">
+        <app-demo-block tray id="icons" title="Con íconos" [code]="iconsCode" class="block scroll-mt-20">
           <div class="w-full max-w-sm space-y-4">
             <ui-input placeholder="Buscar...">
               <svg
@@ -80,7 +88,7 @@
         </app-demo-block>
 
         <!-- Tamaños -->
-        <app-demo-block id="sizes" title="Tamaños" [code]="sizesCode" class="block scroll-mt-28">
+        <app-demo-block tray id="sizes" title="Tamaños" [code]="sizesCode" class="block scroll-mt-20">
           <div class="w-full max-w-sm space-y-4">
             <ui-input size="sm" placeholder="Small" />
             <ui-input size="md" placeholder="Medium" />
@@ -89,7 +97,7 @@
         </app-demo-block>
 
         <!-- Estados -->
-        <app-demo-block id="states" title="Estados" [code]="statesCode" class="block scroll-mt-28">
+        <app-demo-block tray id="states" title="Estados" [code]="statesCode" class="block scroll-mt-20">
           <div class="w-full max-w-sm space-y-4">
             <ui-input label="Error" error="Este campo es obligatorio" value="valor inválido" />
             <ui-input label="Deshabilitado" [disabled]="true" value="No editable" />
@@ -98,11 +106,11 @@
         </app-demo-block>
 
         <!-- Password -->
-        <app-demo-block
+        <app-demo-block tray
           id="password"
-          title="Password"
+          title="Contraseña"
           [code]="passwordCode"
-          class="block scroll-mt-28"
+          class="block scroll-mt-20"
         >
           <div class="w-full max-w-sm space-y-4">
             <ui-input label="Con ojito (default)" type="password" placeholder="••••••••" />
@@ -116,16 +124,16 @@
         </app-demo-block>
 
         <!-- Signal Forms -->
-        <section id="signal-forms" class="space-y-6 scroll-mt-28">
+        <section id="signal-forms" class="space-y-6 scroll-mt-20">
           <div>
-            <h2 class="text-lg font-medium text-[var(--color-foreground)]">Signal Forms</h2>
-            <p class="mt-1 text-sm text-[var(--color-muted-foreground)]">
+            <h2 class="doc-h2">Signal Forms</h2>
+            <p class="doc-p mt-1">
               Vincula con <code class="font-mono text-xs">[formField]</code> de Angular 22. Los
               errores aparecen al salir del campo (touch).
             </p>
           </div>
 
-          <div class="rounded-[var(--radius)] bg-[var(--color-muted)]/40 p-6">
+          <div class="hs-stage hs-tray p-6 sm:p-8">
             <div class="w-full max-w-sm space-y-4">
               <ui-input
                 [formField]="signalForm.email"
@@ -153,16 +161,16 @@
         </section>
 
         <!-- Reactive Forms -->
-        <section id="reactive-forms" class="space-y-6 scroll-mt-28">
+        <section id="reactive-forms" class="space-y-6 scroll-mt-20">
           <div>
-            <h2 class="text-lg font-medium text-[var(--color-foreground)]">Reactive Forms</h2>
-            <p class="mt-1 text-sm text-[var(--color-muted-foreground)]">
+            <h2 class="doc-h2">Reactive Forms</h2>
+            <p class="doc-p mt-1">
               Funciona con <code class="font-mono text-xs">formControlName</code> /
               <code class="font-mono text-xs">[(ngModel)]</code> vía ControlValueAccessor.
             </p>
           </div>
 
-          <div class="rounded-[var(--radius)] bg-[var(--color-muted)]/40 p-6">
+          <div class="hs-stage hs-tray p-6 sm:p-8">
             <form [formGroup]="reactiveForm" class="w-full max-w-sm">
               <ui-input
                 formControlName="username"
@@ -182,95 +190,13 @@
         </section>
 
         <!-- API Reference -->
-        <section id="api" class="space-y-3 scroll-mt-28">
-          <h2 class="text-lg font-medium text-[var(--color-foreground)]">
-            Propiedades (API Reference)
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">
+            Referencia de API
           </h2>
-          <div class="overflow-x-auto rounded-[var(--radius)] border border-[var(--color-border)]">
-            <table class="w-full text-left text-sm">
-              <thead class="bg-[var(--color-muted)] text-[var(--color-muted-foreground)]">
-                <tr>
-                  <th class="px-4 py-2.5 font-medium">Prop</th>
-                  <th class="px-4 py-2.5 font-medium">Tipo</th>
-                  <th class="px-4 py-2.5 font-medium">Default</th>
-                </tr>
-              </thead>
-              <tbody class="text-[var(--color-foreground)]">
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">value</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">
-                    string (model)
-                  </td>
-                  <td class="px-4 py-2.5 font-mono text-xs">''</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">type</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">
-                    'text' | 'email' | 'password' | 'number' | 'search' | 'tel' | 'url'
-                  </td>
-                  <td class="px-4 py-2.5 font-mono text-xs">'text'</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">size</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">
-                    'sm' | 'md' | 'lg'
-                  </td>
-                  <td class="px-4 py-2.5 font-mono text-xs">'md'</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">label</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">
-                    string
-                  </td>
-                  <td class="px-4 py-2.5 font-mono text-xs">—</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">hint</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">
-                    string
-                  </td>
-                  <td class="px-4 py-2.5 font-mono text-xs">—</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">error</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">
-                    string
-                  </td>
-                  <td class="px-4 py-2.5 font-mono text-xs">—</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">disabled</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">
-                    boolean
-                  </td>
-                  <td class="px-4 py-2.5 font-mono text-xs">false</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">readonly</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">
-                    boolean
-                  </td>
-                  <td class="px-4 py-2.5 font-mono text-xs">false</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">required</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">
-                    boolean
-                  </td>
-                  <td class="px-4 py-2.5 font-mono text-xs">false</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">[slot=prefix] / [slot=suffix]</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">
-                    content projection (íconos)
-                  </td>
-                  <td class="px-4 py-2.5 font-mono text-xs">—</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <app-api-table [rows]="apiRows" />
         </section>
-      </main>
+      </div>
     </div>
   </div>
 </div>

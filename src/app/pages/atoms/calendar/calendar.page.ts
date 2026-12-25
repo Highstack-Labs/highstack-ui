@@ -5,10 +5,13 @@ import { DemoBlockComponent } from '../../../shared/demo-block/demo-block.compon
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { PageNavService, PageSection } from '../../../shared/page-nav.service';
 import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
+import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.component';
 
 @Component({
   selector: 'app-calendar-page',
-  imports: [PageHeaderComponent,
+  imports: [
+    ApiTableComponent,
+    PageHeaderComponent,
     CalendarComponent,
     DemoBlockComponent,
     CodeBlockComponent,
@@ -75,4 +78,14 @@ soloEntreSemana = (iso: string) => {
 
 <!-- O se fuerza el inicio de semana (0 = domingo) -->
 <ui-calendar [(value)]="fecha" [weekStartsOn]="1" />`;
+
+  protected readonly apiRows: ApiRow[] = [
+    ['value', "string ISO 'YYYY-MM-DD' (model)", "''"],
+    ['month', 'string ISO (mes inicial)', 'del value, o hoy'],
+    ['locale', 'string', "'es-MX'"],
+    ['weekStartsOn', 'number (0 = domingo)', 'del locale'],
+    ['min / max', 'string ISO', "''"],
+    ['disabledDates', 'readonly string[]', '[]'],
+    ['dateDisabled', '(iso: string) => boolean', '—'],
+  ];
 }

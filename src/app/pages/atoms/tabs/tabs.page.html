@@ -1,14 +1,14 @@
-<div class="text-[var(--color-foreground)] font-sans antialiased">
+<div class="doc">
   <app-page-header section="Tabs" subtitle="Organiza contenido en pestañas. Compositional, con navegación por teclado." />
 
-  <div class="px-8 py-10">
-    <div class="mx-auto max-w-5xl">
-      <main class="space-y-24">
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
         <!-- Instalación -->
-        <section id="instalacion" class="space-y-4 scroll-mt-28">
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
           <div>
-            <h2 class="text-lg font-medium text-[var(--color-foreground)]">Instalación</h2>
-            <p class="mt-1 text-sm text-[var(--color-muted-foreground)]">
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">
               Importa el grupo y las pestañas:
             </p>
           </div>
@@ -16,7 +16,7 @@
         </section>
 
         <!-- Underline -->
-        <app-demo-block id="underline" title="Underline" [code]="underlineCode" class="block scroll-mt-28">
+        <app-demo-block tray id="underline" title="Subrayado" [code]="underlineCode" class="block scroll-mt-20">
           <div class="w-full">
             <ui-tabs>
               <ui-tab value="cuenta" label="Cuenta">
@@ -36,7 +36,7 @@
         </app-demo-block>
 
         <!-- Pills -->
-        <app-demo-block id="pills" title="Pills" [code]="pillsCode" class="block scroll-mt-28">
+        <app-demo-block tray id="pills" title="Píldoras" [code]="pillsCode" class="block scroll-mt-20">
           <div class="w-full">
             <ui-tabs variant="pills">
               <ui-tab value="general" label="General">
@@ -52,8 +52,40 @@
           </div>
         </app-demo-block>
 
+        <!-- Sólido -->
+        <app-demo-block tray id="solid" title="Sólido" [code]="solidCode" class="block scroll-mt-20">
+          <div class="w-full">
+            <ui-tabs variant="solid">
+              <ui-tab value="mes" label="Mes"><p class="text-sm text-[var(--color-muted-foreground)]">Resultados de este mes.</p></ui-tab>
+              <ui-tab value="trimestre" label="Trimestre"><p class="text-sm text-[var(--color-muted-foreground)]">Resultados del trimestre.</p></ui-tab>
+              <ui-tab value="anio" label="Año"><p class="text-sm text-[var(--color-muted-foreground)]">Resultados del año.</p></ui-tab>
+            </ui-tabs>
+          </div>
+        </app-demo-block>
+
+        <!-- Con contador -->
+        <app-demo-block tray id="badge" title="Con contador" [code]="badgeCode" class="block scroll-mt-20">
+          <div class="w-full">
+            <ui-tabs>
+              <ui-tab value="entrada" label="Entrada" [badge]="12"><p class="text-sm text-[var(--color-muted-foreground)]">Doce mensajes sin leer.</p></ui-tab>
+              <ui-tab value="menciones" label="Menciones" [badge]="3"><p class="text-sm text-[var(--color-muted-foreground)]">Te mencionaron tres veces.</p></ui-tab>
+              <ui-tab value="archivo" label="Archivo"><p class="text-sm text-[var(--color-muted-foreground)]">Todo lo que ya revisaste.</p></ui-tab>
+            </ui-tabs>
+          </div>
+        </app-demo-block>
+
+        <!-- Ancho completo -->
+        <app-demo-block tray id="full" title="Ancho completo" [code]="fullCode" class="block scroll-mt-20">
+          <div class="w-full">
+            <ui-tabs variant="pills" fullWidth>
+              <ui-tab value="entrar" label="Iniciar sesión"><p class="text-sm text-[var(--color-muted-foreground)]">Entra con tu correo.</p></ui-tab>
+              <ui-tab value="crear" label="Crear cuenta"><p class="text-sm text-[var(--color-muted-foreground)]">Regístrate en un minuto.</p></ui-tab>
+            </ui-tabs>
+          </div>
+        </app-demo-block>
+
         <!-- Con íconos -->
-        <app-demo-block id="icons" title="Con íconos" [code]="iconsCode" class="block scroll-mt-28">
+        <app-demo-block tray id="icons" title="Con íconos" [code]="iconsCode" class="block scroll-mt-20">
           <div class="w-full">
             <ui-tabs variant="pills">
               <ui-tab value="perfil" label="Perfil">
@@ -69,7 +101,7 @@
         </app-demo-block>
 
         <!-- Tamaños -->
-        <app-demo-block id="sizes" title="Tamaños" [code]="sizesCode" class="block scroll-mt-28">
+        <app-demo-block tray id="sizes" title="Tamaños" [code]="sizesCode" class="block scroll-mt-20">
           <div class="w-full space-y-8">
             <ui-tabs size="sm">
               <ui-tab value="a" label="Small A"><p class="text-sm text-[var(--color-muted-foreground)]">Pestañas pequeñas.</p></ui-tab>
@@ -83,58 +115,11 @@
         </app-demo-block>
 
         <!-- API -->
-        <section id="api" class="space-y-3 scroll-mt-28">
-          <h2 class="text-lg font-medium text-[var(--color-foreground)]">Propiedades (API Reference)</h2>
-          <div class="overflow-x-auto rounded-[var(--radius)] border border-[var(--color-border)]">
-            <table class="w-full text-left text-sm">
-              <thead class="bg-[var(--color-muted)] text-[var(--color-muted-foreground)]">
-                <tr>
-                  <th class="px-4 py-2.5 font-medium">Componente / Prop</th>
-                  <th class="px-4 py-2.5 font-medium">Tipo</th>
-                  <th class="px-4 py-2.5 font-medium">Default</th>
-                </tr>
-              </thead>
-              <tbody class="text-[var(--color-foreground)]">
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">ui-tabs · value</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">string (model)</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">primera pestaña</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">ui-tabs · variant</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">'underline' | 'pills'</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">'underline'</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">ui-tabs · size</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">'sm' | 'md'</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">'md'</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">ui-tab · value</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">string (requerido)</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">—</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">ui-tab · label</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">string</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">—</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">ui-tab · disabled</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">boolean</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">false</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">ui-tab · [slot=icon]</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">content projection</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">—</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" [headers]="['Componente / Prop', 'Tipo', 'Por defecto']" />
         </section>
-      </main>
+      </div>
     </div>
   </div>
 </div>

@@ -6,10 +6,12 @@ import { InputComponent } from '../../../../components/atoms/input/input.compone
 import { DemoBlockComponent } from '../../../shared/demo-block/demo-block.component';
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { PageNavService, PageSection } from '../../../shared/page-nav.service';
+import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.component';
 
 @Component({
   selector: 'app-label-page',
   imports: [
+    ApiTableComponent,
     PageHeaderComponent,
     LabelComponent,
     InputComponent,
@@ -47,4 +49,10 @@ export class LabelPage implements AfterViewInit {
      El clic en el label enfoca el control por su id. -->
 <ui-label for="rango" required>Volumen</ui-label>
 <input id="rango" type="range" />`;
+
+  protected readonly apiRows: ApiRow[] = [
+    ['for', 'string', '—'],
+    ['required', 'boolean', 'false'],
+    ['<ng-content>', 'content projection (texto del label)', '—'],
+  ];
 }

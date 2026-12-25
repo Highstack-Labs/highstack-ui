@@ -1,25 +1,20 @@
-import { Component, inject, input } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { ThemeService } from '../theme.service';
 
-/**
- * Wordmark oficial de HIGHSTACK. Cambia automáticamente entre la versión
- * para fondo claro y la de fondo oscuro según el modo activo.
- */
+/** Logo horizontal de Highstack Labs, en su versión para fondo claro u oscuro. */
 @Component({
   selector: 'app-brand',
   template: `
     <img
-      [src]="theme.isDark() ? '/hs-logo-dark-mode.webp' : '/hs-logo-light-mode.webp'"
-      alt="HIGHSTACK"
-      class="w-auto select-none"
-      [class.h-4]="size() === 'sm'"
-      [class.h-5]="size() === 'md'"
-      [class.h-7]="size() === 'lg'"
+      [src]="theme.isDark() ? '/hs-logo-dark.svg' : '/hs-logo-light.svg'"
+      alt="Highstack Labs"
+      width="782"
+      height="108"
+      class="h-3.5 w-auto select-none"
       draggable="false"
     />
   `,
 })
 export class BrandComponent {
   protected readonly theme = inject(ThemeService);
-  readonly size = input<'sm' | 'md' | 'lg'>('md');
 }

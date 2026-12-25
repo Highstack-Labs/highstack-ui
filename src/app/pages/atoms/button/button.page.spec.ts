@@ -17,6 +17,6 @@ describe('ButtonPage', () => {
     const fixture = TestBed.createComponent(ButtonPage);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('highstack-ui');
+    expect(compiled.querySelector('h1')?.textContent).toContain('Button');
   });
 });

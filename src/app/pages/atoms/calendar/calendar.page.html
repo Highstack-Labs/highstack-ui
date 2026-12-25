@@ -1,14 +1,14 @@
-<div class="text-[var(--color-foreground)] font-sans antialiased">
+<div class="doc">
   <app-page-header section="Calendar" subtitle="Cuadrícula de un mes para elegir una fecha, con navegación por teclado y localización vía Intl." />
 
-  <div class="px-8 py-10">
-    <div class="mx-auto max-w-5xl">
-      <main class="space-y-24">
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
         <!-- Instalación -->
-        <section id="instalacion" class="space-y-4 scroll-mt-28">
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
           <div>
-            <h2 class="text-lg font-medium text-[var(--color-foreground)]">Instalación</h2>
-            <p class="mt-1 text-sm text-[var(--color-muted-foreground)]">
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">
               Importa el calendario:
             </p>
           </div>
@@ -16,7 +16,7 @@
         </section>
 
         <!-- Básico -->
-        <app-demo-block id="basic" title="Básico" [code]="basicCode" class="block scroll-mt-28">
+        <app-demo-block tray id="basic" title="Básico" [code]="basicCode" class="block scroll-mt-20">
           <div class="flex flex-col items-center gap-3">
             <ui-calendar [(value)]="fecha" />
             <p class="text-xs text-[var(--color-muted-foreground)]">
@@ -26,7 +26,7 @@
         </app-demo-block>
 
         <!-- Restricciones -->
-        <app-demo-block id="restricciones" title="Restricciones" [code]="restriccionesCode" class="block scroll-mt-28">
+        <app-demo-block tray id="restricciones" title="Restricciones" [code]="restriccionesCode" class="block scroll-mt-20">
           <div class="flex flex-wrap items-start justify-center gap-6">
             <div class="flex flex-col items-center gap-2">
               <span class="text-xs text-[var(--color-muted-foreground)]">min / max</span>
@@ -44,7 +44,7 @@
         </app-demo-block>
 
         <!-- Idioma -->
-        <app-demo-block id="locale" title="Idioma" [code]="localeCode" class="block scroll-mt-28">
+        <app-demo-block tray id="locale" title="Idioma" [code]="localeCode" class="block scroll-mt-20">
           <div class="flex flex-wrap items-start justify-center gap-6">
             <div class="flex flex-col items-center gap-2">
               <span class="text-xs text-[var(--color-muted-foreground)]">es-MX (semana en domingo)</span>
@@ -62,62 +62,15 @@
         </app-demo-block>
 
         <!-- API -->
-        <section id="api" class="space-y-3 scroll-mt-28">
-          <h2 class="text-lg font-medium text-[var(--color-foreground)]">Propiedades (API Reference)</h2>
-          <div class="overflow-x-auto rounded-[var(--radius)] border border-[var(--color-border)]">
-            <table class="w-full text-left text-sm">
-              <thead class="bg-[var(--color-muted)] text-[var(--color-muted-foreground)]">
-                <tr>
-                  <th class="px-4 py-2.5 font-medium">Prop</th>
-                  <th class="px-4 py-2.5 font-medium">Tipo</th>
-                  <th class="px-4 py-2.5 font-medium">Default</th>
-                </tr>
-              </thead>
-              <tbody class="text-[var(--color-foreground)]">
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">value</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">string ISO 'YYYY-MM-DD' (model)</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">''</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">month</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">string ISO (mes inicial)</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">del value, o hoy</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">locale</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">string</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">'es-MX'</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">weekStartsOn</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">number (0 = domingo)</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">del locale</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">min / max</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">string ISO</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">''</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">disabledDates</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">readonly string[]</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">[]</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">dateDisabled</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">(iso: string) =&gt; boolean</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">—</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" />
           <p class="text-xs text-[var(--color-muted-foreground)]">
             Teclado: ←/→ un día, ↑/↓ una semana, Inicio/Fin extremos de la semana, AvPág/RePág
             un mes, con Shift un año, Enter selecciona. Cruzar de mes arrastra el mes visible.
           </p>
         </section>
-      </main>
+      </div>
     </div>
   </div>
 </div>

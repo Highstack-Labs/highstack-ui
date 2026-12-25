@@ -10,10 +10,13 @@ import { DemoBlockComponent } from '../../../shared/demo-block/demo-block.compon
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { PageNavService, PageSection } from '../../../shared/page-nav.service';
 import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
+import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.component';
 
 @Component({
   selector: 'app-select-page',
-  imports: [PageHeaderComponent, 
+  imports: [
+    ApiTableComponent,
+    PageHeaderComponent,
     SelectComponent,
     OptionComponent,
     DemoBlockComponent,
@@ -42,7 +45,8 @@ export class SelectPage implements AfterViewInit {
   private readonly sections: PageSection[] = [
     { id: 'instalacion', label: 'Instalación' },
     { id: 'basic', label: 'Básico' },
-    { id: 'label-hint', label: 'Label y ayuda' },
+    { id: 'fondo-blanco', label: 'Sobre fondo blanco' },
+    { id: 'label-hint', label: 'Etiqueta y ayuda' },
     { id: 'sizes', label: 'Tamaños' },
     { id: 'disabled-opt', label: 'Opción deshabilitada' },
     { id: 'signal-forms', label: 'Signal Forms' },
@@ -101,4 +105,14 @@ form = form(this.model, (path) => {
   <ui-option value="admin">Admin</ui-option>
   <ui-option value="editor">Editor</ui-option>
 </ui-select>`;
+
+  protected readonly apiRows: ApiRow[] = [
+    ['ui-select · value', 'string (model)', "''"],
+    ['ui-select · placeholder', 'string', "'Selecciona…'"],
+    ['ui-select · label / hint / error', 'string', '—'],
+    ['ui-select · size', "'sm' | 'md' | 'lg'", "'md'"],
+    ['ui-select · disabled / required', 'boolean', 'false'],
+    ['ui-option · value', 'string (requerido)', '—'],
+    ['ui-option · disabled', 'boolean', 'false'],
+  ];
 }

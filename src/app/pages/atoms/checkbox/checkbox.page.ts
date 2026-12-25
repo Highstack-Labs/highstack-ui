@@ -7,10 +7,19 @@ import { DemoBlockComponent } from '../../../shared/demo-block/demo-block.compon
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { PageNavService, PageSection } from '../../../shared/page-nav.service';
 import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
+import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.component';
 
 @Component({
   selector: 'app-checkbox-page',
-  imports: [PageHeaderComponent, CheckboxComponent, DemoBlockComponent, CodeBlockComponent, FormField, ReactiveFormsModule],
+  imports: [
+    ApiTableComponent,
+    PageHeaderComponent,
+    CheckboxComponent,
+    DemoBlockComponent,
+    CodeBlockComponent,
+    FormField,
+    ReactiveFormsModule,
+  ],
   templateUrl: './checkbox.page.html',
 })
 export class CheckboxPage implements AfterViewInit {
@@ -35,6 +44,7 @@ export class CheckboxPage implements AfterViewInit {
   private readonly sections: PageSection[] = [
     { id: 'instalacion', label: 'Instalación' },
     { id: 'basic', label: 'Básico' },
+    { id: 'fondo-blanco', label: 'Sobre fondo blanco' },
     { id: 'description', label: 'Con descripción' },
     { id: 'indeterminate', label: 'Indeterminado' },
     { id: 'sizes', label: 'Tamaños' },
@@ -52,6 +62,9 @@ export class CheckboxPage implements AfterViewInit {
 
   // --- Snippets ---
   readonly importExample = `import { CheckboxComponent } from '@highstacklabs2026/ui';`;
+
+  readonly onWhiteCode = `<ui-checkbox label="Recordarme" [checked]="true" />
+<ui-checkbox label="Recibir novedades" />`;
 
   readonly basicCode = `<ui-checkbox label="Acepto los términos" [(checked)]="aceptado" />`;
 
@@ -93,4 +106,16 @@ termsForm = form(this.model, (path) => {
   readonly reactiveFormsCode = `ctrl = new FormControl(false, { nonNullable: true });`;
 
   readonly reactiveFormsTemplate = `<ui-checkbox [formControl]="ctrl" label="Recordarme" />`;
+
+  protected readonly apiRows: ApiRow[] = [
+    ['checked', 'boolean (model)', 'false'],
+    ['label', 'string', '—'],
+    ['description', 'string', '—'],
+    ['hint', 'string', '—'],
+    ['error', 'string', '—'],
+    ['size', "'sm' | 'md'", "'md'"],
+    ['indeterminate', 'boolean', 'false'],
+    ['disabled', 'boolean', 'false'],
+    ['required', 'boolean', 'false'],
+  ];
 }

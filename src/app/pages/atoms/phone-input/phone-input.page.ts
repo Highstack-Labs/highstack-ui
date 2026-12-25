@@ -16,10 +16,12 @@ import { DemoBlockComponent } from '../../../shared/demo-block/demo-block.compon
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { PageNavService, PageSection } from '../../../shared/page-nav.service';
 import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
+import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.component';
 
 @Component({
   selector: 'app-phone-input-page',
   imports: [
+    ApiTableComponent,
     PageHeaderComponent,
     PhoneInputComponent,
     ModalComponent,
@@ -62,6 +64,7 @@ export class PhoneInputPage implements AfterViewInit {
   private readonly sections: PageSection[] = [
     { id: 'instalacion', label: 'Instalación' },
     { id: 'basic', label: 'Básico' },
+    { id: 'fondo-blanco', label: 'Sobre fondo blanco' },
     { id: 'paises', label: 'Países' },
     { id: 'estados', label: 'Estados' },
     { id: 'dentro-de-paneles', label: 'Dentro de paneles' },
@@ -133,4 +136,17 @@ form = form(this.model, (path) => {
   readonly reactiveFormsCode = `ctrl = new FormControl('', { nonNullable: true });`;
 
   readonly reactiveFormsTemplate = `<ui-phone-input [formControl]="ctrl" label="Teléfono" />`;
+
+  protected readonly apiRows: ApiRow[] = [
+    ['value', "string E.164 '+593987654321' (model)", "''"],
+    ['label / hint / error / placeholder', 'string', "''"],
+    ['size', "'sm' | 'md' | 'lg'", "'md'"],
+    ['disabled / readonly / required', 'boolean', 'false'],
+    ['locale', 'string (nombres de país y país inicial)', "'es-MX'"],
+    ['defaultCountry', 'string ISO2 (gana sobre el locale)', "''"],
+    ['countries', 'readonly string[] (lista blanca)', '[]'],
+    ['preferredCountries', 'readonly string[]', '[]'],
+    ['searchPlaceholder', 'string', "'Buscar país'"],
+    ['countryChange', 'output<string> (ISO2)', '—'],
+  ];
 }

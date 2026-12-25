@@ -7,10 +7,13 @@ import { DemoBlockComponent } from '../../../shared/demo-block/demo-block.compon
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { PageNavService, PageSection } from '../../../shared/page-nav.service';
 import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
+import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.component';
 
 @Component({
   selector: 'app-datepicker-page',
-  imports: [PageHeaderComponent,
+  imports: [
+    ApiTableComponent,
+    PageHeaderComponent,
     DatepickerComponent,
     DemoBlockComponent,
     CodeBlockComponent,
@@ -42,6 +45,7 @@ export class DatepickerPage implements AfterViewInit {
   private readonly sections: PageSection[] = [
     { id: 'instalacion', label: 'Instalación' },
     { id: 'basic', label: 'Básico' },
+    { id: 'fondo-blanco', label: 'Sobre fondo blanco' },
     { id: 'restricciones', label: 'Restricciones' },
     { id: 'estados', label: 'Estados' },
     { id: 'signal-forms', label: 'Signal Forms' },
@@ -88,4 +92,16 @@ form = form(this.model, (path) => {
   readonly reactiveFormsCode = `ctrl = new FormControl('', { nonNullable: true });`;
 
   readonly reactiveFormsTemplate = `<ui-datepicker [formControl]="ctrl" label="Vencimiento" />`;
+
+  protected readonly apiRows: ApiRow[] = [
+    ['value', "string ISO 'YYYY-MM-DD' (model)", "''"],
+    ['label / hint / error / placeholder', 'string', "''"],
+    ['size', "'sm' | 'md' | 'lg'", "'md'"],
+    ['disabled / readonly / required', 'boolean', 'false'],
+    ['locale', 'string', "'es-MX'"],
+    ['weekStartsOn', 'number (0 = domingo)', 'del locale'],
+    ['min / max', 'string ISO', "''"],
+    ['disabledDates', 'readonly string[]', '[]'],
+    ['dateDisabled', '(iso: string) => boolean', '—'],
+  ];
 }

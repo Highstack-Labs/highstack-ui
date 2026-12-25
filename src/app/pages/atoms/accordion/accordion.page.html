@@ -1,14 +1,14 @@
-<div class="text-[var(--color-foreground)] font-sans antialiased">
+<div class="doc">
   <app-page-header section="Accordion" subtitle="Secciones colapsables. Compositional, uno o varios paneles abiertos." />
 
-  <div class="px-8 py-10">
-    <div class="mx-auto max-w-5xl">
-      <main class="space-y-24">
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
         <!-- Instalación -->
-        <section id="instalacion" class="space-y-4 scroll-mt-28">
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
           <div>
-            <h2 class="text-lg font-medium text-[var(--color-foreground)]">Instalación</h2>
-            <p class="mt-1 text-sm text-[var(--color-muted-foreground)]">
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">
               Importa el acordeón y sus items:
             </p>
           </div>
@@ -16,10 +16,10 @@
         </section>
 
         <!-- Single -->
-        <app-demo-block id="single" title="Single (uno abierto)" [code]="singleCode" class="block scroll-mt-28">
+        <app-demo-block tray id="single" title="Uno abierto" [code]="singleCode" class="block scroll-mt-20">
           <div class="w-full max-w-lg">
             <ui-accordion>
-              <ui-accordion-item title="¿Qué es highstack-ui?">
+              <ui-accordion-item title="¿Qué es Highstack UI Kit?">
                 Una librería de componentes de UI para Angular, con temas y modo oscuro.
               </ui-accordion-item>
               <ui-accordion-item title="¿Funciona con Signal Forms?">
@@ -33,7 +33,7 @@
         </app-demo-block>
 
         <!-- Multiple -->
-        <app-demo-block id="multiple" title="Multiple (varios abiertos)" [code]="multipleCode" class="block scroll-mt-28">
+        <app-demo-block tray id="multiple" title="Varios abiertos" [code]="multipleCode" class="block scroll-mt-20">
           <div class="w-full max-w-lg">
             <ui-accordion [multiple]="true">
               <ui-accordion-item title="Envíos">
@@ -50,38 +50,11 @@
         </app-demo-block>
 
         <!-- API -->
-        <section id="api" class="space-y-3 scroll-mt-28">
-          <h2 class="text-lg font-medium text-[var(--color-foreground)]">Propiedades (API Reference)</h2>
-          <div class="overflow-x-auto rounded-[var(--radius)] border border-[var(--color-border)]">
-            <table class="w-full text-left text-sm">
-              <thead class="bg-[var(--color-muted)] text-[var(--color-muted-foreground)]">
-                <tr>
-                  <th class="px-4 py-2.5 font-medium">Componente / Prop</th>
-                  <th class="px-4 py-2.5 font-medium">Tipo</th>
-                  <th class="px-4 py-2.5 font-medium">Default</th>
-                </tr>
-              </thead>
-              <tbody class="text-[var(--color-foreground)]">
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">ui-accordion · multiple</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">boolean</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">false</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">ui-accordion-item · title</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">string</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">—</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">ui-accordion-item · disabled</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">boolean</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">false</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" [headers]="['Componente / Prop', 'Tipo', 'Por defecto']" />
         </section>
-      </main>
+      </div>
     </div>
   </div>
 </div>

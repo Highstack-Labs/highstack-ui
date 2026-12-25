@@ -4,10 +4,17 @@ import { DemoBlockComponent } from '../../../shared/demo-block/demo-block.compon
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { PageNavService, PageSection } from '../../../shared/page-nav.service';
 import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
+import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.component';
 
 @Component({
   selector: 'app-button-page',
-  imports: [PageHeaderComponent, ButtonComponent, DemoBlockComponent, CodeBlockComponent],
+  imports: [
+    ApiTableComponent,
+    PageHeaderComponent,
+    ButtonComponent,
+    DemoBlockComponent,
+    CodeBlockComponent,
+  ],
   templateUrl: './button.page.html',
 })
 export class ButtonPage implements AfterViewInit {
@@ -17,18 +24,19 @@ export class ButtonPage implements AfterViewInit {
   // --- Secciones para el scroll-spy (mismo orden que en la plantilla) ---
   private readonly sections: PageSection[] = [
     { id: 'instalacion', label: 'Instalación' },
-    { id: 'variants', label: 'Variants' },
-    { id: 'sizes', label: 'Sizes' },
-    { id: 'pill', label: 'Pill Shape' },
-    { id: 'full-width', label: 'Full Width' },
-    { id: 'with-icon', label: 'With Icon' },
-    { id: 'icon-only', label: 'Icon Only' },
-    { id: 'trailing-icon', label: 'Trailing Icon' },
-    { id: 'loading', label: 'Loading' },
-    { id: 'disabled', label: 'Disabled' },
-    { id: 'gradient', label: 'Gradient' },
-    { id: 'glass', label: 'Glass' },
-    { id: 'social', label: 'Social & OAuth' },
+    { id: 'variants', label: 'Variantes' },
+    { id: 'fondo-blanco', label: 'Sobre fondo blanco' },
+    { id: 'sizes', label: 'Tamaños' },
+    { id: 'pill', label: 'Forma de píldora' },
+    { id: 'full-width', label: 'Ancho completo' },
+    { id: 'with-icon', label: 'Con ícono' },
+    { id: 'icon-only', label: 'Solo ícono' },
+    { id: 'trailing-icon', label: 'Ícono al final' },
+    { id: 'loading', label: 'Cargando' },
+    { id: 'disabled', label: 'Deshabilitado' },
+    { id: 'gradient', label: 'Degradado' },
+    { id: 'glass', label: 'Cristal' },
+    { id: 'social', label: 'Redes y OAuth' },
     { id: 'api', label: 'API' },
   ];
 
@@ -41,10 +49,18 @@ export class ButtonPage implements AfterViewInit {
   readonly importExample = `import { ButtonComponent } from '@highstacklabs2026/ui';`;
 
   // --- Código de cada grupo de ejemplos ---
+  readonly onWhiteCode = `<ui-button>Default</ui-button>
+<ui-button variant="secondary">Secondary</ui-button>
+<ui-button variant="outline">Outline</ui-button>
+<ui-button variant="ghost">Ghost</ui-button>
+<ui-button variant="destructive">Destructive</ui-button>
+<ui-button variant="outline" size="icon" aria-label="Agregar"><svg>...</svg></ui-button>`;
+
   readonly variantsCode = `<ui-button variant="default">Default</ui-button>
 <ui-button variant="secondary">Secondary</ui-button>
 <ui-button variant="destructive">Destructive</ui-button>
 <ui-button variant="outline">Outline</ui-button>
+<ui-button variant="outline-destructive">Outline destructive</ui-button>
 <ui-button variant="ghost">Ghost</ui-button>
 <ui-button variant="link">Link</ui-button>
 <ui-button variant="gradient">Gradient</ui-button>
@@ -139,4 +155,17 @@ export class ButtonPage implements AfterViewInit {
   Continue with Apple
 </ui-button>`;
 
+  protected readonly apiRows: ApiRow[] = [
+    [
+      'variant',
+      "'default' | 'secondary' | 'destructive' | 'outline' | 'outline-destructive' | 'ghost' | 'link' | 'gradient' | 'glass' | 'success' | 'warning'",
+      "'default'",
+    ],
+    ['size', "'xs' | 'sm' | 'md' | 'lg' | 'icon'", "'md'"],
+    ['disabled', 'boolean', 'false'],
+    ['loading', 'boolean', 'false'],
+    ['type', "'button' | 'submit' | 'reset'", "'button'"],
+    ['pill', 'boolean', 'false'],
+    ['full', 'boolean', 'false'],
+  ];
 }

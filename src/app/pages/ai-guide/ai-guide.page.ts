@@ -1,11 +1,12 @@
 import { Component, signal } from '@angular/core';
-import { ButtonComponent } from '../../../components/atoms/button/button.component';
 import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
 import { CodeBlockComponent } from '../../shared/code-block/code-block.component';
+import { ButtonComponent } from '../../../components/atoms/button/button.component';
+import { IconComponent } from '../../shared/icon/icon.component';
 
 @Component({
   selector: 'app-ai-guide-page',
-  imports: [ButtonComponent, PageHeaderComponent, CodeBlockComponent],
+  imports: [PageHeaderComponent, ButtonComponent, CodeBlockComponent, IconComponent],
   templateUrl: './ai-guide.page.html',
 })
 export class AiGuidePage {
@@ -18,6 +19,13 @@ export class AiGuidePage {
       .then((r) => (r.ok ? r.text() : Promise.reject(r.status)))
       .then((text) => this.content.set(text))
       .catch(() => this.content.set('No se pudo cargar la guía.'));
+  }
+
+  protected download() {
+    const link = document.createElement('a');
+    link.href = this.fileName;
+    link.download = this.fileName;
+    link.click();
   }
 
   protected copyAll() {

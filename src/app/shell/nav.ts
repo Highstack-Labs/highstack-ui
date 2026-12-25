@@ -1,0 +1,71 @@
+import { IconName } from '../shared/icon/icon.component';
+
+export interface NavItem {
+  label: string;
+  route: string;
+  icon?: IconName;
+}
+
+export interface NavGroup {
+  label: string;
+  items: NavItem[];
+}
+
+const atom = (label: string): NavItem => ({
+  label,
+  route: `/atoms/${label.toLowerCase().replaceAll(' ', '-')}`,
+});
+
+/** Menú del showcase. El orden también define los enlaces anterior/siguiente. */
+export const NAV: NavGroup[] = [
+  {
+    label: 'Primeros pasos',
+    items: [
+      { label: 'Instalación', route: '/installation', icon: 'download' },
+      { label: 'Temas', route: '/themes', icon: 'layers' },
+      { label: 'Guía para IA', route: '/ai-guide', icon: 'agent' },
+    ],
+  },
+  { label: 'Acciones', items: ['Button', 'Dropdown', 'Segmented'].map(atom) },
+  {
+    label: 'Formularios',
+    items: [
+      'Input',
+      'Textarea',
+      'Label',
+      'Select',
+      'Checkbox',
+      'Radio',
+      'Switch',
+      'Phone Input',
+      'Calendar',
+      'Datepicker',
+      'Timepicker',
+      'Timezone Select',
+    ].map(atom),
+  },
+  { label: 'Superposición', items: ['Modal', 'Dialog', 'Drawer', 'Popover', 'Tooltip'].map(atom) },
+  {
+    label: 'Navegación',
+    items: ['Tabs', 'Accordion', 'Breadcrumb', 'Pagination', 'Stepper'].map(atom),
+  },
+  { label: 'Datos', items: ['Card', 'Table', 'Badge', 'Avatar', 'Separator'].map(atom) },
+  { label: 'Estado', items: ['Alert', 'Toast', 'Loading'].map(atom) },
+];
+
+/** Minúsculas y sin acentos, para que "guia" encuentre "Guía". */
+const normalize = (text: string) =>
+  text
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLowerCase()
+    .trim();
+
+/** Grupos con las entradas que contienen `query`; los grupos vacíos se omiten. */
+export function filterNav(groups: NavGroup[], query: string): NavGroup[] {
+  const q = normalize(query);
+  if (!q) return groups;
+  return groups
+    .map((g) => ({ ...g, items: g.items.filter((i) => normalize(i.label).includes(q)) }))
+    .filter((g) => g.items.length);
+}

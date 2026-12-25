@@ -14,10 +14,13 @@ import { DemoBlockComponent } from '../../../shared/demo-block/demo-block.compon
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { PageNavService, PageSection } from '../../../shared/page-nav.service';
 import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
+import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.component';
 
 @Component({
   selector: 'app-card-page',
-  imports: [PageHeaderComponent, 
+  imports: [
+    ApiTableComponent,
+    PageHeaderComponent,
     CardComponent,
     CardHeaderComponent,
     CardTitleComponent,
@@ -93,4 +96,13 @@ export class CardPage implements AfterViewInit {
     <ui-button variant="gradient" [full]="true">Empezar</ui-button>
   </ui-card-footer>
 </ui-card>`;
+
+  protected readonly apiRows: ApiRow[] = [
+    ['ui-card · variant', "'elevated' | 'outline' | 'soft' | 'interactive'", "'elevated'"],
+    ['ui-card-header', 'contenedor (cabecera)', '—'],
+    ['ui-card-title', 'título', '—'],
+    ['ui-card-description', 'subtítulo', '—'],
+    ['ui-card-content', 'cuerpo', '—'],
+    ['ui-card-footer', 'pie (acciones)', '—'],
+  ];
 }

@@ -1,113 +1,211 @@
-<div class="flex flex-col h-screen bg-[var(--color-background)]">
+<div class="h-dvh bg-[image:var(--hs-canvas)] lg:p-3">
+  <div class="hs-window flex h-full overflow-hidden lg:rounded-[1.75rem]">
+    <!-- Fondo del menú en móvil -->
+    @if (menuOpen()) {
+      <button
+        type="button"
+        aria-label="Cerrar menú"
+        class="fixed inset-0 z-30 bg-[#101014]/40 lg:hidden"
+        (click)="menuOpen.set(false)"
+      ></button>
+    }
 
- <div class="flex flex-1 min-h-0">
-
-  <!-- Sidebar -->
-  <aside class="w-56 shrink-0 border-r border-[var(--color-border)] bg-[var(--color-background)] px-3 py-5 overflow-y-auto">
-
-    <!-- Brand + dark toggle -->
-    <div class="flex items-center gap-2 mb-7 px-2">
-      <app-brand size="md" />
-      <span class="rounded-full bg-[var(--color-muted)] px-1.5 py-0.5 text-[10px] font-medium leading-none text-[var(--color-muted-foreground)]">{{ version }}</span>
-      <ui-button
-        class="ml-auto text-[var(--color-muted-foreground)]"
-        variant="ghost"
-        size="icon"
-        (click)="theme.toggleDark()"
-        [attr.aria-label]="theme.isDark() ? 'Activar modo claro' : 'Activar modo oscuro'"
-        [attr.aria-pressed]="theme.isDark()"
+    <!-- Menú -->
+    <aside
+      id="app-menu"
+      class="hs-card fixed inset-y-2 left-2 z-40 flex w-64 shrink-0 flex-col invisible -translate-x-[110%] transition-[translate,visibility] duration-200 data-open:visible data-open:translate-x-0 motion-reduce:transition-none lg:visible lg:static lg:my-2.5 lg:ml-2.5 lg:w-56 lg:translate-x-0"
+      [attr.data-open]="menuOpen() || null"
+    >
+      <a
+        routerLink="/installation"
+        class="hs-focus mx-4 mt-4 mb-3 flex items-center rounded-md"
+        aria-label="Highstack UI Kit, inicio"
       >
-        @if (theme.isDark()) {
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg>
-        } @else {
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg>
+        <app-brand-lockup class="text-[1.0625rem]" product="UI Kit" adaptive />
+        <span class="ml-auto font-mono text-[0.6875rem] text-[var(--hs-muted)]">{{ version }}</span>
+      </a>
+
+      <div class="px-3 pb-2">
+        <ui-input
+          #search
+          size="sm"
+          placeholder="Buscar componente"
+          [value]="query()"
+          (valueChange)="query.set($event)"
+        >
+          <app-icon slot="prefix" name="search" [size]="14" />
+          <kbd slot="suffix" class="font-mono">/</kbd>
+        </ui-input>
+      </div>
+
+      <nav aria-label="Páginas" class="min-h-0 flex-1 overflow-y-auto px-3 pt-2 pb-4">
+        @for (group of groups(); track group.label) {
+          <div class="mb-4">
+            <p class="mb-0.5 px-2.5 text-[0.6875rem] font-medium text-[var(--hs-muted)]">
+              {{ group.label }}
+            </p>
+            @for (item of group.items; track item.route) {
+              <a
+                [routerLink]="item.route"
+                routerLinkActive="is-active"
+                ariaCurrentWhenActive="page"
+                class="hs-nav-item hs-focus"
+              >
+                @if (item.icon; as icon) {
+                  <app-icon [name]="icon" [size]="15" />
+                }
+                {{ item.label }}
+                <app-icon name="chevron" [size]="12" class="hs-nav-chevron" />
+              </a>
+            }
+          </div>
+        } @empty {
+          <p class="px-2.5 py-4 text-sm text-[var(--hs-muted)]">
+            Ningún componente coincide con «{{ query() }}».
+          </p>
         }
-      </ui-button>
-    </div>
+      </nav>
+    </aside>
 
-    <!-- Getting Started -->
-    <p class="mb-2 px-3 text-[11px] font-semibold uppercase tracking-widest text-[var(--color-muted-foreground)]">
-      Getting Started
-    </p>
-    <nav class="flex flex-col gap-0.5 mb-7">
-      @for (item of gettingStarted; track item.route) {
-        <a
-          [routerLink]="item.route"
-          routerLinkActive="is-active bg-[var(--color-accent)] text-[var(--color-accent-foreground)] font-medium"
-          class="nav-item relative inline-flex items-center rounded-[10px] px-3 h-8 text-sm text-[var(--color-muted-foreground)] hover:bg-[var(--color-accent)] hover:text-[var(--color-foreground)] transition-all cursor-pointer"
+    <!-- Contenido -->
+    <main #content id="app-content" class="min-w-0 flex-1 overflow-y-auto" [class.is-wide]="wide()">
+      <div
+        class="sticky top-0 z-20 flex h-14 items-center gap-3 bg-linear-to-b from-[var(--hs-window)] from-70% to-transparent px-4 sm:px-8"
+      >
+        <ui-button
+          variant="outline"
+          size="icon"
+          class="lg:hidden"
+          aria-controls="app-menu"
+          (click)="menuOpen.set(true)"
         >
-          {{ item.label }}
-        </a>
-      }
-    </nav>
+          <app-icon name="menu" [size]="16" /><span class="sr-only">Abrir menú</span>
+        </ui-button>
 
-    <!-- Componentes -->
-    <p class="mb-2 px-3 text-[11px] font-semibold uppercase tracking-widest text-[var(--color-muted-foreground)]">
-      Componentes
-    </p>
-    <nav class="flex flex-col gap-0.5">
-      @for (item of atoms; track item.route) {
-        <a
-          [routerLink]="item.route"
-          routerLinkActive="is-active bg-[var(--color-accent)] text-[var(--color-accent-foreground)] font-medium"
-          class="nav-item relative inline-flex items-center rounded-[10px] px-3 h-8 text-sm text-[var(--color-muted-foreground)] hover:bg-[var(--color-accent)] hover:text-[var(--color-foreground)] transition-all cursor-pointer"
-        >
-          {{ item.label }}
-        </a>
-      }
-    </nav>
-  </aside>
+        @if (page(); as page) {
+          <ui-breadcrumb class="min-w-0">
+            <ui-breadcrumb-item class="max-sm:hidden" [link]="page.groupRoute">{{
+              page.group
+            }}</ui-breadcrumb-item>
+            <ui-breadcrumb-item>{{ page.label }}</ui-breadcrumb-item>
+          </ui-breadcrumb>
+        }
 
-  <!-- Content -->
-  <main id="app-content" class="flex-1 overflow-y-auto">
-    <router-outlet />
-  </main>
+        <div class="ml-auto flex items-center gap-2.5">
+          <ui-dropdown align="end">
+            <ui-button uiDropdownTrigger variant="outline">
+              <span
+                class="size-3 rounded-full bg-[var(--color-primary)]"
+                [appThemeScope]="theme.current()"
+              ></span>
+              <span class="sr-only">Tema de los componentes:</span>
+              <span class="max-sm:sr-only">{{ theme.activeLabel() }}</span>
+              <app-icon class="rotate-90" name="chevron" [size]="11" />
+            </ui-button>
+            <ui-dropdown-label>Tema</ui-dropdown-label>
+            @for (t of theme.themes; track t.id) {
+              <ui-dropdown-item (select)="theme.setTheme(t.id)">
+                <span
+                  slot="icon"
+                  class="size-3 rounded-full bg-[var(--color-primary)]"
+                  [appThemeScope]="t.id"
+                ></span>
+                {{ t.label }}
+                @if (theme.current() === t.id) {
+                  <span class="sr-only">(activo)</span>
+                }
+                <span slot="shortcut">
+                  @if (theme.current() === t.id) {
+                    <app-icon name="check" [size]="14" />
+                  }
+                </span>
+              </ui-dropdown-item>
+            }
+          </ui-dropdown>
 
-  <!-- Right Sidebar: nav "En esta página" (scroll-spy de la página activa) -->
-  @if (pageNav.sections().length) {
-    <aside class="w-60 shrink-0 border-l border-[var(--color-border)] px-4 py-6 overflow-y-auto">
-      <div class="sticky top-0">
-        <p class="mb-3 px-2 text-[11px] font-semibold uppercase tracking-widest text-[var(--color-muted-foreground)]">
-          En esta página
-        </p>
-        <nav class="flex flex-col gap-0.5">
+          <!-- En pantallas chicas el contenido ya ocupa todo el ancho. -->
+          <ui-button
+            class="max-lg:hidden"
+            variant="outline"
+            size="icon"
+            tooltipPlacement="bottom"
+            [uiTooltip]="wide() ? 'Centrar contenido' : 'Expandir contenido'"
+            (click)="toggleWide()"
+          >
+            <app-icon [name]="wide() ? 'contract' : 'expand'" [size]="16" />
+            <span class="sr-only">{{ wide() ? 'Centrar contenido' : 'Expandir contenido' }}</span>
+          </ui-button>
+
+          <ui-button
+            variant="outline"
+            size="icon"
+            tooltipPlacement="bottom"
+            [uiTooltip]="theme.isDark() ? 'Modo claro' : 'Modo oscuro'"
+            (click)="theme.toggleDark()"
+          >
+            <app-icon [name]="theme.isDark() ? 'sun' : 'moon'" [size]="16" />
+            <span class="sr-only">{{
+              theme.isDark() ? 'Activar modo claro' : 'Activar modo oscuro'
+            }}</span>
+          </ui-button>
+        </div>
+      </div>
+
+      <router-outlet />
+
+      <!-- Anterior / siguiente -->
+      <nav
+        aria-label="Página anterior y siguiente"
+        class="mx-auto flex hs-measure flex-wrap justify-between gap-3 px-5 pt-3 pb-8 sm:px-10"
+      >
+        @if (previous(); as p) {
+          <ui-button size="sm" variant="outline" (click)="go(p.route)">
+            <app-icon name="back" [size]="14" />{{ p.label }}
+          </ui-button>
+        }
+        @if (next(); as n) {
+          <ui-button class="ml-auto" size="sm" variant="outline" (click)="go(n.route)">
+            {{ n.label }}<app-icon name="arrow" [size]="14" />
+          </ui-button>
+        }
+      </nav>
+
+      <footer
+        class="mx-auto hs-measure flex items-center gap-2 px-5 pb-20 text-xs text-[var(--hs-muted)] sm:px-10"
+      >
+        Built by <app-brand />
+      </footer>
+    </main>
+
+    <!-- Secciones de la página activa (scroll-spy) -->
+    @if (pageNav.sections().length) {
+      <aside class="hidden w-44 shrink-0 overflow-y-auto pt-16 pr-5 pb-6 xl:block">
+        <p class="mb-1.5 text-[0.6875rem] font-medium text-[var(--hs-muted)]">En esta página</p>
+        <nav aria-label="En esta página" class="flex flex-col">
           @for (s of pageNav.sections(); track s.id) {
             <button
               type="button"
+              class="hs-focus flex min-h-6 cursor-pointer items-center gap-2 rounded-md text-left text-xs transition-colors hover:text-[var(--hs-text)]"
+              [class.font-medium]="pageNav.active() === s.id"
+              [class.text-[var(--hs-text)]]="pageNav.active() === s.id"
+              [class.text-[var(--hs-muted)]]="pageNav.active() !== s.id"
+              [attr.aria-current]="pageNav.active() === s.id ? 'location' : null"
               (click)="pageNav.scrollTo(s.id)"
-              class="group flex items-center gap-2.5 h-7 px-2 text-left text-xs cursor-pointer"
             >
               <span
-                class="size-1.5 rounded-full transition-all duration-200"
-                [class.bg-[var(--color-primary)]]="pageNav.active() === s.id"
-                [class.scale-150]="pageNav.active() === s.id"
-                [class.bg-[var(--color-border)]]="pageNav.active() !== s.id"
-                [class.group-hover:bg-[var(--color-muted-foreground)]]="pageNav.active() !== s.id"
+                class="w-1 rounded-[1px] bg-[var(--hs-mark)] transition-[height] duration-200"
+                [class.h-3]="pageNav.active() === s.id"
+                [class.h-0]="pageNav.active() !== s.id"
               ></span>
-              <span
-                class="transition-colors"
-                [class.text-[var(--color-foreground)]]="pageNav.active() === s.id"
-                [class.font-medium]="pageNav.active() === s.id"
-                [class.text-[var(--color-muted-foreground)]]="pageNav.active() !== s.id"
-                [class.group-hover:text-[var(--color-foreground)]]="pageNav.active() !== s.id"
-              >{{ s.label }}</span>
+              {{ s.label }}
             </button>
           }
         </nav>
-      </div>
-    </aside>
-  }
-
- </div>
-
-  <!-- Footer -->
-  <footer
-    class="shrink-0 border-t border-[var(--color-border)] bg-[var(--color-background)] px-6 py-3 flex items-center justify-center gap-1.5 text-xs text-[var(--color-muted-foreground)]"
-  >
-    <span>Hecha con</span>
-    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" class="text-[var(--color-destructive)]"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
-    <span>por</span>
-    <app-brand size="sm" />
-  </footer>
-
+      </aside>
+    }
+  </div>
 </div>
+
+@if (canCompare) {
+  <app-version-compare />
+}

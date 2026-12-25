@@ -7,10 +7,19 @@ import { DemoBlockComponent } from '../../../shared/demo-block/demo-block.compon
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { PageNavService, PageSection } from '../../../shared/page-nav.service';
 import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
+import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.component';
 
 @Component({
   selector: 'app-textarea-page',
-  imports: [PageHeaderComponent, TextareaComponent, DemoBlockComponent, CodeBlockComponent, FormField, ReactiveFormsModule],
+  imports: [
+    ApiTableComponent,
+    PageHeaderComponent,
+    TextareaComponent,
+    DemoBlockComponent,
+    CodeBlockComponent,
+    FormField,
+    ReactiveFormsModule,
+  ],
   templateUrl: './textarea.page.html',
 })
 export class TextareaPage implements AfterViewInit {
@@ -29,7 +38,8 @@ export class TextareaPage implements AfterViewInit {
   private readonly sections: PageSection[] = [
     { id: 'instalacion', label: 'Instalación' },
     { id: 'basic', label: 'Básico' },
-    { id: 'autogrow', label: 'Auto-grow' },
+    { id: 'fondo-blanco', label: 'Sobre fondo blanco' },
+    { id: 'autogrow', label: 'Altura automática' },
     { id: 'states', label: 'Estados' },
     { id: 'signal-forms', label: 'Signal Forms' },
     { id: 'reactive-forms', label: 'Reactive Forms' },
@@ -70,4 +80,12 @@ form = form(this.model, (path) => {
   readonly reactiveFormsCode = `ctrl = new FormControl('', { nonNullable: true });`;
 
   readonly reactiveFormsTemplate = `<ui-textarea [formControl]="ctrl" label="Mensaje" />`;
+
+  protected readonly apiRows: ApiRow[] = [
+    ['value', 'string (model)', "''"],
+    ['label / hint / error / placeholder', 'string', '—'],
+    ['rows', 'number', '4'],
+    ['autoGrow', 'boolean', 'false'],
+    ['disabled / readonly / required', 'boolean', 'false'],
+  ];
 }

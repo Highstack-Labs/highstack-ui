@@ -12,10 +12,13 @@ import { DemoBlockComponent } from '../../../shared/demo-block/demo-block.compon
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { PageNavService, PageSection } from '../../../shared/page-nav.service';
 import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
+import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.component';
 
 @Component({
   selector: 'app-avatar-page',
-  imports: [PageHeaderComponent, 
+  imports: [
+    ApiTableComponent,
+    PageHeaderComponent,
     AvatarComponent,
     AvatarGroupComponent,
     BadgeComponent,
@@ -36,7 +39,7 @@ export class AvatarPage implements AfterViewInit {
 
   private readonly sections: PageSection[] = [
     { id: 'instalacion', label: 'Instalación' },
-    { id: 'basic', label: 'Imagen y fallback' },
+    { id: 'basic', label: 'Imagen o iniciales' },
     { id: 'sizes', label: 'Tamaños' },
     { id: 'shapes', label: 'Formas' },
     { id: 'status', label: 'Estado' },
@@ -96,4 +99,14 @@ export class AvatarPage implements AfterViewInit {
     </div>
   </ui-card-content>
 </ui-card>`;
+
+  protected readonly apiRows: ApiRow[] = [
+    ['avatar · src', 'string', '—'],
+    ['avatar · name', 'string (genera iniciales)', '—'],
+    ['avatar · size', "'xs' | 'sm' | 'md' | 'lg' | 'xl'", "'md'"],
+    ['avatar · shape', "'circle' | 'square'", "'circle'"],
+    ['avatar · status', "'online' | 'offline' | 'away' | 'busy' | null", 'null'],
+    ['avatar-group · max', 'number | null', 'null'],
+    ['avatar-group · size', `'xs'…'xl' (para el "+N")`, "'md'"],
+  ];
 }

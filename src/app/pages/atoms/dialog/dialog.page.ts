@@ -8,6 +8,7 @@ import { CodeBlockComponent } from '../../../shared/code-block/code-block.compon
 import { PageNavService, PageSection } from '../../../shared/page-nav.service';
 import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
 import { ToastService } from '../../../../components/atoms/toast/toast.service';
+import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.component';
 
 /**
  * Componente de ejemplo abierto con `dialog.open()`. Lee los datos vía
@@ -19,7 +20,7 @@ import { ToastService } from '../../../../components/atoms/toast/toast.service';
   template: `
     <ui-input [(value)]="name" placeholder="Tu nombre" />
     <div class="flex items-center justify-end gap-3">
-      <ui-button variant="ghost" (click)="ref.close()">Cancelar</ui-button>
+      <ui-button variant="outline-destructive" (click)="ref.close()">Cancelar</ui-button>
       <ui-button (click)="ref.close(name)">Guardar</ui-button>
     </div>
   `,
@@ -32,7 +33,13 @@ export class EditNameDialogComponent {
 
 @Component({
   selector: 'app-dialog-page',
-  imports: [PageHeaderComponent, ButtonComponent, DemoBlockComponent, CodeBlockComponent],
+  imports: [
+    ApiTableComponent,
+    PageHeaderComponent,
+    ButtonComponent,
+    DemoBlockComponent,
+    CodeBlockComponent,
+  ],
   templateUrl: './dialog.page.html',
 })
 export class DialogPage implements AfterViewInit {
@@ -44,7 +51,7 @@ export class DialogPage implements AfterViewInit {
   private readonly sections: PageSection[] = [
     { id: 'instalacion', label: 'Instalación' },
     { id: 'confirm', label: 'Confirmar' },
-    { id: 'alert', label: 'Alert' },
+    { id: 'alert', label: 'Aviso' },
     { id: 'componente', label: 'Componente dinámico' },
     { id: 'api', label: 'API' },
   ];
@@ -108,7 +115,7 @@ if (ok) this.borrar();`;
   template: \`
     <ui-input [(value)]="name" />
     <div class="flex justify-end gap-3">
-      <ui-button variant="ghost" (click)="ref.close()">Cancelar</ui-button>
+      <ui-button variant="outline-destructive" (click)="ref.close()">Cancelar</ui-button>
       <ui-button (click)="ref.close(name)">Guardar</ui-button>
     </div>
   \`,
@@ -127,4 +134,17 @@ const ref = this.dialog.open(EditNameDialog, {
   size: 'md',
 });
 const result = await ref.closed;`;
+
+  protected readonly apiRows: ApiRow[] = [
+    ['confirm', '(opts: ConfirmOptions) => Promise<boolean>', '—'],
+    ['alert', '(opts: AlertOptions) => Promise<void>', '—'],
+    ['open', '(Comp, opts?: DialogOptions) => DialogRef', '—'],
+    ['DialogRef.closed', 'Promise<R | undefined>', '—'],
+    ['DialogRef.close', '(result?: R) => void', '—'],
+    ['DIALOG_DATA', 'InjectionToken (datos de open)', '—'],
+    ['opts.title', 'string (header automático en open)', '—'],
+    ['opts.description', 'string (subtítulo del header)', '—'],
+    ['opts.size', 'sm | md | lg | xl | full', "'md'"],
+    ['opts.confirmVariant', 'ButtonVariant', "'default'"],
+  ];
 }

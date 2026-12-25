@@ -12,10 +12,13 @@ import { DemoBlockComponent } from '../../../shared/demo-block/demo-block.compon
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { PageNavService, PageSection } from '../../../shared/page-nav.service';
 import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
+import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.component';
 
 @Component({
   selector: 'app-dropdown-page',
-  imports: [PageHeaderComponent, 
+  imports: [
+    ApiTableComponent,
+    PageHeaderComponent,
     DropdownComponent,
     DropdownTriggerDirective,
     DropdownItemComponent,
@@ -97,4 +100,14 @@ export class DropdownPage implements AfterViewInit {
   act(label: string) {
     this.lastAction.set(label);
   }
+
+  protected readonly apiRows: ApiRow[] = [
+    ['ui-dropdown · side', "'bottom' | 'top' (preferido; auto-flip)", "'bottom'"],
+    ['ui-dropdown · align', "'start' | 'end' (preferido; auto-flip)", "'start'"],
+    ['[uiDropdownTrigger]', 'directiva en el disparador', '—'],
+    ['ui-dropdown-item · (select)', 'output al elegir', '—'],
+    ['ui-dropdown-item · destructive / disabled', 'boolean', 'false'],
+    ['ui-dropdown-item · [slot=icon] / [slot=shortcut]', 'content projection', '—'],
+    ['ui-dropdown-label / ui-dropdown-separator', 'encabezado / divisor', '—'],
+  ];
 }

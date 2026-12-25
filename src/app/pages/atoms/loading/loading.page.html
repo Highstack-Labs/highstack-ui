@@ -1,14 +1,14 @@
-<div class="text-[var(--color-foreground)] font-sans antialiased">
+<div class="doc">
   <app-page-header section="Loading" subtitle="Indicadores de carga: spinner, skeleton y barra de progreso." />
 
-  <div class="px-8 py-10">
-    <div class="mx-auto max-w-5xl">
-      <main class="space-y-24">
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
         <!-- Instalación -->
-        <section id="instalacion" class="space-y-4 scroll-mt-28">
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
           <div>
-            <h2 class="text-lg font-medium text-[var(--color-foreground)]">Instalación</h2>
-            <p class="mt-1 text-sm text-[var(--color-muted-foreground)]">
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">
               Importa los componentes que necesites:
             </p>
           </div>
@@ -16,7 +16,7 @@
         </section>
 
         <!-- Spinner -->
-        <app-demo-block id="spinner" title="Spinner" [code]="spinnerCode" class="block scroll-mt-28">
+        <app-demo-block tray id="spinner" title="Spinner" [code]="spinnerCode" class="block scroll-mt-20">
           <div class="flex items-center gap-6 text-[var(--color-primary)]">
             <ui-spinner size="sm" />
             <ui-spinner size="md" />
@@ -27,8 +27,20 @@
           </div>
         </app-demo-block>
 
+        <!-- Tipos de spinner -->
+        <app-demo-block tray id="spinner-variants" title="Tipos de spinner" [code]="variantsCode" class="block scroll-mt-20">
+          <div class="flex flex-wrap items-end justify-center gap-x-10 gap-y-6 text-[var(--color-primary)]">
+            @for (v of spinners; track v) {
+              <div class="flex flex-col items-center gap-3">
+                <ui-spinner [variant]="v" size="lg" />
+                <span class="font-mono text-xs text-[var(--color-muted-foreground)]">{{ v }}</span>
+              </div>
+            }
+          </div>
+        </app-demo-block>
+
         <!-- Skeleton -->
-        <app-demo-block id="skeleton" title="Skeleton" [code]="skeletonCode" class="block scroll-mt-28">
+        <app-demo-block tray id="skeleton" title="Skeleton" [code]="skeletonCode" class="block scroll-mt-20">
           <div class="w-full max-w-sm flex items-center gap-3">
             <ui-skeleton width="2.5rem" height="2.5rem" [circle]="true" />
             <div class="flex-1 space-y-2">
@@ -38,8 +50,17 @@
           </div>
         </app-demo-block>
 
+        <!-- Skeleton con brillo -->
+        <app-demo-block tray id="shimmer" title="Skeleton con brillo" [code]="shimmerCode" class="block scroll-mt-20">
+          <div class="w-full max-w-sm space-y-3">
+            <ui-skeleton effect="shimmer" height="7rem" />
+            <ui-skeleton effect="shimmer" width="70%" />
+            <ui-skeleton effect="shimmer" width="45%" />
+          </div>
+        </app-demo-block>
+
         <!-- Progress -->
-        <app-demo-block id="progress" title="Progress" [code]="progressCode" class="block scroll-mt-28">
+        <app-demo-block tray id="progress" title="Barra de progreso" [code]="progressCode" class="block scroll-mt-20">
           <div class="w-full max-w-sm space-y-5">
             <div class="space-y-2">
               <ui-progress [value]="progress()" />
@@ -57,54 +78,37 @@
           </div>
         </app-demo-block>
 
-        <!-- API -->
-        <section id="api" class="space-y-3 scroll-mt-28">
-          <h2 class="text-lg font-medium text-[var(--color-foreground)]">API Reference</h2>
-          <div class="overflow-x-auto rounded-[var(--radius)] border border-[var(--color-border)]">
-            <table class="w-full text-left text-sm">
-              <thead class="bg-[var(--color-muted)] text-[var(--color-muted-foreground)]">
-                <tr>
-                  <th class="px-4 py-2.5 font-medium">Componente / Prop</th>
-                  <th class="px-4 py-2.5 font-medium">Tipo</th>
-                  <th class="px-4 py-2.5 font-medium">Default</th>
-                </tr>
-              </thead>
-              <tbody class="text-[var(--color-foreground)]">
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">ui-spinner · size</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">'sm' | 'md' | 'lg'</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">'md'</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">ui-skeleton · width / height</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">string (CSS)</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">100% / 1rem</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">ui-skeleton · circle</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">boolean</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">false</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">ui-progress · value</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">number (0-100)</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">0</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">ui-progress · indeterminate</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">boolean</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">false</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">ui-progress · size</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">'sm' | 'md' | 'lg'</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">'md'</td>
-                </tr>
-              </tbody>
-            </table>
+        <!-- Progreso circular -->
+        <app-demo-block tray id="ring" title="Progreso circular" [code]="ringCode" class="block scroll-mt-20">
+          <ui-progress-ring [value]="progress()" size="sm" [showValue]="false" />
+          <ui-progress-ring [value]="progress()" />
+          <ui-progress-ring [value]="progress()" size="lg" />
+        </app-demo-block>
+
+        <!-- Velo de carga -->
+        <app-demo-block tray id="overlay" title="Velo de carga" [code]="overlayCode" class="block scroll-mt-20">
+          <div class="flex w-full max-w-sm flex-col items-center gap-4">
+            <ui-loading-overlay class="w-full rounded-[18px]" [active]="saving()" label="Guardando…">
+              <ui-card>
+                <ui-card-header>
+                  <ui-card-title>Datos de facturación</ui-card-title>
+                  <ui-card-description>Se usan en todos tus recibos.</ui-card-description>
+                </ui-card-header>
+                <ui-card-content>
+                  <ui-input label="Razón social" value="Highstack Labs" />
+                </ui-card-content>
+              </ui-card>
+            </ui-loading-overlay>
+            <ui-button size="sm" [disabled]="saving()" (click)="save()">Guardar</ui-button>
           </div>
+        </app-demo-block>
+
+        <!-- API -->
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" [headers]="['Componente / Prop', 'Tipo', 'Por defecto']" />
         </section>
-      </main>
+      </div>
     </div>
   </div>
 </div>

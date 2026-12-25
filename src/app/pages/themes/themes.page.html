@@ -1,115 +1,117 @@
-<div class="text-[var(--color-foreground)] font-sans antialiased">
-  <app-page-header section="Temas" subtitle="Elige la paleta de colores de la interfaz." />
+<div class="doc">
+  <app-page-header
+    section="Temas"
+    subtitle="Ocho paletas y modo oscuro. El tema que elijas aquí se aplica a los componentes de toda la documentación."
+  />
 
-  <div class="px-8 py-10">
-    <div class="mx-auto max-w-5xl space-y-6">
-      <div>
-        <h2 class="text-lg font-medium text-[var(--color-foreground)]">Paleta de colores</h2>
-        <p class="mt-1 text-sm text-[var(--color-muted-foreground)]">
-          El tema seleccionado se aplica a toda la aplicación.
-          Tema activo:
-          <span class="font-medium text-[var(--color-foreground)]">{{ theme.activeLabel() }}</span>
-        </p>
-      </div>
-
-      <!-- Grid de temas -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+  <div class="doc-stack mx-auto hs-measure px-5 py-7 sm:px-10">
+    <section>
+      <h2 class="doc-h2">Paleta</h2>
+      <p class="doc-p mt-1">Cada muestra usa los colores reales del tema.</p>
+      <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
         @for (t of theme.themes; track t.id) {
           <button
             type="button"
-            (click)="theme.setTheme(t.id)"
+            class="hs-card hs-focus group cursor-pointer overflow-hidden text-left transition-colors aria-pressed:border-[var(--hs-text)] hover:border-[var(--hs-line-key)]"
             [attr.aria-pressed]="theme.current() === t.id"
-            class="group flex flex-col items-center gap-3 rounded-[var(--radius)] border p-5 transition-all cursor-pointer hover:shadow-sm"
-            [class.border-[var(--color-foreground)]]="theme.current() === t.id"
-            [class.border-[var(--color-border)]]="theme.current() !== t.id"
-            [class.hover:border-[var(--color-muted-foreground)]]="theme.current() !== t.id"
+            (click)="theme.setTheme(t.id)"
           >
+            <!-- Miniatura: un botón, un switch y una barra con el material de la librería -->
             <span
-              class="relative size-14 rounded-full shadow-sm ring-offset-2 ring-offset-[var(--color-background)]"
-              [class.ring-2]="theme.current() === t.id"
-              [class.ring-[var(--color-foreground)]]="theme.current() === t.id"
-              [style.background]="t.swatch"
+              aria-hidden="true"
+              class="flex h-20 flex-col items-center justify-center gap-3 bg-[color-mix(in_oklab,var(--color-background),var(--color-primary)_6%)]"
+              [appThemeScope]="t.id"
             >
-              @if (theme.current() === t.id) {
-                <span class="absolute inset-0 flex items-center justify-center">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="text-white drop-shadow"><polyline points="20 6 9 17 4 12" /></svg>
+              <span class="flex items-center gap-2.5">
+                <span class="flex h-6 w-14 items-center justify-center rounded-lg" [class]="piece">
+                  <span class="h-1 w-6 rounded-full bg-current opacity-85"></span>
                 </span>
+                <span
+                  class="flex h-5 w-9 items-center justify-end rounded-full p-0.5"
+                  [class]="piece"
+                >
+                  <span class="size-4 rounded-full bg-[var(--color-primary-foreground)]"></span>
+                </span>
+              </span>
+              <span
+                class="h-1 w-[6.625rem] overflow-hidden rounded-full bg-[color-mix(in_oklab,var(--color-primary)_18%,transparent)]"
+              >
+                <span class="block h-full w-3/5 rounded-full bg-[var(--color-primary)]"></span>
+              </span>
+            </span>
+            <span
+              class="flex h-10 items-center justify-between border-t border-[var(--hs-line)] px-3 text-[0.8125rem] font-medium"
+            >
+              {{ t.label }}
+              @if (theme.current() === t.id) {
+                <app-icon name="check" [size]="14" />
               }
             </span>
-            <span class="text-sm font-medium text-[var(--color-foreground)]">{{ t.label }}</span>
           </button>
         }
       </div>
 
-      <!-- Modo oscuro -->
-      <div class="space-y-4 pt-6">
-        <div>
-          <h2 class="text-lg font-medium text-[var(--color-foreground)]">Modo oscuro</h2>
-          <p class="mt-1 text-sm text-[var(--color-muted-foreground)]">
-            Funciona con cualquier tema de color. Modo actual:
-            <span class="font-medium text-[var(--color-foreground)]">{{ theme.isDark() ? 'Oscuro' : 'Claro' }}</span>
-          </p>
+      <div class="hs-stage mt-4 grid gap-6 p-6 md:grid-cols-2">
+        <div class="flex flex-col gap-5">
+          <div class="flex flex-wrap gap-3">
+            <ui-button>Guardar</ui-button>
+            <ui-button variant="gradient">Publicar</ui-button>
+            <ui-button variant="outline">Cancelar</ui-button>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <ui-badge>{{ theme.activeLabel() }}</ui-badge>
+            <ui-badge variant="solid">Nuevo</ui-badge>
+            <ui-badge variant="outline">Borrador</ui-badge>
+          </div>
+          <ui-progress [value]="64" />
         </div>
-
-        <div class="inline-flex items-center gap-1 rounded-[var(--radius)] border border-[var(--color-border)] p-1">
-          <button
-            type="button"
-            (click)="theme.setDark(false)"
-            class="inline-flex items-center gap-1.5 px-3 h-8 rounded-[calc(var(--radius)-0.25rem)] text-sm font-medium transition-colors cursor-pointer"
-            [class.bg-[var(--color-accent)]]="!theme.isDark()"
-            [class.text-[var(--color-foreground)]]="!theme.isDark()"
-            [class.text-[var(--color-muted-foreground)]]="theme.isDark()"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg>
-            Claro
-          </button>
-          <button
-            type="button"
-            (click)="theme.setDark(true)"
-            class="inline-flex items-center gap-1.5 px-3 h-8 rounded-[calc(var(--radius)-0.25rem)] text-sm font-medium transition-colors cursor-pointer"
-            [class.bg-[var(--color-accent)]]="theme.isDark()"
-            [class.text-[var(--color-foreground)]]="theme.isDark()"
-            [class.text-[var(--color-muted-foreground)]]="!theme.isDark()"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg>
-            Oscuro
-          </button>
-        </div>
-
-        <app-code-block [code]="darkExample" lang="html" />
-      </div>
-
-      <!-- Cómo aplicar el tema en tu app -->
-      <div class="space-y-6 pt-6">
-        <div>
-          <h2 class="text-lg font-medium text-[var(--color-foreground)]">
-            Aplicar el tema en tu aplicación
-          </h2>
-          <p class="mt-1 text-sm text-[var(--color-muted-foreground)]">
-            El selector de arriba solo cambia esta demo. En tu proyecto, el tema se
-            configura una vez así:
-          </p>
-        </div>
-
-        <div class="space-y-2">
-          <p class="text-sm font-medium text-[var(--color-foreground)]">
-            1. Importa los estilos
-          </p>
-          <app-code-block [code]="stylesExample" lang="css" />
-        </div>
-
-        <div class="space-y-2">
-          <p class="text-sm font-medium text-[var(--color-foreground)]">
-            2. Configura el tema con <code class="font-mono text-xs">provideHighstack</code>
-          </p>
-          <app-code-block [code]="providerExample" lang="typescript" />
-        </div>
-
-        <div class="space-y-2">
-          <p class="text-sm font-medium text-[var(--color-foreground)]">Alternativa manual</p>
-          <app-code-block [code]="manualExample" lang="html" />
+        <div class="flex flex-col gap-5">
+          <ui-switch label="Notificaciones" [checked]="true" />
+          <ui-checkbox label="Recordar esta sesión" [checked]="true" />
+          <ui-alert title="Tema activo">Estás viendo {{ theme.activeLabel() }}.</ui-alert>
         </div>
       </div>
-    </div>
+    </section>
+
+    <section>
+      <div class="mb-4 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 class="doc-h2">Modo oscuro</h2>
+          <p class="doc-p mt-1">Funciona con cualquiera de las paletas.</p>
+        </div>
+        <div role="group" aria-label="Modo de color">
+          <ui-segmented
+            size="sm"
+            [options]="modes"
+            [value]="theme.isDark() ? 'dark' : 'light'"
+            (valueChange)="theme.setDark($event === 'dark')"
+          />
+        </div>
+      </div>
+      <app-code-block [code]="darkExample" lang="html" />
+    </section>
+
+    <section class="space-y-8">
+      <div>
+        <h2 class="doc-h2">Usarlo en tu app</h2>
+        <p class="doc-p mt-1">
+          El selector de arriba solo cambia esta documentación. En tu proyecto:
+        </p>
+      </div>
+      <div>
+        <h3 class="mb-2 text-sm font-medium">1. Importa los estilos</h3>
+        <app-code-block [code]="stylesExample" lang="css" filename="styles.css" />
+      </div>
+      <div>
+        <h3 class="mb-2 text-sm font-medium">
+          2. Elige el tema con <code class="doc-code">provideHighstack</code>
+        </h3>
+        <app-code-block [code]="providerExample" lang="typescript" filename="app.config.ts" />
+      </div>
+      <div>
+        <h3 class="mb-2 text-sm font-medium">O agrega la clase a mano</h3>
+        <app-code-block [code]="manualExample" lang="html" />
+      </div>
+    </section>
   </div>
 </div>

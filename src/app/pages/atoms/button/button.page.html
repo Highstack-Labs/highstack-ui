@@ -1,16 +1,16 @@
-<div class="text-[var(--color-foreground)] font-sans antialiased">
-  <app-page-header section="Button" subtitle="Displays a button or a component that looks like a button." />
+<div class="doc">
+  <app-page-header section="Button" subtitle="Dispara una acción o envía un formulario." />
 
-  <div class="px-8 py-10">
-    <div class="mx-auto max-w-5xl">
-      <main class="space-y-24">
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
         <!-- ========================= -->
         <!-- Instalación / Import      -->
         <!-- ========================= -->
-        <section id="instalacion" class="space-y-4 scroll-mt-28">
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
           <div>
-            <h2 class="text-lg font-medium text-[var(--color-foreground)]">Instalación</h2>
-            <p class="mt-1 text-sm text-[var(--color-muted-foreground)]">
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">
               Importa el componente en tu archivo TypeScript:
             </p>
           </div>
@@ -22,11 +22,12 @@
         <!-- Ejemplos (preview + code) -->
         <!-- ========================= -->
 
-        <app-demo-block id="variants" title="Variants" [code]="variantsCode" class="block scroll-mt-28">
+        <app-demo-block tray id="variants" title="Variantes" [code]="variantsCode" class="block scroll-mt-20">
       <ui-button variant="default">Default</ui-button>
       <ui-button variant="secondary">Secondary</ui-button>
       <ui-button variant="destructive">Destructive</ui-button>
       <ui-button variant="outline">Outline</ui-button>
+      <ui-button variant="outline-destructive">Outline destructive</ui-button>
       <ui-button variant="ghost">Ghost</ui-button>
       <ui-button variant="link">Link</ui-button>
       <ui-button variant="gradient">Gradient</ui-button>
@@ -34,7 +35,18 @@
       <ui-button variant="warning">Warning</ui-button>
     </app-demo-block>
 
-    <app-demo-block id="sizes" title="Sizes" [code]="sizesCode" class="block scroll-mt-28">
+        <app-demo-block id="fondo-blanco" title="Sobre fondo blanco" [code]="onWhiteCode" class="block scroll-mt-20">
+          <ui-button>Default</ui-button>
+          <ui-button variant="secondary">Secondary</ui-button>
+          <ui-button variant="outline">Outline</ui-button>
+          <ui-button variant="ghost">Ghost</ui-button>
+          <ui-button variant="destructive">Destructive</ui-button>
+          <ui-button variant="outline" size="icon" aria-label="Agregar">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="M12 5v14" /></svg>
+          </ui-button>
+        </app-demo-block>
+
+    <app-demo-block tray id="sizes" title="Tamaños" [code]="sizesCode" class="block scroll-mt-20">
       <ui-button size="xs">Extra Small</ui-button>
       <ui-button size="sm">Small</ui-button>
       <ui-button size="md">Default</ui-button>
@@ -57,7 +69,7 @@
       </ui-button>
     </app-demo-block>
 
-    <app-demo-block id="pill" title="Pill Shape" [code]="pillCode" class="block scroll-mt-28">
+    <app-demo-block tray id="pill" title="Forma de píldora" [code]="pillCode" class="block scroll-mt-20">
       <ui-button [pill]="true">Pill Button</ui-button>
       <ui-button variant="secondary" [pill]="true">Secondary Pill</ui-button>
       <ui-button variant="outline" [pill]="true">Outline Pill</ui-button>
@@ -80,12 +92,12 @@
       </ui-button>
     </app-demo-block>
 
-    <app-demo-block id="full-width" title="Full Width" [code]="fullWidthCode" class="block scroll-mt-28">
+    <app-demo-block tray id="full-width" title="Ancho completo" [code]="fullWidthCode" class="block scroll-mt-20">
       <ui-button [full]="true">Full Width Button</ui-button>
       <ui-button variant="secondary" [full]="true">Secondary Full Width</ui-button>
     </app-demo-block>
 
-    <app-demo-block id="with-icon" title="With Icon" [code]="withIconCode" class="block scroll-mt-28">
+    <app-demo-block tray id="with-icon" title="Con ícono" [code]="withIconCode" class="block scroll-mt-20">
       <ui-button>
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -160,7 +172,7 @@
       </ui-button>
     </app-demo-block>
 
-    <app-demo-block id="icon-only" title="Icon Only" [code]="iconOnlyCode" class="block scroll-mt-28">
+    <app-demo-block tray id="icon-only" title="Solo ícono" [code]="iconOnlyCode" class="block scroll-mt-20">
       <ui-button size="icon" variant="default">
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -250,7 +262,7 @@
       </ui-button>
     </app-demo-block>
 
-    <app-demo-block id="trailing-icon" title="Trailing Icon" [code]="trailingIconCode" class="block scroll-mt-28">
+    <app-demo-block tray id="trailing-icon" title="Ícono al final" [code]="trailingIconCode" class="block scroll-mt-20">
       <ui-button>
         Next
         <svg
@@ -304,7 +316,7 @@
       </ui-button>
     </app-demo-block>
 
-    <app-demo-block id="loading" title="Loading" [code]="loadingCode" class="block scroll-mt-28">
+    <app-demo-block tray id="loading" title="Cargando" [code]="loadingCode" class="block scroll-mt-20">
       <ui-button [loading]="true">Please wait</ui-button>
       <ui-button variant="secondary" [loading]="true">Processing</ui-button>
       <ui-button variant="destructive" [loading]="true">Deleting...</ui-button>
@@ -312,7 +324,7 @@
       <ui-button variant="ghost" [loading]="true">Loading</ui-button>
     </app-demo-block>
 
-    <app-demo-block id="disabled" title="Disabled" [code]="disabledCode" class="block scroll-mt-28">
+    <app-demo-block tray id="disabled" title="Deshabilitado" [code]="disabledCode" class="block scroll-mt-20">
       <ui-button [disabled]="true">Default</ui-button>
       <ui-button variant="secondary" [disabled]="true">Secondary</ui-button>
       <ui-button variant="destructive" [disabled]="true">Destructive</ui-button>
@@ -321,7 +333,7 @@
       <ui-button variant="link" [disabled]="true">Link</ui-button>
     </app-demo-block>
 
-    <app-demo-block id="gradient" title="Gradient" [code]="gradientCode" class="block scroll-mt-28">
+    <app-demo-block tray id="gradient" title="Degradado" [code]="gradientCode" class="block scroll-mt-20">
       <ui-button variant="gradient">Gradient</ui-button>
       <ui-button variant="gradient" size="sm">Small</ui-button>
       <ui-button variant="gradient" size="lg">Large</ui-button>
@@ -342,7 +354,7 @@
       </ui-button>
     </app-demo-block>
 
-    <app-demo-block id="glass" title="Glass" [code]="glassCode" class="block scroll-mt-28">
+    <app-demo-block tray id="glass" title="Cristal" [code]="glassCode" class="block scroll-mt-20">
       <div class="w-full relative overflow-hidden rounded-2xl p-6">
         <div
           class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&q=80')] bg-cover bg-center"
@@ -372,7 +384,7 @@
       </div>
     </app-demo-block>
 
-    <app-demo-block id="social" title="Social & OAuth" [code]="socialCode" class="block scroll-mt-28">
+    <app-demo-block tray id="social" title="Redes y OAuth" [code]="socialCode" class="block scroll-mt-20">
       <ui-button variant="outline">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24">
           <path
@@ -427,75 +439,13 @@
     <!-- ========================= -->
     <!-- API Reference             -->
     <!-- ========================= -->
-    <section id="api" class="space-y-3 scroll-mt-28">
-      <h2 class="text-lg font-medium text-[var(--color-foreground)]">
-        Propiedades (API Reference)
+    <section id="api" class="space-y-3 scroll-mt-20">
+      <h2 class="doc-h2">
+        Referencia de API
       </h2>
-      <div class="overflow-x-auto rounded-[var(--radius)] border border-[var(--color-border)]">
-        <table class="w-full text-left text-sm">
-          <thead class="bg-[var(--color-muted)] text-[var(--color-muted-foreground)]">
-            <tr>
-              <th class="px-4 py-2.5 font-medium">Prop</th>
-              <th class="px-4 py-2.5 font-medium">Tipo</th>
-              <th class="px-4 py-2.5 font-medium">Default</th>
-            </tr>
-          </thead>
-          <tbody class="text-[var(--color-foreground)]">
-            <tr class="border-t border-[var(--color-border)]">
-              <td class="px-4 py-2.5 font-mono text-xs">variant</td>
-              <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">
-                'default' | 'secondary' | 'destructive' | 'outline' | 'ghost' | 'link' | 'gradient'
-                | 'glass' | 'success' | 'warning'
-              </td>
-              <td class="px-4 py-2.5 font-mono text-xs">'default'</td>
-            </tr>
-            <tr class="border-t border-[var(--color-border)]">
-              <td class="px-4 py-2.5 font-mono text-xs">size</td>
-              <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">
-                'xs' | 'sm' | 'md' | 'lg' | 'icon'
-              </td>
-              <td class="px-4 py-2.5 font-mono text-xs">'md'</td>
-            </tr>
-            <tr class="border-t border-[var(--color-border)]">
-              <td class="px-4 py-2.5 font-mono text-xs">disabled</td>
-              <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">
-                boolean
-              </td>
-              <td class="px-4 py-2.5 font-mono text-xs">false</td>
-            </tr>
-            <tr class="border-t border-[var(--color-border)]">
-              <td class="px-4 py-2.5 font-mono text-xs">loading</td>
-              <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">
-                boolean
-              </td>
-              <td class="px-4 py-2.5 font-mono text-xs">false</td>
-            </tr>
-            <tr class="border-t border-[var(--color-border)]">
-              <td class="px-4 py-2.5 font-mono text-xs">type</td>
-              <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">
-                'button' | 'submit' | 'reset'
-              </td>
-              <td class="px-4 py-2.5 font-mono text-xs">'button'</td>
-            </tr>
-            <tr class="border-t border-[var(--color-border)]">
-              <td class="px-4 py-2.5 font-mono text-xs">pill</td>
-              <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">
-                boolean
-              </td>
-              <td class="px-4 py-2.5 font-mono text-xs">false</td>
-            </tr>
-            <tr class="border-t border-[var(--color-border)]">
-              <td class="px-4 py-2.5 font-mono text-xs">full</td>
-              <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">
-                boolean
-              </td>
-              <td class="px-4 py-2.5 font-mono text-xs">false</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <app-api-table [rows]="apiRows" />
     </section>
-      </main>
+      </div>
     </div>
   </div>
 </div>

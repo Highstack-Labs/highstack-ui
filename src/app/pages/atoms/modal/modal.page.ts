@@ -20,10 +20,12 @@ import { DemoBlockComponent } from '../../../shared/demo-block/demo-block.compon
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { PageNavService, PageSection } from '../../../shared/page-nav.service';
 import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
+import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.component';
 
 @Component({
   selector: 'app-modal-page',
   imports: [
+    ApiTableComponent,
     PageHeaderComponent,
     ModalComponent,
     ModalHeaderComponent,
@@ -98,7 +100,7 @@ export class ModalPage implements AfterViewInit {
     Se borrarán todos los archivos asociados de forma permanente.
   </ui-modal-content>
   <ui-modal-footer>
-    <ui-button variant="ghost" (click)="open.set(false)">Cancelar</ui-button>
+    <ui-button variant="outline-destructive" (click)="open.set(false)">Cancelar</ui-button>
     <ui-button variant="destructive" (click)="open.set(false)">Eliminar</ui-button>
   </ui-modal-footer>
 </ui-modal>
@@ -124,7 +126,7 @@ open = signal(false);`;
     </div>
   </ui-modal-content>
   <ui-modal-footer>
-    <ui-button variant="ghost" (click)="open.set(false)">Cancelar</ui-button>
+    <ui-button variant="outline-destructive" (click)="open.set(false)">Cancelar</ui-button>
     <ui-button (click)="open.set(false)">Crear</ui-button>
   </ui-modal-footer>
 </ui-modal>`;
@@ -145,4 +147,17 @@ open = signal(false);`;
     </ui-select>
   </ui-modal-content>
 </ui-modal>`;
+
+  protected readonly apiRows: ApiRow[] = [
+    ['ui-modal · open', 'boolean (two-way [(open)])', 'false'],
+    ['ui-modal · size', "'sm' | 'md' | 'lg' | 'xl' | 'full'", "'md'"],
+    ['ui-modal · closeOnBackdrop', 'boolean', 'true'],
+    ['ui-modal · closeOnEscape', 'boolean', 'true'],
+    ['ui-modal · showClose', 'boolean', 'true'],
+    ['ui-modal · ariaLabel', 'string', '—'],
+    ['ui-modal · (opened) / (closed)', 'output<void>', '—'],
+    ['ui-modal-header / -title / -description', 'cabecera (opcional)', '—'],
+    ['ui-modal-content', 'cuerpo (opcional)', '—'],
+    ['ui-modal-footer', 'pie / acciones (opcional)', '—'],
+  ];
 }

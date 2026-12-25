@@ -1,71 +1,93 @@
-<div class="text-[var(--color-foreground)] font-sans antialiased">
-  <app-page-header
-    section="Getting Started"
-    subtitle="Aprende a instalar y configurar la librería de componentes en tu aplicación Angular."
-    width="3xl"
-  />
+<div class="doc">
+  <header class="mx-auto hs-measure px-5 pt-4 sm:px-10 sm:pt-7">
+    <h1 class="max-w-[18ch] text-3xl font-semibold tracking-[-0.035em] text-balance sm:text-4xl">
+      Componentes Angular listos para tu producto
+    </h1>
+    <p class="doc-p mt-3 text-pretty">
+      <strong>Highstack UI Kit</strong> reúne formularios, overlays, tablas y avisos para
+      <strong>Angular 22</strong>. Todos son standalone, usan Signals y traen su CSS compilado.
+    </p>
+    <div class="mt-5 flex flex-wrap gap-3">
+      <ui-button [pill]="true" (click)="steps.scrollIntoView({ behavior: 'smooth' })">
+        Instalar<app-icon name="download" [size]="15" />
+      </ui-button>
+      <ui-button [pill]="true" variant="outline" (click)="router.navigateByUrl('/atoms/button')">
+        Ver componentes<app-icon name="arrow" [size]="15" />
+      </ui-button>
+    </div>
+  </header>
 
-  <div class="px-8 py-10">
-    <main class="max-w-3xl mx-auto space-y-12">
+  <!-- Muestra viva con componentes reales; responde al tema elegido en la barra superior -->
+  <section
+    aria-label="Muestra de componentes"
+    class="mx-auto mt-9 grid hs-measure gap-4 px-5 sm:px-10 md:grid-cols-2"
+  >
+    <ui-card class="md:row-span-2">
+      <ui-card-content class="flex h-full flex-col gap-4">
+        <div class="flex items-center justify-between gap-3">
+          <p class="text-sm font-semibold">Invitar al equipo</p>
+          <ui-avatar-group size="sm">
+            <ui-avatar name="Ana Ruiz" size="sm" />
+            <ui-avatar name="Luis Mora" size="sm" />
+            <ui-avatar name="Sara Gil" size="sm" />
+          </ui-avatar-group>
+        </div>
+        <ui-input label="Nombre" placeholder="Nombre y apellido" />
+        <ui-input label="Correo" type="email" placeholder="nombre@example.com" />
+        <ui-button class="mt-auto" [full]="true">Enviar invitación</ui-button>
+      </ui-card-content>
+    </ui-card>
 
-      <!-- Introducción -->
-      <section class="space-y-3">
-        <h2 class="text-lg font-medium text-[var(--color-foreground)]">Introducción</h2>
-        <p class="text-sm text-[var(--color-muted-foreground)] leading-relaxed">
-          <strong>&#64;highstacklabs/ui</strong> es una colección de componentes de UI premium construidos para
-          <strong>Angular 21/22</strong> y diseñados para funcionar de forma nativa con <strong>Tailwind CSS v4</strong>.
-          Todos los componentes son standalone y aprovechan las últimas características como <em>Angular Signals</em> para el control de estados reactivos.
+    <ui-card>
+      <ui-card-content class="flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-3">
+          <p class="text-sm font-semibold">Facturación</p>
+          <ui-badge color="success" dot>Activa</ui-badge>
+        </div>
+        <ui-segmented [options]="plans" value="year" fullWidth />
+      </ui-card-content>
+    </ui-card>
+
+    <ui-card>
+      <ui-card-content class="flex flex-col gap-4">
+        <ui-switch
+          label="Copias automáticas"
+          description="Cada noche a las 2:00."
+          [checked]="true"
+        />
+        <div>
+          <p class="mb-2 text-sm text-[var(--color-muted-foreground)]">Copia en curso, 64 %</p>
+          <ui-progress [value]="64" />
+        </div>
+      </ui-card-content>
+    </ui-card>
+  </section>
+
+  <section #steps id="instalar" class="mx-auto hs-measure scroll-mt-16 px-5 pt-12 pb-8 sm:px-10">
+    <h2 class="text-xl font-semibold tracking-[-0.025em]">Instalación</h2>
+
+    <ol class="mt-5 space-y-8">
+      <li>
+        <h3 class="doc-h2">1. Instala el paquete</h3>
+        <p class="doc-p mt-1 mb-3">En la raíz de tu proyecto Angular:</p>
+        <app-code-block [code]="npmInstallCmd" lang="bash" />
+      </li>
+      <li>
+        <h3 class="doc-h2">2. Importa los estilos</h3>
+        <p class="doc-p mt-1 mb-3">
+          Hazlo una sola vez, en tu archivo global <code class="doc-code">styles.css</code>. El CSS
+          ya viene compilado, así que tu app no necesita Tailwind. Para cambiar colores, redefine
+          las variables <strong>después</strong> del import.
         </p>
-      </section>
-
-      <!-- Pasos de Instalación -->
-      <section class="space-y-8">
-        <h2 class="text-lg font-medium text-[var(--color-foreground)]">Pasos de Instalación</h2>
-
-        <!-- Paso 1 -->
-        <div class="space-y-3">
-          <div class="flex items-center gap-2.5">
-            <span class="flex items-center justify-center size-6 rounded-full bg-[var(--color-primary)] text-[var(--color-primary-foreground)] text-xs font-semibold">1</span>
-            <h3 class="text-sm font-medium text-[var(--color-foreground)]">Instalar el paquete vía NPM</h3>
-          </div>
-          <p class="text-sm text-[var(--color-muted-foreground)] pl-8">
-            Ejecuta el siguiente comando en el directorio raíz de tu proyecto de Angular:
-          </p>
-          <div class="pl-8">
-            <app-code-block [code]="npmInstallCmd" lang="bash" />
-          </div>
-        </div>
-
-        <!-- Paso 2 -->
-        <div class="space-y-3">
-          <div class="flex items-center gap-2.5">
-            <span class="flex items-center justify-center size-6 rounded-full bg-[var(--color-primary)] text-[var(--color-primary-foreground)] text-xs font-semibold">2</span>
-            <h3 class="text-sm font-medium text-[var(--color-foreground)]">Importar los estilos de la librería</h3>
-          </div>
-          <p class="text-sm text-[var(--color-muted-foreground)] pl-8">
-            La librería ya incluye su CSS precompilado con todas las utilidades y los tokens de tema por defecto. Solo impórtalo una vez en tu archivo global de estilos (generalmente <code class="font-mono text-xs">styles.css</code>) — no necesitas Tailwind en tu app. Para re-tematizar, redefine las variables CSS <strong>después</strong> del import:
-          </p>
-          <div class="pl-8">
-            <app-code-block [code]="stylesExample" lang="css" filename="styles.css" />
-          </div>
-        </div>
-
-        <!-- Paso 3 -->
-        <div class="space-y-3">
-          <div class="flex items-center gap-2.5">
-            <span class="flex items-center justify-center size-6 rounded-full bg-[var(--color-primary)] text-[var(--color-primary-foreground)] text-xs font-semibold">3</span>
-            <h3 class="text-sm font-medium text-[var(--color-foreground)]">Importar y usar en tus componentes</h3>
-          </div>
-          <p class="text-sm text-[var(--color-muted-foreground)] pl-8">
-            Dado que los componentes son standalone, puedes importarlos directamente en la sección <code class="font-mono text-xs">imports</code> de tus componentes Angular:
-          </p>
-          <div class="pl-8">
-            <app-code-block [code]="importExample" lang="typescript" filename="mi-componente.ts" />
-          </div>
-        </div>
-
-      </section>
-
-    </main>
-  </div>
+        <app-code-block [code]="stylesExample" lang="css" filename="styles.css" />
+      </li>
+      <li>
+        <h3 class="doc-h2">3. Usa los componentes</h3>
+        <p class="doc-p mt-1 mb-3">
+          Agrégalos en <code class="doc-code">imports</code> del componente donde los necesites:
+        </p>
+        <app-code-block [code]="importExample" lang="typescript" filename="mi-componente.ts" />
+      </li>
+    </ol>
+  </section>
 </div>

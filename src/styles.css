@@ -1,22 +1,6 @@
 @import "./styles/tokens.css";
 @import "tailwindcss";
-
-/* Item de navegación del sidebar: acento lateral que crece al activarse */
-.nav-item::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 50%;
-  width: 3px;
-  height: 0;
-  transform: translateY(-50%);
-  border-radius: 9999px;
-  background: linear-gradient(var(--color-primary), var(--color-primary-gradient));
-  transition: height 0.2s ease;
-}
-.nav-item.is-active::before {
-  height: 1.1rem;
-}
+@import "./styles/showcase.css";
 
 /* Barra de progreso indeterminada */
 @keyframes progress-indeterminate {
@@ -27,8 +11,9 @@
   animation: progress-indeterminate 1.2s ease-in-out infinite;
 }
 
-/* Scrollbar global sutil de la página (fondo claro) */
-html {
+/* Scrollbar global sutil. Va en <body> porque ahí se aplica .dark: en <html> la
+   variable se resolvería siempre con el valor del modo claro. */
+body {
   scrollbar-width: thin;
   scrollbar-color: var(--color-border) transparent;
 }
@@ -55,7 +40,7 @@ html {
 /* Scrollbar oscuro y sutil para los recuadros de código */
 .scrollbar-code {
   scrollbar-width: thin;
-  scrollbar-color: #3f3f46 transparent; /* thumb / track (Firefox) */
+  scrollbar-color: #595966 transparent; /* thumb / track (Firefox) */
 }
 .scrollbar-code::-webkit-scrollbar {
   width: 6px;
@@ -65,13 +50,13 @@ html {
   background: transparent;
 }
 .scrollbar-code::-webkit-scrollbar-thumb {
-  background-color: #3f3f46; /* zinc-700 */
+  background-color: #595966;
   border-radius: 9999px;
   border: none;
   background-clip: border-box;
 }
 .scrollbar-code::-webkit-scrollbar-thumb:hover {
-  background-color: #52525b; /* zinc-600 */
+  background-color: #747481;
 }
 .scrollbar-code::-webkit-scrollbar-corner {
   background: transparent;

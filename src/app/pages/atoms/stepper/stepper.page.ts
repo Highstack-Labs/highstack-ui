@@ -9,10 +9,12 @@ import { DemoBlockComponent } from '../../../shared/demo-block/demo-block.compon
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { PageNavService, PageSection } from '../../../shared/page-nav.service';
 import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
+import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.component';
 
 @Component({
   selector: 'app-stepper-page',
   imports: [
+    ApiTableComponent,
     PageHeaderComponent,
     StepperComponent,
     StepComponent,
@@ -29,12 +31,13 @@ export class StepperPage implements AfterViewInit {
   private readonly sections: PageSection[] = [
     { id: 'instalacion', label: 'Instalación' },
     { id: 'circles', label: 'Círculos' },
-    { id: 'check', label: 'Con check' },
+    { id: 'check', label: 'Marca al completar' },
     { id: 'description', label: 'Con descripción' },
     { id: 'vertical', label: 'Vertical' },
     { id: 'progress', label: 'Barra de progreso' },
+    { id: 'sizes', label: 'Tamaños' },
     { id: 'composicional', label: 'Composicional' },
-    { id: 'wizard', label: 'Wizard' },
+    { id: 'wizard', label: 'Asistente' },
     { id: 'api', label: 'API' },
   ];
 
@@ -116,4 +119,19 @@ export class StepperPage implements AfterViewInit {
 
 <ui-button (click)="prev()" [disabled]="paso === 0">Anterior</ui-button>
 <ui-button (click)="next()">Siguiente</ui-button>`;
+
+  readonly sizesCode = `<ui-stepper size="sm" [(active)]="paso" [steps]="pasos" />
+<ui-stepper size="md" [(active)]="paso" [steps]="pasos" />
+<ui-stepper size="lg" [(active)]="paso" [steps]="pasos" />`;
+
+  protected readonly apiRows: ApiRow[] = [
+    ['active', 'number (two-way)', '0'],
+    ['steps', 'StepItem[] ({ label, description? })', '[]'],
+    ['variant', "'circles' | 'progress'", "'circles'"],
+    ['size', "'sm' | 'md' | 'lg'", "'md'"],
+    ['orientation', "'horizontal' | 'vertical'", "'horizontal'"],
+    ['showCheck', 'boolean', 'true'],
+    ['linear', 'boolean (solo navega a completados)', 'false'],
+    ['clickable', 'boolean', 'true'],
+  ];
 }

@@ -10,6 +10,11 @@ import { DemoBlockComponent } from '../../../shared/demo-block/demo-block.compon
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { PageNavService, PageSection } from '../../../shared/page-nav.service';
 import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
+import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.component';
+import {
+  CardComponent,
+  CardContentComponent,
+} from '../../../../components/atoms/card/card.component';
 
 interface User {
   id: number;
@@ -23,7 +28,11 @@ interface User {
 
 @Component({
   selector: 'app-table-page',
-  imports: [PageHeaderComponent, 
+  imports: [
+    CardComponent,
+    CardContentComponent,
+    ApiTableComponent,
+    PageHeaderComponent,
     TableComponent,
     TableCellDirective,
     BadgeComponent,
@@ -38,10 +47,42 @@ export class TablePage implements AfterViewInit {
   private readonly pageNav = inject(PageNavService);
 
   readonly users: User[] = [
-    { id: 1, nombre: 'Ana López', email: 'ana@mail.com', rol: 'Admin', estado: 'activo', direccion: { ciudad: 'CDMX', pais: 'México' }, creadoEn: '2026-01-15' },
-    { id: 2, nombre: 'Luis Mora', email: 'luis@mail.com', rol: 'Editor', estado: 'activo', direccion: { ciudad: 'Lima', pais: 'Perú' }, creadoEn: '2026-02-03' },
-    { id: 3, nombre: 'Carla Ruiz', email: 'carla@mail.com', rol: 'Viewer', estado: 'inactivo', direccion: { ciudad: 'Bogotá', pais: 'Colombia' }, creadoEn: '2026-03-21' },
-    { id: 4, nombre: 'Eva Soto', email: 'eva@mail.com', rol: 'Editor', estado: 'activo', direccion: { ciudad: 'Santiago', pais: 'Chile' }, creadoEn: '2026-04-10' },
+    {
+      id: 1,
+      nombre: 'Ana López',
+      email: 'ana@mail.com',
+      rol: 'Admin',
+      estado: 'activo',
+      direccion: { ciudad: 'CDMX', pais: 'México' },
+      creadoEn: '2026-01-15',
+    },
+    {
+      id: 2,
+      nombre: 'Luis Mora',
+      email: 'luis@mail.com',
+      rol: 'Editor',
+      estado: 'activo',
+      direccion: { ciudad: 'Lima', pais: 'Perú' },
+      creadoEn: '2026-02-03',
+    },
+    {
+      id: 3,
+      nombre: 'Carla Ruiz',
+      email: 'carla@mail.com',
+      rol: 'Viewer',
+      estado: 'inactivo',
+      direccion: { ciudad: 'Bogotá', pais: 'Colombia' },
+      creadoEn: '2026-03-21',
+    },
+    {
+      id: 4,
+      nombre: 'Eva Soto',
+      email: 'eva@mail.com',
+      rol: 'Editor',
+      estado: 'activo',
+      direccion: { ciudad: 'Santiago', pais: 'Chile' },
+      creadoEn: '2026-04-10',
+    },
   ];
 
   readonly cols: TableColumn[] = [
@@ -78,9 +119,9 @@ export class TablePage implements AfterViewInit {
     { id: 'instalacion', label: 'Instalación' },
     { id: 'concepto', label: 'Cómo funciona' },
     { id: 'basic', label: 'Básico + anidado' },
-    { id: 'custom', label: 'Celdas custom' },
+    { id: 'custom', label: 'Celdas personalizadas' },
     { id: 'selection', label: 'Selección' },
-    { id: 'states', label: 'Loading / vacío' },
+    { id: 'states', label: 'Cargando / vacío' },
     { id: 'tamano', label: 'Tamaño y color' },
     { id: 'api', label: 'API' },
   ];
@@ -165,4 +206,24 @@ cols: TableColumn[] = [
 />
 
 <!-- Defaults: headerColor='var(--color-muted)', contentColor='var(--color-background)' (adaptan a dark mode) -->`;
+
+  protected readonly apiRows: ApiRow[] = [
+    ['data', 'T[]', '[]'],
+    ['columns', 'TableColumn[] (field, header, sortable, align, width)', '[]'],
+    [
+      '<ng-template tableCell="field">',
+      'render custom; contexto: $implicit=value, row, index',
+      '—',
+    ],
+    ['rowKey', 'string (id para track/selección)', '—'],
+    ['selectable', 'boolean', 'false'],
+    ['size', "'sm' | 'md' | 'lg' (fuente + padding)", "'md'"],
+    [
+      'headerColor / contentColor',
+      'string (valor CSS: hex, rgb, var())',
+      'casi blanco / var(--color-background)',
+    ],
+    ['loading / emptyMessage', 'boolean / string', "false / 'No hay resultados'"],
+    ['(sortChange) / (selectionChange)', 'SortState / T[]', '—'],
+  ];
 }

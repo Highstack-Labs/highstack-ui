@@ -1,14 +1,14 @@
-<div class="text-[var(--color-foreground)] font-sans antialiased">
+<div class="doc">
   <app-page-header section="Checkbox" subtitle="Casilla de verificación con soporte para Signal Forms, Reactive Forms y ngModel." />
 
-  <div class="px-8 py-10">
-    <div class="mx-auto max-w-5xl">
-      <main class="space-y-24">
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
         <!-- Instalación -->
-        <section id="instalacion" class="space-y-4 scroll-mt-28">
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
           <div>
-            <h2 class="text-lg font-medium text-[var(--color-foreground)]">Instalación</h2>
-            <p class="mt-1 text-sm text-[var(--color-muted-foreground)]">
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">
               Importa el componente en tu archivo TypeScript:
             </p>
           </div>
@@ -16,17 +16,22 @@
         </section>
 
         <!-- Básico -->
-        <app-demo-block id="basic" title="Básico" [code]="basicCode" class="block scroll-mt-28">
+        <app-demo-block tray id="basic" title="Básico" [code]="basicCode" class="block scroll-mt-20">
           <ui-checkbox label="Acepto los términos" [(checked)]="checkedValue" />
         </app-demo-block>
 
+        <app-demo-block id="fondo-blanco" title="Sobre fondo blanco" [code]="onWhiteCode" class="block scroll-mt-20">
+          <ui-checkbox label="Recordarme" [checked]="true" />
+          <ui-checkbox label="Recibir novedades" />
+        </app-demo-block>
+
         <!-- Con descripción -->
-        <app-demo-block id="description" title="Con descripción" [code]="descriptionCode" class="block scroll-mt-28">
+        <app-demo-block tray id="description" title="Con descripción" [code]="descriptionCode" class="block scroll-mt-20">
           <ui-checkbox label="Marketing" description="Recibe novedades y ofertas por correo." />
         </app-demo-block>
 
         <!-- Indeterminado -->
-        <app-demo-block id="indeterminate" title="Indeterminado" [code]="indeterminateCode" class="block scroll-mt-28">
+        <app-demo-block tray id="indeterminate" title="Indeterminado" [code]="indeterminateCode" class="block scroll-mt-20">
           <div class="flex flex-col gap-3">
             <ui-checkbox label="Seleccionar todo" [indeterminate]="true" />
             <div class="ml-6 flex flex-col gap-3">
@@ -37,7 +42,7 @@
         </app-demo-block>
 
         <!-- Tamaños -->
-        <app-demo-block id="sizes" title="Tamaños" [code]="sizesCode" class="block scroll-mt-28">
+        <app-demo-block tray id="sizes" title="Tamaños" [code]="sizesCode" class="block scroll-mt-20">
           <div class="flex flex-col gap-3">
             <ui-checkbox size="sm" label="Small" [checked]="true" />
             <ui-checkbox size="md" label="Medium" [checked]="true" />
@@ -45,7 +50,7 @@
         </app-demo-block>
 
         <!-- Estados -->
-        <app-demo-block id="states" title="Estados" [code]="statesCode" class="block scroll-mt-28">
+        <app-demo-block tray id="states" title="Estados" [code]="statesCode" class="block scroll-mt-20">
           <div class="flex flex-col gap-3">
             <ui-checkbox label="Marcado" [checked]="true" />
             <ui-checkbox label="Sin marcar" />
@@ -55,7 +60,7 @@
         </app-demo-block>
 
         <!-- Ayuda y error -->
-        <app-demo-block id="validation" title="Ayuda y error" [code]="validationCode" class="block scroll-mt-28">
+        <app-demo-block tray id="validation" title="Ayuda y error" [code]="validationCode" class="block scroll-mt-20">
           <div class="flex flex-col gap-5">
             <ui-checkbox
               label="Recibir correos"
@@ -74,15 +79,15 @@
         </app-demo-block>
 
         <!-- Signal Forms -->
-        <section id="signal-forms" class="space-y-6 scroll-mt-28">
+        <section id="signal-forms" class="space-y-6 scroll-mt-20">
           <div>
-            <h2 class="text-lg font-medium text-[var(--color-foreground)]">Signal Forms</h2>
-            <p class="mt-1 text-sm text-[var(--color-muted-foreground)]">
+            <h2 class="doc-h2">Signal Forms</h2>
+            <p class="doc-p mt-1">
               Vincula con <code class="font-mono text-xs">[formField]</code> (contrato
               FormCheckboxControl).
             </p>
           </div>
-          <div class="rounded-[var(--radius)] bg-[var(--color-muted)]/40 p-6">
+          <div class="hs-stage hs-tray p-6 sm:p-8">
             <ui-checkbox [formField]="signalForm.terms" label="Acepto los términos y condiciones" />
             <p class="mt-3 text-xs text-[var(--color-muted-foreground)]">
               Form válido: <span class="font-mono">{{ signalForm().valid() }}</span>
@@ -95,15 +100,15 @@
         </section>
 
         <!-- Reactive Forms -->
-        <section id="reactive-forms" class="space-y-6 scroll-mt-28">
+        <section id="reactive-forms" class="space-y-6 scroll-mt-20">
           <div>
-            <h2 class="text-lg font-medium text-[var(--color-foreground)]">Reactive Forms</h2>
-            <p class="mt-1 text-sm text-[var(--color-muted-foreground)]">
+            <h2 class="doc-h2">Reactive Forms</h2>
+            <p class="doc-p mt-1">
               Funciona con <code class="font-mono text-xs">[formControl]</code> /
               <code class="font-mono text-xs">[(ngModel)]</code> vía ControlValueAccessor.
             </p>
           </div>
-          <div class="rounded-[var(--radius)] bg-[var(--color-muted)]/40 p-6">
+          <div class="hs-stage hs-tray p-6 sm:p-8">
             <ui-checkbox [formControl]="reactiveCtrl" label="Recordarme" />
             <p class="mt-3 text-xs text-[var(--color-muted-foreground)]">
               Valor: <span class="font-mono">{{ reactiveCtrl.value }}</span>
@@ -116,68 +121,11 @@
         </section>
 
         <!-- API -->
-        <section id="api" class="space-y-3 scroll-mt-28">
-          <h2 class="text-lg font-medium text-[var(--color-foreground)]">Propiedades (API Reference)</h2>
-          <div class="overflow-x-auto rounded-[var(--radius)] border border-[var(--color-border)]">
-            <table class="w-full text-left text-sm">
-              <thead class="bg-[var(--color-muted)] text-[var(--color-muted-foreground)]">
-                <tr>
-                  <th class="px-4 py-2.5 font-medium">Prop</th>
-                  <th class="px-4 py-2.5 font-medium">Tipo</th>
-                  <th class="px-4 py-2.5 font-medium">Default</th>
-                </tr>
-              </thead>
-              <tbody class="text-[var(--color-foreground)]">
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">checked</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">boolean (model)</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">false</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">label</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">string</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">—</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">description</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">string</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">—</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">hint</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">string</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">—</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">error</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">string</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">—</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">size</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">'sm' | 'md'</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">'md'</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">indeterminate</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">boolean</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">false</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">disabled</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">boolean</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">false</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">required</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">boolean</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">false</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" />
         </section>
-      </main>
+      </div>
     </div>
   </div>
 </div>

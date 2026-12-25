@@ -1,14 +1,14 @@
-<div class="text-[var(--color-foreground)] font-sans antialiased">
+<div class="doc">
   <app-page-header section="Card" subtitle="Contenedor flexible para agrupar contenido y acciones." />
 
-  <div class="px-8 py-10">
-    <div class="mx-auto max-w-5xl">
-      <main class="space-y-24">
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
         <!-- Instalación -->
-        <section id="instalacion" class="space-y-4 scroll-mt-28">
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
           <div>
-            <h2 class="text-lg font-medium text-[var(--color-foreground)]">Instalación</h2>
-            <p class="mt-1 text-sm text-[var(--color-muted-foreground)]">
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">
               Importa el card y sus subcomponentes:
             </p>
           </div>
@@ -16,7 +16,7 @@
         </section>
 
         <!-- Básico -->
-        <app-demo-block id="basic" title="Básico" [code]="basicCode" class="block scroll-mt-28">
+        <app-demo-block tray id="basic" title="Básico" [code]="basicCode" class="block scroll-mt-20">
           <div class="w-full max-w-sm">
             <ui-card>
               <ui-card-header>
@@ -37,7 +37,7 @@
         </app-demo-block>
 
         <!-- Variantes -->
-        <app-demo-block id="variants" title="Variantes" [code]="variantsCode" class="block scroll-mt-28">
+        <app-demo-block tray id="variants" title="Variantes" [code]="variantsCode" class="block scroll-mt-20">
           <div class="grid w-full gap-4 sm:grid-cols-2">
             <ui-card variant="elevated">
               <ui-card-header>
@@ -67,7 +67,7 @@
         </app-demo-block>
 
         <!-- Ejemplo real -->
-        <app-demo-block id="example" title="Ejemplo real" [code]="exampleCode" class="block scroll-mt-28">
+        <app-demo-block tray id="example" title="Ejemplo real" [code]="exampleCode" class="block scroll-mt-20">
           <div class="grid w-full gap-6 sm:grid-cols-2">
             <!-- Pricing -->
             <ui-card class="max-w-sm">
@@ -108,53 +108,11 @@
         </app-demo-block>
 
         <!-- API Reference -->
-        <section id="api" class="space-y-3 scroll-mt-28">
-          <h2 class="text-lg font-medium text-[var(--color-foreground)]">Propiedades (API Reference)</h2>
-          <div class="overflow-x-auto rounded-[var(--radius)] border border-[var(--color-border)]">
-            <table class="w-full text-left text-sm">
-              <thead class="bg-[var(--color-muted)] text-[var(--color-muted-foreground)]">
-                <tr>
-                  <th class="px-4 py-2.5 font-medium">Componente / Prop</th>
-                  <th class="px-4 py-2.5 font-medium">Tipo</th>
-                  <th class="px-4 py-2.5 font-medium">Default</th>
-                </tr>
-              </thead>
-              <tbody class="text-[var(--color-foreground)]">
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">ui-card · variant</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">'elevated' | 'outline' | 'soft' | 'interactive'</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">'elevated'</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">ui-card-header</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">contenedor (cabecera)</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">—</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">ui-card-title</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">título</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">—</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">ui-card-description</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">subtítulo</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">—</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">ui-card-content</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">cuerpo</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">—</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">ui-card-footer</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">pie (acciones)</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">—</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" [headers]="['Componente / Prop', 'Tipo', 'Por defecto']" />
         </section>
-      </main>
+      </div>
     </div>
   </div>
 </div>

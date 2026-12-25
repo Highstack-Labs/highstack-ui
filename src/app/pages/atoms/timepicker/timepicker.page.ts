@@ -3,7 +3,10 @@ import { ReactiveFormsModule, FormControl } from '@angular/forms';
 import { form, required, FormField } from '@angular/forms/signals';
 
 import { TimepickerComponent } from '../../../../components/atoms/timepicker/timepicker.component';
-import { SelectComponent, OptionComponent } from '../../../../components/atoms/select/select.component';
+import {
+  SelectComponent,
+  OptionComponent,
+} from '../../../../components/atoms/select/select.component';
 import { DatepickerComponent } from '../../../../components/atoms/datepicker/datepicker.component';
 import {
   ModalComponent,
@@ -18,10 +21,12 @@ import { DemoBlockComponent } from '../../../shared/demo-block/demo-block.compon
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { PageNavService, PageSection } from '../../../shared/page-nav.service';
 import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
+import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.component';
 
 @Component({
   selector: 'app-timepicker-page',
   imports: [
+    ApiTableComponent,
     PageHeaderComponent,
     TimepickerComponent,
     SelectComponent,
@@ -72,6 +77,7 @@ export class TimepickerPage implements AfterViewInit {
   private readonly sections: PageSection[] = [
     { id: 'instalacion', label: 'Instalación' },
     { id: 'basic', label: 'Básico' },
+    { id: 'fondo-blanco', label: 'Sobre fondo blanco' },
     { id: 'formatos', label: 'Formatos' },
     { id: 'restricciones', label: 'Restricciones' },
     { id: 'estados', label: 'Estados' },
@@ -150,4 +156,18 @@ form = form(this.model, (path) => {
   readonly reactiveFormsCode = `ctrl = new FormControl('', { nonNullable: true });`;
 
   readonly reactiveFormsTemplate = `<ui-timepicker [formControl]="ctrl" label="Hora de salida" />`;
+
+  protected readonly apiRows: ApiRow[] = [
+    ['value', "string 'HH:mm' | 'HH:mm:ss' (model)", "''"],
+    ['label / hint / error / placeholder', 'string', "''"],
+    ['size', "'sm' | 'md' | 'lg'", "'md'"],
+    ['disabled / readonly / required', 'boolean', 'false'],
+    ['hourFormat', "12 | 24 | 'auto'", "'auto'"],
+    ['showSeconds', 'boolean', 'false'],
+    ['minuteStep', 'number (se clampea a 1-60)', '5'],
+    ['locale', 'string', "'es-MX'"],
+    ['min / max', "string 'HH:mm[:ss]'", "''"],
+    ['disabledTimes', 'readonly string[]', '[]'],
+    ['timeDisabled', '(iso: string) => boolean', '—'],
+  ];
 }

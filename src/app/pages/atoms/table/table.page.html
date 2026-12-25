@@ -1,14 +1,14 @@
-<div class="text-[var(--color-foreground)] font-sans antialiased">
+<div class="doc">
   <app-page-header section="Table" subtitle="Tabla data-driven: columnas por array, render custom por celda, sorting y selección." />
 
-  <div class="px-8 py-10">
-    <div class="mx-auto max-w-5xl">
-      <main class="space-y-24">
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
         <!-- Instalación -->
-        <section id="instalacion" class="space-y-4 scroll-mt-28">
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
           <div>
-            <h2 class="text-lg font-medium text-[var(--color-foreground)]">Instalación</h2>
-            <p class="mt-1 text-sm text-[var(--color-muted-foreground)]">
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">
               Importa la tabla, la directiva de celda y el tipo de columna:
             </p>
           </div>
@@ -16,10 +16,10 @@
         </section>
 
         <!-- Cómo funciona -->
-        <section id="concepto" class="space-y-5 scroll-mt-28">
+        <section id="concepto" class="space-y-5 scroll-mt-20">
           <div>
-            <h2 class="text-lg font-medium text-[var(--color-foreground)]">Cómo funciona</h2>
-            <p class="mt-1 text-sm text-[var(--color-muted-foreground)] max-w-2xl">
+            <h2 class="doc-h2">Cómo funciona</h2>
+            <p class="doc-p mt-1">
               La tabla es <strong class="text-[var(--color-foreground)]">data-driven</strong>: le pasas
               <code class="font-mono text-xs">[data]</code> y <code class="font-mono text-xs">[columns]</code>
               y pinta todo sola. Para los casos que no son texto plano hay dos mecanismos:
@@ -27,24 +27,30 @@
           </div>
 
           <div class="grid gap-4 sm:grid-cols-3">
-            <div class="rounded-[var(--radius)] border border-[var(--color-border)] p-4">
+            <ui-card>
+              <ui-card-content>
               <p class="text-sm font-semibold text-[var(--color-foreground)]">1. Dato plano</p>
               <p class="mt-1 text-xs text-[var(--color-muted-foreground)]">
                 <code class="font-mono">field: 'nombre'</code> → pinta el valor tal cual.
               </p>
-            </div>
-            <div class="rounded-[var(--radius)] border border-[var(--color-border)] p-4">
+              </ui-card-content>
+            </ui-card>
+            <ui-card>
+              <ui-card-content>
               <p class="text-sm font-semibold text-[var(--color-foreground)]">2. Dato anidado</p>
               <p class="mt-1 text-xs text-[var(--color-muted-foreground)]">
                 <code class="font-mono">field: 'direccion.ciudad'</code> → resuelve el path con punto.
               </p>
-            </div>
-            <div class="rounded-[var(--radius)] border border-[var(--color-border)] p-4">
+              </ui-card-content>
+            </ui-card>
+            <ui-card>
+              <ui-card-content>
               <p class="text-sm font-semibold text-[var(--color-foreground)]">3. Render custom</p>
               <p class="mt-1 text-xs text-[var(--color-muted-foreground)]">
                 <code class="font-mono">&lt;ng-template tableCell="field"&gt;</code> → tu componente por celda.
               </p>
-            </div>
+              </ui-card-content>
+            </ui-card>
           </div>
 
           <p class="text-sm text-[var(--color-muted-foreground)] max-w-2xl">
@@ -67,7 +73,7 @@
         </section>
 
         <!-- Básico + anidado -->
-        <app-demo-block id="basic" title="Básico + anidado" [code]="basicCode" class="block scroll-mt-28">
+        <app-demo-block tray id="basic" title="Básico + anidado" [code]="basicCode" class="block scroll-mt-20">
           <div class="w-full">
             <ui-table [data]="users" [columns]="cols" />
             <p class="mt-2 text-xs text-[var(--color-muted-foreground)]">
@@ -78,7 +84,7 @@
         </app-demo-block>
 
         <!-- Celdas custom -->
-        <app-demo-block id="custom" title="Celdas custom" [code]="customCode" class="block scroll-mt-28">
+        <app-demo-block tray id="custom" title="Celdas personalizadas" [code]="customCode" class="block scroll-mt-20">
           <div class="w-full">
             <ui-table [data]="users" [columns]="cols">
               <ng-template tableCell="estado" let-value>
@@ -97,7 +103,7 @@
         </app-demo-block>
 
         <!-- Selección -->
-        <app-demo-block id="selection" title="Selección" [code]="selectionCode" class="block scroll-mt-28">
+        <app-demo-block tray id="selection" title="Selección" [code]="selectionCode" class="block scroll-mt-20">
           <div class="w-full space-y-3">
             <ui-table [data]="users" [columns]="cols" rowKey="id" [selectable]="true" (selectionChange)="selected.set($any($event))">
               <ng-template tableCell="estado" let-value>
@@ -112,7 +118,7 @@
         </app-demo-block>
 
         <!-- Loading / vacío -->
-        <app-demo-block id="states" title="Loading / vacío" [code]="statesCode" class="block scroll-mt-28">
+        <app-demo-block tray id="states" title="Cargando / vacío" [code]="statesCode" class="block scroll-mt-20">
           <div class="w-full space-y-6">
             <div class="space-y-2">
               <ui-button size="sm" variant="outline" (click)="toggleLoading()">Simular carga (1.5s)</ui-button>
@@ -126,7 +132,7 @@
         </app-demo-block>
 
         <!-- Tamaño y color -->
-        <app-demo-block id="tamano" title="Tamaño y color" [code]="sizeCode" class="block scroll-mt-28">
+        <app-demo-block tray id="tamano" title="Tamaño y color" [code]="sizeCode" class="block scroll-mt-20">
           <div class="w-full space-y-6">
             <div class="space-y-2">
               <div class="flex flex-wrap gap-2">
@@ -160,68 +166,11 @@
         </app-demo-block>
 
         <!-- API -->
-        <section id="api" class="space-y-3 scroll-mt-28">
-          <h2 class="text-lg font-medium text-[var(--color-foreground)]">API Reference</h2>
-          <div class="overflow-x-auto rounded-[var(--radius)] border border-[var(--color-border)]">
-            <table class="w-full text-left text-sm">
-              <thead class="bg-[var(--color-muted)] text-[var(--color-muted-foreground)]">
-                <tr>
-                  <th class="px-4 py-2.5 font-medium">Prop / Pieza</th>
-                  <th class="px-4 py-2.5 font-medium">Tipo</th>
-                  <th class="px-4 py-2.5 font-medium">Default</th>
-                </tr>
-              </thead>
-              <tbody class="text-[var(--color-foreground)]">
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">data</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">T[]</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">[]</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">columns</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">TableColumn[] (field, header, sortable, align, width)</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">[]</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">&lt;ng-template tableCell="field"&gt;</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">render custom; contexto: $implicit=value, row, index</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">—</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">rowKey</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">string (id para track/selección)</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">—</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">selectable</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">boolean</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">false</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">size</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">'sm' | 'md' | 'lg' (fuente + padding)</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">'md'</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">headerColor / contentColor</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">string (valor CSS: hex, rgb, var())</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">var(--color-muted) / var(--color-background)</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">loading / emptyMessage</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">boolean / string</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">false / 'No hay resultados'</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">(sortChange) / (selectionChange)</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">SortState / T[]</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">—</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" [headers]="['Prop / Pieza', 'Tipo', 'Por defecto']" />
         </section>
-      </main>
+      </div>
     </div>
   </div>
 </div>

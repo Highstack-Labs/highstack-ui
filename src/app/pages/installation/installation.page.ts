@@ -1,13 +1,44 @@
-import { Component } from '@angular/core';
-import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
+import { Component, inject } from '@angular/core';
+import { Router } from '@angular/router';
+import {
+  AvatarComponent,
+  AvatarGroupComponent,
+} from '../../../components/atoms/avatar/avatar.component';
+import { BadgeComponent } from '../../../components/atoms/badge/badge.component';
+import { ButtonComponent } from '../../../components/atoms/button/button.component';
+import { CardComponent, CardContentComponent } from '../../../components/atoms/card/card.component';
+import { InputComponent } from '../../../components/atoms/input/input.component';
+import { ProgressComponent } from '../../../components/atoms/loading/loading.component';
+import { SegmentedComponent } from '../../../components/atoms/segmented/segmented.component';
+import { SwitchComponent } from '../../../components/atoms/switch/switch.component';
 import { CodeBlockComponent } from '../../shared/code-block/code-block.component';
+import { IconComponent } from '../../shared/icon/icon.component';
 
 @Component({
   selector: 'app-installation-page',
-  imports: [PageHeaderComponent, CodeBlockComponent],
+  imports: [
+    CardComponent,
+    CardContentComponent,
+    AvatarComponent,
+    AvatarGroupComponent,
+    BadgeComponent,
+    ButtonComponent,
+    InputComponent,
+    ProgressComponent,
+    SegmentedComponent,
+    SwitchComponent,
+    CodeBlockComponent,
+    IconComponent,
+  ],
   templateUrl: './installation.page.html',
 })
 export class InstallationPage {
+  protected readonly router = inject(Router);
+  protected readonly plans = [
+    { value: 'month', label: 'Mensual' },
+    { value: 'year', label: 'Anual' },
+  ];
+
   readonly npmInstallCmd = 'npm install @highstacklabs2026/ui';
 
   readonly importExample = `import { Component } from '@angular/core';

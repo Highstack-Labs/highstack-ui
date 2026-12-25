@@ -7,10 +7,19 @@ import { DemoBlockComponent } from '../../../shared/demo-block/demo-block.compon
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { PageNavService, PageSection } from '../../../shared/page-nav.service';
 import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
+import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.component';
 
 @Component({
   selector: 'app-switch-page',
-  imports: [PageHeaderComponent, SwitchComponent, DemoBlockComponent, CodeBlockComponent, FormField, ReactiveFormsModule],
+  imports: [
+    ApiTableComponent,
+    PageHeaderComponent,
+    SwitchComponent,
+    DemoBlockComponent,
+    CodeBlockComponent,
+    FormField,
+    ReactiveFormsModule,
+  ],
   templateUrl: './switch.page.html',
 })
 export class SwitchPage implements AfterViewInit {
@@ -29,6 +38,7 @@ export class SwitchPage implements AfterViewInit {
   private readonly sections: PageSection[] = [
     { id: 'instalacion', label: 'Instalación' },
     { id: 'basic', label: 'Básico' },
+    { id: 'fondo-blanco', label: 'Sobre fondo blanco' },
     { id: 'description', label: 'Con descripción' },
     { id: 'sizes', label: 'Tamaños' },
     { id: 'states', label: 'Estados' },
@@ -44,6 +54,9 @@ export class SwitchPage implements AfterViewInit {
 
   // --- Snippets ---
   readonly importExample = `import { SwitchComponent } from '@highstacklabs2026/ui';`;
+
+  readonly onWhiteCode = `<ui-switch label="Notificaciones" [checked]="true" />
+<ui-switch label="Modo avión" />`;
 
   readonly basicCode = `<ui-switch label="Modo oscuro" [(checked)]="activo" />`;
 
@@ -69,4 +82,13 @@ prefsForm = form(this.model);`;
   readonly reactiveFormsCode = `ctrl = new FormControl(false, { nonNullable: true });`;
 
   readonly reactiveFormsTemplate = `<ui-switch [formControl]="ctrl" label="Disponible" />`;
+
+  protected readonly apiRows: ApiRow[] = [
+    ['checked', 'boolean (model)', 'false'],
+    ['label', 'string', '—'],
+    ['description', 'string', '—'],
+    ['size', "'sm' | 'md'", "'md'"],
+    ['disabled', 'boolean', 'false'],
+    ['required', 'boolean', 'false'],
+  ];
 }

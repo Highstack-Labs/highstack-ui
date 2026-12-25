@@ -1,14 +1,14 @@
-<div class="text-[var(--color-foreground)] font-sans antialiased">
+<div class="doc">
   <app-page-header section="Radio" subtitle="Selección única con soporte para Signal Forms, Reactive Forms y ngModel." />
 
-  <div class="px-8 py-10">
-    <div class="mx-auto max-w-5xl">
-      <main class="space-y-24">
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
         <!-- Instalación -->
-        <section id="instalacion" class="space-y-4 scroll-mt-28">
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
           <div>
-            <h2 class="text-lg font-medium text-[var(--color-foreground)]">Instalación</h2>
-            <p class="mt-1 text-sm text-[var(--color-muted-foreground)]">
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">
               Importa el grupo y los items:
             </p>
           </div>
@@ -16,7 +16,7 @@
         </section>
 
         <!-- Básico -->
-        <app-demo-block id="basic" title="Básico" [code]="basicCode" class="block scroll-mt-28">
+        <app-demo-block tray id="basic" title="Básico" [code]="basicCode" class="block scroll-mt-20">
           <ui-radio-group [(value)]="fruit">
             <ui-radio value="apple" label="Manzana" />
             <ui-radio value="banana" label="Banana" />
@@ -24,8 +24,15 @@
           </ui-radio-group>
         </app-demo-block>
 
+        <app-demo-block id="fondo-blanco" title="Sobre fondo blanco" [code]="onWhiteCode" class="block scroll-mt-20">
+          <ui-radio-group value="pro" orientation="horizontal">
+            <ui-radio value="free" label="Gratis" />
+            <ui-radio value="pro" label="Pro" />
+          </ui-radio-group>
+        </app-demo-block>
+
         <!-- Con descripción -->
-        <app-demo-block id="description" title="Con descripción" [code]="descriptionCode" class="block scroll-mt-28">
+        <app-demo-block tray id="description" title="Con descripción" [code]="descriptionCode" class="block scroll-mt-20">
           <ui-radio-group [(value)]="plan">
             <ui-radio value="free" label="Free" description="Para empezar." />
             <ui-radio value="pro" label="Pro" description="$29/mes, hasta 10 usuarios." />
@@ -34,7 +41,7 @@
         </app-demo-block>
 
         <!-- Horizontal -->
-        <app-demo-block id="horizontal" title="Horizontal" [code]="horizontalCode" class="block scroll-mt-28">
+        <app-demo-block tray id="horizontal" title="Horizontal" [code]="horizontalCode" class="block scroll-mt-20">
           <ui-radio-group orientation="horizontal" [(value)]="layout">
             <ui-radio value="grid" label="Cuadrícula" />
             <ui-radio value="list" label="Lista" />
@@ -43,7 +50,7 @@
         </app-demo-block>
 
         <!-- Tamaños -->
-        <app-demo-block id="sizes" title="Tamaños" [code]="sizesCode" class="block scroll-mt-28">
+        <app-demo-block tray id="sizes" title="Tamaños" [code]="sizesCode" class="block scroll-mt-20">
           <div class="flex flex-col gap-6">
             <ui-radio-group size="sm" value="a" orientation="horizontal">
               <ui-radio value="a" label="Small A" />
@@ -57,7 +64,7 @@
         </app-demo-block>
 
         <!-- Variante card -->
-        <app-demo-block id="card" title="Variante card" [code]="cardCode" class="block scroll-mt-28">
+        <app-demo-block tray id="card" title="Variante tarjeta" [code]="cardCode" class="block scroll-mt-20">
           <ui-radio-group appearance="card" orientation="horizontal" [(value)]="cardPlan" class="w-full">
             <ui-radio value="free" label="Free" description="$0/mes" class="flex-1" />
             <ui-radio value="pro" label="Pro" description="$29/mes" class="flex-1" />
@@ -66,7 +73,7 @@
         </app-demo-block>
 
         <!-- Ayuda y error -->
-        <app-demo-block id="validation" title="Ayuda y error" [code]="validationCode" class="block scroll-mt-28">
+        <app-demo-block tray id="validation" title="Ayuda y error" [code]="validationCode" class="block scroll-mt-20">
           <div class="flex flex-col gap-6">
             <ui-radio-group value="free" hint="Puedes cambiar de plan cuando quieras.">
               <ui-radio value="free" label="Free" />
@@ -80,14 +87,14 @@
         </app-demo-block>
 
         <!-- Signal Forms -->
-        <section id="signal-forms" class="space-y-6 scroll-mt-28">
+        <section id="signal-forms" class="space-y-6 scroll-mt-20">
           <div>
-            <h2 class="text-lg font-medium text-[var(--color-foreground)]">Signal Forms</h2>
-            <p class="mt-1 text-sm text-[var(--color-muted-foreground)]">
+            <h2 class="doc-h2">Signal Forms</h2>
+            <p class="doc-p mt-1">
               Vincula el grupo con <code class="font-mono text-xs">[formField]</code>.
             </p>
           </div>
-          <div class="rounded-[var(--radius)] bg-[var(--color-muted)]/40 p-6">
+          <div class="hs-stage hs-tray p-6 sm:p-8">
             <ui-radio-group [formField]="signalForm.plan">
               <ui-radio value="free" label="Free" />
               <ui-radio value="pro" label="Pro" />
@@ -104,15 +111,15 @@
         </section>
 
         <!-- Reactive Forms -->
-        <section id="reactive-forms" class="space-y-6 scroll-mt-28">
+        <section id="reactive-forms" class="space-y-6 scroll-mt-20">
           <div>
-            <h2 class="text-lg font-medium text-[var(--color-foreground)]">Reactive Forms</h2>
-            <p class="mt-1 text-sm text-[var(--color-muted-foreground)]">
+            <h2 class="doc-h2">Reactive Forms</h2>
+            <p class="doc-p mt-1">
               Funciona con <code class="font-mono text-xs">[formControl]</code> /
               <code class="font-mono text-xs">[(ngModel)]</code> vía ControlValueAccessor.
             </p>
           </div>
-          <div class="rounded-[var(--radius)] bg-[var(--color-muted)]/40 p-6">
+          <div class="hs-stage hs-tray p-6 sm:p-8">
             <ui-radio-group [formControl]="reactiveCtrl" orientation="horizontal">
               <ui-radio value="mensual" label="Mensual" />
               <ui-radio value="anual" label="Anual" />
@@ -128,73 +135,11 @@
         </section>
 
         <!-- API -->
-        <section id="api" class="space-y-3 scroll-mt-28">
-          <h2 class="text-lg font-medium text-[var(--color-foreground)]">Propiedades (API Reference)</h2>
-          <div class="overflow-x-auto rounded-[var(--radius)] border border-[var(--color-border)]">
-            <table class="w-full text-left text-sm">
-              <thead class="bg-[var(--color-muted)] text-[var(--color-muted-foreground)]">
-                <tr>
-                  <th class="px-4 py-2.5 font-medium">Componente / Prop</th>
-                  <th class="px-4 py-2.5 font-medium">Tipo</th>
-                  <th class="px-4 py-2.5 font-medium">Default</th>
-                </tr>
-              </thead>
-              <tbody class="text-[var(--color-foreground)]">
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">radio-group · value</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">string (model)</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">''</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">radio-group · size</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">'sm' | 'md'</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">'md'</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">radio-group · orientation</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">'vertical' | 'horizontal'</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">'vertical'</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">radio-group · appearance</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">'default' | 'card'</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">'default'</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">radio-group · hint</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">string</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">—</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">radio-group · error</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">string</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">—</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">radio-group · disabled</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">boolean</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">false</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">radio · value</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">string (requerido)</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">—</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">radio · label / description</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">string</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">—</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">radio · disabled</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">boolean</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">false</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" [headers]="['Componente / Prop', 'Tipo', 'Por defecto']" />
         </section>
-      </main>
+      </div>
     </div>
   </div>
 </div>

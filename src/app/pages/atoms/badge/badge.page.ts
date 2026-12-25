@@ -4,10 +4,19 @@ import { DemoBlockComponent } from '../../../shared/demo-block/demo-block.compon
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { PageNavService, PageSection } from '../../../shared/page-nav.service';
 import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
+import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.component';
+import { ButtonComponent } from '../../../../components/atoms/button/button.component';
 
 @Component({
   selector: 'app-badge-page',
-  imports: [PageHeaderComponent, BadgeComponent, DemoBlockComponent, CodeBlockComponent],
+  imports: [
+    ButtonComponent,
+    ApiTableComponent,
+    PageHeaderComponent,
+    BadgeComponent,
+    DemoBlockComponent,
+    CodeBlockComponent,
+  ],
   templateUrl: './badge.page.html',
 })
 export class BadgePage implements AfterViewInit {
@@ -29,9 +38,10 @@ export class BadgePage implements AfterViewInit {
     { id: 'instalacion', label: 'Instalación' },
     { id: 'styles', label: 'Estilos' },
     { id: 'colors', label: 'Colores' },
+    { id: 'fondo-blanco', label: 'Sobre fondo blanco' },
     { id: 'dot', label: 'Con punto' },
     { id: 'icon', label: 'Con ícono' },
-    { id: 'glass', label: 'Glass' },
+    { id: 'glass', label: 'Cristal' },
     { id: 'removable', label: 'Removible' },
     { id: 'sizes', label: 'Tamaños' },
     { id: 'api', label: 'API' },
@@ -45,12 +55,14 @@ export class BadgePage implements AfterViewInit {
   // --- Snippets ---
   readonly importExample = `import { BadgeComponent } from '@highstacklabs2026/ui';`;
 
-  readonly stylesCode = `<ui-badge variant="solid">Solid</ui-badge>
-<ui-badge variant="soft">Soft</ui-badge>
+  readonly stylesCode = `<ui-badge variant="soft">Soft</ui-badge>
+<ui-badge variant="plain" [dot]="true">Plain</ui-badge>
+<ui-badge variant="solid">Solid</ui-badge>
 <ui-badge variant="outline">Outline</ui-badge>`;
 
   readonly colorsCode = `<ui-badge color="primary">Primary</ui-badge>
 <ui-badge color="secondary">Secondary</ui-badge>
+<ui-badge color="info">Info</ui-badge>
 <ui-badge color="success">Success</ui-badge>
 <ui-badge color="warning">Warning</ui-badge>
 <ui-badge color="destructive">Destructive</ui-badge>`;
@@ -75,4 +87,18 @@ export class BadgePage implements AfterViewInit {
 
   readonly sizesCode = `<ui-badge size="sm">Small</ui-badge>
 <ui-badge size="md">Medium</ui-badge>`;
+
+  protected readonly apiRows: ApiRow[] = [
+    ['variant', "'soft' | 'plain' | 'solid' | 'outline' | 'glass'", "'soft'"],
+    [
+      'color',
+      "'primary' | 'secondary' | 'info' | 'success' | 'warning' | 'destructive'",
+      "'primary'",
+    ],
+    ['size', "'sm' | 'md'", "'md'"],
+    ['dot', 'boolean', 'false'],
+    ['removable', 'boolean', 'false'],
+    ['(remove)', 'EventEmitter<void>', '—'],
+    ['[slot=icon]', 'content projection (ícono)', '—'],
+  ];
 }

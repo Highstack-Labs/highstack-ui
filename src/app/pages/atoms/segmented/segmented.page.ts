@@ -9,10 +9,12 @@ import {
 import { DemoBlockComponent } from '../../../shared/demo-block/demo-block.component';
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { PageNavService, PageSection } from '../../../shared/page-nav.service';
+import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.component';
 
 @Component({
   selector: 'app-segmented-page',
   imports: [
+    ApiTableComponent,
     PageHeaderComponent,
     SegmentedComponent,
     DemoBlockComponent,
@@ -73,6 +75,7 @@ export class SegmentedPage implements AfterViewInit {
   private readonly sections: PageSection[] = [
     { id: 'instalacion', label: 'Instalación' },
     { id: 'basic', label: 'Básico' },
+    { id: 'fondo-blanco', label: 'Sobre fondo blanco' },
     { id: 'icons', label: 'Con íconos' },
     { id: 'sizes', label: 'Tamaños' },
     { id: 'full-width', label: 'Ancho completo' },
@@ -105,8 +108,10 @@ export class SegmentedPage implements AfterViewInit {
 
 <ui-segmented [options]="vistas" [(value)]="vista" />`;
 
-  readonly sizesCode = `<ui-segmented size="sm" [options]="rango" [(value)]="r" />
-<ui-segmented size="md" [options]="rango" [(value)]="r" />`;
+  readonly sizesCode = `<ui-segmented size="xs" [options]="rango" [(value)]="r" />
+<ui-segmented size="sm" [options]="rango" [(value)]="r" />
+<ui-segmented size="md" [options]="rango" [(value)]="r" />
+<ui-segmented size="lg" [options]="rango" [(value)]="r" />`;
 
   readonly fullWidthCode = `<ui-segmented [fullWidth]="true" [options]="rango" [(value)]="r" />`;
 
@@ -140,4 +145,15 @@ miForm = form(this.model, (path) => {
 
   readonly signalFormsTemplate = `<!-- template -->
 <ui-segmented [formField]="miForm.modelo" [options]="models" />`;
+
+  protected readonly apiRows: ApiRow[] = [
+    ['value', 'string (model)', "''"],
+    ['options', 'SegmentedOption[] · { value, label, icon?, disabled? }', '[]'],
+    ['size', "'xs' | 'sm' | 'md' | 'lg'", "'md'"],
+    ['fullWidth', 'boolean', 'false'],
+    ['disabled', 'boolean', 'false'],
+    ['hint', 'string', '—'],
+    ['error', 'string', '—'],
+    ['required / invalid / touched / errors', 'estado de validación (Signal Forms)', '—'],
+  ];
 }

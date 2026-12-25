@@ -1,14 +1,14 @@
-<div class="text-[var(--color-foreground)] font-sans antialiased">
+<div class="doc">
   <app-page-header section="Select" subtitle="Selección desde un panel desplegable, con soporte para Signal Forms y Reactive Forms." />
 
-  <div class="px-8 py-10">
-    <div class="mx-auto max-w-5xl">
-      <main class="space-y-24">
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
         <!-- Instalación -->
-        <section id="instalacion" class="space-y-4 scroll-mt-28">
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
           <div>
-            <h2 class="text-lg font-medium text-[var(--color-foreground)]">Instalación</h2>
-            <p class="mt-1 text-sm text-[var(--color-muted-foreground)]">
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">
               Importa el select y la opción:
             </p>
           </div>
@@ -16,7 +16,7 @@
         </section>
 
         <!-- Básico -->
-        <app-demo-block id="basic" title="Básico" [code]="basicCode" class="block scroll-mt-28">
+        <app-demo-block tray id="basic" title="Básico" [code]="basicCode" class="block scroll-mt-20">
           <div class="w-full max-w-xs">
             <ui-select [(value)]="fruit" placeholder="Elige una fruta">
               <ui-option value="apple">Manzana</ui-option>
@@ -27,8 +27,18 @@
           </div>
         </app-demo-block>
 
+        <app-demo-block id="fondo-blanco" title="Sobre fondo blanco" [code]="basicCode" class="block scroll-mt-20">
+          <div class="w-full max-w-xs">
+            <ui-select placeholder="Elige una fruta">
+              <ui-option value="apple">Manzana</ui-option>
+              <ui-option value="banana">Banana</ui-option>
+              <ui-option value="orange">Naranja</ui-option>
+            </ui-select>
+          </div>
+        </app-demo-block>
+
         <!-- Label y ayuda -->
-        <app-demo-block id="label-hint" title="Label y ayuda" [code]="labelCode" class="block scroll-mt-28">
+        <app-demo-block tray id="label-hint" title="Etiqueta y ayuda" [code]="labelCode" class="block scroll-mt-20">
           <div class="w-full max-w-xs">
             <ui-select [(value)]="country" label="País" placeholder="Selecciona…" hint="Donde resides actualmente.">
               <ui-option value="mx">México</ui-option>
@@ -40,7 +50,7 @@
         </app-demo-block>
 
         <!-- Tamaños -->
-        <app-demo-block id="sizes" title="Tamaños" [code]="sizesCode" class="block scroll-mt-28">
+        <app-demo-block tray id="sizes" title="Tamaños" [code]="sizesCode" class="block scroll-mt-20">
           <div class="w-full max-w-xs space-y-4">
             <ui-select size="sm" placeholder="Small">
               <ui-option value="a">Opción A</ui-option>
@@ -58,7 +68,7 @@
         </app-demo-block>
 
         <!-- Opción deshabilitada -->
-        <app-demo-block id="disabled-opt" title="Opción deshabilitada" [code]="disabledOptCode" class="block scroll-mt-28">
+        <app-demo-block tray id="disabled-opt" title="Opción deshabilitada" [code]="disabledOptCode" class="block scroll-mt-20">
           <div class="w-full max-w-xs">
             <ui-select placeholder="Elige un plan">
               <ui-option value="free">Free</ui-option>
@@ -69,14 +79,14 @@
         </app-demo-block>
 
         <!-- Signal Forms -->
-        <section id="signal-forms" class="space-y-6 scroll-mt-28">
+        <section id="signal-forms" class="space-y-6 scroll-mt-20">
           <div>
-            <h2 class="text-lg font-medium text-[var(--color-foreground)]">Signal Forms</h2>
-            <p class="mt-1 text-sm text-[var(--color-muted-foreground)]">
+            <h2 class="doc-h2">Signal Forms</h2>
+            <p class="doc-p mt-1">
               Vincula con <code class="font-mono text-xs">[formField]</code> de Angular 22.
             </p>
           </div>
-          <div class="rounded-[var(--radius)] bg-[var(--color-muted)]/40 p-6">
+          <div class="hs-stage hs-tray p-6 sm:p-8">
             <div class="w-full max-w-xs">
               <ui-select [formField]="signalForm.country" label="País" placeholder="Elige…">
                 <ui-option value="mx">México</ui-option>
@@ -95,15 +105,15 @@
         </section>
 
         <!-- Reactive Forms -->
-        <section id="reactive-forms" class="space-y-6 scroll-mt-28">
+        <section id="reactive-forms" class="space-y-6 scroll-mt-20">
           <div>
-            <h2 class="text-lg font-medium text-[var(--color-foreground)]">Reactive Forms</h2>
-            <p class="mt-1 text-sm text-[var(--color-muted-foreground)]">
+            <h2 class="doc-h2">Reactive Forms</h2>
+            <p class="doc-p mt-1">
               Funciona con <code class="font-mono text-xs">[formControl]</code> /
               <code class="font-mono text-xs">[(ngModel)]</code> vía ControlValueAccessor.
             </p>
           </div>
-          <div class="rounded-[var(--radius)] bg-[var(--color-muted)]/40 p-6">
+          <div class="hs-stage hs-tray p-6 sm:p-8">
             <div class="w-full max-w-xs">
               <ui-select [formControl]="reactiveCtrl" label="Rol" placeholder="Elige…">
                 <ui-option value="admin">Admin</ui-option>
@@ -122,62 +132,15 @@
         </section>
 
         <!-- API -->
-        <section id="api" class="space-y-3 scroll-mt-28">
-          <h2 class="text-lg font-medium text-[var(--color-foreground)]">Propiedades (API Reference)</h2>
-          <div class="overflow-x-auto rounded-[var(--radius)] border border-[var(--color-border)]">
-            <table class="w-full text-left text-sm">
-              <thead class="bg-[var(--color-muted)] text-[var(--color-muted-foreground)]">
-                <tr>
-                  <th class="px-4 py-2.5 font-medium">Componente / Prop</th>
-                  <th class="px-4 py-2.5 font-medium">Tipo</th>
-                  <th class="px-4 py-2.5 font-medium">Default</th>
-                </tr>
-              </thead>
-              <tbody class="text-[var(--color-foreground)]">
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">ui-select · value</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">string (model)</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">''</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">ui-select · placeholder</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">string</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">'Selecciona…'</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">ui-select · label / hint / error</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">string</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">—</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">ui-select · size</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">'sm' | 'md' | 'lg'</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">'md'</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">ui-select · disabled / required</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">boolean</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">false</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">ui-option · value</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">string (requerido)</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">—</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">ui-option · disabled</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">boolean</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">false</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" [headers]="['Componente / Prop', 'Tipo', 'Por defecto']" />
           <p class="text-xs text-[var(--color-muted-foreground)]">
             Abre al click o con ↓/Enter; cierra al elegir, al click afuera o con Escape; navega
             con ↑/↓.
           </p>
         </section>
-      </main>
+      </div>
     </div>
   </div>
 </div>

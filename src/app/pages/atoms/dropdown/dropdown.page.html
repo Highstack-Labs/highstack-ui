@@ -1,14 +1,14 @@
-<div class="text-[var(--color-foreground)] font-sans antialiased">
+<div class="doc">
   <app-page-header section="Dropdown" subtitle="Menú de acciones desplegable. Compositional y sin dependencias." />
 
-  <div class="px-8 py-10">
-    <div class="mx-auto max-w-5xl">
-      <main class="space-y-24">
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
         <!-- Instalación -->
-        <section id="instalacion" class="space-y-4 scroll-mt-28">
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
           <div>
-            <h2 class="text-lg font-medium text-[var(--color-foreground)]">Instalación</h2>
-            <p class="mt-1 text-sm text-[var(--color-muted-foreground)]">
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">
               Importa el dropdown y sus piezas:
             </p>
           </div>
@@ -16,7 +16,7 @@
         </section>
 
         <!-- Básico -->
-        <app-demo-block id="basic" title="Básico" [code]="basicCode" class="block scroll-mt-28">
+        <app-demo-block tray id="basic" title="Básico" [code]="basicCode" class="block scroll-mt-20">
           <div class="flex items-center gap-4">
             <ui-dropdown>
               <ui-button uiDropdownTrigger variant="outline">Opciones</ui-button>
@@ -33,7 +33,7 @@
         </app-demo-block>
 
         <!-- Íconos y atajos -->
-        <app-demo-block id="icons" title="Íconos y atajos" [code]="iconsCode" class="block scroll-mt-28">
+        <app-demo-block tray id="icons" title="Íconos y atajos" [code]="iconsCode" class="block scroll-mt-20">
           <ui-dropdown>
             <ui-button uiDropdownTrigger variant="outline">Editar</ui-button>
             <ui-dropdown-item>
@@ -56,7 +56,7 @@
         </app-demo-block>
 
         <!-- Secciones -->
-        <app-demo-block id="sections" title="Secciones" [code]="sectionsCode" class="block scroll-mt-28">
+        <app-demo-block tray id="sections" title="Secciones" [code]="sectionsCode" class="block scroll-mt-20">
           <ui-dropdown>
             <ui-button uiDropdownTrigger variant="outline">Mi cuenta</ui-button>
             <ui-dropdown-label>Sesión</ui-dropdown-label>
@@ -68,7 +68,7 @@
         </app-demo-block>
 
         <!-- Posición -->
-        <app-demo-block id="placement" title="Posición" [code]="placementCode" class="block scroll-mt-28">
+        <app-demo-block tray id="placement" title="Posición" [code]="placementCode" class="block scroll-mt-20">
           <p class="mb-4 text-sm text-[var(--color-muted-foreground)]">
             <code class="font-mono text-xs">side</code> y <code class="font-mono text-xs">align</code>
             son la posición preferida. Si el menú no cabe, <strong>se voltea automáticamente</strong>
@@ -94,9 +94,9 @@
         </app-demo-block>
 
         <!-- Ejemplo real -->
-        <app-demo-block id="example" title="Ejemplo real" [code]="exampleCode" class="block scroll-mt-28">
+        <app-demo-block tray id="example" title="Ejemplo real" [code]="exampleCode" class="block scroll-mt-20">
           <ui-dropdown align="end">
-            <button uiDropdownTrigger class="rounded-full outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-ring)] cursor-pointer">
+            <button uiDropdownTrigger class="rounded-full hs-focus cursor-pointer">
               <ui-avatar size="sm" name="Juan Díaz" />
             </button>
             <ui-dropdown-label>Juan Díaz</ui-dropdown-label>
@@ -117,62 +117,15 @@
         </app-demo-block>
 
         <!-- API -->
-        <section id="api" class="space-y-3 scroll-mt-28">
-          <h2 class="text-lg font-medium text-[var(--color-foreground)]">Propiedades (API Reference)</h2>
-          <div class="overflow-x-auto rounded-[var(--radius)] border border-[var(--color-border)]">
-            <table class="w-full text-left text-sm">
-              <thead class="bg-[var(--color-muted)] text-[var(--color-muted-foreground)]">
-                <tr>
-                  <th class="px-4 py-2.5 font-medium">Componente / Prop</th>
-                  <th class="px-4 py-2.5 font-medium">Tipo</th>
-                  <th class="px-4 py-2.5 font-medium">Default</th>
-                </tr>
-              </thead>
-              <tbody class="text-[var(--color-foreground)]">
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">ui-dropdown · side</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">'bottom' | 'top' (preferido; auto-flip)</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">'bottom'</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">ui-dropdown · align</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">'start' | 'end' (preferido; auto-flip)</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">'start'</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">[uiDropdownTrigger]</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">directiva en el disparador</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">—</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">ui-dropdown-item · (select)</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">output al elegir</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">—</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">ui-dropdown-item · destructive / disabled</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">boolean</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">false</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">ui-dropdown-item · [slot=icon] / [slot=shortcut]</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">content projection</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">—</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">ui-dropdown-label / ui-dropdown-separator</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">encabezado / divisor</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">—</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" [headers]="['Componente / Prop', 'Tipo', 'Por defecto']" />
           <p class="text-xs text-[var(--color-muted-foreground)]">
             Abre/cierra al click en el disparador, cierra al hacer click afuera o con Escape;
             navega con ↑/↓.
           </p>
         </section>
-      </main>
+      </div>
     </div>
   </div>
 </div>

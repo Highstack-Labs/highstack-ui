@@ -44,3 +44,6 @@ Thumbs.db
 
 # Generated library stylesheet (built by scripts/build-css.mjs)
 projects/highstack/ui/styles.css
+
+# Copia compilada del sitio original (dev) para compararla con el rediseño en local
+public/anterior/

@@ -4,10 +4,17 @@ import { DemoBlockComponent } from '../../../shared/demo-block/demo-block.compon
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { PageNavService, PageSection } from '../../../shared/page-nav.service';
 import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
+import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.component';
 
 @Component({
   selector: 'app-pagination-page',
-  imports: [PageHeaderComponent, PaginationComponent, DemoBlockComponent, CodeBlockComponent],
+  imports: [
+    ApiTableComponent,
+    PageHeaderComponent,
+    PaginationComponent,
+    DemoBlockComponent,
+    CodeBlockComponent,
+  ],
   templateUrl: './pagination.page.html',
 })
 export class PaginationPage implements AfterViewInit {
@@ -25,7 +32,7 @@ export class PaginationPage implements AfterViewInit {
     { id: 'basic', label: 'Básico' },
     { id: 'compact', label: 'Compacto' },
     { id: 'sizes', label: 'Tamaños' },
-    { id: 'pagesize', label: 'Items por página' },
+    { id: 'pagesize', label: 'Elementos por página' },
     { id: 'api', label: 'API' },
   ];
 
@@ -50,4 +57,12 @@ export class PaginationPage implements AfterViewInit {
   [(pageSize)]="pageSize"
   [pageSizeOptions]="[10, 25, 50]"
 />`;
+
+  protected readonly apiRows: ApiRow[] = [
+    ['page', 'number (model, 1-based)', '1'],
+    ['totalPages', 'number', '1'],
+    ['variant', "'numbers' | 'compact'", "'numbers'"],
+    ['size', "'sm' | 'md' | 'lg'", "'md'"],
+    ['pageSize / pageSizeOptions', 'number (model) / number[]', '10 / []'],
+  ];
 }

@@ -1,14 +1,14 @@
-<div class="text-[var(--color-foreground)] font-sans antialiased">
+<div class="doc">
   <app-page-header section="Badge" subtitle="Etiqueta compacta para estados, tags y contadores." />
 
-  <div class="px-8 py-10">
-    <div class="mx-auto max-w-5xl">
-      <main class="space-y-24">
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
         <!-- Instalación -->
-        <section id="instalacion" class="space-y-4 scroll-mt-28">
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
           <div>
-            <h2 class="text-lg font-medium text-[var(--color-foreground)]">Instalación</h2>
-            <p class="mt-1 text-sm text-[var(--color-muted-foreground)]">
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">
               Importa el componente en tu archivo TypeScript:
             </p>
           </div>
@@ -16,32 +16,44 @@
         </section>
 
         <!-- Estilos -->
-        <app-demo-block id="styles" title="Estilos" [code]="stylesCode" class="block scroll-mt-28">
-          <ui-badge variant="solid">Solid</ui-badge>
-          <ui-badge variant="soft">Soft</ui-badge>
-          <ui-badge variant="outline">Outline</ui-badge>
+        <app-demo-block tray id="styles" title="Estilos" [code]="stylesCode" class="block scroll-mt-20">
+          <ui-badge variant="soft" color="info">Soft</ui-badge>
+          <ui-badge variant="plain" color="info" dot>Plain</ui-badge>
+          <ui-badge variant="solid" color="info">Solid</ui-badge>
+          <ui-badge variant="outline" color="info">Outline</ui-badge>
         </app-demo-block>
 
         <!-- Colores -->
-        <app-demo-block id="colors" title="Colores" [code]="colorsCode" class="block scroll-mt-28">
+        <app-demo-block tray id="colors" title="Colores" [code]="colorsCode" class="block scroll-mt-20">
           <div class="flex flex-col gap-4">
-            <div class="flex flex-wrap items-center gap-2">
-              <ui-badge variant="solid" color="primary">Primary</ui-badge>
-              <ui-badge variant="solid" color="secondary">Secondary</ui-badge>
-              <ui-badge variant="solid" color="success">Success</ui-badge>
-              <ui-badge variant="solid" color="warning">Warning</ui-badge>
-              <ui-badge variant="solid" color="destructive">Destructive</ui-badge>
-            </div>
             <div class="flex flex-wrap items-center gap-2">
               <ui-badge variant="soft" color="primary">Primary</ui-badge>
               <ui-badge variant="soft" color="secondary">Secondary</ui-badge>
+              <ui-badge variant="soft" color="info">Info</ui-badge>
               <ui-badge variant="soft" color="success">Success</ui-badge>
               <ui-badge variant="soft" color="warning">Warning</ui-badge>
               <ui-badge variant="soft" color="destructive">Destructive</ui-badge>
             </div>
             <div class="flex flex-wrap items-center gap-2">
+              <ui-badge variant="plain" color="primary" dot>Primary</ui-badge>
+              <ui-badge variant="plain" color="secondary" dot>Secondary</ui-badge>
+              <ui-badge variant="plain" color="info" dot>Info</ui-badge>
+              <ui-badge variant="plain" color="success" dot>Success</ui-badge>
+              <ui-badge variant="plain" color="warning" dot>Warning</ui-badge>
+              <ui-badge variant="plain" color="destructive" dot>Destructive</ui-badge>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <ui-badge variant="solid" color="primary">Primary</ui-badge>
+              <ui-badge variant="solid" color="secondary">Secondary</ui-badge>
+              <ui-badge variant="solid" color="info">Info</ui-badge>
+              <ui-badge variant="solid" color="success">Success</ui-badge>
+              <ui-badge variant="solid" color="warning">Warning</ui-badge>
+              <ui-badge variant="solid" color="destructive">Destructive</ui-badge>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
               <ui-badge variant="outline" color="primary">Primary</ui-badge>
               <ui-badge variant="outline" color="secondary">Secondary</ui-badge>
+              <ui-badge variant="outline" color="info">Info</ui-badge>
               <ui-badge variant="outline" color="success">Success</ui-badge>
               <ui-badge variant="outline" color="warning">Warning</ui-badge>
               <ui-badge variant="outline" color="destructive">Destructive</ui-badge>
@@ -49,8 +61,16 @@
           </div>
         </app-demo-block>
 
+        <!-- Sobre fondo blanco -->
+        <app-demo-block id="fondo-blanco" title="Sobre fondo blanco" [code]="stylesCode" class="block scroll-mt-20">
+          <ui-badge variant="soft" color="success">Soft</ui-badge>
+          <ui-badge variant="plain" color="warning" dot>Plain</ui-badge>
+          <ui-badge variant="solid" color="info">Solid</ui-badge>
+          <ui-badge variant="outline" color="destructive">Outline</ui-badge>
+        </app-demo-block>
+
         <!-- Con punto -->
-        <app-demo-block id="dot" title="Con punto" [code]="dotCode" class="block scroll-mt-28">
+        <app-demo-block tray id="dot" title="Con punto" [code]="dotCode" class="block scroll-mt-20">
           <ui-badge color="success" [dot]="true">Activo</ui-badge>
           <ui-badge color="warning" [dot]="true">Pendiente</ui-badge>
           <ui-badge color="destructive" [dot]="true">Offline</ui-badge>
@@ -58,7 +78,7 @@
         </app-demo-block>
 
         <!-- Con ícono -->
-        <app-demo-block id="icon" title="Con ícono" [code]="iconCode" class="block scroll-mt-28">
+        <app-demo-block tray id="icon" title="Con ícono" [code]="iconCode" class="block scroll-mt-20">
           <ui-badge color="success" variant="soft">
             <svg slot="icon" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
             Verificado
@@ -74,12 +94,13 @@
         </app-demo-block>
 
         <!-- Glass -->
-        <app-demo-block id="glass" title="Glass" [code]="glassCode" class="block scroll-mt-28">
+        <app-demo-block id="glass" title="Cristal" [code]="glassCode" class="block scroll-mt-20">
           <div class="w-full relative overflow-hidden rounded-[var(--radius)] p-8">
             <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1557683316-973673baf926?w=1200&q=80')] bg-cover bg-center"></div>
             <div class="relative flex flex-wrap items-center gap-2">
               <ui-badge variant="glass" color="primary">Primary</ui-badge>
               <ui-badge variant="glass" color="secondary">Neutral</ui-badge>
+              <ui-badge variant="glass" color="info">Nuevo</ui-badge>
               <ui-badge variant="glass" color="success" [dot]="true">En vivo</ui-badge>
               <ui-badge variant="glass" color="warning">Beta</ui-badge>
               <ui-badge variant="glass" color="destructive">Hot</ui-badge>
@@ -88,7 +109,7 @@
         </app-demo-block>
 
         <!-- Removible -->
-        <app-demo-block id="removable" title="Removible" [code]="removableCode" class="block scroll-mt-28">
+        <app-demo-block tray id="removable" title="Removible" [code]="removableCode" class="block scroll-mt-20">
           <div class="flex flex-col gap-4">
             <div class="flex flex-wrap items-center gap-2 min-h-6">
               @for (tag of tags(); track tag) {
@@ -99,75 +120,22 @@
                 <span class="text-xs text-[var(--color-muted-foreground)]">Sin tags.</span>
               }
             </div>
-            <button
-              type="button"
-              (click)="resetTags()"
-              class="text-xs text-[var(--color-muted-foreground)] hover:text-[var(--color-foreground)] underline underline-offset-2 cursor-pointer w-fit"
-            >
-              Restablecer
-            </button>
+            <ui-button size="sm" variant="outline" (click)="resetTags()">Restablecer</ui-button>
           </div>
         </app-demo-block>
 
         <!-- Tamaños -->
-        <app-demo-block id="sizes" title="Tamaños" [code]="sizesCode" class="block scroll-mt-28">
+        <app-demo-block tray id="sizes" title="Tamaños" [code]="sizesCode" class="block scroll-mt-20">
           <ui-badge size="sm">Small</ui-badge>
           <ui-badge size="md">Medium</ui-badge>
         </app-demo-block>
 
         <!-- API Reference -->
-        <section id="api" class="space-y-3 scroll-mt-28">
-          <h2 class="text-lg font-medium text-[var(--color-foreground)]">Propiedades (API Reference)</h2>
-          <div class="overflow-x-auto rounded-[var(--radius)] border border-[var(--color-border)]">
-            <table class="w-full text-left text-sm">
-              <thead class="bg-[var(--color-muted)] text-[var(--color-muted-foreground)]">
-                <tr>
-                  <th class="px-4 py-2.5 font-medium">Prop</th>
-                  <th class="px-4 py-2.5 font-medium">Tipo</th>
-                  <th class="px-4 py-2.5 font-medium">Default</th>
-                </tr>
-              </thead>
-              <tbody class="text-[var(--color-foreground)]">
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">variant</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">'solid' | 'soft' | 'outline' | 'glass'</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">'soft'</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">color</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">'primary' | 'secondary' | 'success' | 'warning' | 'destructive'</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">'primary'</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">size</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">'sm' | 'md'</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">'md'</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">dot</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">boolean</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">false</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">removable</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">boolean</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">false</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">(remove)</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">EventEmitter&lt;void&gt;</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">—</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">[slot=icon]</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">content projection (ícono)</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">—</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" />
         </section>
-      </main>
+      </div>
     </div>
   </div>
 </div>

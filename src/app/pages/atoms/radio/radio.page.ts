@@ -2,15 +2,21 @@ import { AfterViewInit, Component, DestroyRef, inject, signal } from '@angular/c
 import { ReactiveFormsModule, FormControl } from '@angular/forms';
 import { form, required, FormField } from '@angular/forms/signals';
 
-import { RadioGroupComponent, RadioComponent } from '../../../../components/atoms/radio/radio.component';
+import {
+  RadioGroupComponent,
+  RadioComponent,
+} from '../../../../components/atoms/radio/radio.component';
 import { DemoBlockComponent } from '../../../shared/demo-block/demo-block.component';
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { PageNavService, PageSection } from '../../../shared/page-nav.service';
 import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
+import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.component';
 
 @Component({
   selector: 'app-radio-page',
-  imports: [PageHeaderComponent, 
+  imports: [
+    ApiTableComponent,
+    PageHeaderComponent,
     RadioGroupComponent,
     RadioComponent,
     DemoBlockComponent,
@@ -41,10 +47,11 @@ export class RadioPage implements AfterViewInit {
   private readonly sections: PageSection[] = [
     { id: 'instalacion', label: 'Instalación' },
     { id: 'basic', label: 'Básico' },
+    { id: 'fondo-blanco', label: 'Sobre fondo blanco' },
     { id: 'description', label: 'Con descripción' },
     { id: 'horizontal', label: 'Horizontal' },
     { id: 'sizes', label: 'Tamaños' },
-    { id: 'card', label: 'Variante card' },
+    { id: 'card', label: 'Variante tarjeta' },
     { id: 'validation', label: 'Ayuda y error' },
     { id: 'signal-forms', label: 'Signal Forms' },
     { id: 'reactive-forms', label: 'Reactive Forms' },
@@ -58,6 +65,11 @@ export class RadioPage implements AfterViewInit {
 
   // --- Snippets ---
   readonly importExample = `import { RadioGroupComponent, RadioComponent } from '@highstacklabs2026/ui';`;
+
+  readonly onWhiteCode = `<ui-radio-group value="pro" orientation="horizontal">
+  <ui-radio value="free" label="Gratis" />
+  <ui-radio value="pro" label="Pro" />
+</ui-radio-group>`;
 
   readonly basicCode = `<ui-radio-group [(value)]="fruta">
   <ui-radio value="apple" label="Manzana" />
@@ -114,4 +126,17 @@ planForm = form(this.model, (path) => {
   <ui-radio value="mensual" label="Mensual" />
   <ui-radio value="anual" label="Anual" />
 </ui-radio-group>`;
+
+  protected readonly apiRows: ApiRow[] = [
+    ['radio-group · value', 'string (model)', "''"],
+    ['radio-group · size', "'sm' | 'md'", "'md'"],
+    ['radio-group · orientation', "'vertical' | 'horizontal'", "'vertical'"],
+    ['radio-group · appearance', "'default' | 'card'", "'default'"],
+    ['radio-group · hint', 'string', '—'],
+    ['radio-group · error', 'string', '—'],
+    ['radio-group · disabled', 'boolean', 'false'],
+    ['radio · value', 'string (requerido)', '—'],
+    ['radio · label / description', 'string', '—'],
+    ['radio · disabled', 'boolean', 'false'],
+  ];
 }
