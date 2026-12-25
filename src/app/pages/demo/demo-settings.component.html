@@ -54,6 +54,20 @@
     </ui-card>
 
     <ui-card>
+      <ui-card-header>
+        <ui-card-title>Seguridad</ui-card-title>
+      </ui-card-header>
+      <ui-card-content>
+        <ui-switch
+          label="Verificación en dos pasos"
+          description="Pide un código cada vez que entres."
+          [checked]="twoStep()"
+          (checkedChange)="toggleTwoStep($event)"
+        />
+      </ui-card-content>
+    </ui-card>
+
+    <ui-card>
       <ui-card-content class="flex items-center justify-between gap-4">
         <div>
           <ui-label>Plan actual</ui-label>
@@ -81,4 +95,24 @@
     <ui-button variant="outline-destructive" (click)="planOpen.set(false)">Cancelar</ui-button>
     <ui-button (click)="applyPlan()">Aplicar</ui-button>
   </ui-modal-footer>
+</ui-modal>
+
+<ui-modal size="sm" [(open)]="codeOpen" (opened)="codeBox.focus()" (closed)="closeCode()">
+  <ui-modal-header>
+    <ui-modal-title>Confirma que eres tú</ui-modal-title>
+    <ui-modal-description
+      >Escribe el código de 6 cifras. En esta demo es 123456.</ui-modal-description
+    >
+  </ui-modal-header>
+  <ui-modal-content>
+    <ui-otp-input
+      #codeBox
+      class="py-2"
+      [groupSize]="3"
+      [error]="codeError()"
+      [(value)]="code"
+      (valueChange)="codeError.set('')"
+      (completed)="verify($event)"
+    />
+  </ui-modal-content>
 </ui-modal>

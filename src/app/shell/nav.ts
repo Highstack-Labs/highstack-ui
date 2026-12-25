@@ -24,6 +24,7 @@ const NEW = [
   'Command',
   'Stat',
   'Timeline',
+  'OTP Input',
 ];
 
 const atom = (label: string): NavItem => ({
@@ -58,6 +59,7 @@ export const NAV: NavGroup[] = [
       'Switch',
       'Slider',
       'Phone Input',
+      'OTP Input',
       'File Upload',
       'Calendar',
       'Datepicker',

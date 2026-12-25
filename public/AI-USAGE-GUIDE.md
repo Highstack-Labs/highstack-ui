@@ -81,7 +81,7 @@ O manual:
 
 ## 3. Cómo funcionan los FORMULARIOS (importante)
 
-Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Select, Combobox, Segmented, Datepicker, Timepicker, Timezone Select, File Upload, Slider, Number Input, Date Range Picker**) soportan **3 formas** de enlace, todas sobre la misma fuente de verdad:
+Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Select, Combobox, Segmented, Datepicker, Timepicker, Timezone Select, File Upload, Slider, Number Input, Date Range Picker, OTP Input**) soportan **3 formas** de enlace, todas sobre la misma fuente de verdad:
 
 ```html
 <!-- a) Two-way simple -->
@@ -96,7 +96,7 @@ Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Selec
 <ui-input [formField]="form.email" />
 ```
 
-- Input/Textarea/Select/Segmented usan `value` (string). Combobox usa `value` (string, o `string[]` con `multiple`). File Upload usa `value` (`File[]`, siempre lista). Slider usa `value` (`number`, o `[desde, hasta]` con `range`). Number Input usa `value` (`number | null`). Date Range Picker usa `value` (`{ start, end }`). Checkbox/Switch usan `checked` (boolean). Radio usa `value` en el **grupo**.
+- Input/Textarea/Select/Segmented/OTP Input usan `value` (string). Combobox usa `value` (string, o `string[]` con `multiple`). File Upload usa `value` (`File[]`, siempre lista). Slider usa `value` (`number`, o `[desde, hasta]` con `range`). Number Input usa `value` (`number | null`). Date Range Picker usa `value` (`{ start, end }`). Checkbox/Switch usan `checked` (boolean). Radio usa `value` en el **grupo**.
 
 **Errores y textos de ayuda** — mismo contrato en Input, Textarea, Select, Combobox, Checkbox, Radio (en el grupo) y Segmented:
 
@@ -204,6 +204,17 @@ protected readonly puedeEnviar = computed(() => checkE164(this.telefono()) === '
 <ui-phone-input label="Teléfono" defaultCountry="MX" [preferredCountries]="['MX','US','EC']" [(value)]="telefono" />
 <ui-phone-input label="Teléfono" [countries]="['EC','CO','PE']" (countryChange)="pais.set($event)" [(value)]="telefono" />
 <ui-phone-input label="Teléfono" [formField]="form.telefono" />
+```
+
+### OTP Input (código de verificación)
+`OtpInputComponent` · `<ui-otp-input>`
+- Código en casillas para entrar o confirmar algo. Por debajo es **un solo campo**: funcionan pegar el código entero y el que sugiere el móvil al llegar el SMS. No armes esto con seis `ui-input`.
+- `value` (model, string sin espacios ni guiones), `length` (def. `6`), `type` (`'numeric'|'alphanumeric'`, que pasa a mayúsculas), `groupSize` (con `3`, `123 – 456`), `masked`, `label`, `hint`, `error`, `size` (`'sm'|'md'|'lg'`), `id`, `disabled`, `readonly`, `required`, `invalid`, `touched`, `errors`.
+- Output: `completed` (string), al llenar la última casilla: verifica ahí, sin botón. Si el código está mal, pon `error` y vacía `value`. Método `focus()`, para llamarlo al abrir la ventana que lo pide.
+- El valor es un string: `'012345'` conserva el cero. Para exigirlo completo en Signal Forms usa `minLength(path.x, 6)`.
+
+```html
+<ui-otp-input label="Código" [groupSize]="3" [error]="fallo()" [(value)]="codigo" (completed)="verificar($event)" />
 ```
 
 ### File Upload
@@ -827,7 +838,7 @@ cols: TableColumn[] = [
 ## 6. Lista rápida de imports (todos desde `@highstacklabs2026/ui`)
 
 ```
-ButtonComponent, InputComponent, NumberInputComponent, TextareaComponent, PhoneInputComponent, FileUploadComponent, FileUploadState (tipo), FileRejection (tipo), LabelComponent, CheckboxComponent, SwitchComponent, SliderComponent,
+ButtonComponent, InputComponent, NumberInputComponent, TextareaComponent, PhoneInputComponent, OtpInputComponent, FileUploadComponent, FileUploadState (tipo), FileRejection (tipo), LabelComponent, CheckboxComponent, SwitchComponent, SliderComponent,
 RadioGroupComponent, RadioComponent, SegmentedComponent, SelectComponent, OptionComponent, ComboboxComponent, ComboboxOption (tipo),
 CalendarComponent, DatepickerComponent, DateRangePickerComponent, DateRange (tipo), DateRangePreset (tipo), commonDateRanges, TimepickerComponent, TimezoneSelectComponent,
 BadgeComponent, AvatarComponent, AvatarGroupComponent,

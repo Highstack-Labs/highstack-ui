@@ -1,0 +1,151 @@
+<div class="doc">
+  <app-page-header
+    section="OTP Input"
+    subtitle="El código de verificación en casillas. Se puede pegar entero, y en el móvil se llena con el del SMS."
+  />
+
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
+        <!-- Instalación -->
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">Importa el componente en tu archivo TypeScript:</p>
+          </div>
+          <app-code-block [code]="importExample" lang="typescript" />
+        </section>
+
+        <!-- Básico -->
+        <app-demo-block
+          tray
+          id="basic"
+          title="Básico"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <ui-otp-input
+            label="Código de verificación"
+            [hint]="done() ? 'Recibido: ' + done() : 'Te lo enviamos por SMS.'"
+            (completed)="done.set($event)"
+          />
+        </app-demo-block>
+
+        <app-demo-block
+          id="fondo-blanco"
+          title="Sobre fondo blanco"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <ui-otp-input label="Código de verificación" value="428" />
+        </app-demo-block>
+
+        <!-- Grupos -->
+        <app-demo-block
+          tray
+          id="groups"
+          title="En grupos"
+          [code]="groupsCode"
+          class="block scroll-mt-20"
+        >
+          <ui-otp-input [groupSize]="3" value="1234" />
+        </app-demo-block>
+
+        <!-- Largo, letras y oculto -->
+        <app-demo-block
+          tray
+          id="type"
+          title="Otro largo, con letras u oculto"
+          [code]="typeCode"
+          class="block scroll-mt-20"
+        >
+          <div class="space-y-5">
+            <ui-otp-input label="Cupón" type="alphanumeric" [length]="5" value="A7K" />
+            <ui-otp-input label="PIN" masked [length]="4" value="12" />
+          </div>
+        </app-demo-block>
+
+        <!-- Tamaños -->
+        <app-demo-block
+          tray
+          id="sizes"
+          title="Tamaños"
+          [code]="sizesCode"
+          class="block scroll-mt-20"
+        >
+          <div class="space-y-4">
+            @for (size of sizes; track size) {
+              <ui-otp-input [size]="size" value="123" />
+            }
+          </div>
+        </app-demo-block>
+
+        <!-- Estados -->
+        <app-demo-block
+          tray
+          id="states"
+          title="Estados"
+          [code]="statesCode"
+          class="block scroll-mt-20"
+        >
+          <div class="space-y-5">
+            <ui-otp-input
+              label="Con error"
+              required
+              error="Ese código no coincide"
+              value="000000"
+            />
+            <ui-otp-input label="Deshabilitado" disabled value="123456" />
+          </div>
+        </app-demo-block>
+
+        <!-- Signal Forms -->
+        <section id="signal-forms" class="space-y-6 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Signal Forms</h2>
+            <p class="doc-p mt-1">
+              Usa <code class="font-mono text-xs">minLength</code> para exigirlo completo.
+            </p>
+          </div>
+          <div class="hs-stage hs-tray p-6 sm:p-8">
+            <ui-otp-input label="Código" [formField]="signalForm.code" />
+            <p class="mt-3 text-xs text-[var(--color-muted-foreground)]">
+              Form válido: <span class="font-mono">{{ signalForm().valid() }}</span>
+            </p>
+          </div>
+          <div class="flex flex-col gap-y-4">
+            <app-code-block [code]="signalFormsCode" lang="typescript" />
+            <app-code-block [code]="signalFormsTemplate" lang="html" />
+          </div>
+        </section>
+
+        <!-- Reactive Forms -->
+        <section id="reactive-forms" class="space-y-6 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Reactive Forms</h2>
+            <p class="doc-p mt-1">
+              Funciona con <code class="font-mono text-xs">[formControl]</code> y
+              <code class="font-mono text-xs">[(ngModel)]</code>.
+            </p>
+          </div>
+          <div class="hs-stage hs-tray p-6 sm:p-8">
+            <ui-otp-input label="Código" [formControl]="reactiveCtrl" />
+            <p class="mt-3 text-xs text-[var(--color-muted-foreground)]">
+              Valor: <span class="font-mono">{{ reactiveCtrl.value || '—' }}</span>
+            </p>
+          </div>
+          <div class="flex flex-col gap-y-4">
+            <app-code-block [code]="reactiveFormsCode" lang="typescript" />
+            <app-code-block [code]="reactiveFormsTemplate" lang="html" />
+          </div>
+        </section>
+
+        <!-- API -->
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" />
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

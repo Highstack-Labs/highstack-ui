@@ -190,6 +190,10 @@ export const routes: Routes = [
         path: 'atoms/timeline',
         loadComponent: () => import('./pages/atoms/timeline/timeline.page').then((m) => m.TimelinePage),
       },
+      {
+        path: 'atoms/otp-input',
+        loadComponent: () => import('./pages/atoms/otp-input/otp-input.page').then((m) => m.OtpInputPage),
+      },
     ],
   },
 ];

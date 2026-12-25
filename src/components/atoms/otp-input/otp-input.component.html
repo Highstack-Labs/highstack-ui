@@ -1,0 +1,64 @@
+@if (label()) {
+  <ui-label [for]="id()" [required]="required()">{{ label() }}</ui-label>
+}
+
+<div [class]="rootClasses()">
+  @for (cell of cells(); track $index) {
+    @if (cell.gap) {
+      <span
+        data-gap
+        aria-hidden="true"
+        class="h-px w-2 shrink-0 bg-[color-mix(in_oklab,var(--color-foreground)_30%,transparent)]"
+      ></span>
+    }
+    <span
+      data-cell
+      aria-hidden="true"
+      [attr.data-active]="cell.active || null"
+      [class]="cellClasses(cell.active)"
+    >
+      {{ cell.char }}
+      @if (cell.caret) {
+        <span
+          data-caret
+          class="h-[1.1em] w-px animate-pulse bg-[var(--color-foreground)] motion-reduce:animate-none"
+        ></span>
+      }
+    </span>
+  }
+
+  <!-- El campo de verdad, invisible encima de las casillas. `text-base` evita el zoom de iOS. -->
+  <input
+    #box
+    type="text"
+    autocomplete="one-time-code"
+    autocapitalize="characters"
+    spellcheck="false"
+    [id]="id()"
+    [attr.inputmode]="type() === 'numeric' ? 'numeric' : 'text'"
+    [disabled]="isDisabled()"
+    [readonly]="readonly()"
+    [value]="value()"
+    [attr.aria-required]="required() || null"
+    [attr.aria-invalid]="hasError() || null"
+    [attr.aria-describedby]="describedById()"
+    (input)="onInput($event)"
+    (paste)="onPaste($event)"
+    (focus)="onFocus()"
+    (select)="caretToEnd()"
+    (click)="caretToEnd()"
+    (keyup)="caretToEnd()"
+    (blur)="onBlur()"
+    class="absolute inset-0 size-full cursor-text border-0 bg-transparent p-0 text-base text-transparent caret-transparent opacity-0 outline-none disabled:cursor-not-allowed"
+  />
+</div>
+
+@if (errorMessage()) {
+  <p [id]="describedById()" class="mt-1.5 text-xs text-[var(--color-destructive)]">
+    {{ errorMessage() }}
+  </p>
+} @else if (hint()) {
+  <p [id]="describedById()" class="mt-1.5 text-xs text-[var(--color-muted-foreground)]">
+    {{ hint() }}
+  </p>
+}

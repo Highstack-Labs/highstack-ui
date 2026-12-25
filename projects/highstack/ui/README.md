@@ -101,7 +101,7 @@ export class MiComponente {}
 
 ## Formularios
 
-Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Select, Combobox, Segmented, Datepicker, File Upload, Slider, Number Input, Date Range Picker**) soportan tres formas de enlace sobre la misma fuente de verdad:
+Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Select, Combobox, Segmented, Datepicker, File Upload, Slider, Number Input, Date Range Picker, OTP Input**) soportan tres formas de enlace sobre la misma fuente de verdad:
 
 ```html
 <!-- a) Two-way simple -->
@@ -116,7 +116,7 @@ Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Selec
 <ui-input [formField]="form.email" />
 ```
 
-Input, Textarea, Select, Segmented y Datepicker usan `value` (string); Combobox usa `value` (string, o `string[]` con `multiple`); File Upload usa `value` (`File[]`); Slider usa `value` (`number`, o `[desde, hasta]` con `range`); Number Input usa `value` (`number | null`); Date Range Picker usa `value` (`{ start, end }`); Checkbox y Switch usan `checked` (boolean); Radio usa `value` en el **grupo**.
+Input, Textarea, Select, Segmented, OTP Input y Datepicker usan `value` (string); Combobox usa `value` (string, o `string[]` con `multiple`); File Upload usa `value` (`File[]`); Slider usa `value` (`number`, o `[desde, hasta]` con `range`); Number Input usa `value` (`number | null`); Date Range Picker usa `value` (`{ start, end }`); Checkbox y Switch usan `checked` (boolean); Radio usa `value` en el **grupo**.
 
 ### Errores y textos de ayuda
 
@@ -221,6 +221,27 @@ Etiqueta suelta para controles propios. `<ui-input>`, `<ui-textarea>` y `<ui-sel
 | `autoGrow` | `boolean` (crece con el contenido) | `false` |
 
 Más `label`, `hint`, `error`, `placeholder`, `disabled`, `readonly`, `required` y el contrato de validación.
+
+### `<ui-otp-input>`
+
+Código de verificación en casillas. Es un solo campo por debajo, así que funcionan pegar el código entero y el que sugiere el móvil al llegar el SMS.
+
+```html
+<ui-otp-input label="Código" [groupSize]="3" [(value)]="codigo" (completed)="verificar($event)" />
+```
+
+| Prop        | Tipo                          | Default     |
+| ----------- | ----------------------------- | ----------- |
+| `value`     | `string` (model)              | `''`        |
+| `length`    | `number`                      | `6`         |
+| `type`      | `'numeric' \| 'alphanumeric'` | `'numeric'` |
+| `groupSize` | `number`                      | —           |
+| `masked`    | `boolean`                     | `false`     |
+| `size`      | `'sm' \| 'md' \| 'lg'`        | `'md'`      |
+| `label`, `hint`, `error`           | `string`  | `''`    |
+| `disabled`, `readonly`, `required` | `boolean` | `false` |
+
+Output: `(completed)` → `string`, al llenar la última casilla.
 
 ### `<ui-file-upload>`
 
@@ -1010,7 +1031,7 @@ Pon `decorative="false"` si el separador divide grupos con significado semántic
 ## Índice de exports
 
 ```
-ButtonComponent, InputComponent, NumberInputComponent, TextareaComponent, FileUploadComponent, FileUploadState (tipo), FileRejection (tipo), LabelComponent, CheckboxComponent, SwitchComponent, SliderComponent,
+ButtonComponent, InputComponent, NumberInputComponent, OtpInputComponent, TextareaComponent, FileUploadComponent, FileUploadState (tipo), FileRejection (tipo), LabelComponent, CheckboxComponent, SwitchComponent, SliderComponent,
 RadioGroupComponent, RadioComponent, SegmentedComponent, SelectComponent, OptionComponent, ComboboxComponent, ComboboxOption (tipo),
 CalendarComponent, DatepickerComponent, DateRangePickerComponent, DateRange (tipo), DateRangePreset (tipo), commonDateRanges,
 BadgeComponent, AvatarComponent, AvatarGroupComponent,

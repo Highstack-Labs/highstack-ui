@@ -22,6 +22,7 @@ import {
   ModalHeaderComponent,
   ModalTitleComponent,
 } from '../../../components/atoms/modal/modal.component';
+import { OtpInputComponent } from '../../../components/atoms/otp-input/otp-input.component';
 import {
   RadioComponent,
   RadioGroupComponent,
@@ -56,6 +57,7 @@ import { FakeUploads } from '../../shared/fake-uploads';
     ModalFooterComponent,
     ModalHeaderComponent,
     ModalTitleComponent,
+    OtpInputComponent,
     RadioComponent,
     RadioGroupComponent,
     SeparatorComponent,
@@ -85,6 +87,40 @@ export class DemoSettingsComponent {
       this.saving.set(false);
       this.toast.success('Tus cambios se guardaron.');
     }, 1200);
+  }
+
+  // --- Verificación en dos pasos ---
+  protected readonly twoStep = signal(false);
+  protected readonly codeOpen = signal(false);
+  protected readonly code = signal('');
+  protected readonly codeError = signal('');
+
+  protected toggleTwoStep(on: boolean) {
+    this.twoStep.set(on);
+    // Encenderla pide el código; si se cierra sin él, el interruptor vuelve atrás.
+    if (on) this.codeOpen.set(true);
+    else this.toast.info('La verificación en dos pasos está apagada.');
+  }
+
+  protected verify(code: string) {
+    if (code !== '123456') {
+      this.codeError.set('Ese código no es. Inténtalo otra vez.');
+      this.code.set('');
+      return;
+    }
+    this.verified = true;
+    this.codeOpen.set(false);
+    this.toast.success('Tu cuenta ahora pide un código al entrar.', {
+      title: 'Verificación activa',
+    });
+  }
+
+  private verified = false;
+  protected closeCode() {
+    this.twoStep.set(this.verified);
+    this.verified = false;
+    this.code.set('');
+    this.codeError.set('');
   }
 
   protected openPlan() {
