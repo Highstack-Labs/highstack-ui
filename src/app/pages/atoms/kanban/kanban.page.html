@@ -1,0 +1,55 @@
+<div class="doc">
+  <app-page-header
+    section="Kanban"
+    subtitle="Un tablero con tarjetas que se arrastran entre columnas, con el ratón, el dedo o el teclado."
+  />
+
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">Importa el tablero y su tipo:</p>
+          </div>
+          <app-code-block [code]="importExample" lang="typescript" />
+        </section>
+
+        <app-demo-block id="basic" title="Básico" [code]="basicCode" class="block scroll-mt-20">
+          <ui-kanban class="w-full" ariaLabel="Tareas" [(columns)]="tasks" />
+        </app-demo-block>
+
+        <app-demo-block
+          tray
+          id="custom"
+          title="Tarjetas a tu medida"
+          [code]="customCode"
+          class="block scroll-mt-20"
+        >
+          <ui-kanban class="w-full" ariaLabel="Ventas" [(columns)]="deals">
+            <ng-template let-card>
+              <p class="font-medium">{{ card.title }}</p>
+              <div class="mt-2.5 flex items-center justify-between gap-2">
+                <ui-badge size="sm" variant="plain" dot [color]="card.color">{{
+                  card.stage
+                }}</ui-badge>
+                <span class="flex items-center gap-2 text-xs tabular-nums"
+                  >${{ card.amount }}<ui-avatar size="xs" [name]="card.owner"
+                /></span>
+              </div>
+            </ng-template>
+          </ui-kanban>
+        </app-demo-block>
+
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" />
+          <p class="text-xs text-[var(--color-muted-foreground)]">
+            Con el teclado: Espacio toma la tarjeta, las flechas la mueven, Espacio la suelta y
+            Escape la devuelve. En el móvil, mantén el dedo un momento antes de arrastrar.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

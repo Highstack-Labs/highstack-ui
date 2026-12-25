@@ -1,5 +1,11 @@
 <div class="space-y-4">
-  <div class="flex flex-wrap items-center gap-3">
+  <ui-filter-bar
+    [filters]="activeFilters()"
+    [count]="filtered().length"
+    [formatCount]="countText"
+    (remove)="removeFilter($event)"
+    (clear)="clearFilters()"
+  >
     <ui-input
       class="w-full sm:w-64"
       placeholder="Buscar cliente o empresa"
@@ -26,10 +32,12 @@
       [value]="amounts()"
       (valueChange)="filterAmounts($event)"
     />
-    <p class="ml-auto text-xs text-[var(--color-muted-foreground)]" aria-live="polite">
-      {{ selected() ? selected() + ' seleccionados' : filtered().length + ' clientes' }}
-    </p>
-  </div>
+    @if (selected()) {
+      <p slot="actions" class="text-xs text-[var(--color-muted-foreground)]" aria-live="polite">
+        {{ selected() }} seleccionados
+      </p>
+    }
+  </ui-filter-bar>
 
   @if (filtered().length) {
     <div class="overflow-x-auto">

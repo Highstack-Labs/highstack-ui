@@ -477,6 +477,10 @@ export const iconAlignCenter: IconData = {
 export const iconListChecks: IconData = {
   detail: 'm3.5 6.75 1.6 1.6 2.9-3.6M3.5 17.25l1.6 1.6 2.9-3.6M11.5 6.75h8.75M11.5 17.25h8.75',
 };
+export const iconListOrdered: IconData = {
+  detail:
+    'M9.5 6.5h10.75M9.5 12h10.75M9.5 17.5h10.75M3.75 5.25 4.9 4.6v4M3.75 16.2a1.15 1.15 0 1 1 2 .8l-2 2.4h2.25',
+};
 export const iconQuote: IconData = {
   detail:
     'M9.5 6.5C6.75 7.25 4.25 9.25 4.25 13v3a1.5 1.5 0 0 0 1.5 1.5h2.5a1.5 1.5 0 0 0 1.5-1.5v-2.5a1.5 1.5 0 0 0-1.5-1.5h-3.9M19.5 6.5c-2.75.75-5.25 2.75-5.25 6.5v3a1.5 1.5 0 0 0 1.5 1.5h2.5a1.5 1.5 0 0 0 1.5-1.5v-2.5a1.5 1.5 0 0 0-1.5-1.5h-3.9',

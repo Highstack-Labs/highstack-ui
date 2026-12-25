@@ -22,6 +22,10 @@ Requiere Angular 22.3.4 o superior (dentro de la 22):
 
 Son los paquetes de cualquier app de Angular; npm instala solo los que falten. Para Signal Forms (`[formField]`, experimental en Angular 22) se usa `@angular/forms/signals`.
 
+### Actualizar desde la 1.x
+
+La API sigue siendo compatible, pero cambia el aspecto de todos los componentes. Sube Angular primero (abajo), instala la 2.0.0 y revisa tus pantallas en claro y en oscuro. Lo que conviene mirar está en el [CHANGELOG](https://github.com/Highstack-Labs/highstack-ui/blob/main/CHANGELOG.md).
+
 ### Actualizar Angular en tu proyecto
 
 La versión mínima es **Angular 22.3.4**: las anteriores tienen vulnerabilidades conocidas. La librería usa el Angular de tu app, así que cada proyecto tiene que subir el suyo:
@@ -197,6 +201,31 @@ Campo numérico con botones − y +. El valor es un `number`, o `null` si está 
 | `disabled`, `readonly`, `required`      | `boolean` | `false`    |
 
 Lo escrito se ajusta a los límites al salir del campo o al pulsar Enter. Con `[formField]`, `min` y `max` salen de los validadores `min()` y `max()`.
+
+### `<ui-mask-input>`
+
+- Formato fijo con separadores automáticos. `mask` (**requerido**): `#` un número, `A` una letra, `*` cualquiera; lo demás se escribe solo.
+- `INPUT_MASKS` trae `cedulaDO`, `rncDO`, `card`, `cardExpiry` y `plate`.
+- **El valor es un string SIN separadores** (`'00112345678'`). Con `keepMask` se guarda como se ve.
+- Más: `placeholder`, `autocomplete`, `incompleteMessage` (def. `'Faltan caracteres'`, al salir a medias), output `(completed)`, y las comunes de un campo. Slots `[slot=prefix]`/`[slot=suffix]`.
+- Solo revisa la forma. Para validar de verdad una cédula o una tarjeta, comprueba su dígito verificador.
+
+```html
+<!-- masks = INPUT_MASKS;  cedula = signal(''); -->
+<ui-mask-input label="Cédula" [mask]="masks.cedulaDO" [(value)]="cedula" />
+<ui-mask-input label="Folio" mask="AA-####" keepMask [formControl]="folio" />
+```
+
+### `<ui-rich-text>` + `<ui-rich-text-view>`
+
+- **El valor es un string de HTML limpio**, solo con `p, h2, h3, strong, em, u, s, ul, ol, li, blockquote, a, br`; vacío es `''`. Lo pegado pierde estilos y scripts.
+- `tools` (`RichTextTool[]`, def. todas), `minHeight` (def. `'8rem'`), `placeholder`, y las comunes de un campo.
+- Para mostrarlo usa `<ui-rich-text-view [html]="…">`, **no `[innerHTML]`**: lleva los estilos y lo limpia otra vez. Límpialo también en el servidor antes de guardarlo.
+
+```html
+<ui-rich-text label="Notas" [tools]="['bold', 'italic', 'link']" [(value)]="notas" />
+<ui-rich-text-view [html]="notas()" />
+```
 
 ### `<ui-label>`
 
@@ -539,6 +568,45 @@ Fecha y hora en un solo campo. El valor es un string `'YYYY-MM-DDTHH:mm'`, sin z
 | `bounds`        | `[mín, máx]`, para usar con `[formField]`        | —           |
 | `dateDisabled`  | `(date: string) => boolean`                      | —           |
 | `timeDisabled`  | `(dateTime: string) => boolean` (valor completo) | —           |
+
+**Comunes de un campo** (Mask Input, Tag Input, Rating, Color Picker, Rich Text, Month Picker, Date Time Picker): `label`, `hint`, `error`, `name`, `id`, `size` (`'sm'|'md'|'lg'`), `disabled`, `readonly`, `required`, `invalid`, `touched`, `errors`. Forms: `[(value)]`, `[formField]`, `formControlName`, `ngModel`.
+
+### `<ui-tag-input>`
+
+- Etiquetas escritas a mano: Enter o coma agrega, pegar varias las separa. Para elegir de una lista usa `ui-combobox` con `multiple`.
+- **El valor es `string[]`.** No repite (ignora mayúsculas y acentos).
+- `maxTags` (0 = sin límite), `validateTag` (`(tag) => string`: el motivo del rechazo, o `''` si vale), `placeholder`, y las comunes de un campo.
+
+```html
+<!-- etiquetas = signal<string[]>([]); -->
+<ui-tag-input label="Etiquetas" [maxTags]="5" [(value)]="etiquetas" />
+```
+
+### `<ui-rating>`
+
+- **El valor es `number`; 0 es sin calificar.** `stars` (def. 5), `half`, `showValue`, `readonly` (para mostrarla, admite decimales), y las comunes de un campo.
+
+```html
+<ui-rating label="¿Cómo te atendimos?" [(value)]="nota" />
+<ui-rating readonly showValue [value]="4.3" />
+```
+
+### `<ui-color-picker>`
+
+- **El valor es un string `'#rrggbb'` en minúsculas, o `''`.** Sin transparencia. `presets` (`string[]`), `clearable`, y las comunes de un campo.
+
+```html
+<ui-color-picker label="Color" [presets]="['#6d5ef5', '#0f8f6f']" [(value)]="color" />
+```
+
+### `<ui-copy-button>`
+
+- `text` (**requerido**), `label` (def. `'Copiar'`), `copiedLabel`, `iconOnly` (el `label` queda para el lector de pantalla), `variant`, `size`, `disabled`, output `(copy)`. Necesita HTTPS.
+
+```html
+<ui-copy-button [text]="enlace" label="Copiar enlace" />
+<ui-copy-button [text]="codigo" iconOnly label="Copiar código" />
+```
 
 ### `<ui-badge>`
 
@@ -933,6 +1001,31 @@ Navegación lateral. Se contrae a solo iconos y, por debajo de 768 px, se abre c
 
 `<ui-sidebar>`: `open` y `collapsed` (two-way), `collapsible` (`true`), `variant` (`'flat' | 'floating'`), `ariaLabel`, slots `[slot=header]` y `[slot=footer]`. `<ui-sidebar-item>`: `label` (**requerido**), `link`, `exact`, `active`, `badge`, `disabled`, output `(select)`, slot `[slot=icon]`; con otras dentro se vuelve desplegable.
 
+### `<ui-navbar>` + `<ui-navbar-item>`
+
+- `<ui-navbar>`: `variant` (`'flat'|'floating'`), `sticky`, `menuButton` (def. `true`), `ariaLabel`, output `(menu)`. Slots `[slot=brand]` y `[slot=actions]`.
+- Por debajo de 768 px los enlaces se ocultan y sale el botón de menú: en `(menu)` abre `ui-sidebar` o `ui-drawer`.
+- `<ui-navbar-item>`: `label` (**requerido**), `link` (string), `exact` (úsalo en `/`), `active`, `disabled`, output `(select)`, slot `[slot=icon]`.
+
+```html
+<ui-navbar sticky (menu)="menu.set(true)">
+  <strong slot="brand">Mi app</strong>
+  <ui-navbar-item label="Inicio" link="/" exact />
+  <ui-navbar-item label="Clientes" link="/clientes" />
+  <ui-notification-center slot="actions" [(notifications)]="avisos" />
+</ui-navbar>
+```
+
+### `<ui-notification-center>`
+
+- `notifications` (model, `NotificationItem[]`: `{ id, title, description?, time?, read?, color? }`), `title`, `emptyTitle`, `emptyDescription`, output `(select)`.
+- `time` es un string ya escrito («Hace 5 min»). Leer, quitar o marcar todas actualiza `notifications`: persiste tú ese cambio.
+- Para algo que se va solo usa `ToastService`.
+
+```html
+<ui-notification-center [(notifications)]="avisos" (select)="abrir($event)" />
+```
+
 ### `<ui-tabs>` + `<ui-tab>`
 
 ```html
@@ -1134,6 +1227,69 @@ Outputs: `(sortChange)` → `{ field, direction }`, `(selectionChange)` → `T[]
 
 `TableColumn`: `{ field?: string; header: string; sortable?: boolean; align?: 'left' | 'center' | 'right'; width?: string }`. El `tableCell="X"` debe coincidir exactamente con el `field` (o con el `header` si la columna no tiene `field`).
 
+**Filtros por columna**: `filter: 'text' | 'select' | 'number'` en la columna, y `filterOptions` (`{ value, label }[]`) si las opciones de `select` no salen de los datos. Estado en `[(filters)]` (`TableFilters`, por `field`).
+**Detalle por fila**: `<ng-template tableDetail let-row>` (importa `TableDetailDirective`). `expandable` (`(row) => boolean`) y `singleExpand`.
+**Cabecera fija**: `maxHeight="24rem"`; las filas se desplazan dentro.
+**Datos del servidor**: `manual`: la tabla no ordena ni filtra, solo avisa con `(sortChange)` y `(filtersChange)`. Úsalo siempre que `data` sea solo una página.
+
+```html
+<ui-table [data]="clientes()" [columns]="cols" rowKey="id" maxHeight="24rem" [(filters)]="filtros">
+  <ng-template tableDetail let-row>{{ row.notas }}</ng-template>
+</ui-table>
+```
+
+### `<ui-filter-bar>`
+
+- Muestra los filtros puestos y avisa; **no filtra**. `filters` (`ActiveFilter[]`: `{ id, label, value }`), `count` (`number | null`), `formatCount`, `clearLabel`, `ariaLabel`, outputs `(remove)` (el id) y `(clear)`. Los controles van como contenido; `[slot=actions]` a la derecha.
+- En una tabla, prueba primero los filtros por columna de `ui-table`.
+
+```html
+<ui-filter-bar [filters]="activos()" [count]="total()" (remove)="quitar($event)" (clear)="limpiar()">
+  <ui-input placeholder="Buscar" [(value)]="texto" />
+</ui-filter-bar>
+```
+
+### `<ui-tree>`
+
+- `nodes` (**requerido**, `TreeNode[]`: `{ id, label, icon?, children?, disabled? }`; `icon` es una constante del set), `ariaLabel` (**requerido**), `selected` (model, id), `expanded` (model, ids), output `(select)`.
+- Con `checkable`: `checked` (model) guarda **solo los ids de las hojas**; las ramas se deducen.
+
+```html
+<ui-tree ariaLabel="Carpetas" [nodes]="carpetas" [(selected)]="actual" [(expanded)]="abiertas" />
+<ui-tree ariaLabel="Permisos" checkable [nodes]="permisos" [(checked)]="concedidos" />
+```
+
+### `<ui-kanban>`
+
+- `columns` (model **requerido**, `KanbanColumn[]`: `{ id, title, cards, limit? }`; cada tarjeta lleva `{ id, title }` y los datos que quieras), `ariaLabel` (**requerido**), `readonly`, `emptyMessage`, outputs `(moved)` (`{ card, from, to }`) y `(cardSelect)`.
+- El contenido de la tarjeta va en `<ng-template let-card>`. Los `id` de tarjeta son únicos en todo el tablero.
+- Ya funciona con ratón, dedo y teclado: no añadas otra librería de arrastre.
+
+```html
+<ui-kanban ariaLabel="Ventas" [(columns)]="columnas" (moved)="guardar($event)">
+  <ng-template let-card>{{ card.title }} · {{ card.amount }}</ng-template>
+</ui-kanban>
+```
+
+### `<ui-scheduler>`
+
+- Mes, semana y día. `events` (`SchedulerEvent[]`: `{ id, title, start, end, color?, detail? }`), `date` (model), `view` (model: `'month'|'week'|'day'`), `startHour`, `endHour`, `slotMinutes`, `hourFormat`, `weekStartsOn`, `locale`, outputs `(eventSelect)` y `(slotSelect)`.
+- **`start` y `end` son strings `'YYYY-MM-DDTHH:mm'`, hora de pared. NUNCA `Date` ni ISO con `Z`.** Es el mismo formato de `ui-date-time-picker`.
+- Pon también un botón de «Nueva cita»: los huecos no se alcanzan con el teclado.
+
+```html
+<ui-scheduler [events]="citas()" (eventSelect)="abrir($event)" (slotSelect)="nueva($event)" />
+```
+
+### `<ui-gallery>`
+
+- `images` (**requerido**, `GalleryImage[]`: `{ src, alt, thumb?, caption? }`), `columns` (2 a 5), `ratio` (CSS, def. `'1'`), `max` (0 = todas), `ariaLabel`. Al pulsar una se abre en grande.
+- Pasa siempre `alt`, y `thumb` si las imágenes son grandes.
+
+```html
+<ui-gallery [images]="fotos" [columns]="4" [max]="8" ratio="4 / 3" />
+```
+
 ### `<ui-pagination>`
 
 ```html
@@ -1224,6 +1380,10 @@ AlertComponent, TooltipDirective,
 DropdownComponent, DropdownTriggerDirective, DropdownItemComponent, DropdownLabelComponent, DropdownSeparatorComponent,
 DropdownSubComponent, DropdownCheckboxItemComponent, DropdownRadioGroupComponent, DropdownRadioItemComponent, DropdownContextTriggerDirective,
 SidebarComponent, SidebarGroupComponent, SidebarItemComponent, DataListComponent, DataItemComponent,
+MaskInputComponent, INPUT_MASKS, TagInputComponent, RatingComponent, ColorPickerComponent, RichTextComponent, RichTextViewComponent, RichTextTool (tipo), CopyButtonComponent,
+NavbarComponent, NavbarItemComponent, NotificationCenterComponent, NotificationItem (tipo), FilterBarComponent, ActiveFilter (tipo),
+TreeComponent, TreeNode (tipo), KanbanComponent, KanbanColumn (tipo), KanbanCard (tipo), KanbanMove (tipo), SchedulerComponent, SchedulerEvent (tipo), GalleryComponent, GalleryImage (tipo),
+TableDetailDirective, TableFilters (tipo),
 CommandComponent, CommandItem (tipo),
 ToastService, TabsComponent, TabComponent,
 AccordionComponent, AccordionItemComponent, BreadcrumbComponent, BreadcrumbItemComponent,

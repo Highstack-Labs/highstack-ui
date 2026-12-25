@@ -1,0 +1,79 @@
+<div class="doc">
+  <app-page-header
+    section="Rich Text"
+    subtitle="Editor con títulos, listas, citas y enlaces. Guarda HTML limpio, y lo que se pega pierde sus estilos."
+  />
+
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">Importa el editor y la pieza que muestra el resultado:</p>
+          </div>
+          <app-code-block [code]="importExample" lang="typescript" />
+        </section>
+
+        <app-demo-block
+          tray
+          id="basic"
+          title="Básico"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-lg space-y-4">
+            <ui-rich-text label="Notas" placeholder="Escribe aquí…" [(value)]="notes" />
+          </div>
+        </app-demo-block>
+
+        <app-demo-block
+          id="fondo-blanco"
+          title="Sobre el fondo de la app"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-lg space-y-4">
+            <ui-rich-text placeholder="Escribe aquí…" />
+          </div>
+        </app-demo-block>
+
+        <app-demo-block
+          tray
+          id="view"
+          title="Mostrarlo después"
+          [code]="viewCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-lg space-y-4">
+            <ui-rich-text-view [html]="notes()" />
+          </div>
+        </app-demo-block>
+
+        <app-demo-block
+          tray
+          id="tools"
+          title="Menos herramientas"
+          [code]="toolsCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-lg space-y-4">
+            <ui-rich-text label="Comentario" minHeight="4rem" [tools]="few" />
+          </div>
+        </app-demo-block>
+
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table
+            [rows]="apiRows"
+            [headers]="['Componente / Prop', 'Tipo', 'Por defecto']"
+          />
+          <p class="text-xs text-[var(--color-muted-foreground)]">
+            El HTML sale limpio del navegador, pero límpialo también en tu servidor antes de
+            guardarlo: lo que llega de fuera nunca es de fiar.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

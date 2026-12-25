@@ -1,0 +1,50 @@
+<div class="doc">
+  <app-page-header
+    section="Scheduler"
+    subtitle="Agenda por mes, semana y día. Los eventos que coinciden se reparten el ancho."
+  />
+
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">Importa la agenda y su tipo:</p>
+          </div>
+          <app-code-block [code]="importExample" lang="typescript" />
+        </section>
+
+        <app-demo-block id="basic" title="Básico" [code]="basicCode" class="block scroll-mt-20">
+          <div class="w-full">
+            <ui-scheduler
+              [events]="events()"
+              (eventSelect)="last.set($event.title)"
+              (slotSelect)="add($event)"
+            />
+            <p class="mt-3 text-xs text-[var(--color-muted-foreground)]">{{ last() }}</p>
+          </div>
+        </app-demo-block>
+
+        <app-demo-block
+          tray
+          id="month"
+          title="Vista de mes"
+          [code]="monthCode"
+          class="block scroll-mt-20"
+        >
+          <ui-scheduler class="w-full" view="month" [events]="events()" />
+        </app-demo-block>
+
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" />
+          <p class="text-xs text-[var(--color-muted-foreground)]">
+            Los huecos se eligen con el ratón o el dedo. Ofrece también un botón de «Nueva cita»,
+            para quien usa el teclado.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

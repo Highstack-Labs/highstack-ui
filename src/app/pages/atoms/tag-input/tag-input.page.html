@@ -1,0 +1,89 @@
+<div class="doc">
+  <app-page-header
+    section="Tag Input"
+    subtitle="Etiquetas que se escriben a mano. Enter o coma agrega cada una, y pegar varias las separa."
+  />
+
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">Importa el campo:</p>
+          </div>
+          <app-code-block [code]="importExample" lang="typescript" />
+        </section>
+
+        <app-demo-block
+          tray
+          id="basic"
+          title="Básico"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-sm space-y-4">
+            <div>
+              <ui-tag-input label="Etiquetas" [(value)]="tags" />
+              <p class="mt-3 text-xs text-[var(--color-muted-foreground)]">
+                Valor: <span class="font-mono">{{ tags().length }}</span>
+              </p>
+            </div>
+          </div>
+        </app-demo-block>
+
+        <app-demo-block
+          id="fondo-blanco"
+          title="Sobre el fondo de la app"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-sm space-y-4">
+            <ui-tag-input label="Etiquetas" placeholder="Escribe y presiona Enter" />
+          </div>
+        </app-demo-block>
+
+        <app-demo-block
+          tray
+          id="validate"
+          title="Con validación"
+          [code]="validateCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-sm space-y-4">
+            <ui-tag-input
+              label="Invitar por correo"
+              placeholder="ana@ejemplo.com"
+              hint="Pega varios separados por comas."
+              [validateTag]="isEmail"
+              [(value)]="emails"
+            />
+          </div>
+        </app-demo-block>
+
+        <app-demo-block
+          tray
+          id="states"
+          title="Límite, tamaños y estados"
+          [code]="statesCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-sm space-y-4">
+            <ui-tag-input label="Hasta tres" [maxTags]="3" [value]="['Uno', 'Dos']" />
+            <ui-tag-input size="sm" label="Pequeño" [value]="['Diseño']" />
+            <ui-tag-input label="Deshabilitado" disabled [value]="['Fijo']" />
+          </div>
+        </app-demo-block>
+
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" />
+          <p class="text-xs text-[var(--color-muted-foreground)]">
+            No repite etiquetas, sin importar mayúsculas ni acentos. Retroceso con el campo vacío
+            quita la última. Para elegir de una lista usa ui-combobox con multiple.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

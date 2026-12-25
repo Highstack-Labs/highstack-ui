@@ -1,0 +1,71 @@
+<div class="doc">
+  <app-page-header
+    section="Color Picker"
+    subtitle="Elige un color para una etiqueta, una marca o una categoría."
+  />
+
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">Importa el selector:</p>
+          </div>
+          <app-code-block [code]="importExample" lang="typescript" />
+        </section>
+
+        <app-demo-block
+          tray
+          id="basic"
+          title="Básico"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-xs space-y-4">
+            <div>
+              <ui-color-picker label="Color de la etiqueta" [presets]="presets" [(value)]="color" />
+              <p class="mt-3 text-xs text-[var(--color-muted-foreground)]">
+                Valor: <span class="font-mono">{{ color() || '—' }}</span>
+              </p>
+            </div>
+          </div>
+        </app-demo-block>
+
+        <app-demo-block
+          id="fondo-blanco"
+          title="Sobre el fondo de la app"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-xs space-y-4">
+            <ui-color-picker label="Color" />
+          </div>
+        </app-demo-block>
+
+        <app-demo-block
+          tray
+          id="states"
+          title="Tamaños y estados"
+          [code]="statesCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-xs space-y-4">
+            <ui-color-picker size="sm" label="Pequeño" value="#0f8f6f" />
+            <ui-color-picker label="Deshabilitado" disabled value="#6d5ef5" />
+            <ui-color-picker label="Con error" error="Ese color ya está en uso" value="#d9465f" />
+          </div>
+        </app-demo-block>
+
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" />
+          <p class="text-xs text-[var(--color-muted-foreground)]">
+            En el cuadro, las flechas mueven saturación y brillo; con Mayús, de diez en diez. No
+            maneja transparencia.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

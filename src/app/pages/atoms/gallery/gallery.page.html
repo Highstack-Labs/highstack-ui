@@ -1,0 +1,52 @@
+<div class="doc">
+  <app-page-header
+    section="Gallery"
+    subtitle="Una cuadrícula de imágenes que se abren en grande, con flechas, teclado y deslizando el dedo."
+  />
+
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">Importa la galería y su tipo:</p>
+          </div>
+          <app-code-block [code]="importExample" lang="typescript" />
+        </section>
+
+        <app-demo-block
+          tray
+          id="basic"
+          title="Básico"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <ui-gallery class="w-full" [images]="photos" />
+        </app-demo-block>
+
+        <app-demo-block
+          id="fondo-blanco"
+          title="Sobre el fondo de la app"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <ui-gallery class="w-full" [images]="photos" />
+        </app-demo-block>
+
+        <app-demo-block tray id="max" title="Resumida" [code]="maxCode" class="block scroll-mt-20">
+          <ui-gallery class="w-full" [images]="photos" [columns]="4" [max]="4" ratio="4 / 3" />
+        </app-demo-block>
+
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" />
+          <p class="text-xs text-[var(--color-muted-foreground)]">
+            Pasa thumb con una versión pequeña: así la cuadrícula no descarga las imágenes
+            completas.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

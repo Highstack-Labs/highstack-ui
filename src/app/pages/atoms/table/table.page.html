@@ -1,5 +1,5 @@
 <div class="doc">
-  <app-page-header section="Table" subtitle="Tabla data-driven: columnas por array, render custom por celda, sorting y selección." />
+  <app-page-header section="Table" subtitle="Tabla data-driven: columnas por array, render custom por celda, orden, filtros, detalle por fila y selección." />
 
   <div class="py-7">
     <div class="mx-auto hs-measure px-5 sm:px-10">
@@ -115,6 +115,28 @@
               Seleccionados: <span class="font-mono">{{ selected().length }}</span>
             </p>
           </div>
+        </app-demo-block>
+
+        <!-- Filtros -->
+        <app-demo-block tray id="filters" title="Filtros por columna" [code]="filtersCode" class="block scroll-mt-20">
+          <ui-table class="w-full" rowKey="id" [data]="users" [columns]="filterCols" [(filters)]="filters" />
+        </app-demo-block>
+
+        <!-- Detalle -->
+        <app-demo-block tray id="detail" title="Detalle por fila" [code]="detailCode" class="block scroll-mt-20">
+          <ui-table class="w-full" rowKey="id" singleExpand [data]="users" [columns]="cols">
+            <ng-template tableDetail let-row>
+              <ui-data-list [columns]="2" layout="stacked">
+                <ui-data-item label="Correo" [value]="row.email" copyable />
+                <ui-data-item label="Rol" [value]="row.rol" />
+              </ui-data-list>
+            </ng-template>
+          </ui-table>
+        </app-demo-block>
+
+        <!-- Cabecera fija -->
+        <app-demo-block tray id="sticky" title="Cabecera fija" [code]="stickyCode" class="block scroll-mt-20">
+          <ui-table class="w-full" rowKey="id" maxHeight="18rem" [data]="many" [columns]="filterCols" />
         </app-demo-block>
 
         <!-- Loading / vacío -->

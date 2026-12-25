@@ -81,7 +81,7 @@ O manual:
 
 ## 3. Cómo funcionan los FORMULARIOS (importante)
 
-Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Select, Combobox, Segmented, Datepicker, Timepicker, Timezone Select, File Upload, Slider, Number Input, Date Range Picker, Month Picker, Date Time Picker, OTP Input**) soportan **3 formas** de enlace, todas sobre la misma fuente de verdad:
+Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Select, Combobox, Segmented, Datepicker, Timepicker, Timezone Select, File Upload, Slider, Number Input, Date Range Picker, Month Picker, Date Time Picker, Mask Input, Tag Input, Rating, Color Picker, Rich Text, OTP Input**) soportan **3 formas** de enlace, todas sobre la misma fuente de verdad:
 
 ```html
 <!-- a) Two-way simple -->
@@ -131,6 +131,15 @@ Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Selec
 <ui-button size="icon" variant="ghost" aria-label="Agregar"><ui-icon [icon]="iconPlus" /></ui-button>
 ```
 
+### Copy Button
+`CopyButtonComponent` · `<ui-copy-button>`
+- `text` (**requerido**), `label` (def. `'Copiar'`), `copiedLabel`, `iconOnly` (el `label` queda para el lector de pantalla), `variant`, `size`, `disabled`, output `(copy)`. Necesita HTTPS.
+
+```html
+<ui-copy-button [text]="enlace" label="Copiar enlace" />
+<ui-copy-button [text]="codigo" iconOnly label="Copiar código" />
+```
+
 ### Input
 `InputComponent` · `<ui-input>`
 - `value` (model, string), `type` (`'text'|'email'|'password'|'number'|'search'|'tel'|'url'`), `size` (`'sm'|'md'|'lg'`)
@@ -162,6 +171,20 @@ Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Selec
 <ui-number-input label="Precio" prefix="$" suffix="MXN" [min]="0" [step]="10" [decimals]="2" [(value)]="precio" />
 ```
 
+### Mask Input (cédula, RNC, tarjeta)
+`MaskInputComponent` · `<ui-mask-input>`
+- Formato fijo con separadores automáticos. `mask` (**requerido**): `#` un número, `A` una letra, `*` cualquiera; lo demás se escribe solo.
+- `INPUT_MASKS` trae `cedulaDO`, `rncDO`, `card`, `cardExpiry` y `plate`.
+- **El valor es un string SIN separadores** (`'00112345678'`). Con `keepMask` se guarda como se ve.
+- Más: `placeholder`, `autocomplete`, `incompleteMessage` (def. `'Faltan caracteres'`, al salir a medias), output `(completed)`, y las comunes de un campo. Slots `[slot=prefix]`/`[slot=suffix]`.
+- Solo revisa la forma. Para validar de verdad una cédula o una tarjeta, comprueba su dígito verificador.
+
+```html
+<!-- masks = INPUT_MASKS;  cedula = signal(''); -->
+<ui-mask-input label="Cédula" [mask]="masks.cedulaDO" [(value)]="cedula" />
+<ui-mask-input label="Folio" mask="AA-####" keepMask [formControl]="folio" />
+```
+
 ### Label
 `LabelComponent` · `<ui-label>`
 - `for` (string): id del control asociado. `required` (boolean): muestra el asterisco `*`.
@@ -179,6 +202,17 @@ Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Selec
 
 ```html
 <ui-textarea label="Biografía" [rows]="5" [autoGrow]="true" [(value)]="bio" />
+```
+
+### Rich Text (editor con formato)
+`RichTextComponent` + `RichTextViewComponent` · `<ui-rich-text>` + `<ui-rich-text-view>`
+- **El valor es un string de HTML limpio**, solo con `p, h2, h3, strong, em, u, s, ul, ol, li, blockquote, a, br`; vacío es `''`. Lo pegado pierde estilos y scripts.
+- `tools` (`RichTextTool[]`, def. todas), `minHeight` (def. `'8rem'`), `placeholder`, y las comunes de un campo.
+- Para mostrarlo usa `<ui-rich-text-view [html]="…">`, **no `[innerHTML]`**: lleva los estilos y lo limpia otra vez. Límpialo también en el servidor antes de guardarlo.
+
+```html
+<ui-rich-text label="Notas" [tools]="['bold', 'italic', 'link']" [(value)]="notas" />
+<ui-rich-text-view [html]="notas()" />
 ```
 
 ### Phone Input
@@ -333,6 +367,36 @@ marcar(archivo: File, estado: FileUploadState) {
 <ui-combobox label="Ciudad" [filter]="false" [loading]="buscando()" [options]="ciudades()" (searchChange)="buscar($event)" />
 ```
 
+**Comunes de un campo** (Mask Input, Tag Input, Rating, Color Picker, Rich Text, Month Picker, Date Time Picker): `label`, `hint`, `error`, `name`, `id`, `size` (`'sm'|'md'|'lg'`), `disabled`, `readonly`, `required`, `invalid`, `touched`, `errors`. Forms: `[(value)]`, `[formField]`, `formControlName`, `ngModel`.
+
+### Tag Input (etiquetas libres)
+`TagInputComponent` · `<ui-tag-input>`
+- Etiquetas escritas a mano: Enter o coma agrega, pegar varias las separa. Para elegir de una lista usa `ui-combobox` con `multiple`.
+- **El valor es `string[]`.** No repite (ignora mayúsculas y acentos).
+- `maxTags` (0 = sin límite), `validateTag` (`(tag) => string`: el motivo del rechazo, o `''` si vale), `placeholder`, y las comunes de un campo.
+
+```html
+<!-- etiquetas = signal<string[]>([]); -->
+<ui-tag-input label="Etiquetas" [maxTags]="5" [(value)]="etiquetas" />
+```
+
+### Rating (estrellas)
+`RatingComponent` · `<ui-rating>`
+- **El valor es `number`; 0 es sin calificar.** `stars` (def. 5), `half`, `showValue`, `readonly` (para mostrarla, admite decimales), y las comunes de un campo.
+
+```html
+<ui-rating label="¿Cómo te atendimos?" [(value)]="nota" />
+<ui-rating readonly showValue [value]="4.3" />
+```
+
+### Color Picker
+`ColorPickerComponent` · `<ui-color-picker>`
+- **El valor es un string `'#rrggbb'` en minúsculas, o `''`.** Sin transparencia. `presets` (`string[]`), `clearable`, y las comunes de un campo.
+
+```html
+<ui-color-picker label="Color" [presets]="['#6d5ef5', '#0f8f6f']" [(value)]="color" />
+```
+
 ### Calendar
 `CalendarComponent` · `<ui-calendar>`
 - Cuadrícula de un mes para elegir **una** fecha. Se puede embeber suelto (sin campo de texto).
@@ -460,12 +524,12 @@ zona = signal(getLocalTimezone());
 - `size`: `number` en px (def. `16`) · `inherit`: boolean, el `soft` usa el color del texto (sobre rellenos de color, como el círculo de Empty State) · `label`: string, solo si el icono va solo y nada más dice qué significa.
 - El trazo se ajusta solo al tamaño. En un botón de solo icono, el nombre va en el `aria-label` del botón.
 - Sirve en todos los `[slot=icon]`, `[slot=prefix]` y `[slot=suffix]`. Si falta un icono, esos espacios aceptan cualquier `<svg>`.
-- Iconos (260), por grupo:
+- Iconos (261), por grupo:
   - **Highstack Labs**: `iconHighstack`, `iconHsApp`, `iconHsLabs`, `iconHsCrm`, `iconHsAi`, `iconHsCloud`, `iconHsStudio`, `iconHsUiKit`, `iconHsCode`, `iconHsWeb`, `iconHsMobile`, `iconHsDesktop`, `iconHsData`, `iconHsSecurity`, `iconHsPackage`, `iconHsDocs`, `iconHsBook`, `iconHsFolder`, `iconHsCalendar`, `iconHsChat`, `iconHsVerified`.
   - **Navegación**: `iconHome`, `iconSearch`, `iconMenu`, `iconMore`, `iconChevronDown`, `iconChevronUp`, `iconChevronLeft`, `iconChevronRight`, `iconArrowLeft`, `iconArrowRight`, `iconArrowUpRight`, `iconArrowDownRight`, `iconExternal`, `iconSidebar`, `iconList`, `iconGrid`, `iconArrowUp`, `iconArrowDown`, `iconChevronsLeft`, `iconChevronsRight`, `iconChevronsUpDown`, `iconMoreVertical`, `iconMaximize`, `iconMinimize`, `iconMove`, `iconDrag`, `iconCompass`, `iconKanban`, `iconTable`.
   - **Acciones**: `iconPlus`, `iconMinus`, `iconCheck`, `iconClose`, `iconCopy`, `iconEdit`, `iconTrash`, `iconDownload`, `iconUpload`, `iconSave`, `iconShare`, `iconSend`, `iconRefresh`, `iconFilter`, `iconLink`, `iconLogOut`, `iconEye`, `iconEyeOff`, `iconPlusCircle`, `iconMinusCircle`, `iconCheckCircle`, `iconCloseCircle`, `iconCheckSquare`, `iconLogIn`, `iconUndo`, `iconRedo`, `iconRepeat`, `iconArchive`, `iconScissors`, `iconPin`, `iconBookmark`, `iconFlag`, `iconHeart`, `iconThumbsUp`, `iconThumbsDown`, `iconSort`, `iconSliders`, `iconZoomIn`, `iconZoomOut`, `iconPrint`, `iconScan`, `iconQrCode`, `iconUnlock`, `iconPower`, `iconAttach`, `iconCommand`, `iconCursor`.
   - **Personas y comunicación**: `iconUser`, `iconTeam`, `iconMessage`, `iconMail`, `iconPhone`, `iconBell`, `iconAgent`, `iconUserPlus`, `iconUserMinus`, `iconUserCheck`, `iconUserCircle`, `iconIdCard`, `iconMessages`, `iconAt`, `iconReply`, `iconForward`, `iconVideo`, `iconVideoOff`, `iconMic`, `iconMicOff`, `iconHeadset`, `iconMegaphone`, `iconSmile`, `iconBellOff`.
-  - **Contenido**: `iconDocument`, `iconFolder`, `iconImage`, `iconInbox`, `iconStar`, `iconFile`, `iconFilePlus`, `iconFileCheck`, `iconFolderPlus`, `iconClipboard`, `iconClipboardCheck`, `iconClipboardList`, `iconNote`, `iconBook`, `iconBookOpen`, `iconCamera`, `iconMusic`, `iconPlay`, `iconPause`, `iconStop`, `iconSkipBack`, `iconSkipForward`, `iconVolume`, `iconVolumeOff`, `iconText`, `iconBold`, `iconItalic`, `iconUnderline`, `iconAlignLeft`, `iconAlignCenter`, `iconListChecks`, `iconQuote`, `iconHash`.
+  - **Contenido**: `iconDocument`, `iconFolder`, `iconImage`, `iconInbox`, `iconStar`, `iconFile`, `iconFilePlus`, `iconFileCheck`, `iconFolderPlus`, `iconClipboard`, `iconClipboardCheck`, `iconClipboardList`, `iconNote`, `iconBook`, `iconBookOpen`, `iconCamera`, `iconMusic`, `iconPlay`, `iconPause`, `iconStop`, `iconSkipBack`, `iconSkipForward`, `iconVolume`, `iconVolumeOff`, `iconText`, `iconBold`, `iconItalic`, `iconUnderline`, `iconAlignLeft`, `iconAlignCenter`, `iconListChecks`, `iconListOrdered`, `iconQuote`, `iconHash`.
   - **Negocio**: `iconTag`, `iconChart`, `iconCreditCard`, `iconBriefcase`, `iconBuilding`, `iconStore`, `iconCart`, `iconBag`, `iconPackage`, `iconTruck`, `iconGift`, `iconReceipt`, `iconWallet`, `iconDollar`, `iconCash`, `iconBank`, `iconPercent`, `iconCalculator`, `iconTrendUp`, `iconTrendDown`, `iconPieChart`, `iconLineChart`, `iconActivity`, `iconTarget`, `iconAward`, `iconTrophy`, `iconTicket`, `iconCrown`.
   - **Tiempo**: `iconCalendar`, `iconCalendarClock`, `iconClock`, `iconCalendarPlus`, `iconCalendarCheck`, `iconCalendarX`, `iconAlarm`, `iconTimer`, `iconHistory`, `iconHourglass`.
   - **Tecnología**: `iconSettings`, `iconShield`, `iconLock`, `iconCloud`, `iconGlobe`, `iconLayers`, `iconCode`, `iconFlow`, `iconDesktop`, `iconMobile`, `iconKey`, `iconWifi`, `iconWifiOff`, `iconBattery`, `iconPlug`, `iconCpu`, `iconServer`, `iconDatabase`, `iconLaptop`, `iconTablet`, `iconKeyboard`, `iconMouse`, `iconWindow`, `iconTerminal`, `iconBraces`, `iconBug`, `iconGitBranch`, `iconPullRequest`, `iconPuzzle`, `iconPalette`, `iconBrush`, `iconWand`, `iconRocket`, `iconCloudUpload`, `iconCloudDownload`, `iconWrench`.
@@ -756,6 +820,21 @@ this.toast.error('Falló', { title: 'Error', duration: 8000 });
 this.toast.show({ type: 'info', message: 'Eliminado', action: { label: 'Deshacer', handler: () => undo() } });
 ```
 
+### Navbar (barra superior)
+`NavbarComponent` + `NavbarItemComponent` · `<ui-navbar>` + `<ui-navbar-item>`
+- `<ui-navbar>`: `variant` (`'flat'|'floating'`), `sticky`, `menuButton` (def. `true`), `ariaLabel`, output `(menu)`. Slots `[slot=brand]` y `[slot=actions]`.
+- Por debajo de 768 px los enlaces se ocultan y sale el botón de menú: en `(menu)` abre `ui-sidebar` o `ui-drawer`.
+- `<ui-navbar-item>`: `label` (**requerido**), `link` (string), `exact` (úsalo en `/`), `active`, `disabled`, output `(select)`, slot `[slot=icon]`.
+
+```html
+<ui-navbar sticky (menu)="menu.set(true)">
+  <strong slot="brand">Mi app</strong>
+  <ui-navbar-item label="Inicio" link="/" exact />
+  <ui-navbar-item label="Clientes" link="/clientes" />
+  <ui-notification-center slot="actions" [(notifications)]="avisos" />
+</ui-navbar>
+```
+
 ### Sidebar (navegación lateral)
 `SidebarComponent` + `SidebarGroupComponent` + `SidebarItemComponent` · `<ui-sidebar>` + `<ui-sidebar-group>` + `<ui-sidebar-item>`
 - Va dentro de un contenedor `flex` con alto definido, junto al contenido. Por debajo de 768 px se convierte en un panel que se abre con `open` y se cierra al navegar: pon tú el botón que lo abre.
@@ -781,6 +860,16 @@ this.toast.show({ type: 'info', message: 'Eliminado', action: { label: 'Deshacer
     <router-outlet />
   </main>
 </div>
+```
+
+### Notification Center (campana de avisos)
+`NotificationCenterComponent` · `<ui-notification-center>`
+- `notifications` (model, `NotificationItem[]`: `{ id, title, description?, time?, read?, color? }`), `title`, `emptyTitle`, `emptyDescription`, output `(select)`.
+- `time` es un string ya escrito («Hace 5 min»). Leer, quitar o marcar todas actualiza `notifications`: persiste tú ese cambio.
+- Para algo que se va solo usa `ToastService`.
+
+```html
+<ui-notification-center [(notifications)]="avisos" (select)="abrir($event)" />
 ```
 
 ### Tabs
@@ -949,6 +1038,58 @@ this.toast.show({ type: 'info', message: 'Eliminado', action: { label: 'Deshacer
 </ui-timeline>
 ```
 
+### Tree (árbol)
+`TreeComponent` · `<ui-tree>`
+- `nodes` (**requerido**, `TreeNode[]`: `{ id, label, icon?, children?, disabled? }`; `icon` es una constante del set), `ariaLabel` (**requerido**), `selected` (model, id), `expanded` (model, ids), output `(select)`.
+- Con `checkable`: `checked` (model) guarda **solo los ids de las hojas**; las ramas se deducen.
+
+```html
+<ui-tree ariaLabel="Carpetas" [nodes]="carpetas" [(selected)]="actual" [(expanded)]="abiertas" />
+<ui-tree ariaLabel="Permisos" checkable [nodes]="permisos" [(checked)]="concedidos" />
+```
+
+### Kanban
+`KanbanComponent` · `<ui-kanban>`
+- `columns` (model **requerido**, `KanbanColumn[]`: `{ id, title, cards, limit? }`; cada tarjeta lleva `{ id, title }` y los datos que quieras), `ariaLabel` (**requerido**), `readonly`, `emptyMessage`, outputs `(moved)` (`{ card, from, to }`) y `(cardSelect)`.
+- El contenido de la tarjeta va en `<ng-template let-card>`. Los `id` de tarjeta son únicos en todo el tablero.
+- Ya funciona con ratón, dedo y teclado: no añadas otra librería de arrastre.
+
+```html
+<ui-kanban ariaLabel="Ventas" [(columns)]="columnas" (moved)="guardar($event)">
+  <ng-template let-card>{{ card.title }} · {{ card.amount }}</ng-template>
+</ui-kanban>
+```
+
+### Scheduler (agenda)
+`SchedulerComponent` · `<ui-scheduler>`
+- Mes, semana y día. `events` (`SchedulerEvent[]`: `{ id, title, start, end, color?, detail? }`), `date` (model), `view` (model: `'month'|'week'|'day'`), `startHour`, `endHour`, `slotMinutes`, `hourFormat`, `weekStartsOn`, `locale`, outputs `(eventSelect)` y `(slotSelect)`.
+- **`start` y `end` son strings `'YYYY-MM-DDTHH:mm'`, hora de pared. NUNCA `Date` ni ISO con `Z`.** Es el mismo formato de `ui-date-time-picker`.
+- Pon también un botón de «Nueva cita»: los huecos no se alcanzan con el teclado.
+
+```html
+<ui-scheduler [events]="citas()" (eventSelect)="abrir($event)" (slotSelect)="nueva($event)" />
+```
+
+### Gallery (imágenes)
+`GalleryComponent` · `<ui-gallery>`
+- `images` (**requerido**, `GalleryImage[]`: `{ src, alt, thumb?, caption? }`), `columns` (2 a 5), `ratio` (CSS, def. `'1'`), `max` (0 = todas), `ariaLabel`. Al pulsar una se abre en grande.
+- Pasa siempre `alt`, y `thumb` si las imágenes son grandes.
+
+```html
+<ui-gallery [images]="fotos" [columns]="4" [max]="8" ratio="4 / 3" />
+```
+
+### Filter Bar
+`FilterBarComponent` · `<ui-filter-bar>`
+- Muestra los filtros puestos y avisa; **no filtra**. `filters` (`ActiveFilter[]`: `{ id, label, value }`), `count` (`number | null`), `formatCount`, `clearLabel`, `ariaLabel`, outputs `(remove)` (el id) y `(clear)`. Los controles van como contenido; `[slot=actions]` a la derecha.
+- En una tabla, prueba primero los filtros por columna de `ui-table`.
+
+```html
+<ui-filter-bar [filters]="activos()" [count]="total()" (remove)="quitar($event)" (clear)="limpiar()">
+  <ui-input placeholder="Buscar" [(value)]="texto" />
+</ui-filter-bar>
+```
+
 ### Table (el más complejo — leer con atención)
 `TableComponent` + `TableCellDirective` + tipo `TableColumn` · `<ui-table>` + `<ng-template tableCell="…">`
 
@@ -985,6 +1126,17 @@ cols: TableColumn[] = [
   <ng-template tableCell="Acciones" let-row="row">
     <ui-button size="sm" (click)="editar(row)">Editar</ui-button>
   </ng-template>
+</ui-table>
+```
+
+**Filtros por columna**: `filter: 'text' | 'select' | 'number'` en la columna, y `filterOptions` (`{ value, label }[]`) si las opciones de `select` no salen de los datos. Estado en `[(filters)]` (`TableFilters`, por `field`).
+**Detalle por fila**: `<ng-template tableDetail let-row>` (importa `TableDetailDirective`). `expandable` (`(row) => boolean`) y `singleExpand`.
+**Cabecera fija**: `maxHeight="24rem"`; las filas se desplazan dentro.
+**Datos del servidor**: `manual`: la tabla no ordena ni filtra, solo avisa con `(sortChange)` y `(filtersChange)`. Úsalo siempre que `data` sea solo una página.
+
+```html
+<ui-table [data]="clientes()" [columns]="cols" rowKey="id" maxHeight="24rem" [(filters)]="filtros">
+  <ng-template tableDetail let-row>{{ row.notas }}</ng-template>
 </ui-table>
 ```
 
@@ -1029,6 +1181,10 @@ AlertComponent, TooltipDirective,
 DropdownComponent, DropdownTriggerDirective, DropdownItemComponent, DropdownLabelComponent, DropdownSeparatorComponent,
 DropdownSubComponent, DropdownCheckboxItemComponent, DropdownRadioGroupComponent, DropdownRadioItemComponent, DropdownContextTriggerDirective,
 SidebarComponent, SidebarGroupComponent, SidebarItemComponent, DataListComponent, DataItemComponent,
+MaskInputComponent, INPUT_MASKS, TagInputComponent, RatingComponent, ColorPickerComponent, RichTextComponent, RichTextViewComponent, RichTextTool (tipo), CopyButtonComponent,
+NavbarComponent, NavbarItemComponent, NotificationCenterComponent, NotificationItem (tipo), FilterBarComponent, ActiveFilter (tipo),
+TreeComponent, TreeNode (tipo), KanbanComponent, KanbanColumn (tipo), KanbanCard (tipo), KanbanMove (tipo), SchedulerComponent, SchedulerEvent (tipo), GalleryComponent, GalleryImage (tipo),
+TableDetailDirective, TableFilters (tipo),
 CommandComponent, CommandItem (tipo),
 ToastService, TabsComponent, TabComponent,
 AccordionComponent, AccordionItemComponent, BreadcrumbComponent, BreadcrumbItemComponent,

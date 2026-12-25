@@ -1,0 +1,81 @@
+@if (label()) {
+  <span
+    [id]="id() + '-label'"
+    class="mb-1.5 block text-sm font-medium text-[var(--color-foreground)]"
+    (click)="editor.focus()"
+  >
+    {{ label() }}
+    @if (required()) {
+      <span class="text-[var(--color-destructive)]">*</span>
+    }
+  </span>
+}
+
+<div [class]="boxClasses()">
+  @if (!readonly()) {
+    <div role="toolbar" aria-label="Formato" [class]="barClasses" [attr.aria-controls]="id()">
+      @for (tool of buttons(); track tool.id) {
+        <!-- mousedown sin efecto: si el botón tomara el foco, se perdería lo seleccionado. -->
+        <button
+          type="button"
+          [class]="toolClasses(tool.on)"
+          [disabled]="isDisabled()"
+          [attr.aria-label]="tool.label"
+          [attr.aria-pressed]="tool.id === 'undo' || tool.id === 'redo' ? null : tool.on"
+          [title]="tool.label"
+          (mousedown)="$event.preventDefault()"
+          (click)="run(tool.id)"
+        >
+          <ui-icon [icon]="tool.icon" />
+        </button>
+      }
+    </div>
+  }
+
+  @if (linking()) {
+    <div
+      [class]="linkClasses"
+      (keydown.escape)="$event.preventDefault(); cancelLink()"
+      (keydown.enter)="$event.preventDefault(); applyLink()"
+    >
+      <ui-input
+        #urlField
+        class="flex-1"
+        size="sm"
+        placeholder="https://ejemplo.com"
+        autocomplete="url"
+        inputMode="url"
+        [error]="urlError()"
+        [(value)]="url"
+      />
+      <ui-button size="sm" (click)="applyLink()">Aplicar</ui-button>
+      <ui-button size="sm" variant="ghost" (click)="cancelLink()">Cancelar</ui-button>
+    </div>
+  }
+
+  <div
+    #editor
+    role="textbox"
+    aria-multiline="true"
+    [id]="id()"
+    [class]="editorClasses()"
+    [style.min-height]="minHeight()"
+    [attr.contenteditable]="editable()"
+    [attr.tabindex]="isDisabled() ? null : 0"
+    [attr.data-placeholder]="placeholder()"
+    [attr.aria-label]="label() ? null : placeholder() || 'Texto con formato'"
+    [attr.aria-labelledby]="label() ? id() + '-label' : null"
+    [attr.aria-placeholder]="placeholder() || null"
+    [attr.aria-readonly]="readonly() || null"
+    [attr.aria-disabled]="isDisabled() || null"
+    [attr.aria-required]="required() || null"
+    [attr.aria-invalid]="hasError() || null"
+    [attr.aria-describedby]="describedById()"
+    (input)="onInput()"
+    (paste)="onPaste($event)"
+    (keydown)="onKeydown($event)"
+    (focus)="onEnter()"
+    (blur)="onLeave()"
+  ></div>
+</div>
+<ui-field-message [for]="id()" [error]="errorMessage()" [hint]="hint()" />

@@ -20,7 +20,13 @@ describe('limpiar HTML', () => {
       '<p>uno</p><p>dos</p>',
     );
     expect(sanitizeHtml('<h1>Título</h1><table><tr><td>celda</td></tr></table>')).toBe(
-      '<h2>Título</h2>celda',
+      '<h2>Título</h2><p>celda</p>',
+    );
+  });
+
+  it('el texto suelto pasa a un párrafo', () => {
+    expect(sanitizeHtml('Hola <b>tú</b><ul><li>uno</li></ul> fin')).toBe(
+      '<p>Hola <strong>tú</strong></p><ul><li>uno</li></ul><p> fin</p>',
     );
   });
 

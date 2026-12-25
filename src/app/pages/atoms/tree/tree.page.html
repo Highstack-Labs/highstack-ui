@@ -1,0 +1,81 @@
+<div class="doc">
+  <app-page-header
+    section="Tree"
+    subtitle="Lo que va anidado: carpetas, categorías o permisos. Se recorre con las flechas."
+  />
+
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">Importa el árbol y su tipo:</p>
+          </div>
+          <app-code-block [code]="importExample" lang="typescript" />
+        </section>
+
+        <app-demo-block
+          tray
+          id="basic"
+          title="Básico"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-sm space-y-4">
+            <ui-tree
+              ariaLabel="Carpetas"
+              [nodes]="folders"
+              [(selected)]="folder"
+              [(expanded)]="open"
+            />
+            <p class="mt-3 text-xs text-[var(--color-muted-foreground)]">
+              Valor: <span class="font-mono">{{ folder() || '—' }}</span>
+            </p>
+          </div>
+        </app-demo-block>
+
+        <app-demo-block
+          id="fondo-blanco"
+          title="Sobre el fondo de la app"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-sm space-y-4">
+            <ui-tree ariaLabel="Carpetas" [nodes]="folders" [expanded]="['ventas']" />
+          </div>
+        </app-demo-block>
+
+        <app-demo-block
+          tray
+          id="checkable"
+          title="Con casillas"
+          [code]="checkCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-sm space-y-4">
+            <ui-tree
+              ariaLabel="Permisos"
+              checkable
+              [nodes]="permissions"
+              [expanded]="['clientes', 'reportes']"
+              [(checked)]="granted"
+            />
+            <p class="mt-3 text-xs text-[var(--color-muted-foreground)]">
+              Valor: <span class="font-mono">{{ granted().join(', ') || '—' }}</span>
+            </p>
+          </div>
+        </app-demo-block>
+
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" />
+          <p class="text-xs text-[var(--color-muted-foreground)]">
+            Flechas para moverte, → abre y entra, ← cierra y sube, y una letra salta al siguiente
+            que empieza por ella.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

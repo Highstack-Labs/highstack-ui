@@ -232,6 +232,58 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/atoms/sidebar/sidebar.page').then((m) => m.SidebarPage),
       },
+      {
+        path: 'atoms/mask-input',
+        loadComponent: () => import('./pages/atoms/mask-input/mask-input.page').then((m) => m.MaskInputPage),
+      },
+      {
+        path: 'atoms/tag-input',
+        loadComponent: () => import('./pages/atoms/tag-input/tag-input.page').then((m) => m.TagInputPage),
+      },
+      {
+        path: 'atoms/copy-button',
+        loadComponent: () => import('./pages/atoms/copy-button/copy-button.page').then((m) => m.CopyButtonPage),
+      },
+      {
+        path: 'atoms/filter-bar',
+        loadComponent: () => import('./pages/atoms/filter-bar/filter-bar.page').then((m) => m.FilterBarPage),
+      },
+      {
+        path: 'atoms/navbar',
+        loadComponent: () => import('./pages/atoms/navbar/navbar.page').then((m) => m.NavbarPage),
+      },
+      {
+        path: 'atoms/notification-center',
+        loadComponent: () => import('./pages/atoms/notification-center/notification-center.page').then((m) => m.NotificationCenterPage),
+      },
+      {
+        path: 'atoms/tree',
+        loadComponent: () => import('./pages/atoms/tree/tree.page').then((m) => m.TreePage),
+      },
+      {
+        path: 'atoms/rating',
+        loadComponent: () => import('./pages/atoms/rating/rating.page').then((m) => m.RatingPage),
+      },
+      {
+        path: 'atoms/color-picker',
+        loadComponent: () => import('./pages/atoms/color-picker/color-picker.page').then((m) => m.ColorPickerPage),
+      },
+      {
+        path: 'atoms/gallery',
+        loadComponent: () => import('./pages/atoms/gallery/gallery.page').then((m) => m.GalleryPage),
+      },
+      {
+        path: 'atoms/scheduler',
+        loadComponent: () => import('./pages/atoms/scheduler/scheduler.page').then((m) => m.SchedulerPage),
+      },
+      {
+        path: 'atoms/kanban',
+        loadComponent: () => import('./pages/atoms/kanban/kanban.page').then((m) => m.KanbanPage),
+      },
+      {
+        path: 'atoms/rich-text',
+        loadComponent: () => import('./pages/atoms/rich-text/rich-text.page').then((m) => m.RichTextPage),
+      },
     ],
   },
 ];

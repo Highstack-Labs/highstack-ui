@@ -27,7 +27,7 @@ import {
 import { IconComponent } from '../icon/icon.component';
 import { iconChevronLeft, iconChevronRight } from '../icon/icons';
 import { SegmentedComponent } from '../segmented/segmented.component';
-import { HourFormat, formatTimeForDisplay } from '../timepicker/time-utils';
+import { HourFormat, formatTimeForDisplay, resolveHourFormat } from '../timepicker/time-utils';
 import { PlacedEvent, SchedulerEvent, eventsOn, placeDay } from './schedule';
 
 export type { SchedulerColor, SchedulerEvent } from './schedule';
@@ -164,9 +164,17 @@ export class SchedulerComponent {
   });
   protected readonly hours = computed(() => {
     const { from, to } = this.range();
+    // Solo la hora: «10 a.m.» en vez de «10:00 a.m.», que no cabe en su columna.
+    const twelve = resolveHourFormat(this.hourFormat(), this.locale()) === 12;
+    const format = new Intl.DateTimeFormat(this.locale(), {
+      timeZone: 'UTC',
+      ...(twelve
+        ? { hour: 'numeric', hour12: true }
+        : { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }),
+    });
     return Array.from({ length: to - from }, (_, i) => ({
       hour: from + i,
-      label: this.time(`${String(from + i).padStart(2, '0')}:00`),
+      label: format.format(new Date(Date.UTC(2026, 0, 1, from + i))),
     }));
   });
 

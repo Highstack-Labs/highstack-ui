@@ -45,6 +45,10 @@ export class InputComponent implements ControlValueAccessor {
   readonly hint = input<string>('');
   readonly placeholder = input<string>('');
   readonly name = input<string>('');
+  /** Teclado que abre el móvil: `numeric`, `decimal`, `tel`… */
+  readonly inputMode = input<string>('');
+  /** Pista para el autocompletado del navegador: `email`, `cc-number`… */
+  readonly autocomplete = input<string>('');
   readonly id = input<string>(`ui-input-${nextId++}`);
 
   readonly disabled = input(false, { transform: booleanAttribute });

@@ -1,0 +1,156 @@
+<div class="mb-3 flex flex-wrap items-center gap-2">
+  <ui-button variant="outline" size="sm" (click)="goToday()">Hoy</ui-button>
+  <ui-button variant="ghost" size="icon" aria-label="Anterior" (click)="move(-1)">
+    <ui-icon [icon]="iconPrev" />
+  </ui-button>
+  <ui-button variant="ghost" size="icon" aria-label="Siguiente" (click)="move(1)">
+    <ui-icon [icon]="iconNext" />
+  </ui-button>
+  <h2 class="text-sm font-semibold first-letter:uppercase" aria-live="polite">{{ heading() }}</h2>
+  <ui-segmented
+    class="ml-auto"
+    size="sm"
+    [options]="views"
+    [value]="view()"
+    (valueChange)="onView($event)"
+  />
+</div>
+
+<div [class]="surfaceClasses">
+  @if (view() === 'month') {
+    <div class="grid grid-cols-7">
+      @for (name of weekdays(); track $index) {
+        <div class="py-2 text-center text-xs text-[var(--color-muted-foreground)] capitalize">
+          {{ name }}
+        </div>
+      }
+      @for (cell of month(); track cell.day) {
+        <div
+          class="min-h-20 min-w-0 border-t-[length:var(--hairline,1px)] p-1 not-nth-[7n+1]:border-l-[length:var(--hairline,1px)] sm:min-h-26"
+          [class]="lineClasses"
+          (click)="slotSelect.emit(cell.day + 'T00:00')"
+        >
+          <button
+            type="button"
+            [class]="numberClasses(cell.isToday)"
+            [class.opacity-45]="cell.outside"
+            [attr.aria-label]="cell.name"
+            [attr.aria-current]="cell.isToday ? 'date' : null"
+            (click)="openDay(cell.day); $event.stopPropagation()"
+          >
+            {{ cell.number }}
+          </button>
+          <div class="mt-0.5 flex flex-col gap-0.5">
+            @for (event of cell.events; track event.id) {
+              <button
+                type="button"
+                [class]="eventClasses(event) + ' truncate px-1.5 py-0.5'"
+                [attr.aria-label]="describe(event)"
+                (click)="eventSelect.emit(event); $event.stopPropagation()"
+              >
+                {{ event.title }}
+              </button>
+            }
+            @if (cell.more) {
+              <button
+                type="button"
+                [class]="moreClasses"
+                [attr.aria-label]="cell.more + ' más el ' + cell.name"
+                (click)="openDay(cell.day); $event.stopPropagation()"
+              >
+                +{{ cell.more }}<span class="max-sm:hidden"> más</span>
+              </button>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  } @else {
+    <!-- En pantallas angostas la semana se desplaza de lado. -->
+    <div class="overflow-x-auto">
+      <div [class.min-w-2xl]="view() === 'week'">
+        <div class="flex pl-14">
+          @for (column of columns(); track column.day) {
+            <div class="flex flex-1 flex-col items-center py-2">
+              <span class="text-xs text-[var(--color-muted-foreground)] capitalize">{{
+                column.weekday
+              }}</span>
+              <button
+                type="button"
+                [class]="numberClasses(column.isToday)"
+                [attr.aria-label]="column.name"
+                [attr.aria-current]="column.isToday ? 'date' : null"
+                (click)="openDay(column.day)"
+              >
+                {{ column.number }}
+              </button>
+            </div>
+          }
+        </div>
+
+        <div
+          class="relative flex border-t-[length:var(--hairline,1px)]"
+          [class]="lineClasses"
+          [style.height.rem]="hours().length * hourHeight"
+        >
+          <div aria-hidden="true" class="w-14 shrink-0">
+            @for (h of hours(); track h.hour) {
+              <div
+                class="pt-0.5 pr-2 text-right text-[0.6875rem] whitespace-nowrap text-[var(--color-muted-foreground)] tabular-nums"
+                [style.height.rem]="hourHeight"
+              >
+                {{ h.label }}
+              </div>
+            }
+          </div>
+          @for (column of columns(); track column.day) {
+            <div
+              data-day
+              class="relative min-w-0 flex-1 border-l-[length:var(--hairline,1px)]"
+              [class]="lineClasses"
+              (click)="onSlot($event, column.day)"
+            >
+              @for (h of hours(); track h.hour) {
+                <div
+                  aria-hidden="true"
+                  class="not-first:border-t-[length:var(--hairline,1px)]"
+                  [class]="lineClasses"
+                  [style.height.rem]="hourHeight"
+                ></div>
+              }
+              @for (item of column.events; track item.event.id) {
+                <button
+                  type="button"
+                  [class]="eventClasses(item.event) + ' absolute flex flex-col px-2 py-1'"
+                  [style.top]="box(item).top"
+                  [style.height]="box(item).height"
+                  [style.left]="box(item).left"
+                  [style.width]="box(item).width"
+                  [attr.aria-label]="describe(item.event)"
+                  (click)="eventSelect.emit(item.event); $event.stopPropagation()"
+                >
+                  <span class="truncate font-medium">{{ item.event.title }}</span>
+                  @if (item.to - item.from >= 45) {
+                    <span class="truncate">
+                      {{ time(item.event.start) }} – {{ time(item.event.end) }}
+                    </span>
+                  }
+                  @if (item.event.detail && item.to - item.from >= 75) {
+                    <span class="truncate">{{ item.event.detail }}</span>
+                  }
+                </button>
+              }
+              @if (column.isToday && nowLine() !== null) {
+                <div
+                  aria-hidden="true"
+                  class="pointer-events-none absolute inset-x-0 h-px bg-[var(--color-destructive)] before:absolute before:-top-[3px] before:-left-[3px] before:size-[7px] before:rounded-full before:bg-[var(--color-destructive)]"
+                  [style.top.rem]="nowLine()"
+                ></div>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>

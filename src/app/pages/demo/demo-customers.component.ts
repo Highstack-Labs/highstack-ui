@@ -30,6 +30,10 @@ import {
   DropdownTriggerDirective,
 } from '../../../components/atoms/dropdown/dropdown.component';
 import { EmptyStateComponent } from '../../../components/atoms/empty-state/empty-state.component';
+import {
+  ActiveFilter,
+  FilterBarComponent,
+} from '../../../components/atoms/filter-bar/filter-bar.component';
 import { InputComponent } from '../../../components/atoms/input/input.component';
 import { MonthPickerComponent } from '../../../components/atoms/month-picker/month-picker.component';
 import { NumberInputComponent } from '../../../components/atoms/number-input/number-input.component';
@@ -77,6 +81,7 @@ import { Product, ProductMarkComponent } from '../../shared/brand/product-mark.c
     DropdownSubComponent,
     DropdownTriggerDirective,
     EmptyStateComponent,
+    FilterBarComponent,
     IconComponent,
     InputComponent,
     MonthPickerComponent,
@@ -176,6 +181,31 @@ export class DemoCustomersComponent {
     this.page.set(1);
     // Sin resultados la tabla desaparece, y con ella lo que estaba marcado.
     if (!this.filtered().length) this.selected.set(0);
+  }
+
+  private readonly statusLabels: Record<string, string> = {
+    activo: 'Activos',
+    prueba: 'En prueba',
+    pausado: 'Pausados',
+  };
+  protected readonly countText = (n: number) => (n === 1 ? '1 cliente' : `${n} clientes`);
+  /** Lo que está filtrado ahora, para poder quitarlo de uno en uno. */
+  protected readonly activeFilters = computed<ActiveFilter[]>(() => {
+    const [from, to] = this.amounts();
+    const query = this.query().trim();
+    return [
+      ...(query ? [{ id: 'query', label: 'Texto', value: query }] : []),
+      ...(this.status() === 'todos'
+        ? []
+        : [{ id: 'status', label: 'Estado', value: this.statusLabels[this.status()] }]),
+      ...(from > 0 || to < this.maxAmount
+        ? [{ id: 'amounts', label: 'Al mes', value: `$${from} – $${to}` }]
+        : []),
+    ];
+  });
+  protected removeFilter(id: string) {
+    if (id === 'amounts') this.filterAmounts([0, this.maxAmount]);
+    else this.filter(id as 'query' | 'status', id === 'status' ? 'todos' : '');
   }
 
   protected clearFilters() {

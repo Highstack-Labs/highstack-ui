@@ -32,6 +32,19 @@ const NEW = [
   'Month Picker',
   'Date Time Picker',
   'Sidebar',
+  'Mask Input',
+  'Tag Input',
+  'Copy Button',
+  'Filter Bar',
+  'Navbar',
+  'Notification Center',
+  'Tree',
+  'Rating',
+  'Color Picker',
+  'Gallery',
+  'Scheduler',
+  'Kanban',
+  'Rich Text',
 ];
 
 const atom = (label: string): NavItem => ({
@@ -52,20 +65,28 @@ export const NAV: NavGroup[] = [
       { label: 'Guía para IA', route: '/ai-guide', icon: 'agent' },
     ],
   },
-  { label: 'Acciones', items: ['Button', 'Dropdown', 'Command', 'Segmented'].map(atom) },
+  {
+    label: 'Acciones',
+    items: ['Button', 'Copy Button', 'Dropdown', 'Command', 'Segmented'].map(atom),
+  },
   {
     label: 'Formularios',
     items: [
       'Input',
       'Number Input',
+      'Mask Input',
       'Textarea',
+      'Rich Text',
       'Label',
       'Select',
       'Combobox',
+      'Tag Input',
       'Checkbox',
       'Radio',
       'Switch',
       'Slider',
+      'Rating',
+      'Color Picker',
       'Phone Input',
       'OTP Input',
       'File Upload',
@@ -81,16 +102,33 @@ export const NAV: NavGroup[] = [
   { label: 'Superposición', items: ['Modal', 'Dialog', 'Drawer', 'Popover', 'Tooltip'].map(atom) },
   {
     label: 'Navegación',
-    items: ['Sidebar', 'Tabs', 'Accordion', 'Breadcrumb', 'Pagination', 'Stepper'].map(atom),
-  },
-  {
-    label: 'Datos',
-    items: ['Card', 'Stat', 'Data List', 'Table', 'Badge', 'Avatar', 'Timeline', 'Separator'].map(
+    items: ['Navbar', 'Sidebar', 'Tabs', 'Accordion', 'Breadcrumb', 'Pagination', 'Stepper'].map(
       atom,
     ),
   },
+  {
+    label: 'Datos',
+    items: [
+      'Card',
+      'Stat',
+      'Data List',
+      'Table',
+      'Filter Bar',
+      'Tree',
+      'Kanban',
+      'Scheduler',
+      'Timeline',
+      'Gallery',
+      'Badge',
+      'Avatar',
+      'Separator',
+    ].map(atom),
+  },
   { label: 'Gráficas', items: ['Bar Chart', 'Line Chart', 'Donut Chart'].map(atom) },
-  { label: 'Estado', items: ['Alert', 'Toast', 'Loading', 'Empty State'].map(atom) },
+  {
+    label: 'Estado',
+    items: ['Alert', 'Toast', 'Notification Center', 'Loading', 'Empty State'].map(atom),
+  },
 ];
 
 /** Minúsculas y sin acentos, para que "guia" encuentre "Guía". */

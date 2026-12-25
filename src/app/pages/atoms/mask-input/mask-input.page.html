@@ -1,0 +1,112 @@
+<div class="doc">
+  <app-page-header
+    section="Mask Input"
+    subtitle="Campo con formato fijo: cédula, RNC, tarjeta o placa. Los separadores se escriben solos."
+  />
+
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">Importa el campo y, si te sirven, las máscaras ya hechas:</p>
+          </div>
+          <app-code-block [code]="importExample" lang="typescript" />
+        </section>
+
+        <app-demo-block
+          tray
+          id="basic"
+          title="Básico"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-xs space-y-4">
+            <div>
+              <ui-mask-input label="Cédula" [mask]="masks.cedulaDO" [(value)]="id" />
+              <p class="mt-3 text-xs text-[var(--color-muted-foreground)]">
+                Valor: <span class="font-mono">{{ id() || '—' }}</span>
+              </p>
+            </div>
+          </div>
+        </app-demo-block>
+
+        <app-demo-block
+          id="fondo-blanco"
+          title="Sobre el fondo de la app"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-xs space-y-4">
+            <ui-mask-input label="RNC" [mask]="masks.rncDO" />
+          </div>
+        </app-demo-block>
+
+        <app-demo-block
+          tray
+          id="masks"
+          title="Máscaras incluidas"
+          [code]="masksCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-xs space-y-4">
+            <ui-mask-input label="Tarjeta" autocomplete="cc-number" [mask]="masks.card" />
+            <ui-mask-input label="Vencimiento" autocomplete="cc-exp" [mask]="masks.cardExpiry" />
+            <ui-mask-input label="Placa" [mask]="masks.plate" />
+          </div>
+        </app-demo-block>
+
+        <app-demo-block tray id="own" title="La tuya" [code]="ownCode" class="block scroll-mt-20">
+          <div class="w-full max-w-xs space-y-4">
+            <div>
+              <ui-mask-input
+                label="Folio"
+                mask="AA-####-**"
+                keepMask
+                hint="Dos letras, cuatro números y dos más."
+                [(value)]="folio"
+              />
+              <p class="mt-3 text-xs text-[var(--color-muted-foreground)]">
+                Valor: <span class="font-mono">{{ folio() || '—' }}</span>
+              </p>
+            </div>
+          </div>
+        </app-demo-block>
+
+        <app-demo-block
+          tray
+          id="states"
+          title="Tamaños y estados"
+          [code]="statesCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-xs space-y-4">
+            <ui-mask-input size="sm" label="Pequeño" [mask]="masks.cedulaDO" />
+            <ui-mask-input
+              label="Deshabilitado"
+              disabled
+              [mask]="masks.cedulaDO"
+              value="00112345678"
+            />
+            <ui-mask-input
+              label="Con error"
+              error="Esa cédula ya está registrada"
+              [mask]="masks.cedulaDO"
+              value="00112345678"
+            />
+          </div>
+        </app-demo-block>
+
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" />
+          <p class="text-xs text-[var(--color-muted-foreground)]">
+            La máscara revisa la forma, no que el número exista. Para validar una cédula o una
+            tarjeta comprueba también su dígito verificador.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

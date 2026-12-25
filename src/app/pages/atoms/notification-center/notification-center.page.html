@@ -1,0 +1,62 @@
+<div class="doc">
+  <app-page-header
+    section="Notification Center"
+    subtitle="La campana de avisos: cuántos hay sin leer y la lista al pulsarla. A diferencia de un toast, no se pierden."
+  />
+
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">Importa el centro y su tipo:</p>
+          </div>
+          <app-code-block [code]="importExample" lang="typescript" />
+        </section>
+
+        <app-demo-block
+          tray
+          id="basic"
+          title="Básico"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <ui-notification-center [(notifications)]="notices" />
+          <ui-button size="sm" variant="outline" (click)="add()">Llega un aviso</ui-button>
+        </app-demo-block>
+
+        <app-demo-block
+          id="fondo-blanco"
+          title="Sobre el fondo de la app"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <ui-notification-center [(notifications)]="notices" />
+        </app-demo-block>
+
+        <app-demo-block
+          tray
+          id="empty"
+          title="Sin avisos"
+          [code]="emptyCode"
+          class="block scroll-mt-20"
+        >
+          <ui-notification-center
+            emptyTitle="Todo tranquilo"
+            emptyDescription="Te avisaremos cuando pase algo."
+          />
+        </app-demo-block>
+
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" />
+          <p class="text-xs text-[var(--color-muted-foreground)]">
+            Leer o quitar un aviso actualiza notifications: guarda ese cambio en tu servidor si
+            quieres conservarlo.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

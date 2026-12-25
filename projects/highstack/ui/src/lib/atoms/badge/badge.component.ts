@@ -40,6 +40,8 @@ export class BadgeComponent {
   readonly size = input<BadgeSize>('md');
   readonly dot = input(false, { transform: booleanAttribute });
   readonly removable = input(false, { transform: booleanAttribute });
+  /** Nombre del botón de quitar; con varias juntas conviene decir cuál: `Quitar Diseño`. */
+  readonly removeLabel = input<string>('Quitar');
 
   /** Se emite al pulsar la × (solo si removable). */
   readonly remove = output<void>();

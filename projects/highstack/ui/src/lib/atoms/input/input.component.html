@@ -12,6 +12,8 @@
     [type]="resolvedType()"
     [name]="name()"
     [placeholder]="placeholder()"
+    [attr.inputmode]="inputMode() || null"
+    [attr.autocomplete]="autocomplete() || null"
     [readonly]="readonly()"
     [disabled]="isDisabled()"
     [required]="required()"

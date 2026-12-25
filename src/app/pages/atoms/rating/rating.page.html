@@ -1,0 +1,77 @@
+<div class="doc">
+  <app-page-header
+    section="Rating"
+    subtitle="Calificación con estrellas, para pedirla o para mostrarla."
+  />
+
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">Importa la calificación:</p>
+          </div>
+          <app-code-block [code]="importExample" lang="typescript" />
+        </section>
+
+        <app-demo-block
+          tray
+          id="basic"
+          title="Básico"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <div>
+            <ui-rating label="¿Cómo te atendimos?" [(value)]="score" />
+            <p class="mt-3 text-xs text-[var(--color-muted-foreground)]">
+              Valor: <span class="font-mono">{{ score() }}</span>
+            </p>
+          </div>
+        </app-demo-block>
+
+        <app-demo-block
+          id="fondo-blanco"
+          title="Sobre el fondo de la app"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <ui-rating label="¿Cómo te atendimos?" [value]="3" />
+        </app-demo-block>
+
+        <app-demo-block
+          tray
+          id="readonly"
+          title="Para mostrarla"
+          [code]="readonlyCode"
+          class="block scroll-mt-20"
+        >
+          <ui-rating readonly showValue [value]="4.3" />
+          <ui-rating readonly size="sm" [value]="2.5" />
+        </app-demo-block>
+
+        <app-demo-block
+          tray
+          id="sizes"
+          title="Medias, tamaños y estados"
+          [code]="sizesCode"
+          class="block scroll-mt-20"
+        >
+          <ui-rating size="sm" half [value]="3.5" />
+          <ui-rating half [value]="3.5" />
+          <ui-rating size="lg" half [value]="3.5" />
+          <ui-rating disabled [value]="2" />
+        </app-demo-block>
+
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" />
+          <p class="text-xs text-[var(--color-muted-foreground)]">
+            Con el teclado: flechas para subir y bajar, o el número directo. Pulsar la estrella que
+            ya estaba la quita.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

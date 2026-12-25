@@ -96,7 +96,7 @@
           <div aria-hidden="true" class="w-14 shrink-0">
             @for (h of hours(); track h.hour) {
               <div
-                class="pt-0.5 pr-2 text-right text-[0.6875rem] text-[var(--color-muted-foreground)] tabular-nums"
+                class="pt-0.5 pr-2 text-right text-[0.6875rem] whitespace-nowrap text-[var(--color-muted-foreground)] tabular-nums"
                 [style.height.rem]="hourHeight"
               >
                 {{ h.label }}
@@ -131,12 +131,12 @@
                 >
                   <span class="truncate font-medium">{{ item.event.title }}</span>
                   @if (item.to - item.from >= 45) {
-                    <span class="truncate opacity-85">
+                    <span class="truncate">
                       {{ time(item.event.start) }} – {{ time(item.event.end) }}
                     </span>
                   }
                   @if (item.event.detail && item.to - item.from >= 75) {
-                    <span class="truncate opacity-85">{{ item.event.detail }}</span>
+                    <span class="truncate">{{ item.event.detail }}</span>
                   }
                 </button>
               }

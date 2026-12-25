@@ -260,6 +260,14 @@ export class RichTextComponent extends FieldBase<string> implements ControlValue
     selection.addRange(this.range);
   }
 
+  /** Vacío, se empieza ya dentro de un párrafo: si no, la primera línea quedaría suelta. */
+  protected onEnter() {
+    const editor = this.editorRef().nativeElement;
+    if (!this.editable() || editor.textContent || editor.children.length) return;
+    editor.innerHTML = '<p><br></p>';
+    this.doc.getSelection()?.setPosition(editor.firstChild, 0);
+  }
+
   protected onLeave() {
     this.active.set(new Set());
     this.onTouched();

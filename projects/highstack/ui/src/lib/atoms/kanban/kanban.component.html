@@ -1,0 +1,89 @@
+<div
+  data-board
+  role="group"
+  class="flex items-start gap-3 overflow-x-auto pb-1"
+  [attr.aria-label]="ariaLabel()"
+>
+  @for (column of shown(); track column.id) {
+    <section
+      [class]="columnClasses"
+      [attr.data-column]="column.id"
+      [attr.aria-label]="column.title"
+    >
+      <div class="flex items-center gap-2 px-1.5 pt-1 pb-2.5">
+        <h3 class="truncate text-sm font-semibold">{{ column.title }}</h3>
+        <span
+          class="text-xs tabular-nums"
+          [class]="
+            isOver(column)
+              ? 'font-semibold text-[var(--color-destructive)]'
+              : 'text-[color-mix(in_oklab,var(--color-muted-foreground),var(--color-foreground)_25%)]'
+          "
+        >
+          {{ column.cards.length }}{{ column.limit === undefined ? '' : ' / ' + column.limit }}
+          @if (isOver(column)) {
+            <span class="sr-only">(por encima del límite)</span>
+          }
+        </span>
+      </div>
+      <ul class="flex min-h-12 flex-col gap-2">
+        @for (card of column.cards; track card.id) {
+          <li>
+            <div
+              role="button"
+              tabindex="0"
+              [attr.aria-roledescription]="readonly() ? null : 'tarjeta que se puede mover'"
+              [attr.aria-describedby]="readonly() ? null : helpId"
+              [attr.data-card]="card.id"
+              [class]="cardClasses"
+              [class.cursor-grab]="!readonly()"
+              [class.cursor-pointer]="readonly()"
+              [class.opacity-40]="ghost() && lifted()?.id === card.id"
+              [class.ring-2]="!ghost() && lifted()?.id === card.id"
+              [class.ring-[var(--color-primary)]]="!ghost() && lifted()?.id === card.id"
+              (pointerdown)="onPointerDown($event, card)"
+              (click)="onClick(card)"
+              (keydown)="onKeydown($event, card)"
+            >
+              <ng-container
+                [ngTemplateOutlet]="cardTemplate() ?? plain"
+                [ngTemplateOutletContext]="{ $implicit: card, column }"
+              />
+            </div>
+          </li>
+        } @empty {
+          <li
+            class="flex h-14 items-center justify-center rounded-xl border border-dashed border-[color-mix(in_oklab,var(--color-foreground)_18%,transparent)] text-xs text-[var(--color-muted-foreground)]"
+          >
+            {{ emptyMessage() }}
+          </li>
+        }
+      </ul>
+    </section>
+  }
+</div>
+
+<p class="sr-only" [id]="helpId">
+  Espacio para tomarla, flechas para moverla, Espacio para soltarla y Escape para dejarla donde
+  estaba.
+</p>
+<span class="sr-only" aria-live="assertive">{{ status() }}</span>
+
+@if (ghost(); as g) {
+  @if (liftedCard(); as card) {
+    <div
+      uiOverlayPortal
+      aria-hidden="true"
+      [class]="ghostClasses"
+      [style.width.px]="g.width"
+      [style.translate]="g.x + 'px ' + g.y + 'px'"
+    >
+      <ng-container
+        [ngTemplateOutlet]="cardTemplate() ?? plain"
+        [ngTemplateOutletContext]="{ $implicit: card }"
+      />
+    </div>
+  }
+}
+
+<ng-template #plain let-card>{{ card.title }}</ng-template>

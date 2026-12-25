@@ -1,9 +1,18 @@
 import { AfterViewInit, Component, DestroyRef, inject, signal } from '@angular/core';
 import {
-  TableComponent,
   TableCellDirective,
+  TableComponent,
+  TableDetailDirective,
 } from '../../../../components/atoms/table/table.component';
-import { TableColumn, TableSize } from '../../../../components/atoms/table/table.types';
+import {
+  DataItemComponent,
+  DataListComponent,
+} from '../../../../components/atoms/data-list/data-list.component';
+import {
+  TableColumn,
+  TableSize,
+  TableFilters,
+} from '../../../../components/atoms/table/table.types';
 import { BadgeComponent } from '../../../../components/atoms/badge/badge.component';
 import { ButtonComponent } from '../../../../components/atoms/button/button.component';
 import { DemoBlockComponent } from '../../../shared/demo-block/demo-block.component';
@@ -38,6 +47,9 @@ interface User {
     PageHeaderComponent,
     TableComponent,
     TableCellDirective,
+    TableDetailDirective,
+    DataItemComponent,
+    DataListComponent,
     BadgeComponent,
     ButtonComponent,
     DemoBlockComponent,
@@ -126,6 +138,9 @@ export class TablePage implements AfterViewInit {
     { id: 'basic', label: 'Básico + anidado' },
     { id: 'custom', label: 'Celdas personalizadas' },
     { id: 'selection', label: 'Selección' },
+    { id: 'filters', label: 'Filtros por columna' },
+    { id: 'detail', label: 'Detalle por fila' },
+    { id: 'sticky', label: 'Cabecera fija' },
     { id: 'states', label: 'Cargando / vacío' },
     { id: 'tamano', label: 'Tamaño y color' },
     { id: 'api', label: 'API' },
@@ -193,6 +208,40 @@ cols: TableColumn[] = [
   (selectionChange)="selected.set($event)"
 />`;
 
+  protected readonly filterCols: TableColumn[] = [
+    { field: 'nombre', header: 'Nombre', sortable: true, filter: 'text' },
+    { field: 'direccion.ciudad', header: 'Ciudad', filter: 'select' },
+    { field: 'estado', header: 'Estado', filter: 'select' },
+  ];
+  protected readonly filters = signal<TableFilters>({ estado: ['activo'] });
+  protected readonly many = Array.from({ length: 24 }, (_, i) => ({
+    ...this.users[i % this.users.length],
+    id: i + 1,
+    nombre: `${this.users[i % this.users.length].nombre} ${i + 1}`,
+  }));
+
+  readonly filtersCode = `cols: TableColumn[] = [
+  { field: 'nombre', header: 'Nombre', filter: 'text' },
+  { field: 'direccion.ciudad', header: 'Ciudad', filter: 'select' }, // opciones según los datos
+  { field: 'saldo', header: 'Saldo', filter: 'number' }, // desde / hasta
+];
+
+<ui-table [data]="users" [columns]="cols" [(filters)]="filtros" />
+
+<!-- Si los datos llegan por páginas, que filtre y ordene el servidor -->
+<ui-table manual [data]="pagina()" [columns]="cols" (filtersChange)="pedir($event)" />`;
+
+  readonly detailCode = `<ui-table [data]="users" [columns]="cols" rowKey="id" singleExpand>
+  <ng-template tableDetail let-row>
+    <ui-data-list [columns]="2" layout="stacked">
+      <ui-data-item label="Correo" [value]="row.email" copyable />
+      <ui-data-item label="Rol" [value]="row.rol" />
+    </ui-data-list>
+  </ng-template>
+</ui-table>`;
+
+  readonly stickyCode = `<ui-table [data]="muchos" [columns]="cols" maxHeight="18rem" />`;
+
   readonly statesCode = `<!-- Carga: filas skeleton -->
 <ui-table [data]="[]" [columns]="cols" [loading]="true" />
 
@@ -223,11 +272,13 @@ cols: TableColumn[] = [
     ['rowKey', 'string (id para track/selección)', '—'],
     ['selectable', 'boolean', 'false'],
     ['size', "'sm' | 'md' | 'lg' (fuente + padding)", "'md'"],
-    [
-      'headerColor / contentColor',
-      'string (valor CSS: hex, rgb, var())',
-      'los de la superficie',
-    ],
+    ['headerColor / contentColor', 'string (valor CSS: hex, rgb, var())', 'los de la superficie'],
+    ['filters', 'TableFilters: por field (model)', '{}'],
+    ['TableColumn.filter', `'text' | 'select' | 'number'`, '—'],
+    ['manual', 'boolean: el servidor ordena y filtra', 'false'],
+    ['maxHeight', 'string CSS: fija la cabecera', `''`],
+    ['<ng-template tableDetail>', 'contenido al desplegar una fila', '—'],
+    ['expandable / singleExpand', '(row) => boolean / boolean', '— / false'],
     ['loading / emptyMessage', 'boolean / string', "false / 'No hay resultados'"],
     ['(sortChange) / (selectionChange)', 'SortState / T[]', '—'],
   ];

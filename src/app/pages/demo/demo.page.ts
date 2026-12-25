@@ -1,6 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
 import { AvatarComponent } from '../../../components/atoms/avatar/avatar.component';
-import { BadgeComponent } from '../../../components/atoms/badge/badge.component';
 import {
   BreadcrumbComponent,
   BreadcrumbItemComponent,
@@ -14,10 +13,12 @@ import {
   DropdownSeparatorComponent,
   DropdownTriggerDirective,
 } from '../../../components/atoms/dropdown/dropdown.component';
+import { IconComponent as UiIconComponent } from '../../../components/atoms/icon/icon.component';
+import { iconKanban } from '../../../components/atoms/icon/icons';
 import {
-  PopoverComponent,
-  PopoverTriggerDirective,
-} from '../../../components/atoms/popover/popover.component';
+  NotificationCenterComponent,
+  NotificationItem,
+} from '../../../components/atoms/notification-center/notification-center.component';
 import { TabComponent, TabsComponent } from '../../../components/atoms/tabs/tabs.component';
 import { ToastService } from '../../../components/atoms/toast/toast.service';
 import { TooltipDirective } from '../../../components/atoms/tooltip/tooltip.directive';
@@ -27,6 +28,7 @@ import { DemoAgendaComponent } from './demo-agenda.component';
 import { DemoCustomersComponent } from './demo-customers.component';
 import { CUSTOMERS, PRODUCTS } from './demo-data';
 import { DemoOverviewComponent } from './demo-overview.component';
+import { DemoSalesComponent } from './demo-sales.component';
 import { DemoSettingsComponent } from './demo-settings.component';
 import {
   BrandLockupComponent,
@@ -39,7 +41,6 @@ import {
   selector: 'app-demo-page',
   imports: [
     AvatarComponent,
-    BadgeComponent,
     BrandLockupComponent,
     BreadcrumbComponent,
     BreadcrumbItemComponent,
@@ -48,6 +49,7 @@ import {
     DemoAgendaComponent,
     DemoCustomersComponent,
     DemoOverviewComponent,
+    DemoSalesComponent,
     DemoSettingsComponent,
     DropdownComponent,
     DropdownItemComponent,
@@ -56,8 +58,8 @@ import {
     DropdownTriggerDirective,
     IconComponent,
     PageHeaderComponent,
-    PopoverComponent,
-    PopoverTriggerDirective,
+    NotificationCenterComponent,
+    UiIconComponent,
     ProductMarkComponent,
     TabComponent,
     TabsComponent,
@@ -68,18 +70,18 @@ import {
 export class DemoPage {
   private readonly toast = inject(ToastService);
 
+  protected readonly iconKanban = iconKanban;
   protected readonly products = PRODUCTS;
   protected readonly product = signal<Product>('CRM');
   protected readonly tab = signal('resumen');
   protected readonly creating = signal(false);
   protected readonly refreshing = signal(false);
 
-  protected readonly unread = signal(true);
-  protected readonly notifications = [
-    { product: 'CRM' as Product, title: 'Café Nube aceptó la propuesta', when: 'Hace 5 min' },
-    { product: 'AI' as Product, title: 'Resumen de llamadas listo', when: 'Hace 1 h' },
-    { product: 'Cloud' as Product, title: 'Tu respaldo terminó', when: 'Ayer' },
-  ];
+  protected readonly notifications = signal<readonly NotificationItem[]>([
+    { id: '1', title: 'Café Nube aceptó la propuesta', time: 'Hace 5 min', color: 'success' },
+    { id: '2', title: 'Resumen de llamadas listo', time: 'Hace 1 h', color: 'info' },
+    { id: '3', title: 'Tu respaldo terminó', time: 'Ayer', read: true },
+  ]);
 
   // --- Buscador ---
   protected readonly searching = signal(false);
@@ -88,6 +90,7 @@ export class DemoPage {
     actualizar: 'refresh',
     resumen: 'chart',
     clientes: 'team',
+    ventas: 'layers',
     agenda: 'calendar',
     ajustes: 'shield',
   };
@@ -96,6 +99,7 @@ export class DemoPage {
     { id: 'actualizar', label: 'Actualizar los números', group: 'Acciones' },
     { id: 'resumen', label: 'Resumen', group: 'Ir a' },
     { id: 'clientes', label: 'Clientes', group: 'Ir a' },
+    { id: 'ventas', label: 'Ventas', group: 'Ir a', keywords: 'tablero negocios' },
     { id: 'agenda', label: 'Agenda', group: 'Ir a', keywords: 'citas calendario' },
     { id: 'ajustes', label: 'Ajustes', group: 'Ir a', keywords: 'perfil plan avisos' },
     ...CUSTOMERS.map((c) => ({

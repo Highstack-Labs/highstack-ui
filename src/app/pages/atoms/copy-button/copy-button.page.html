@@ -1,0 +1,79 @@
+<div class="doc">
+  <app-page-header
+    section="Copy Button"
+    subtitle="Copia un texto y lo confirma por un momento: un enlace, un código o una clave."
+  />
+
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">Importa el botón:</p>
+          </div>
+          <app-code-block [code]="importExample" lang="typescript" />
+        </section>
+
+        <app-demo-block
+          tray
+          id="basic"
+          title="Básico"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <ui-copy-button text="https://highstack.dev/invitacion/8F2K" label="Copiar enlace" />
+        </app-demo-block>
+
+        <app-demo-block
+          id="fondo-blanco"
+          title="Sobre el fondo de la app"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <ui-copy-button text="8F2K" />
+        </app-demo-block>
+
+        <app-demo-block
+          tray
+          id="icon"
+          title="Solo ícono"
+          [code]="iconCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-sm space-y-4">
+            <div class="flex items-center gap-2">
+              <ui-input class="flex-1" readonly [value]="link" /><ui-copy-button
+                iconOnly
+                label="Copiar enlace"
+                [text]="link"
+              />
+            </div>
+          </div>
+        </app-demo-block>
+
+        <app-demo-block
+          tray
+          id="variants"
+          title="Variantes"
+          [code]="variantsCode"
+          class="block scroll-mt-20"
+        >
+          <ui-copy-button text="a" variant="default" />
+          <ui-copy-button text="a" variant="secondary" />
+          <ui-copy-button text="a" variant="ghost" />
+          <ui-copy-button text="a" disabled />
+        </app-demo-block>
+
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" />
+          <p class="text-xs text-[var(--color-muted-foreground)]">
+            El navegador solo deja copiar en páginas con HTTPS. Si no puede, el botón no dice que
+            copió.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

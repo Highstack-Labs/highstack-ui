@@ -1,0 +1,35 @@
+@if (label()) {
+  <ui-label [for]="id()" [required]="required()">{{ label() }}</ui-label>
+}
+<div [class]="boxClasses()" (click)="focus()">
+  @for (tag of tags(); track tag) {
+    <ui-badge
+      variant="plain"
+      color="secondary"
+      [size]="size() === 'sm' ? 'sm' : 'md'"
+      [removable]="editable()"
+      [removeLabel]="'Quitar ' + tag"
+      (remove)="remove($index)"
+      >{{ tag }}</ui-badge
+    >
+  }
+  <input
+    #input
+    type="text"
+    class="min-w-24 flex-1 bg-transparent px-1 text-[var(--color-foreground)] outline-none placeholder:text-[var(--color-muted-foreground)] disabled:cursor-not-allowed"
+    [id]="id()"
+    [name]="name()"
+    [placeholder]="tags().length || full() ? '' : placeholder()"
+    [disabled]="isDisabled()"
+    [readOnly]="readonly() || full()"
+    [attr.aria-invalid]="!!message() || hasError() || null"
+    [attr.aria-required]="required() || null"
+    [attr.aria-describedby]="message() || hint() ? id() + '-desc' : null"
+    (input)="onType(input.value)"
+    (keydown)="onKeydown($event)"
+    (paste)="onPaste($event)"
+    (blur)="onBlur()"
+  />
+</div>
+<span class="sr-only" aria-live="polite">{{ status() }}</span>
+<ui-field-message [for]="id()" [error]="message()" [hint]="hint()" />

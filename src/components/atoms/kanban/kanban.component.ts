@@ -96,7 +96,15 @@ export class KanbanComponent {
 
   constructor() {
     inject(DestroyRef).onDestroy(() => this.stopListening());
+    // El navegador decide si desplaza al tocar, según lo que ya esté escuchando: añadirlo al empezar a
+    // arrastrar sería tarde, y movería el tablero en vez de la tarjeta.
+    this.host.addEventListener('touchmove', this.keepStill, { passive: false });
   }
+
+  /** Mientras se arrastra, el dedo no desplaza la página ni abre el menú de mantener pulsado. */
+  private readonly keepStill = (event: Event) => {
+    if (this.lifted() && event.cancelable) event.preventDefault();
+  };
 
   private lift(id: string): boolean {
     const place = findCard(this.columns(), id);
@@ -184,11 +192,11 @@ export class KanbanComponent {
       },
       { signal },
     );
-    // Mientras se arrastra, el dedo no debe desplazar la página.
-    doc.addEventListener('touchmove', (e) => this.lifted() && e.preventDefault(), {
-      signal,
-      passive: false,
-    });
+    // Al cambiar de columna la tarjeta se vuelve a crear, pero los toques siguen llegando a la original,
+    // que ya no está en la página: hay que escuchar en ella.
+    const target = event.target as HTMLElement;
+    target.addEventListener('touchmove', this.keepStill, { signal, passive: false });
+    doc.addEventListener('contextmenu', this.keepStill, { signal });
     const end = (keep: boolean) => {
       this.stopListening();
       if (!this.lifted()) return;
@@ -303,7 +311,8 @@ export class KanbanComponent {
 
   protected readonly columnClasses =
     'flex w-64 shrink-0 flex-col rounded-2xl bg-[color-mix(in_oklab,oklch(0.55_0.07_286)_8%,transparent)] p-2 sm:w-auto sm:min-w-56 sm:flex-1';
-  protected readonly cardClasses = `rounded-xl p-3 text-sm ${PANEL_SURFACE} ${PANEL_REST} ${CONTROL_FOCUS}`;
+  // `select-none`: arrastrar seleccionaría el texto de todo el tablero.
+  protected readonly cardClasses = `rounded-xl p-3 text-sm select-none [-webkit-touch-callout:none] ${PANEL_SURFACE} ${PANEL_REST} ${CONTROL_FOCUS}`;
   protected readonly ghostClasses = `pointer-events-none fixed top-0 left-0 rotate-2 cursor-grabbing rounded-xl p-3 text-sm [--panel-lift:10%] ${PANEL_SURFACE} shadow-[0_18px_36px_-12px_rgb(16_16_30/0.4)]`;
   protected isOver({ cards, limit }: KanbanColumn): boolean {
     return limit !== undefined && cards.length > limit;

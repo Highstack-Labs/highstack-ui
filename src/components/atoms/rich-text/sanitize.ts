@@ -57,7 +57,29 @@ export function sanitizeHtml(html: string): string {
   const source = new DOMParser().parseFromString(html, 'text/html');
   const out = source.implementation.createHTMLDocument('').createElement('div');
   copy(source.body, out);
+  wrapLoose(out);
   return out.textContent?.trim() ? out.innerHTML : '';
+}
+
+/** El texto suelto pasa a un párrafo: la primera línea que se escribe no siempre trae el suyo. */
+function wrapLoose(root: HTMLElement): void {
+  let paragraph: HTMLElement | null = null;
+  for (const node of [...root.childNodes]) {
+    if (node.nodeType === Node.ELEMENT_NODE && (node as Element).matches(BLOCKS)) {
+      paragraph = null;
+      continue;
+    }
+    // Los espacios entre bloques son del formato del HTML, no una línea.
+    if (!paragraph && !node.textContent?.trim()) {
+      node.remove();
+      continue;
+    }
+    if (!paragraph) {
+      paragraph = root.ownerDocument.createElement('p');
+      root.insertBefore(paragraph, node);
+    }
+    paragraph.append(node);
+  }
 }
 
 function copy(from: Node, to: HTMLElement): void {

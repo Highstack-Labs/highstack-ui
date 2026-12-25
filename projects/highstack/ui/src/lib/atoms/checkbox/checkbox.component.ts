@@ -31,7 +31,7 @@ let nextId = 0;
 @Component({
   selector: 'ui-checkbox',
   templateUrl: './checkbox.component.html',
-  host: { class: 'block' },
+  host: { class: 'block', '[attr.aria-label]': 'null' },
   providers: [
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => CheckboxComponent), multi: true },
   ],
@@ -41,6 +41,8 @@ export class CheckboxComponent implements ControlValueAccessor {
   readonly checked = model<boolean>(false);
 
   readonly label = input<string>('');
+  /** Nombre para el lector de pantalla cuando no lleva `label`: la casilla de una fila. */
+  readonly ariaLabel = input<string>('', { alias: 'aria-label' });
   /** Texto secundario en línea, debajo del label y junto a la casilla. */
   readonly description = input<string>('');
   /** Texto de ayuda debajo de todo el control (mismo lugar que en input/select). */
