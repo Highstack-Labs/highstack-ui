@@ -1,89 +1,159 @@
 import { Routes } from '@angular/router';
 import { Shell } from './shell/shell';
-import { ButtonPage } from './pages/atoms/button/button.page';
-import { InputPage } from './pages/atoms/input/input.page';
-import { LabelPage } from './pages/atoms/label/label.page';
-import { BadgePage } from './pages/atoms/badge/badge.page';
-import { CardPage } from './pages/atoms/card/card.page';
-import { ModalPage } from './pages/atoms/modal/modal.page';
-import { DrawerPage } from './pages/atoms/drawer/drawer.page';
-import { PopoverPage } from './pages/atoms/popover/popover.page';
-import { SeparatorPage } from './pages/atoms/separator/separator.page';
-import { CheckboxPage } from './pages/atoms/checkbox/checkbox.page';
-import { SwitchPage } from './pages/atoms/switch/switch.page';
-import { RadioPage } from './pages/atoms/radio/radio.page';
-import { AvatarPage } from './pages/atoms/avatar/avatar.page';
-import { TooltipPage } from './pages/atoms/tooltip/tooltip.page';
-import { DropdownPage } from './pages/atoms/dropdown/dropdown.page';
-import { SelectPage } from './pages/atoms/select/select.page';
-import { TabsPage } from './pages/atoms/tabs/tabs.page';
-import { AlertPage } from './pages/atoms/alert/alert.page';
-import { ToastPage } from './pages/atoms/toast/toast.page';
-import { LoadingPage } from './pages/atoms/loading/loading.page';
-import { TextareaPage } from './pages/atoms/textarea/textarea.page';
-import { PhoneInputPage } from './pages/atoms/phone-input/phone-input.page';
-import { AccordionPage } from './pages/atoms/accordion/accordion.page';
-import { BreadcrumbPage } from './pages/atoms/breadcrumb/breadcrumb.page';
-import { TablePage } from './pages/atoms/table/table.page';
-import { PaginationPage } from './pages/atoms/pagination/pagination.page';
-import { DialogPage } from './pages/atoms/dialog/dialog.page';
-import { StepperPage } from './pages/atoms/stepper/stepper.page';
-import { SegmentedPage } from './pages/atoms/segmented/segmented.page';
-import { CalendarPage } from './pages/atoms/calendar/calendar.page';
-import { DatepickerPage } from './pages/atoms/datepicker/datepicker.page';
-import { TimepickerPage } from './pages/atoms/timepicker/timepicker.page';
-import { TimezoneSelectPage } from './pages/atoms/timezone-select/timezone-select.page';
 import { InstallationPage } from './pages/installation/installation.page';
-import { ThemesPage } from './pages/themes/themes.page';
-import { AiGuidePage } from './pages/ai-guide/ai-guide.page';
 
 export const routes: Routes = [
   {
     path: '',
     component: Shell,
     children: [
-      { path: '',             redirectTo: 'installation', pathMatch: 'full' },
+      { path: '', redirectTo: 'installation', pathMatch: 'full' },
       { path: 'installation', component: InstallationPage },
-      // Aparte: usa casi toda la librería y no hace falta cargarla para leer la documentación.
+      // Cada página se carga al visitarla; solo la de inicio va en el bundle inicial.
       {
         path: 'demo',
         loadComponent: () => import('./pages/demo/demo.page').then((m) => m.DemoPage),
       },
-      { path: 'themes',       component: ThemesPage },
-      { path: 'ai-guide',     component: AiGuidePage },
-      { path: 'atoms/button', component: ButtonPage },
-      { path: 'atoms/input',  component: InputPage },
-      { path: 'atoms/label',  component: LabelPage },
-      { path: 'atoms/badge',  component: BadgePage },
-      { path: 'atoms/card',   component: CardPage },
-      { path: 'atoms/modal',  component: ModalPage },
-      { path: 'atoms/drawer', component: DrawerPage },
-      { path: 'atoms/popover', component: PopoverPage },
-      { path: 'atoms/separator', component: SeparatorPage },
-      { path: 'atoms/checkbox', component: CheckboxPage },
-      { path: 'atoms/switch', component: SwitchPage },
-      { path: 'atoms/radio',  component: RadioPage },
-      { path: 'atoms/segmented', component: SegmentedPage },
-      { path: 'atoms/calendar', component: CalendarPage },
-      { path: 'atoms/datepicker', component: DatepickerPage },
-      { path: 'atoms/timepicker', component: TimepickerPage },
-      { path: 'atoms/timezone-select', component: TimezoneSelectPage },
-      { path: 'atoms/avatar', component: AvatarPage },
-      { path: 'atoms/tooltip', component: TooltipPage },
-      { path: 'atoms/dropdown', component: DropdownPage },
-      { path: 'atoms/select', component: SelectPage },
-      { path: 'atoms/tabs',   component: TabsPage },
-      { path: 'atoms/alert',  component: AlertPage },
-      { path: 'atoms/toast',  component: ToastPage },
-      { path: 'atoms/loading', component: LoadingPage },
-      { path: 'atoms/textarea', component: TextareaPage },
-      { path: 'atoms/phone-input', component: PhoneInputPage },
-      { path: 'atoms/accordion', component: AccordionPage },
-      { path: 'atoms/breadcrumb', component: BreadcrumbPage },
-      { path: 'atoms/table',  component: TablePage },
-      { path: 'atoms/pagination', component: PaginationPage },
-      { path: 'atoms/dialog', component: DialogPage },
-      { path: 'atoms/stepper', component: StepperPage },
+      {
+        path: 'themes',
+        loadComponent: () => import('./pages/themes/themes.page').then((m) => m.ThemesPage),
+      },
+      {
+        path: 'ai-guide',
+        loadComponent: () => import('./pages/ai-guide/ai-guide.page').then((m) => m.AiGuidePage),
+      },
+      {
+        path: 'atoms/button',
+        loadComponent: () => import('./pages/atoms/button/button.page').then((m) => m.ButtonPage),
+      },
+      {
+        path: 'atoms/input',
+        loadComponent: () => import('./pages/atoms/input/input.page').then((m) => m.InputPage),
+      },
+      {
+        path: 'atoms/label',
+        loadComponent: () => import('./pages/atoms/label/label.page').then((m) => m.LabelPage),
+      },
+      {
+        path: 'atoms/badge',
+        loadComponent: () => import('./pages/atoms/badge/badge.page').then((m) => m.BadgePage),
+      },
+      {
+        path: 'atoms/card',
+        loadComponent: () => import('./pages/atoms/card/card.page').then((m) => m.CardPage),
+      },
+      {
+        path: 'atoms/modal',
+        loadComponent: () => import('./pages/atoms/modal/modal.page').then((m) => m.ModalPage),
+      },
+      {
+        path: 'atoms/drawer',
+        loadComponent: () => import('./pages/atoms/drawer/drawer.page').then((m) => m.DrawerPage),
+      },
+      {
+        path: 'atoms/popover',
+        loadComponent: () => import('./pages/atoms/popover/popover.page').then((m) => m.PopoverPage),
+      },
+      {
+        path: 'atoms/separator',
+        loadComponent: () => import('./pages/atoms/separator/separator.page').then((m) => m.SeparatorPage),
+      },
+      {
+        path: 'atoms/checkbox',
+        loadComponent: () => import('./pages/atoms/checkbox/checkbox.page').then((m) => m.CheckboxPage),
+      },
+      {
+        path: 'atoms/switch',
+        loadComponent: () => import('./pages/atoms/switch/switch.page').then((m) => m.SwitchPage),
+      },
+      {
+        path: 'atoms/radio',
+        loadComponent: () => import('./pages/atoms/radio/radio.page').then((m) => m.RadioPage),
+      },
+      {
+        path: 'atoms/segmented',
+        loadComponent: () => import('./pages/atoms/segmented/segmented.page').then((m) => m.SegmentedPage),
+      },
+      {
+        path: 'atoms/calendar',
+        loadComponent: () => import('./pages/atoms/calendar/calendar.page').then((m) => m.CalendarPage),
+      },
+      {
+        path: 'atoms/datepicker',
+        loadComponent: () => import('./pages/atoms/datepicker/datepicker.page').then((m) => m.DatepickerPage),
+      },
+      {
+        path: 'atoms/timepicker',
+        loadComponent: () => import('./pages/atoms/timepicker/timepicker.page').then((m) => m.TimepickerPage),
+      },
+      {
+        path: 'atoms/timezone-select',
+        loadComponent: () => import('./pages/atoms/timezone-select/timezone-select.page').then((m) => m.TimezoneSelectPage),
+      },
+      {
+        path: 'atoms/avatar',
+        loadComponent: () => import('./pages/atoms/avatar/avatar.page').then((m) => m.AvatarPage),
+      },
+      {
+        path: 'atoms/tooltip',
+        loadComponent: () => import('./pages/atoms/tooltip/tooltip.page').then((m) => m.TooltipPage),
+      },
+      {
+        path: 'atoms/dropdown',
+        loadComponent: () => import('./pages/atoms/dropdown/dropdown.page').then((m) => m.DropdownPage),
+      },
+      {
+        path: 'atoms/select',
+        loadComponent: () => import('./pages/atoms/select/select.page').then((m) => m.SelectPage),
+      },
+      {
+        path: 'atoms/tabs',
+        loadComponent: () => import('./pages/atoms/tabs/tabs.page').then((m) => m.TabsPage),
+      },
+      {
+        path: 'atoms/alert',
+        loadComponent: () => import('./pages/atoms/alert/alert.page').then((m) => m.AlertPage),
+      },
+      {
+        path: 'atoms/toast',
+        loadComponent: () => import('./pages/atoms/toast/toast.page').then((m) => m.ToastPage),
+      },
+      {
+        path: 'atoms/loading',
+        loadComponent: () => import('./pages/atoms/loading/loading.page').then((m) => m.LoadingPage),
+      },
+      {
+        path: 'atoms/textarea',
+        loadComponent: () => import('./pages/atoms/textarea/textarea.page').then((m) => m.TextareaPage),
+      },
+      {
+        path: 'atoms/phone-input',
+        loadComponent: () => import('./pages/atoms/phone-input/phone-input.page').then((m) => m.PhoneInputPage),
+      },
+      {
+        path: 'atoms/accordion',
+        loadComponent: () => import('./pages/atoms/accordion/accordion.page').then((m) => m.AccordionPage),
+      },
+      {
+        path: 'atoms/breadcrumb',
+        loadComponent: () => import('./pages/atoms/breadcrumb/breadcrumb.page').then((m) => m.BreadcrumbPage),
+      },
+      {
+        path: 'atoms/table',
+        loadComponent: () => import('./pages/atoms/table/table.page').then((m) => m.TablePage),
+      },
+      {
+        path: 'atoms/pagination',
+        loadComponent: () => import('./pages/atoms/pagination/pagination.page').then((m) => m.PaginationPage),
+      },
+      {
+        path: 'atoms/dialog',
+        loadComponent: () => import('./pages/atoms/dialog/dialog.page').then((m) => m.DialogPage),
+      },
+      {
+        path: 'atoms/stepper',
+        loadComponent: () => import('./pages/atoms/stepper/stepper.page').then((m) => m.StepperPage),
+      },
     ],
   },
 ];
