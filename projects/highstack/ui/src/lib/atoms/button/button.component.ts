@@ -4,6 +4,7 @@ export type ButtonVariant =
   | 'default'
   | 'destructive'
   | 'outline'
+  | 'outline-destructive'
   | 'ghost'
   | 'link'
   | 'secondary'
@@ -31,6 +32,8 @@ export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg' | 'icon';
   selector: 'ui-button',
   templateUrl: './button.component.html',
   styleUrl: './button.component.css',
+  // Sin esto, dentro de un flex el botón `full` se quedaba del ancho de su texto.
+  host: { '[class.block]': 'full()', '[class.w-full]': 'full()' },
 })
 export class ButtonComponent {
   readonly variant = input<ButtonVariant>('default');
@@ -57,9 +60,10 @@ export class ButtonComponent {
       destructive: 'ui-btn-raised ui-btn-solid ui-btn-destructive',
       success: 'ui-btn-raised ui-btn-solid ui-btn-success',
       warning: 'ui-btn-raised ui-btn-solid ui-btn-warning',
-      gradient: 'ui-btn-raised ui-btn-gradient',
-      secondary: 'ui-btn-raised ui-btn-secondary',
-      outline: 'ui-btn-raised ui-btn-outline',
+      gradient: 'ui-btn-raised ui-btn-solid ui-btn-gradient',
+      secondary: 'ui-btn-raised ui-btn-key ui-btn-secondary',
+      outline: 'ui-btn-raised ui-btn-key ui-btn-outline',
+      'outline-destructive': 'ui-btn-line ui-btn-outline-destructive',
       glass: 'ui-btn-raised ui-btn-glass',
       ghost: 'ui-btn-ghost',
       link: 'ui-btn-link',
@@ -69,10 +73,10 @@ export class ButtonComponent {
     const pill = this.pill();
     const sizeMap: Record<ButtonSize, string> = {
       xs: `h-6 px-2 gap-1 text-xs ${pill ? '' : 'rounded-lg'}`,
-      sm: `h-8 px-3 gap-1.5 text-xs ${pill ? '' : 'rounded-lg'}`,
-      md: `h-9 px-4 gap-2 text-sm ${pill ? '' : 'rounded-[10px]'}`,
-      lg: `h-10 px-5 gap-2 text-sm ${pill ? '' : 'rounded-[10px]'}`,
-      icon: `size-9 ${pill ? '' : 'rounded-[10px]'}`,
+      sm: `h-8 px-3.5 gap-1.5 text-xs ${pill ? '' : 'rounded-[10px]'}`,
+      md: `h-9 px-4.5 gap-2 text-sm ${pill ? '' : 'rounded-xl'}`,
+      lg: `h-10 px-5.5 gap-2 text-sm ${pill ? '' : 'rounded-[14px]'}`,
+      icon: `size-9 ${pill ? '' : 'rounded-xl'}`,
     };
 
     return [base, variantMap[this.variant()], sizeMap[this.size()]].join(' ');

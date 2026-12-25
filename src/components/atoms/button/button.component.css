@@ -7,6 +7,7 @@
 
 /* Base: reset del <button> nativo (la lib no incluye preflight) */
 .ui-btn {
+  --btn-hair: var(--hairline, 1px);
   position: relative;
   isolation: isolate;
   margin: 0;
@@ -51,42 +52,56 @@
   pointer-events: none;
 }
 
-/* ---------- Relieve compartido: filo de luz, borde, sombra de contacto y halo corto ---------- */
+/* ---------- Relieve suave: filo de luz finísimo, contacto y una sombra corta y difusa ---------- */
 .ui-btn-raised {
   box-shadow:
-    inset 0 1px 0 0 var(--btn-hi),
-    0 0 0 1px var(--btn-edge),
-    0 1px 2px 0 var(--btn-drop),
-    0 2px 4px -2px var(--btn-glow);
+    inset 0 var(--btn-hair) 0 var(--btn-hi),
+    0 1px 1.5px var(--btn-drop),
+    0 4px 8px -3px var(--btn-glow);
 }
-/* Presionado: el botón se hunde (sombra interior, sin halo) */
+/* La línea es un borde real, no una sombra: una sombra de medio píxel se difumina en las
+   curvas y deja las esquinas desparejas. Va en ::after para no alterar el tamaño. */
+.ui-btn-raised::after,
+.ui-btn-line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: var(--btn-hair) solid var(--btn-edge);
+  border-radius: inherit;
+  pointer-events: none;
+}
+/* Presionado: el botón se hunde (sombra interior, sin sombra exterior) */
 .ui-btn-raised:active {
   transform: translateY(1px);
   box-shadow:
-    inset 0 1px 3px 0 var(--btn-press),
-    0 0 0 1px var(--btn-edge),
-    0 0 0 0 transparent,
-    0 1px 2px -1px var(--btn-glow);
+    inset 0 1px 3px var(--btn-press),
+    0 0 0 transparent,
+    0 0 0 transparent;
 }
 .ui-btn-raised:disabled {
-  box-shadow: 0 0 0 1px var(--btn-edge);
+  box-shadow: none;
 }
 
-/* ---------- Rellenos sólidos: todo sale de --btn-bg ---------- */
+/* ---------- Rellenos con color: --btn-bg da el tono y --btn-fill lo pinta ---------- */
 .ui-btn-solid {
-  --btn-hi: color-mix(in oklab, var(--btn-bg), white 28%);
-  /* Filo sutil: tono apenas más oscuro y semitransparente, se funde con el fondo */
-  --btn-edge: color-mix(in oklab, color-mix(in oklab, var(--btn-bg), black 12%) 28%, transparent);
-  --btn-drop: rgb(0 0 0 / 0.14);
-  --btn-glow: color-mix(in oklab, var(--btn-bg) 30%, transparent);
-  --btn-press: rgb(0 0 0 / 0.3);
+  --btn-hi: rgb(255 255 255 / 0.3);
+  --btn-edge: rgb(255 255 255 / 0.12); /* filo interior de luz; la forma la da el relleno */
+  --btn-drop: rgb(0 0 0 / 0.13);
+  --btn-glow: color-mix(in oklab, color-mix(in oklab, var(--btn-bg), black 40%) 30%, transparent);
+  --btn-press: rgb(0 0 0 / 0.35);
   --btn-sheen: linear-gradient(rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.04));
   color: var(--btn-fg);
-  background: linear-gradient(
-    color-mix(in oklab, var(--btn-bg), white 9%),
-    var(--btn-bg) 55%,
-    color-mix(in oklab, var(--btn-bg), black 6%)
-  );
+  /* Reflejo difuso arriba a la izquierda; se apaga antes del texto para no restar contraste */
+  background:
+    radial-gradient(55% 52% at 30% 0%, rgb(255 255 255 / 0.3), transparent),
+    var(
+      --btn-fill,
+      linear-gradient(
+        color-mix(in oklab, var(--btn-bg), white 15%),
+        var(--btn-bg) 55%,
+        color-mix(in oklab, var(--btn-bg), black 10%)
+      )
+    );
 }
 
 .ui-btn-default {
@@ -94,12 +109,13 @@
   --btn-fg: var(--color-primary-foreground);
 }
 .ui-btn-destructive {
-  --btn-bg: var(--color-destructive);
+  /* Un punto menos de saturación que el token: a pleno relleno el rojo puro vibra */
+  --btn-bg: color-mix(in oklab, var(--color-destructive) 86%, oklch(0.5 0 0));
   --btn-fg: var(--color-destructive-foreground);
   --btn-ring: var(--color-destructive);
 }
 .ui-btn-success {
-  --btn-bg: oklch(0.63 0.15 158);
+  --btn-bg: oklch(0.55 0.13 158);
   --btn-fg: oklch(0.99 0 0);
   --btn-ring: oklch(0.63 0.15 158);
 }
@@ -107,34 +123,22 @@
 .ui-btn-warning {
   --btn-bg: oklch(0.8 0.16 78);
   --btn-fg: oklch(0.3 0.07 50);
-  --btn-hi: color-mix(in oklab, var(--btn-bg), white 45%);
-  --btn-edge: color-mix(in oklab, color-mix(in oklab, var(--btn-bg), black 12%) 28%, transparent);
   --btn-ring: oklch(0.75 0.16 70);
 }
 
-/* ---------- Gradient: relleno bicolor del tema + la misma luz superior ---------- */
+/* Bicolor del tema; el relleno se desliza en hover */
 .ui-btn-gradient {
-  --btn-hi: rgb(255 255 255 / 0.28);
-  --btn-edge: color-mix(in oklab, color-mix(in oklab, var(--color-primary), black 12%) 28%, transparent);
-  --btn-drop: rgb(0 0 0 / 0.14);
-  --btn-glow: color-mix(in oklab, var(--color-primary-gradient) 30%, transparent);
-  --btn-press: rgb(0 0 0 / 0.3);
-  --btn-sheen: linear-gradient(rgb(255 255 255 / 0.12), transparent);
-  color: var(--color-primary-foreground);
-  background-image:
-    linear-gradient(rgb(255 255 255 / 0.12), transparent 60%),
-    linear-gradient(
-      135deg,
-      var(--color-primary) 0%,
-      var(--color-primary-gradient) 50%,
-      var(--color-primary) 100%
-    );
+  --btn-bg: var(--color-primary);
+  --btn-fg: var(--color-primary-foreground);
+  --btn-fill: linear-gradient(
+    135deg,
+    var(--color-primary),
+    var(--color-primary-gradient) 50%,
+    var(--color-primary)
+  );
   background-size:
     100% 100%,
     200% 100%;
-  background-position:
-    0 0,
-    0% 0;
 }
 .ui-btn-gradient:hover {
   background-position:
@@ -142,49 +146,44 @@
     100% 0;
 }
 
-/* ---------- Secondary: relleno suave del mismo gris del sistema ---------- */
-.ui-btn-secondary {
-  --btn-hi: color-mix(in oklab, var(--color-secondary), white 22%);
-  --btn-edge: color-mix(in oklab, var(--color-secondary), var(--color-foreground) 9%);
-  --btn-drop: rgb(0 0 0 / 0.06);
-  --btn-glow: transparent;
-  --btn-press: rgb(0 0 0 / 0.12);
-  --btn-sheen: color-mix(in oklab, var(--color-foreground) 5%, transparent);
-  color: var(--color-secondary-foreground);
+/* ---------- Teclas claras: secondary (gris) y outline (superficie del fondo) ----------
+   Se aclaran con blanco: en modo claro no cambia nada y en oscuro las despega del fondo. */
+.ui-btn-key {
+  --btn-hi: color-mix(in oklab, var(--btn-bg), white 45%);
+  /* Línea fina pero legible: sobre fondos blancos la sombra sola no basta */
+  --btn-edge: color-mix(in oklab, var(--color-foreground) 20%, transparent);
+  --btn-drop: rgb(0 0 0 / 0.065);
+  --btn-glow: rgb(0 0 0 / 0.11);
+  --btn-press: rgb(0 0 0 / 0.14);
+  --btn-sheen: color-mix(in oklab, var(--color-foreground) 4%, transparent);
+  color: var(--btn-fg);
   background: linear-gradient(
-    color-mix(in oklab, var(--color-secondary), white 10%),
-    var(--color-secondary)
+    color-mix(in oklab, var(--btn-bg), white 15%),
+    color-mix(in oklab, color-mix(in oklab, var(--btn-bg), white 9%), black 2.5%)
   );
 }
-
-/* ---------- Outline: superficie elevada del fondo, con borde nítido ---------- */
+.ui-btn-secondary {
+  --btn-bg: color-mix(in oklab, var(--color-secondary), var(--color-foreground) 1.5%);
+  --btn-fg: var(--color-secondary-foreground);
+}
 .ui-btn-outline {
-  --btn-hi: color-mix(in oklab, var(--color-background), white 20%);
-  --btn-edge: var(--color-input);
-  --btn-drop: rgb(0 0 0 / 0.06);
-  --btn-glow: transparent;
-  --btn-press: rgb(0 0 0 / 0.1);
-  --btn-sheen: color-mix(in oklab, var(--color-foreground) 4%, transparent);
-  color: var(--color-foreground);
-  background: linear-gradient(
-    var(--color-background),
-    color-mix(in oklab, var(--color-background), var(--color-foreground) 3%)
-  );
+  --btn-bg: var(--color-background);
+  --btn-fg: var(--color-foreground);
 }
 
 /* ---------- Glass: vidrio con filo de luz ---------- */
 .ui-btn-glass {
-  --btn-hi: rgb(255 255 255 / 0.3);
-  --btn-edge: rgb(255 255 255 / 0.16);
-  --btn-drop: rgb(0 0 0 / 0.16);
-  --btn-glow: rgb(0 0 0 / 0.2);
+  --btn-hi: rgb(255 255 255 / 0.4);
+  --btn-edge: rgb(255 255 255 / 0.3);
+  --btn-drop: rgb(0 0 0 / 0.12);
+  --btn-glow: rgb(0 0 0 / 0.25);
   --btn-press: rgb(0 0 0 / 0.2);
   --btn-sheen: rgb(255 255 255 / 0.08);
   --btn-ring: white;
-  color: rgb(255 255 255 / 0.92);
-  background: rgb(255 255 255 / 0.1);
-  -webkit-backdrop-filter: blur(40px);
-  backdrop-filter: blur(40px);
+  color: white;
+  background: linear-gradient(rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.07));
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
 }
 
 /* ---------- Sin relleno ---------- */
@@ -193,6 +192,20 @@
   color: var(--color-accent-foreground);
 }
 .ui-btn-ghost:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.08);
+}
+
+/* Solo contorno y texto rojo: para cancelar o descartar junto a la acción principal */
+.ui-btn-outline-destructive {
+  --btn-edge: color-mix(in oklab, var(--color-foreground) 20%, transparent);
+  --btn-ring: var(--color-destructive);
+  color: var(--color-destructive);
+}
+.ui-btn-outline-destructive:hover {
+  background-color: color-mix(in oklab, var(--color-destructive) 6%, transparent);
+}
+.ui-btn-outline-destructive:active {
   transform: translateY(1px);
 }
 
