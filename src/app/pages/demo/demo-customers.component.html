@@ -67,12 +67,21 @@
               <app-icon name="more" [size]="16" />
               <span class="sr-only">Acciones de {{ row.name }}</span>
             </ui-button>
-            <ui-dropdown-item (select)="notify('Abriendo la ficha de ' + row.name)"
-              >Ver ficha</ui-dropdown-item
-            >
+            <ui-dropdown-item (select)="show(row)">Ver ficha</ui-dropdown-item>
             <ui-dropdown-item (select)="notify('Correo listo para ' + row.name)">
               Enviar correo<span slot="shortcut">⌘E</span>
             </ui-dropdown-item>
+            <ui-dropdown-sub label="Cambiar estado">
+              <ui-dropdown-radio-group
+                ariaLabel="Estado"
+                [value]="row.status"
+                (valueChange)="setStatus(row, $event)"
+              >
+                @for (s of statuses; track s.value) {
+                  <ui-dropdown-radio-item [value]="s.value">{{ s.label }}</ui-dropdown-radio-item>
+                }
+              </ui-dropdown-radio-group>
+            </ui-dropdown-sub>
             <ui-dropdown-separator />
             <ui-dropdown-item destructive (select)="remove(row)">Eliminar</ui-dropdown-item>
           </ui-dropdown>
@@ -134,6 +143,7 @@
         [(value)]="tags"
       />
       <ui-datepicker label="Primer contacto" />
+      <ui-month-picker label="Renovación" placeholder="Elige el mes" />
       <ui-textarea label="Notas" placeholder="¿Qué necesita?" />
       <ui-checkbox label="Enviarle un correo de bienvenida" [checked]="true" />
     </div>
@@ -142,4 +152,24 @@
     <ui-button variant="outline-destructive" (click)="creating.set(false)">Cancelar</ui-button>
     <ui-button [loading]="saving()" (click)="save()">Crear cliente</ui-button>
   </ui-drawer-footer>
+</ui-drawer>
+
+<ui-drawer size="sm" [(open)]="viewOpen">
+  @if (viewing(); as c) {
+    <ui-drawer-header>
+      <ui-drawer-title>{{ c.name }}</ui-drawer-title>
+      <ui-drawer-description>{{ c.company }}</ui-drawer-description>
+    </ui-drawer-header>
+    <ui-drawer-content>
+      <ui-data-list divided>
+        <ui-data-item label="Estado">
+          <ui-badge dot [color]="statusColor(c.status)">{{ c.status }}</ui-badge>
+        </ui-data-item>
+        <ui-data-item label="Producto" [value]="'Highstack ' + c.product" />
+        <ui-data-item label="Al mes" [value]="'$' + c.amount" />
+        <ui-data-item label="Número de cliente" [value]="'C-' + c.id" copyable />
+        <ui-data-item label="Teléfono" />
+      </ui-data-list>
+    </ui-drawer-content>
+  }
 </ui-drawer>

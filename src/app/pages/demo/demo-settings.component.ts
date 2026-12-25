@@ -31,6 +31,7 @@ import { SeparatorComponent } from '../../../components/atoms/separator/separato
 import { SwitchComponent } from '../../../components/atoms/switch/switch.component';
 import { TextareaComponent } from '../../../components/atoms/textarea/textarea.component';
 import { TimezoneSelectComponent } from '../../../components/atoms/timezone-select/timezone-select.component';
+import { TimepickerComponent } from '../../../components/atoms/timepicker/timepicker.component';
 import { ToastService } from '../../../components/atoms/toast/toast.service';
 import { FakeUploads } from '../../shared/fake-uploads';
 
@@ -63,11 +64,15 @@ import { FakeUploads } from '../../shared/fake-uploads';
     SeparatorComponent,
     SwitchComponent,
     TextareaComponent,
+    TimepickerComponent,
     TimezoneSelectComponent,
   ],
   templateUrl: './demo-settings.component.html',
 })
 export class DemoSettingsComponent {
+  /** Resumen diario por correo. */
+  protected readonly digest = signal(true);
+
   private readonly toast = inject(ToastService);
 
   protected readonly uploads = new FakeUploads();

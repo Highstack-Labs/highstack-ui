@@ -4,6 +4,10 @@ import { BadgeColor, BadgeComponent } from '../../../components/atoms/badge/badg
 import { ButtonComponent } from '../../../components/atoms/button/button.component';
 import { CheckboxComponent } from '../../../components/atoms/checkbox/checkbox.component';
 import { ComboboxComponent } from '../../../components/atoms/combobox/combobox.component';
+import {
+  DataItemComponent,
+  DataListComponent,
+} from '../../../components/atoms/data-list/data-list.component';
 import { DatepickerComponent } from '../../../components/atoms/datepicker/datepicker.component';
 import { DialogService } from '../../../components/atoms/dialog/dialog.service';
 import {
@@ -15,6 +19,11 @@ import {
   DrawerTitleComponent,
 } from '../../../components/atoms/drawer/drawer.component';
 import {
+  DropdownRadioGroupComponent,
+  DropdownRadioItemComponent,
+} from '../../../components/atoms/dropdown/dropdown-choice.component';
+import { DropdownSubComponent } from '../../../components/atoms/dropdown/dropdown-sub.component';
+import {
   DropdownComponent,
   DropdownItemComponent,
   DropdownSeparatorComponent,
@@ -22,6 +31,7 @@ import {
 } from '../../../components/atoms/dropdown/dropdown.component';
 import { EmptyStateComponent } from '../../../components/atoms/empty-state/empty-state.component';
 import { InputComponent } from '../../../components/atoms/input/input.component';
+import { MonthPickerComponent } from '../../../components/atoms/month-picker/month-picker.component';
 import { NumberInputComponent } from '../../../components/atoms/number-input/number-input.component';
 import { PaginationComponent } from '../../../components/atoms/pagination/pagination.component';
 import { PhoneInputComponent } from '../../../components/atoms/phone-input/phone-input.component';
@@ -50,6 +60,8 @@ import { Product, ProductMarkComponent } from '../../shared/brand/product-mark.c
     ButtonComponent,
     CheckboxComponent,
     ComboboxComponent,
+    DataItemComponent,
+    DataListComponent,
     DatepickerComponent,
     DrawerComponent,
     DrawerContentComponent,
@@ -59,11 +71,15 @@ import { Product, ProductMarkComponent } from '../../shared/brand/product-mark.c
     DrawerTitleComponent,
     DropdownComponent,
     DropdownItemComponent,
+    DropdownRadioGroupComponent,
+    DropdownRadioItemComponent,
     DropdownSeparatorComponent,
+    DropdownSubComponent,
     DropdownTriggerDirective,
     EmptyStateComponent,
     IconComponent,
     InputComponent,
+    MonthPickerComponent,
     NumberInputComponent,
     OptionComponent,
     PaginationComponent,
@@ -195,6 +211,28 @@ export class DemoCustomersComponent {
       this.amount.set(0);
       this.toast.success(`${customer.name} ya está en tu lista.`, { title: 'Cliente creado' });
     }, 900);
+  }
+
+  // --- Ficha y estado ---
+  protected readonly viewOpen = signal(false);
+  /** Se conserva al cerrar, para que la ficha no se vacíe mientras se va. */
+  protected readonly viewing = signal<Customer | null>(null);
+  protected readonly statuses: { value: Status; label: string }[] = [
+    { value: 'activo', label: 'Activo' },
+    { value: 'prueba', label: 'En prueba' },
+    { value: 'pausado', label: 'Pausado' },
+  ];
+
+  /** Las filas de ui-table llegan sin tipo. */
+  protected show(row: unknown) {
+    this.viewing.set(row as Customer);
+    this.viewOpen.set(true);
+  }
+
+  protected setStatus(row: { id: number }, status: string) {
+    this.customers.update((list) =>
+      list.map((c) => (c.id === row.id ? { ...c, status: status as Status } : c)),
+    );
   }
 
   protected async remove(customer: Customer) {

@@ -45,7 +45,14 @@
         <ui-card-title>Avisos</ui-card-title>
       </ui-card-header>
       <ui-card-content class="space-y-4">
-        <ui-switch label="Resumen diario" description="Cada mañana a las 8:00." [checked]="true" />
+        <ui-switch
+          label="Resumen diario"
+          description="Lo que pasó desde el anterior."
+          [(checked)]="digest"
+        />
+        @if (digest()) {
+          <ui-timepicker size="sm" class="max-w-40" label="Hora del resumen" value="08:00" />
+        }
         <ui-separator />
         <ui-switch label="Avisos en el navegador" description="Cuando te mencionen." />
         <ui-separator />

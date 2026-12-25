@@ -47,10 +47,7 @@
         [(value)]="customer"
       />
       <ui-input label="Título" placeholder="Demo con un cliente" [(value)]="title" />
-      <div class="grid gap-3 sm:grid-cols-2">
-        <ui-datepicker label="Fecha" [(value)]="date" />
-        <ui-timepicker label="Hora" [(value)]="time" />
-      </div>
+      <ui-date-time-picker label="Cuándo" [minuteStep]="15" [clearable]="false" [(value)]="when" />
       <ui-segmented size="sm" fullWidth [options]="kinds" [(value)]="kind" />
       <ui-button [full]="true" (click)="add()">Agendar</ui-button>
     </ui-card-content>
