@@ -174,6 +174,10 @@ export const routes: Routes = [
         path: 'atoms/stepper',
         loadComponent: () => import('./pages/atoms/stepper/stepper.page').then((m) => m.StepperPage),
       },
+      {
+        path: 'atoms/date-range-picker',
+        loadComponent: () => import('./pages/atoms/date-range-picker/date-range-picker.page').then((m) => m.DateRangePickerPage),
+      },
     ],
   },
 ];

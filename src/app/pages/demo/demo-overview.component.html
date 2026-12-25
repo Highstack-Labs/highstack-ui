@@ -11,6 +11,16 @@
     </ui-alert>
   }
 
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <p class="text-sm font-medium">Tus números</p>
+    <ui-date-range-picker
+      class="w-full sm:w-72"
+      [clearable]="false"
+      [presets]="ranges"
+      [(value)]="period"
+    />
+  </div>
+
   <ui-loading-overlay
     class="rounded-[18px]"
     [active]="refreshing()"

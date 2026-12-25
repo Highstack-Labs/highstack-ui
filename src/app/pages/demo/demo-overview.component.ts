@@ -18,6 +18,10 @@ import {
   CardTitleComponent,
 } from '../../../components/atoms/card/card.component';
 import {
+  DateRangePickerComponent,
+  commonDateRanges,
+} from '../../../components/atoms/date-range-picker/date-range-picker.component';
+import {
   LoadingOverlayComponent,
   ProgressComponent,
   ProgressRingComponent,
@@ -45,6 +49,7 @@ import { BrandLockupComponent } from '../../shared/brand/product-mark.component'
     CardDescriptionComponent,
     CardHeaderComponent,
     CardTitleComponent,
+    DateRangePickerComponent,
     LoadingOverlayComponent,
     ProgressComponent,
     ProgressRingComponent,
@@ -58,6 +63,8 @@ export class DemoOverviewComponent {
   readonly refreshing = input(false);
 
   protected readonly products = PRODUCTS;
+  protected readonly ranges = commonDateRanges();
+  protected readonly period = signal({ start: this.ranges[2].start, end: this.ranges[2].end });
   protected readonly showNotice = signal(true);
 
   protected readonly stats = [

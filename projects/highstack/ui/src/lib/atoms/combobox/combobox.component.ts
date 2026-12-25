@@ -6,7 +6,6 @@ import {
   afterRenderEffect,
   booleanAttribute,
   computed,
-  effect,
   forwardRef,
   inject,
   input,
@@ -23,12 +22,14 @@ import { CONTROL_FOCUS, FIELD_EDGE, FIELD_WELL } from '../../shared/field-styles
 import { containsTarget } from '../../shared/overlay-container';
 import { OverlayPortalDirective } from '../../shared/overlay-portal.directive';
 import { positionOverlay } from '../../shared/overlay-position';
+import { trackOverlay, visibleBottom } from '../../shared/overlay-track';
 import {
   PANEL_FLOAT,
   PANEL_ITEM,
   PANEL_ITEM_ACTIVE,
   PANEL_SURFACE,
 } from '../../shared/panel-styles';
+import { textMatcher } from '../../shared/text-search';
 import { TONE, TONE_SOFT, TONE_TEXT } from '../../shared/tone-styles';
 
 export type ComboboxSize = 'sm' | 'md' | 'lg';
@@ -55,14 +56,6 @@ const CLEARANCE = 14;
 const PANEL_PADDING = 6;
 /** Opciones que avanzan AvPág y RePág. */
 const PAGE = 10;
-
-/** Minúsculas y sin acentos, para que "mexico" encuentre "México". */
-const normalize = (text: string) =>
-  text
-    .normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '')
-    .toLowerCase()
-    .trim();
 
 let nextId = 0;
 
@@ -176,12 +169,10 @@ export class ComboboxComponent<
   );
 
   protected readonly visible = computed(() => {
-    const words = normalize(this.query() ?? '').split(/\s+/);
-    if (!this.filter() || !words[0]) return this.options();
-    return this.options().filter((option) => {
-      const target = normalize(`${option.label} ${option.description ?? ''}`);
-      return words.every((word) => target.includes(word));
-    });
+    const query = this.query()?.trim();
+    if (!this.filter() || !query) return this.options();
+    const matches = textMatcher(query);
+    return this.options().filter((o) => matches(`${o.label} ${o.description ?? ''}`));
   });
 
   /**
@@ -299,19 +290,7 @@ export class ComboboxComponent<
       this.place();
     });
 
-    effect((onCleanup) => {
-      if (!this.open()) return;
-      const place = () => this.place();
-      // Capture=true reposiciona también con scroll de contenedores internos.
-      window.addEventListener('scroll', place, true);
-      window.addEventListener('resize', place);
-      window.visualViewport?.addEventListener('resize', place);
-      onCleanup(() => {
-        window.removeEventListener('scroll', place, true);
-        window.removeEventListener('resize', place);
-        window.visualViewport?.removeEventListener('resize', place);
-      });
-    });
+    trackOverlay(this.open, () => this.place());
   }
 
   // --- Panel ---
@@ -322,9 +301,7 @@ export class ComboboxComponent<
     if (!panel) return;
 
     const field = this.fieldRef().nativeElement.getBoundingClientRect();
-    const view = window.visualViewport;
-    // En el móvil, el teclado encoge la zona visible pero no `innerHeight`.
-    const bottom = view ? view.offsetTop + view.height : window.innerHeight;
+    const bottom = visibleBottom();
     // Con el alto limitado al hueco más grande, el panel siempre cabe arriba o abajo del campo.
     const room = Math.max(bottom - field.bottom, field.top) - CLEARANCE;
 

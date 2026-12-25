@@ -12,6 +12,7 @@ export * from './lib/atoms/calendar/calendar.component';
 export * from './lib/atoms/card/card.component';
 export * from './lib/atoms/checkbox/checkbox.component';
 export * from './lib/atoms/combobox/combobox.component';
+export * from './lib/atoms/date-range-picker/date-range-picker.component';
 export * from './lib/atoms/datepicker/datepicker.component';
 export * from './lib/atoms/dialog/dialog.types';
 export * from './lib/atoms/dialog/dialog.service';

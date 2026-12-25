@@ -101,7 +101,7 @@ export class MiComponente {}
 
 ## Formularios
 
-Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Select, Combobox, Segmented, Datepicker, File Upload, Slider, Number Input**) soportan tres formas de enlace sobre la misma fuente de verdad:
+Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Select, Combobox, Segmented, Datepicker, File Upload, Slider, Number Input, Date Range Picker**) soportan tres formas de enlace sobre la misma fuente de verdad:
 
 ```html
 <!-- a) Two-way simple -->
@@ -116,7 +116,7 @@ Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Selec
 <ui-input [formField]="form.email" />
 ```
 
-Input, Textarea, Select, Segmented y Datepicker usan `value` (string); Combobox usa `value` (string, o `string[]` con `multiple`); File Upload usa `value` (`File[]`); Slider usa `value` (`number`, o `[desde, hasta]` con `range`); Number Input usa `value` (`number | null`); Checkbox y Switch usan `checked` (boolean); Radio usa `value` en el **grupo**.
+Input, Textarea, Select, Segmented y Datepicker usan `value` (string); Combobox usa `value` (string, o `string[]` con `multiple`); File Upload usa `value` (`File[]`); Slider usa `value` (`number`, o `[desde, hasta]` con `range`); Number Input usa `value` (`number | null`); Date Range Picker usa `value` (`{ start, end }`); Checkbox y Switch usan `checked` (boolean); Radio usa `value` en el **grupo**.
 
 ### Errores y textos de ayuda
 
@@ -441,6 +441,28 @@ Campo de fecha: compone `<ui-input>` (campo, label y mensaje) con `<ui-calendar>
 Acepta los props de formulario (`value` model ISO, `label`, `hint`, `error`, `placeholder`, `name`, `id`, `size`, `disabled`, `readonly`, `required`, `invalid`, `touched`, `errors`) **más** los del calendario (`locale`, `weekStartsOn`, `min`, `max`, `disabledDates`, `dateDisabled`).
 
 Los errores de formato aparecen solo al salir del campo, nunca mientras se escribe. El panel se voltea solo si no cabe en el viewport.
+
+### `<ui-date-range-picker>`
+
+Selector de un periodo, con dos meses a la vista y atajos opcionales.
+
+```html
+<!-- periodo = signal<DateRange>({ start: '', end: '' });  atajos = commonDateRanges() -->
+<ui-date-range-picker label="Periodo" [presets]="atajos" [(value)]="periodo" />
+```
+
+| Prop           | Tipo                                       | Default |
+| -------------- | ------------------------------------------ | ------- |
+| `value`        | `DateRange` `{ start, end }` en ISO (model) | vacío  |
+| `presets`      | `DateRangePreset[]` `{ label, start, end }` | `[]`   |
+| `min`, `max`   | `string` ISO                               | `''`    |
+| `bounds`       | `[mín, máx]`, para usar con `[formField]`  | —       |
+| `dateDisabled` | `(iso: string) => boolean`                 | —       |
+| `clearable`    | `boolean`                                  | `true`  |
+| `locale`       | `string`                                   | `'es-MX'` |
+| `size`         | `'sm' \| 'md' \| 'lg'`                     | `'md'`  |
+
+Más `placeholder`, `label`, `hint`, `error`, `weekStartsOn`, `disabled`, `readonly`, `required` y el contrato de validación. Los dos días están incluidos, y el valor solo cambia cuando el rango está completo.
 
 ### `<ui-badge>`
 
@@ -933,7 +955,7 @@ Pon `decorative="false"` si el separador divide grupos con significado semántic
 ```
 ButtonComponent, InputComponent, NumberInputComponent, TextareaComponent, FileUploadComponent, FileUploadState (tipo), FileRejection (tipo), LabelComponent, CheckboxComponent, SwitchComponent, SliderComponent,
 RadioGroupComponent, RadioComponent, SegmentedComponent, SelectComponent, OptionComponent, ComboboxComponent, ComboboxOption (tipo),
-CalendarComponent, DatepickerComponent,
+CalendarComponent, DatepickerComponent, DateRangePickerComponent, DateRange (tipo), DateRangePreset (tipo), commonDateRanges,
 BadgeComponent, AvatarComponent, AvatarGroupComponent,
 CardComponent, CardHeaderComponent, CardTitleComponent, CardDescriptionComponent, CardContentComponent, CardFooterComponent,
 ModalComponent, ModalHeaderComponent, ModalTitleComponent, ModalDescriptionComponent, ModalContentComponent, ModalFooterComponent,

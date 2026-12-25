@@ -81,7 +81,7 @@ O manual:
 
 ## 3. Cómo funcionan los FORMULARIOS (importante)
 
-Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Select, Combobox, Segmented, Datepicker, Timepicker, Timezone Select, File Upload, Slider, Number Input**) soportan **3 formas** de enlace, todas sobre la misma fuente de verdad:
+Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Select, Combobox, Segmented, Datepicker, Timepicker, Timezone Select, File Upload, Slider, Number Input, Date Range Picker**) soportan **3 formas** de enlace, todas sobre la misma fuente de verdad:
 
 ```html
 <!-- a) Two-way simple -->
@@ -96,7 +96,7 @@ Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Selec
 <ui-input [formField]="form.email" />
 ```
 
-- Input/Textarea/Select/Segmented usan `value` (string). Combobox usa `value` (string, o `string[]` con `multiple`). File Upload usa `value` (`File[]`, siempre lista). Slider usa `value` (`number`, o `[desde, hasta]` con `range`). Number Input usa `value` (`number | null`). Checkbox/Switch usan `checked` (boolean). Radio usa `value` en el **grupo**.
+- Input/Textarea/Select/Segmented usan `value` (string). Combobox usa `value` (string, o `string[]` con `multiple`). File Upload usa `value` (`File[]`, siempre lista). Slider usa `value` (`number`, o `[desde, hasta]` con `range`). Number Input usa `value` (`number | null`). Date Range Picker usa `value` (`{ start, end }`). Checkbox/Switch usan `checked` (boolean). Radio usa `value` en el **grupo**.
 
 **Errores y textos de ayuda** — mismo contrato en Input, Textarea, Select, Combobox, Checkbox, Radio (en el grupo) y Segmented:
 
@@ -350,6 +350,22 @@ marcar(archivo: File, estado: FileUploadState) {
 <ui-datepicker label="Fecha de nacimiento" [typeable]="true" [(value)]="fecha" hint="Puedes escribirla o elegirla." />
 <ui-datepicker label="Cita" min="2026-08-01" max="2026-12-31" [formField]="form.cita" />
 <ui-datepicker label="Entrega" [disabledDates]="feriados" [formControl]="ctrl" />
+```
+
+### Date Range Picker
+`DateRangePickerComponent` · `<ui-date-range-picker>`
+- Elige un periodo: dos meses a la vista (uno en el móvil) y atajos opcionales.
+- **El valor es un objeto `DateRange` `{ start, end }` con fechas ISO `'YYYY-MM-DD'`, los dos días incluidos. Vacío: `{ start: '', end: '' }`. Nunca `Date`.**
+- **El valor solo cambia con el rango completo**: a medio elegir conserva el anterior, y cerrar el panel descarta lo empezado.
+- `value` (model), `presets` (`DateRangePreset[]`: `{ label, start, end }`), `min`, `max` (ISO), `bounds` (`[mín, máx]`), `dateDisabled` (`(iso: string) => boolean`, días que no pueden ser inicio ni fin), `clearable` (def. `true`), `locale` (def. `'es-MX'`), `weekStartsOn`, `placeholder`, `label`, `hint`, `error`, `size` (`'sm'|'md'|'lg'`), `id`, `disabled`, `readonly`, `required`, `invalid`, `touched`, `errors`.
+- `commonDateRanges()` devuelve los atajos típicos de reportes (Hoy, Últimos 7 y 30 días, Este mes, Mes pasado), calculados a partir de hoy.
+- Con `[formField]` no se pueden poner `[min]`/`[max]` en la plantilla: usa `[bounds]="[hoy, '']"` (`''` es sin límite). Para exigirlo en Signal Forms usa `validate` y comprueba `value().start`.
+- Forms: `[(value)]`, `[formField]`, `formControlName`, `ngModel`.
+
+```html
+<!-- periodo = signal<DateRange>({ start: '', end: '' });  atajos = commonDateRanges() -->
+<ui-date-range-picker label="Periodo" [presets]="atajos" [(value)]="periodo" />
+<ui-date-range-picker label="Reserva" [min]="hoy" [dateDisabled]="esDomingo" [(value)]="reserva" />
 ```
 
 ### Timepicker
@@ -762,7 +778,7 @@ cols: TableColumn[] = [
 - **Phone Input: el valor es un string E.164 (`'+593987654321'`), no un objeto ni dos campos.** Si necesitas el país aparte, escucha `countryChange` (te da el ISO2); no partas el string a mano. Si le pasas basura (`'+'`, un número) lo normaliza a `''`, y un número sin `+` se toma como número **nacional** del país actual.
 - **Phone Input: un número incompleto o demasiado largo llega igual a tu `value`.** El campo pinta el error al salir del foco, pero sigue publicando el E.164, así que si tu botón de envío solo comprueba "no está vacío", `+3499388394824` acaba en el back-end. Cierra el botón con `checkE164(value) === 'ok'`.
 - **Phone Input: con prefijos compartidos (`+1` → US/CA/PR, `+7` → RU/KZ) el valor siempre es correcto, pero la bandera puede no serlo.** Si el usuario eligió el país, su elección se respeta; un número que llega de fuera sin elección previa se muestra con el país principal (Estados Unidos, Rusia). Distinguirlos exige la metadata de operadoras que este componente evita a propósito.
-- **Un select / combobox / datepicker / timepicker / phone input / dropdown / popover dentro de un modal o un drawer se ve correctamente por encima, sin recortes.** No hay que hacer nada: sus paneles se montan en un contenedor `[data-ui-overlay-root]` a nivel de `<body>`. Si necesitas cambiar las capas, redefine los tokens `--z-modal` (1000), `--z-overlay` (1100) y `--z-toast` (1200) — no pongas `z-index` a mano en los componentes.
+- **Un select / combobox / datepicker / date range picker / timepicker / phone input / dropdown / popover dentro de un modal o un drawer se ve correctamente por encima, sin recortes.** No hay que hacer nada: sus paneles se montan en un contenedor `[data-ui-overlay-root]` a nivel de `<body>`. Si necesitas cambiar las capas, redefine los tokens `--z-modal` (1000), `--z-overlay` (1100) y `--z-toast` (1200) — no pongas `z-index` a mano en los componentes.
 - **Radio/Select/Tabs/Dropdown/Accordion/Breadcrumb** son **compositional**: el contenedor (`ui-*-group`/`ui-*`) y los items deben importarse AMBOS y usarse juntos (los items se inyectan del padre por DI).
 
 ---
@@ -772,7 +788,7 @@ cols: TableColumn[] = [
 ```
 ButtonComponent, InputComponent, NumberInputComponent, TextareaComponent, PhoneInputComponent, FileUploadComponent, FileUploadState (tipo), FileRejection (tipo), LabelComponent, CheckboxComponent, SwitchComponent, SliderComponent,
 RadioGroupComponent, RadioComponent, SegmentedComponent, SelectComponent, OptionComponent, ComboboxComponent, ComboboxOption (tipo),
-CalendarComponent, DatepickerComponent, TimepickerComponent, TimezoneSelectComponent,
+CalendarComponent, DatepickerComponent, DateRangePickerComponent, DateRange (tipo), DateRangePreset (tipo), commonDateRanges, TimepickerComponent, TimezoneSelectComponent,
 BadgeComponent, AvatarComponent, AvatarGroupComponent,
 CardComponent, CardHeaderComponent, CardTitleComponent, CardDescriptionComponent, CardContentComponent, CardFooterComponent,
 ModalComponent, ModalHeaderComponent, ModalTitleComponent, ModalDescriptionComponent, ModalContentComponent, ModalFooterComponent,
