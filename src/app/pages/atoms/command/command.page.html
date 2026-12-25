@@ -1,0 +1,60 @@
+<div class="doc">
+  <app-page-header
+    section="Command"
+    subtitle="Un buscador para ir a cualquier parte o hacer algo sin soltar el teclado. Pruébalo con ⌘K o Ctrl+K: este sitio lo usa."
+  />
+
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
+        <!-- Instalación -->
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">
+              Ponlo una sola vez, en el componente raíz de tu app. Se abre con ⌘K en Mac y Ctrl+K en
+              el resto.
+            </p>
+          </div>
+          <app-code-block [code]="importExample" lang="typescript" />
+        </section>
+
+        <!-- Básico -->
+        <app-demo-block
+          tray
+          id="basic"
+          title="Básico"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <ui-button variant="outline" (click)="basicOpen.set(true)">Abrir comandos</ui-button>
+          <ui-command [hotkey]="false" [items]="items" [(open)]="basicOpen" (run)="show($event)" />
+        </app-demo-block>
+
+        <app-demo-block
+          id="fondo-blanco"
+          title="Sobre fondo blanco, con íconos"
+          [code]="iconsCode"
+          class="block scroll-mt-20"
+        >
+          <ui-button (click)="iconsOpen.set(true)">Buscar</ui-button>
+          <ui-command [hotkey]="false" [items]="items" [(open)]="iconsOpen" (run)="show($event)">
+            <ng-template let-item><app-icon [name]="icons[item.id]" [size]="16" /></ng-template>
+          </ui-command>
+        </app-demo-block>
+
+        <!-- Teclado -->
+        <section id="keyboard" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Teclado</h2>
+          <app-api-table [rows]="keyRows" [headers]="['Tecla', 'Qué hace']" />
+        </section>
+
+        <!-- API -->
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" />
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

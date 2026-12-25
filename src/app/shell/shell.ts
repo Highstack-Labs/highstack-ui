@@ -16,6 +16,7 @@ import {
 } from '../../components/atoms/breadcrumb/breadcrumb.component';
 import { BadgeComponent } from '../../components/atoms/badge/badge.component';
 import { ButtonComponent } from '../../components/atoms/button/button.component';
+import { CommandComponent, CommandItem } from '../../components/atoms/command/command.component';
 import {
   DropdownComponent,
   DropdownItemComponent,
@@ -26,10 +27,10 @@ import { InputComponent } from '../../components/atoms/input/input.component';
 import { TooltipDirective } from '../../components/atoms/tooltip/tooltip.directive';
 import { BrandComponent } from '../shared/brand/brand.component';
 import { BrandLockupComponent } from '../shared/brand/product-mark.component';
-import { IconComponent } from '../shared/icon/icon.component';
+import { IconComponent, IconName } from '../shared/icon/icon.component';
 import { PageNavService } from '../shared/page-nav.service';
 import { ThemeScopeDirective } from '../shared/theme-scope.directive';
-import { ThemeService } from '../shared/theme.service';
+import { ThemeId, ThemeService } from '../shared/theme.service';
 import { VersionCompareComponent } from '../shared/version-compare/version-compare.component';
 import { NAV, filterNav } from './nav';
 
@@ -48,6 +49,7 @@ const WIDE_KEY = 'hs-content-wide';
     BreadcrumbComponent,
     BreadcrumbItemComponent,
     ButtonComponent,
+    CommandComponent,
     DropdownComponent,
     DropdownItemComponent,
     DropdownLabelComponent,
@@ -106,6 +108,37 @@ export class Shell {
         this.menuOpen.set(false);
         this.content().nativeElement.scrollTop = 0;
       });
+  }
+
+  // --- Buscador de comandos ---
+
+  protected readonly commandOpen = signal(false);
+  protected readonly hotkeyLabel = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl+K';
+  protected readonly commands = computed<CommandItem[]>(() => [
+    ...this.pages.map(({ route, label, group }) => ({ id: route, label, group })),
+    {
+      id: 'dark',
+      label: this.theme.isDark() ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro',
+      group: 'Apariencia',
+    },
+    ...this.theme.themes.map(({ id, label }) => ({
+      id: `theme:${id}`,
+      label: `Tema ${label}`,
+      group: 'Apariencia',
+      keywords: 'color',
+    })),
+  ]);
+
+  protected commandIcon({ id }: CommandItem): IconName {
+    if (id === 'dark') return this.theme.isDark() ? 'sun' : 'moon';
+    if (id.startsWith('theme:')) return 'layers';
+    return this.pages.find((page) => page.route === id)?.icon ?? 'arrow';
+  }
+
+  protected runCommand(id: string) {
+    if (id === 'dark') this.theme.toggleDark();
+    else if (id.startsWith('theme:')) this.theme.setTheme(id.slice('theme:'.length) as ThemeId);
+    else this.go(id);
   }
 
   protected toggleWide() {

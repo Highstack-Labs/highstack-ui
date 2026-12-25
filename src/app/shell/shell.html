@@ -95,6 +95,18 @@
         }
 
         <div class="ml-auto flex items-center gap-2.5">
+          <ui-button
+            variant="outline"
+            size="icon"
+            tooltipPlacement="bottom"
+            [uiTooltip]="'Buscar (' + hotkeyLabel + ')'"
+            (click)="commandOpen.set(true)"
+          >
+            <app-icon name="search" [size]="16" /><span class="sr-only"
+              >Buscar en todo el sitio</span
+            >
+          </ui-button>
+
           <ui-dropdown align="end">
             <ui-button uiDropdownTrigger variant="outline">
               <span
@@ -208,6 +220,15 @@
     }
   </div>
 </div>
+
+<ui-command
+  placeholder="Busca un componente o una acción…"
+  [items]="commands()"
+  [(open)]="commandOpen"
+  (run)="runCommand($event.id)"
+>
+  <ng-template let-item><app-icon [name]="commandIcon(item)" [size]="16" /></ng-template>
+</ui-command>
 
 @if (canCompare) {
   <app-version-compare />

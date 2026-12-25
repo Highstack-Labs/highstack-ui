@@ -608,6 +608,22 @@ export class EditarUsuarioComponent {
 </ui-dropdown>
 ```
 
+### Command (buscador ⌘K)
+`CommandComponent` · `<ui-command>`
+- Ventana para ir a cualquier parte o hacer algo escribiendo. Se abre con ⌘K en Mac y Ctrl+K en el resto, o con `[(open)]`.
+- **Pon uno solo por app**, en el componente raíz. Si necesitas otro, apágale el atajo con `[hotkey]="false"`.
+- `items` (`CommandItem[]`), `open` (model), `hotkey` (def. `true`), `placeholder`, `emptyMessage`. Output: `run` (`CommandItem`). Al elegir se cierra solo y emite `run`; qué hace cada comando lo decides tú.
+- `CommandItem`: `{ id, label, group?, description?, shortcut?, keywords?, disabled? }`. La búsqueda ignora acentos y mira `label`, `group`, `description` y `keywords`. **`shortcut` solo se pinta**: el componente no escucha esa tecla.
+- Íconos: proyecta un `<ng-template let-item>`; recibe cada `CommandItem`.
+- No se abre encima de un modal o un drawer ya abiertos.
+
+```html
+<!-- comandos = [{ id: 'nuevo', label: 'Nuevo cliente', group: 'Acciones', shortcut: '⌘ N' }] -->
+<ui-command [items]="comandos" (run)="ejecutar($event.id)">
+  <ng-template let-item><mi-icono [name]="item.id" /></ng-template>
+</ui-command>
+```
+
 ### Toast (servicio, sin setup)
 `ToastService` (inyectable, `providedIn: 'root'`). El contenedor se auto-monta.
 - `success/error/warning/info(message, opts?)` · `show(opts)` · `dismiss(id)` · `setPosition(pos)`.
@@ -798,6 +814,7 @@ DialogService, DialogRef, DIALOG_DATA,
 StepperComponent, StepComponent,
 AlertComponent, TooltipDirective,
 DropdownComponent, DropdownTriggerDirective, DropdownItemComponent, DropdownLabelComponent, DropdownSeparatorComponent,
+CommandComponent, CommandItem (tipo),
 ToastService, TabsComponent, TabComponent,
 AccordionComponent, AccordionItemComponent, BreadcrumbComponent, BreadcrumbItemComponent,
 SpinnerComponent, SkeletonComponent, ProgressComponent, ProgressRingComponent, LoadingOverlayComponent, EmptyStateComponent,

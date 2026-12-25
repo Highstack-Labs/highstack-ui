@@ -6,6 +6,7 @@ import {
   BreadcrumbItemComponent,
 } from '../../../components/atoms/breadcrumb/breadcrumb.component';
 import { ButtonComponent } from '../../../components/atoms/button/button.component';
+import { CommandComponent, CommandItem } from '../../../components/atoms/command/command.component';
 import {
   DropdownComponent,
   DropdownItemComponent,
@@ -20,11 +21,11 @@ import {
 import { TabComponent, TabsComponent } from '../../../components/atoms/tabs/tabs.component';
 import { ToastService } from '../../../components/atoms/toast/toast.service';
 import { TooltipDirective } from '../../../components/atoms/tooltip/tooltip.directive';
-import { IconComponent } from '../../shared/icon/icon.component';
+import { IconComponent, IconName } from '../../shared/icon/icon.component';
 import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
 import { DemoAgendaComponent } from './demo-agenda.component';
 import { DemoCustomersComponent } from './demo-customers.component';
-import { PRODUCTS } from './demo-data';
+import { CUSTOMERS, PRODUCTS } from './demo-data';
 import { DemoOverviewComponent } from './demo-overview.component';
 import { DemoSettingsComponent } from './demo-settings.component';
 import {
@@ -43,6 +44,7 @@ import {
     BreadcrumbComponent,
     BreadcrumbItemComponent,
     ButtonComponent,
+    CommandComponent,
     DemoAgendaComponent,
     DemoCustomersComponent,
     DemoOverviewComponent,
@@ -78,6 +80,38 @@ export class DemoPage {
     { product: 'AI' as Product, title: 'Resumen de llamadas listo', when: 'Hace 1 h' },
     { product: 'Cloud' as Product, title: 'Tu respaldo terminó', when: 'Ayer' },
   ];
+
+  // --- Buscador ---
+  protected readonly searching = signal(false);
+  protected readonly icons: Record<string, IconName> = {
+    nuevo: 'plus',
+    actualizar: 'refresh',
+    resumen: 'chart',
+    clientes: 'team',
+    agenda: 'calendar',
+    ajustes: 'shield',
+  };
+  protected readonly commands: CommandItem[] = [
+    { id: 'nuevo', label: 'Nuevo cliente', group: 'Acciones', keywords: 'crear agregar' },
+    { id: 'actualizar', label: 'Actualizar los números', group: 'Acciones' },
+    { id: 'resumen', label: 'Resumen', group: 'Ir a' },
+    { id: 'clientes', label: 'Clientes', group: 'Ir a' },
+    { id: 'agenda', label: 'Agenda', group: 'Ir a', keywords: 'citas calendario' },
+    { id: 'ajustes', label: 'Ajustes', group: 'Ir a', keywords: 'perfil plan avisos' },
+    ...CUSTOMERS.map((c) => ({
+      id: `cliente:${c.name}`,
+      label: c.name,
+      description: c.company,
+      group: 'Clientes',
+    })),
+  ];
+
+  protected runCommand(id: string) {
+    if (id === 'nuevo') this.newCustomer();
+    else if (id === 'actualizar') this.refresh();
+    else if (id.startsWith('cliente:')) this.say(`Abriendo la ficha de ${id.slice(8)}`);
+    else this.tab.set(id);
+  }
 
   protected newCustomer() {
     this.tab.set('clientes');

@@ -708,6 +708,26 @@ Menú de acciones anclado a un botón, con auto-flip igual que el popover.
 
 `<ui-dropdown-item>`: output `(select)`, props `destructive`, `disabled`, slots `[slot=icon]` / `[slot=shortcut]`. Exporta `DropdownComponent`, `DropdownTriggerDirective`, `DropdownItemComponent`, `DropdownLabelComponent`, `DropdownSeparatorComponent`.
 
+### `<ui-command>` (buscador ⌘K)
+
+Ventana para ir a cualquier parte o hacer algo escribiendo. Se abre con ⌘K o Ctrl+K, o con `[(open)]`. Pon uno solo por app.
+
+```html
+<!-- comandos = [{ id: 'nuevo', label: 'Nuevo cliente', group: 'Acciones', shortcut: '⌘ N' }] -->
+<ui-command [items]="comandos" (run)="ejecutar($event.id)">
+  <ng-template let-item><mi-icono [name]="item.id" /></ng-template>
+</ui-command>
+```
+
+| Prop           | Tipo              | Default |
+| -------------- | ----------------- | ------- |
+| `items`        | `CommandItem[]`   | `[]`    |
+| `open`         | `boolean` (model) | `false` |
+| `hotkey`       | `boolean`         | `true`  |
+| `placeholder`, `emptyMessage` | `string` | —  |
+
+`CommandItem`: `{ id, label, group?, description?, shortcut?, keywords?, disabled? }`. Output: `(run)` → `CommandItem`. El `<ng-template>` con el ícono es opcional.
+
 ### `[uiTooltip]` (directiva)
 
 ```html
@@ -965,6 +985,7 @@ DialogService, DialogRef, DIALOG_DATA, DialogOutletComponent,
 StepperComponent, StepComponent,
 AlertComponent, TooltipDirective,
 DropdownComponent, DropdownTriggerDirective, DropdownItemComponent, DropdownLabelComponent, DropdownSeparatorComponent,
+CommandComponent, CommandItem (tipo),
 ToastService, TabsComponent, TabComponent,
 AccordionComponent, AccordionItemComponent, BreadcrumbComponent, BreadcrumbItemComponent,
 SpinnerComponent, SkeletonComponent, ProgressComponent, ProgressRingComponent, LoadingOverlayComponent, EmptyStateComponent,

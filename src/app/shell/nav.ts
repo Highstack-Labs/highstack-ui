@@ -21,6 +21,7 @@ const NEW = [
   'Slider',
   'Number Input',
   'Date Range Picker',
+  'Command',
 ];
 
 const atom = (label: string): NavItem => ({
@@ -40,7 +41,7 @@ export const NAV: NavGroup[] = [
       { label: 'Guía para IA', route: '/ai-guide', icon: 'agent' },
     ],
   },
-  { label: 'Acciones', items: ['Button', 'Dropdown', 'Segmented'].map(atom) },
+  { label: 'Acciones', items: ['Button', 'Dropdown', 'Command', 'Segmented'].map(atom) },
   {
     label: 'Formularios',
     items: [

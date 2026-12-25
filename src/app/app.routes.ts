@@ -178,6 +178,10 @@ export const routes: Routes = [
         path: 'atoms/date-range-picker',
         loadComponent: () => import('./pages/atoms/date-range-picker/date-range-picker.page').then((m) => m.DateRangePickerPage),
       },
+      {
+        path: 'atoms/command',
+        loadComponent: () => import('./pages/atoms/command/command.page').then((m) => m.CommandPage),
+      },
     ],
   },
 ];
