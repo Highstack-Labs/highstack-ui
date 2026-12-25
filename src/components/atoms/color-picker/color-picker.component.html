@@ -1,0 +1,135 @@
+<ui-input
+  [id]="id()"
+  [name]="name()"
+  [label]="label()"
+  [hint]="hint()"
+  [error]="error()"
+  [placeholder]="placeholder()"
+  [size]="size()"
+  [disabled]="isDisabled()"
+  readonly
+  [required]="required()"
+  [invalid]="invalid()"
+  [touched]="touched()"
+  [errors]="errors()"
+  [value]="text()"
+  [attr.data-picker-only]="editable() ? '' : null"
+  (click)="onFieldClick($event)"
+  (keydown)="onFieldKeydown($event)"
+>
+  @if (text()) {
+    <span
+      slot="prefix"
+      class="size-4 rounded-[5px] border-[length:var(--hairline,1px)] border-[color-mix(in_oklab,var(--color-foreground)_22%,transparent)]"
+      [style.background-color]="text()"
+    ></span>
+  }
+  <span slot="suffix" class="flex items-center gap-2">
+    @if (canClear()) {
+      <button
+        type="button"
+        aria-label="Borrar"
+        [class]="iconClasses"
+        (click)="clear(); $event.stopPropagation()"
+      >
+        <ui-icon [icon]="iconClose" size="14" />
+      </button>
+    }
+    <button
+      type="button"
+      tabindex="-1"
+      aria-haspopup="dialog"
+      [attr.aria-expanded]="open()"
+      aria-label="Elegir color"
+      [disabled]="!editable()"
+      [class]="iconClasses"
+      (click)="toggle(); $event.stopPropagation()"
+    >
+      <ui-icon [icon]="iconPalette" />
+    </button>
+  </span>
+</ui-input>
+
+@if (open()) {
+  <div
+    #panel
+    uiOverlayPortal
+    role="dialog"
+    aria-label="Elegir color"
+    tabindex="-1"
+    [class]="panelClasses"
+    (keydown)="onPanelKeydown($event)"
+    (focusout)="onFocusOut($event)"
+  >
+    <div class="w-60 space-y-3 p-3" [style.--hue]="hue()">
+      <!-- Blanco a la izquierda, negro abajo y el tono en la esquina: saturación y brillo a la vez. -->
+      <div
+        data-area
+        role="slider"
+        tabindex="0"
+        aria-label="Saturación y brillo"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        [attr.aria-valuenow]="(color().s * 100).toFixed()"
+        [attr.aria-valuetext]="areaText()"
+        [class]="areaClasses"
+        [style.background]="
+          'linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent), ' +
+          hue()
+        "
+        (pointerdown)="onArea($event)"
+        (pointermove)="onArea($event)"
+        (keydown)="onAreaKeydown($event)"
+      >
+        <span
+          class="pointer-events-none absolute size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-[0_0_0_1px_rgb(0_0_0/0.25),0_1px_3px_rgb(0_0_0/0.4)]"
+          [style.left.%]="color().s * 100"
+          [style.top.%]="100 - color().v * 100"
+          [style.background-color]="solid()"
+        ></span>
+      </div>
+
+      <input
+        #hueInput
+        type="range"
+        min="0"
+        max="359"
+        aria-label="Tono"
+        [class]="hueClasses"
+        [value]="color().h"
+        (input)="onHue(hueInput.value)"
+      />
+
+      @if (swatches().length) {
+        <div role="group" aria-label="Colores sugeridos" class="flex flex-wrap gap-2">
+          @for (swatch of swatches(); track swatch.hex) {
+            <button
+              type="button"
+              [class]="swatchClasses"
+              [style.background-color]="swatch.hex"
+              [attr.aria-label]="swatch.hex"
+              [attr.aria-pressed]="swatch.active"
+              (click)="pick(swatch.hex)"
+            >
+              @if (swatch.active) {
+                <ui-icon [icon]="iconCheck" size="14" />
+              }
+            </button>
+          }
+        </div>
+      }
+
+      <div class="flex items-end gap-2">
+        <ui-input
+          class="flex-1"
+          size="sm"
+          label="Hexadecimal"
+          placeholder="#6D5EF5"
+          [value]="text()"
+          (valueChange)="onHex($event)"
+        />
+        <ui-button size="sm" (click)="close()">Listo</ui-button>
+      </div>
+    </div>
+  </div>
+}

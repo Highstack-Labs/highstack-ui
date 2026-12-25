@@ -1,0 +1,107 @@
+<ul [class]="gridClasses()" [attr.aria-label]="ariaLabel()">
+  @for (image of thumbs(); track image.src) {
+    <li>
+      <button
+        type="button"
+        data-thumb
+        [class]="thumbClasses"
+        [style.aspect-ratio]="ratio()"
+        [attr.aria-label]="
+          'Ampliar: ' + image.alt + ($last && hidden() ? ' y ' + hidden() + ' más' : '')
+        "
+        (click)="show($index)"
+      >
+        <img
+          [src]="image.thumb ?? image.src"
+          alt=""
+          loading="lazy"
+          decoding="async"
+          class="size-full object-cover transition-transform duration-300 group-hover/thumb:scale-[1.03] motion-reduce:transition-none"
+        />
+        @if ($last && hidden()) {
+          <span
+            aria-hidden="true"
+            class="absolute inset-0 flex items-center justify-center bg-black/50 text-xl font-semibold text-white"
+            >+{{ hidden() }}</span
+          >
+        }
+      </button>
+    </li>
+  }
+</ul>
+
+@if (current(); as image) {
+  <div
+    #dialog
+    uiOverlayPortal
+    role="dialog"
+    aria-modal="true"
+    tabindex="-1"
+    [attr.aria-label]="ariaLabel()"
+    class="pointer-events-auto fixed inset-0 flex touch-pan-y flex-col bg-[rgb(10_10_14/0.92)] text-white outline-none transition-opacity duration-150 select-none starting:opacity-0 motion-reduce:transition-none"
+    (keydown)="onKeydown($event)"
+    (pointerdown)="onPointerDown($event)"
+    (pointerup)="onPointerUp($event)"
+  >
+    <div class="flex items-center justify-between gap-3 p-4">
+      <p class="text-sm tabular-nums" aria-live="polite">
+        {{ (index() ?? 0) + 1 }} de {{ images().length }}
+      </p>
+      <button type="button" aria-label="Cerrar" [class]="keyClasses" (click)="close()">
+        <ui-icon [icon]="iconClose" />
+      </button>
+    </div>
+
+    <div class="flex min-h-0 flex-1 items-center gap-3 px-4" (click)="close()">
+      @if (images().length > 1) {
+        <button
+          type="button"
+          aria-label="Anterior"
+          [class]="keyClasses + ' max-sm:hidden'"
+          (click)="move(-1); $event.stopPropagation()"
+        >
+          <ui-icon [icon]="iconPrev" size="20" />
+        </button>
+      }
+      <figure class="flex h-full min-w-0 flex-1 flex-col items-center justify-center gap-3">
+        <img
+          [src]="image.src"
+          [alt]="image.alt"
+          draggable="false"
+          class="min-h-0 max-w-full rounded-xl object-contain"
+          (click)="$event.stopPropagation()"
+        />
+        @if (image.caption) {
+          <figcaption class="shrink-0 text-center text-sm text-white/80">
+            {{ image.caption }}
+          </figcaption>
+        }
+      </figure>
+      @if (images().length > 1) {
+        <button
+          type="button"
+          aria-label="Siguiente"
+          [class]="keyClasses + ' max-sm:hidden'"
+          (click)="move(1); $event.stopPropagation()"
+        >
+          <ui-icon [icon]="iconNext" size="20" />
+        </button>
+      }
+    </div>
+
+    <!-- En el teléfono las flechas van abajo, al alcance del pulgar. -->
+    @if (images().length > 1) {
+      <div class="flex justify-center gap-6 p-4 sm:hidden">
+        <button type="button" aria-label="Anterior" [class]="keyClasses" (click)="move(-1)">
+          <ui-icon [icon]="iconPrev" size="20" />
+        </button>
+        <button type="button" aria-label="Siguiente" [class]="keyClasses" (click)="move(1)">
+          <ui-icon [icon]="iconNext" size="20" />
+        </button>
+      </div>
+    } @else {
+      <div class="h-4"></div>
+    }
+    <div class="h-4 max-sm:hidden"></div>
+  </div>
+}
