@@ -160,7 +160,10 @@
 
 /* Paletas balanceadas: chroma reducido para no verse tan vivos ni apagados.
    El gradiente usa un color destino con el TONO desplazado (hue shift)
-   para lograr un degradado bicolor moderno, no solo claro/oscuro. */
+   para lograr un degradado bicolor moderno, no solo claro/oscuro.
+
+   La claridad la fija el texto blanco, que necesita un contraste de 4.5. El primario apunta a 5.5
+   porque los botones lo aclaran por arriba, y el gradiente a 4.6. Si subes una, vuelve a medir. */
 .theme-indigo {
   --color-primary: oklch(0.50 0.17 277);
   --color-primary-gradient: oklch(0.60 0.16 305); /* → violeta */
@@ -169,8 +172,8 @@
 }
 
 .theme-teal {
-  --color-primary: oklch(0.58 0.085 185);
-  --color-primary-gradient: oklch(0.70 0.12 162); /* → verde */
+  --color-primary: oklch(0.505 0.085 185);
+  --color-primary-gradient: oklch(0.548 0.12 162); /* → verde */
   --color-primary-foreground: var(--color-white);
   --color-ring: oklch(0.70 0.10 183);
 }
@@ -183,28 +186,27 @@
 }
 
 .theme-rose {
-  --color-primary: oklch(0.57 0.17 18);
-  --color-primary-gradient: oklch(0.69 0.15 45); /* → ámbar */
+  --color-primary: oklch(0.539 0.17 18);
+  --color-primary-gradient: oklch(0.577 0.15 45); /* → ámbar */
   --color-primary-foreground: var(--color-white);
   --color-ring: oklch(0.70 0.13 14);
 }
 
-/* El gradiente sube de tono (48 → 78) a propósito: rose ya recorre 18 → 45, y
-   bajar hacia el rojo dejaría los dos swatches como espejos casi idénticos.
-   La luminosidad se queda en 0.58 para que el blanco siga legible encima. */
+/* El gradiente sube de tono (46 → 62) a propósito: rose ya recorre 18 → 45, y
+   bajar hacia el rojo dejaría los dos swatches como espejos casi idénticos. */
 .theme-orange {
-  --color-primary: oklch(0.58 0.16 48);
-  --color-primary-gradient: oklch(0.72 0.14 78); /* → dorado */
+  --color-primary: oklch(0.531 0.146 46);
+  --color-primary-gradient: oklch(0.572 0.13 62); /* → dorado */
   --color-primary-foreground: var(--color-white);
   --color-ring: oklch(0.70 0.13 48);
 }
 
 /* Cyan de marca, oscurecido: el #0edcf4 del logo (L≈0.83) no deja leer texto blanco
-   ni sirve como color de link. El primario baja a 0.60 y se aleja del teal (185)
-   hacia el azul (222); el gradiente sube de vuelta hacia el cyan del logo. */
+   ni sirve como color de link. El primario baja y se aleja del teal (185) hacia el
+   azul (226); el gradiente vuelve hacia el tono del logo. */
 .theme-cyan {
-  --color-primary: oklch(0.60 0.12 222);
-  --color-primary-gradient: oklch(0.74 0.13 205); /* → cyan de marca */
+  --color-primary: oklch(0.51 0.09 226);
+  --color-primary-gradient: oklch(0.54 0.091 203); /* → cyan de marca, en oscuro */
   --color-primary-foreground: var(--color-white);
   --color-ring: oklch(0.72 0.11 218);
 }
