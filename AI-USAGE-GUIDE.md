@@ -211,6 +211,7 @@ protected readonly puedeEnviar = computed(() => checkE164(this.telefono()) === '
 - Código en casillas para entrar o confirmar algo. Por debajo es **un solo campo**: funcionan pegar el código entero y el que sugiere el móvil al llegar el SMS. No armes esto con seis `ui-input`.
 - `value` (model, string sin espacios ni guiones), `length` (def. `6`), `type` (`'numeric'|'alphanumeric'`, que pasa a mayúsculas), `groupSize` (con `3`, `123 – 456`), `masked`, `label`, `hint`, `error`, `size` (`'sm'|'md'|'lg'`), `id`, `disabled`, `readonly`, `required`, `invalid`, `touched`, `errors`.
 - Output: `completed` (string), al llenar la última casilla: verifica ahí, sin botón. Si el código está mal, pon `error` y vacía `value`. Método `focus()`, para llamarlo al abrir la ventana que lo pide.
+- Trae sus animaciones: las cifras entran una a una, una ola al completarlo y una sacudida cuando **aparece** `error`. Para que se sacuda en cada intento fallido, vacía `error` al volver a escribir. Con «reducir movimiento» no se anima nada.
 - El valor es un string: `'012345'` conserva el cero. Para exigirlo completo en Signal Forms usa `minLength(path.x, 6)`.
 
 ```html

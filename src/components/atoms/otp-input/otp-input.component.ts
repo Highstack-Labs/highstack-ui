@@ -8,6 +8,7 @@ import {
   forwardRef,
   inject,
   input,
+  linkedSignal,
   model,
   output,
   signal,
@@ -27,6 +28,10 @@ interface OtpValidationError {
   message?: string;
 }
 
+/** Verdadero desde que la condición pasa a cumplirse, pero no si ya se cumplía al principio. */
+const justBecameTrue = (now: boolean, previous?: { source: boolean; value: boolean }) =>
+  now && !!previous && (!previous.source || previous.value);
+
 let nextId = 0;
 
 /**
@@ -45,6 +50,70 @@ let nextId = 0;
   selector: 'ui-otp-input',
   templateUrl: './otp-input.component.html',
   imports: [LabelComponent],
+  // Prefijo `otp-`, para no chocar con utilidades de Tailwind. Se anima `translate` y no
+  // `transform`, que Tailwind usa para otras cosas.
+  styles: `
+    .otp-enter {
+      animation: otp-enter 260ms cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+    }
+    .otp-leave {
+      position: absolute;
+      animation: otp-leave 160ms ease-in forwards;
+    }
+    .otp-wave {
+      animation: otp-wave 420ms cubic-bezier(0.3, 0.8, 0.4, 1) backwards;
+    }
+    .otp-shake {
+      animation: otp-shake 420ms ease-in-out;
+    }
+    .otp-caret {
+      animation: otp-blink 1.1s ease-in-out infinite;
+    }
+    @keyframes otp-enter {
+      from {
+        opacity: 0;
+        translate: 0 45%;
+        scale: 0.6;
+      }
+    }
+    @keyframes otp-leave {
+      to {
+        opacity: 0;
+        translate: 0 -35%;
+        scale: 0.7;
+      }
+    }
+    @keyframes otp-wave {
+      40% {
+        translate: 0 -6px;
+        border-color: var(--color-primary);
+      }
+    }
+    @keyframes otp-shake {
+      20%,
+      60% {
+        translate: -6px;
+      }
+      40%,
+      80% {
+        translate: 6px;
+      }
+    }
+    @keyframes otp-blink {
+      50% {
+        opacity: 0;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .otp-enter,
+      .otp-leave,
+      .otp-wave,
+      .otp-shake,
+      .otp-caret {
+        animation: none;
+      }
+    }
+  `,
   host: { class: 'block' },
   providers: [
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => OtpInputComponent), multi: true },
@@ -97,6 +166,26 @@ export class OtpInputComponent implements ControlValueAccessor {
     }));
   });
 
+  // --- Animación: solo por lo que pasa en pantalla, nunca por el valor o el error iniciales ---
+
+  /** Desde qué casilla entran las cifras nuevas: al pegar varias, aparecen una tras otra. */
+  private readonly enterFrom = signal<number | null>(null);
+  protected enterDelay(index: number): number | null {
+    const from = this.enterFrom();
+    return from === null ? null : Math.max(0, index - from) * 45;
+  }
+
+  /** Al completar el código, una ola recorre las casillas. */
+  protected readonly wave = linkedSignal<boolean, boolean>({
+    source: () => this.clean(this.value()).length === this.length() && !this.hasError(),
+    computation: justBecameTrue,
+  });
+  /** Al aparecer un error, la fila se sacude. */
+  protected readonly shake = linkedSignal<boolean, boolean>({
+    source: () => this.hasError(),
+    computation: justBecameTrue,
+  });
+
   protected readonly errorMessage = computed(() => {
     if (this.error()) return this.error();
     if (this.touched()) {
@@ -125,14 +214,14 @@ export class OtpInputComponent implements ControlValueAccessor {
       lg: 'h-13 w-12 text-xl rounded-[14px]',
     };
     const lift = active
-      ? 'shadow-[0_1px_2px_rgb(0_0_0/0.048),0_5px_12px_-4px_rgb(0_0_0/0.128)]!'
+      ? '-translate-y-0.5 shadow-[0_1px_2px_rgb(0_0_0/0.048),0_5px_12px_-4px_rgb(0_0_0/0.128)]!'
       : '';
     const edge = this.hasError()
       ? 'border-[var(--color-destructive)]'
       : active
         ? 'border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_32%)]'
         : FIELD_EDGE;
-    return `flex min-w-0 shrink items-center justify-center font-semibold text-[var(--color-foreground)] transition-[border-color,box-shadow] ${FIELD_WELL} ${sizeMap[this.size()]} ${edge} ${lift}`;
+    return `relative flex min-w-0 shrink items-center justify-center font-semibold text-[var(--color-foreground)] transition-[border-color,box-shadow,translate] duration-200 ease-[cubic-bezier(0.3,1.4,0.5,1)] motion-reduce:transition-none ${FIELD_WELL} ${sizeMap[this.size()]} ${edge} ${lift}`;
   }
 
   /** Lleva el foco al código, por ejemplo al abrir la ventana que lo pide. */
@@ -163,6 +252,7 @@ export class OtpInputComponent implements ControlValueAccessor {
     // Lo rechazado no llega a `value`, así que hay que quitarlo del campo a mano.
     this.boxRef().nativeElement.value = next;
     if (next === this.value()) return;
+    this.enterFrom.set(this.value().length);
     this.value.set(next);
     this.onChange(next);
     if (next.length < this.length()) return;

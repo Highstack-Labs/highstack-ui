@@ -116,6 +116,45 @@ describe('OtpInputComponent — foco', () => {
   });
 });
 
+describe('OtpInputComponent — animación', () => {
+  const row = (el: HTMLElement) => el.querySelector('[data-cell]')!.parentElement!;
+
+  it('no anima el valor ni el error con los que arranca', () => {
+    const c = create({ value: '123456', error: 'No coincide' });
+    expect(c.el.querySelector('.otp-enter, .otp-wave, .otp-shake')).toBeNull();
+  });
+
+  it('las cifras nuevas entran una tras otra, contando desde donde se iba', () => {
+    const c = create({ length: 4 });
+    c.type('1');
+    c.type('1234');
+    const delays = [...c.el.querySelectorAll<HTMLElement>('.otp-enter')].map(
+      (char) => char.style.animationDelay,
+    );
+    expect(delays).toEqual(['0ms', '0ms', '45ms', '90ms']);
+  });
+
+  it('la ola pasa al completarlo, y se quita al borrar', () => {
+    const c = create({ length: 2 });
+    c.type('1');
+    expect(c.el.querySelector('.otp-wave')).toBeNull();
+    c.type('12');
+    expect(c.el.querySelectorAll('.otp-wave')).toHaveLength(2);
+    c.type('1');
+    expect(c.el.querySelector('.otp-wave')).toBeNull();
+  });
+
+  it('se sacude cada vez que aparece un error', () => {
+    const c = create();
+    const setError = (error: string) => {
+      c.fixture.componentRef.setInput('error', error);
+      c.fixture.detectChanges();
+      return row(c.el).classList.contains('otp-shake');
+    };
+    expect([setError('Mal'), setError(''), setError('Mal')]).toEqual([true, false, true]);
+  });
+});
+
 describe('OtpInputComponent — presentación y accesibilidad', () => {
   it('separa en grupos', () => {
     expect(create({ groupSize: 3 }).el.querySelectorAll('[data-gap]')).toHaveLength(1);

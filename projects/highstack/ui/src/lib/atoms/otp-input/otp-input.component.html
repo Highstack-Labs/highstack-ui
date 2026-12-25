@@ -2,7 +2,7 @@
   <ui-label [for]="id()" [required]="required()">{{ label() }}</ui-label>
 }
 
-<div [class]="rootClasses()">
+<div [class]="rootClasses()" [class.otp-shake]="shake()">
   @for (cell of cells(); track $index) {
     @if (cell.gap) {
       <span
@@ -16,13 +16,19 @@
       aria-hidden="true"
       [attr.data-active]="cell.active || null"
       [class]="cellClasses(cell.active)"
+      [class.otp-wave]="wave()"
+      [style.animation-delay.ms]="wave() ? $index * 45 : null"
     >
-      {{ cell.char }}
-      @if (cell.caret) {
+      @if (cell.char) {
         <span
-          data-caret
-          class="h-[1.1em] w-px animate-pulse bg-[var(--color-foreground)] motion-reduce:animate-none"
-        ></span>
+          [class.otp-enter]="enterDelay($index) !== null"
+          [style.animation-delay.ms]="enterDelay($index)"
+          animate.leave="otp-leave"
+          >{{ cell.char }}</span
+        >
+      }
+      @if (cell.caret) {
+        <span data-caret class="otp-caret h-[1.1em] w-px bg-[var(--color-foreground)]"></span>
       }
     </span>
   }

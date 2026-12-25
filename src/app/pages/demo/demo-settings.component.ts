@@ -103,6 +103,12 @@ export class DemoSettingsComponent {
   }
 
   protected verify(code: string) {
+    // Un respiro, como si preguntara al servidor.
+    setTimeout(() => this.check(code), 600);
+  }
+
+  private check(code: string) {
+    if (!this.codeOpen()) return;
     if (code !== '123456') {
       this.codeError.set('Ese código no es. Inténtalo otra vez.');
       this.code.set('');
