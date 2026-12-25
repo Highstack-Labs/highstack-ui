@@ -181,6 +181,7 @@ export const ICON_GROUPS: IconGroup[] = [
       iconAlignCenter: 'alinear centro',
       iconListChecks: 'lista tareas pendientes',
       iconQuote: 'cita comillas',
+      iconListOrdered: 'lista numerada orden pasos',
       iconHash: 'numeral etiqueta canal',
     },
   },
