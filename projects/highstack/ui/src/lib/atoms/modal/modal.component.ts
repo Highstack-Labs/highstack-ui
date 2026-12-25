@@ -2,7 +2,6 @@ import { DOCUMENT } from '@angular/common';
 import {
   Component,
   ElementRef,
-  HostListener,
   booleanAttribute,
   computed,
   effect,
@@ -12,6 +11,7 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { overlayLayer } from '../../shared/overlay-layer';
 import {
   PANEL_BACKDROP,
   PANEL_ROUND_KEY,
@@ -99,8 +99,7 @@ export class ModalComponent {
   protected readonly closeClasses = `absolute right-6 top-5 z-10 size-8 ${PANEL_ROUND_KEY}`;
 
   protected readonly panelClasses = computed(() => {
-    const base =
-      `relative w-full flex flex-col gap-5 py-5 transition-all duration-200 ${PANEL_SURFACE} ${PANEL_SHEET}`;
+    const base = `relative w-full flex flex-col gap-5 py-5 transition-all duration-200 ${PANEL_SURFACE} ${PANEL_SHEET}`;
     const sizeMap: Record<ModalSize, string> = {
       sm: 'max-w-sm',
       md: 'max-w-md',
@@ -113,6 +112,12 @@ export class ModalComponent {
   });
 
   constructor() {
+    overlayLayer({
+      open: this.open,
+      onEscape: () => this.closeOnEscape() && this.close(),
+      trap: () => this.dialog(),
+    });
+
     // Reacciona a cambios de `open` (vía binding o programáticos) y orquesta
     // la animación + el bloqueo de scroll del body.
     effect(() => {
@@ -133,11 +138,6 @@ export class ModalComponent {
     if (this.closeOnBackdrop()) this.close();
   }
 
-  @HostListener('document:keydown.escape')
-  protected onEscape() {
-    if (this.visible() && this.closeOnEscape()) this.close();
-  }
-
   private onOpen() {
     if (this.visible()) return;
     this.previousActive = this.document.activeElement as HTMLElement | null;
@@ -148,8 +148,7 @@ export class ModalComponent {
     requestAnimationFrame(() => {
       this.shown.set(true);
       // Enfoca el panel para capturar el teclado dentro del diálogo.
-      const dialog = this.el.nativeElement.querySelector('[role="dialog"]') as HTMLElement | null;
-      dialog?.focus();
+      this.dialog()?.focus();
       this.opened.emit();
     });
   }
@@ -163,6 +162,10 @@ export class ModalComponent {
 
     // Quita del DOM cuando termina la transición (debe coincidir con duration-200).
     setTimeout(() => this.visible.set(false), 200);
+  }
+
+  private dialog(): HTMLElement | null {
+    return this.el.nativeElement.querySelector('[role="dialog"]');
   }
 
   private lockScroll(lock: boolean) {

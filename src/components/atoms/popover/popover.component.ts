@@ -11,6 +11,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { containsTarget } from '../../shared/overlay-container';
+import { overlayLayer } from '../../shared/overlay-layer';
 import { OverlayPortalDirective } from '../../shared/overlay-portal.directive';
 import { PANEL_FLOAT, PANEL_SURFACE } from '../../shared/panel-styles';
 
@@ -86,6 +87,8 @@ export class PopoverComponent {
   protected readonly panelLeft = signal(0);
 
   constructor() {
+    overlayLayer({ open: this.open, onEscape: () => this.onEscape() });
+
     // Capture=true reposiciona también cuando el scroll ocurre en un contenedor
     // interno (no solo la ventana), ya que el panel es `fixed` y vive fuera de él.
     const onScroll = () => {
@@ -234,9 +237,11 @@ export class PopoverComponent {
     if (this.open()) this.updatePosition();
   }
 
-  @HostListener('document:keydown.escape')
-  protected onEscape() {
-    if (this.open()) this.close();
+  private onEscape() {
+    // Si el foco estaba dentro del panel, que se va, vuelve al disparador.
+    const inside = containsTarget(document.activeElement, this.panelEl());
+    this.close();
+    if (inside) this.el.nativeElement.querySelector('[uiPopoverTrigger]')?.focus();
   }
 }
 

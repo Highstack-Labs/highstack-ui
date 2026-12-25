@@ -2,7 +2,6 @@ import { DOCUMENT } from '@angular/common';
 import {
   Component,
   ElementRef,
-  HostListener,
   booleanAttribute,
   computed,
   effect,
@@ -12,6 +11,7 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { overlayLayer } from '../../shared/overlay-layer';
 import {
   PANEL_BACKDROP,
   PANEL_ROUND_KEY,
@@ -137,6 +137,12 @@ export class DrawerComponent {
   });
 
   constructor() {
+    overlayLayer({
+      open: this.open,
+      onEscape: () => this.closeOnEscape() && this.close(),
+      trap: () => this.dialog(),
+    });
+
     effect(() => {
       if (this.open()) this.onOpen();
       else this.onClose();
@@ -151,11 +157,6 @@ export class DrawerComponent {
     if (this.closeOnBackdrop()) this.close();
   }
 
-  @HostListener('document:keydown.escape')
-  protected onEscape() {
-    if (this.visible() && this.closeOnEscape()) this.close();
-  }
-
   private onOpen() {
     if (this.visible()) return;
     this.previousActive = this.document.activeElement as HTMLElement | null;
@@ -164,8 +165,7 @@ export class DrawerComponent {
 
     requestAnimationFrame(() => {
       this.shown.set(true);
-      const dialog = this.el.nativeElement.querySelector('[role="dialog"]') as HTMLElement | null;
-      dialog?.focus();
+      this.dialog()?.focus();
       this.opened.emit();
     });
   }
@@ -179,6 +179,10 @@ export class DrawerComponent {
 
     // Debe coincidir con duration-300.
     setTimeout(() => this.visible.set(false), 300);
+  }
+
+  private dialog(): HTMLElement | null {
+    return this.el.nativeElement.querySelector('[role="dialog"]');
   }
 
   private lockScroll(lock: boolean) {
