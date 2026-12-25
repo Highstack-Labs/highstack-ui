@@ -46,7 +46,7 @@
     [style.left.px]="panelLeft()"
     [class.opacity-0]="!ready()"
     [style.pointerEvents]="ready() ? 'auto' : 'none'"
-    class="fixed outline-none shadow-lg rounded-[var(--radius)]"
+    [class]="panelClasses"
   >
     <ui-calendar
       [value]="value()"

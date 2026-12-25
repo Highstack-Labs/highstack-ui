@@ -52,16 +52,16 @@
     [style.left.px]="panelLeft()"
     [class.opacity-0]="!ready()"
     [style.pointerEvents]="ready() ? 'auto' : 'none'"
-    class="fixed outline-none shadow-lg rounded-[var(--radius)] border border-[var(--color-border)] bg-[var(--color-background)]"
+    [class]="panelClasses"
   >
-    <div class="flex divide-x divide-[var(--color-border)]">
+    <div class="flex gap-1 p-1.5">
       @for (col of columns(); track col.kind) {
         <div
           data-column
           role="listbox"
           [attr.data-kind]="col.kind"
           [attr.aria-label]="col.label"
-          class="flex max-h-56 flex-col gap-0.5 overflow-y-auto p-1"
+          class="flex max-h-56 flex-col gap-0.5 overflow-y-auto p-0.5 [scrollbar-width:none]"
         >
           @for (opt of col.options; track opt.value) {
             <button
@@ -73,14 +73,7 @@
               [disabled]="opt.disabled"
               [tabindex]="opt.selected ? 0 : -1"
               (click)="pick(col.kind, opt.value)"
-              [class]="
-                'shrink-0 rounded-md px-2.5 py-1 text-sm tabular-nums transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--color-ring)]/40 ' +
-                (opt.selected
-                  ? 'bg-[var(--color-primary)] text-[var(--color-primary-foreground)] font-medium'
-                  : opt.disabled
-                    ? 'text-[var(--color-muted-foreground)]/40 cursor-not-allowed'
-                    : 'text-[var(--color-foreground)] hover:bg-[var(--color-muted)] cursor-pointer')
-              "
+              [class]="optionClasses(opt)"
             >
               {{ opt.label }}
             </button>
@@ -94,13 +87,13 @@
       hace falta una salida explícita además de Escape y el clic afuera.
     -->
     <div
-      class="flex items-center justify-between gap-2 border-t border-[var(--color-border)] px-2 py-1.5"
+      class="mx-1.5 mb-1.5 flex items-center justify-between gap-2 p-1"
     >
       <button
         type="button"
         data-action="now"
         (click)="pickNow()"
-        class="rounded-md px-2 py-1 text-xs font-medium text-[var(--color-muted-foreground)] transition-colors hover:bg-[var(--color-muted)] hover:text-[var(--color-foreground)] cursor-pointer"
+        class="rounded-lg px-2.5 py-1 text-xs font-medium text-[var(--color-muted-foreground)] transition-colors hover:text-[var(--color-foreground)] cursor-pointer"
       >
         Ahora
       </button>
@@ -108,7 +101,7 @@
         type="button"
         data-action="done"
         (click)="close()"
-        class="rounded-md px-2 py-1 text-xs font-medium text-[var(--color-primary)] transition-colors hover:bg-[var(--color-muted)] cursor-pointer"
+        [class]="doneClasses"
       >
         Listo
       </button>

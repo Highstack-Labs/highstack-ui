@@ -8,6 +8,7 @@ import {
   signal,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { CONTROL_FOCUS_PEER, CONTROL_TRACK, FIELD_EDGE } from '../../shared/field-styles';
 
 export type SwitchSize = 'sm' | 'md';
 
@@ -42,26 +43,34 @@ export class SwitchComponent implements ControlValueAccessor {
 
   protected readonly trackClasses = computed(() => {
     const sizeMap: Record<SwitchSize, string> = {
-      sm: 'h-4 w-7',
-      md: 'h-5 w-9',
+      sm: 'h-5 w-9',
+      md: 'h-6 w-11',
     };
-    const base =
-      'relative shrink-0 inline-flex items-center rounded-full transition-colors outline-none peer-focus-visible:ring-[3px] peer-focus-visible:ring-[var(--color-ring)]/40';
+    const base = `relative block shrink-0 rounded-full transition-colors ${CONTROL_FOCUS_PEER}`;
+    // Encendida, la pista sigue siendo un hueco: más oscura arriba y con el color del tema.
     const state = this.checked()
-      ? 'bg-[var(--color-primary)]'
-      : 'bg-[var(--color-input)]';
+      ? 'border-[length:var(--hairline,1px)] border-[color-mix(in_oklab,var(--color-primary),black_18%)] bg-linear-to-b from-[color-mix(in_oklab,var(--color-primary),black_22%)] to-[color-mix(in_oklab,var(--color-primary),white_16%)] shadow-[inset_0_1px_3px_rgb(0_0_0/0.28)]'
+      : `${CONTROL_TRACK} ${FIELD_EDGE}`;
     const disabled = this.isDisabled() ? 'opacity-50' : '';
     return [base, sizeMap[this.size()], state, disabled].join(' ');
   });
 
   protected readonly thumbClasses = computed(() => {
-    // Tamaño del thumb y desplazamiento al activarse.
     const sm = this.size() === 'sm';
-    const dims = sm ? 'size-3' : 'size-4';
-    const off = 'translate-x-0.5';
-    const on = sm ? 'translate-x-3.5' : 'translate-x-4';
-    const base = 'inline-block rounded-full bg-white shadow-sm transition-transform';
-    return [base, dims, this.checked() ? on : off].join(' ');
+    const dims = sm ? 'h-3.5 w-[17px]' : 'h-[18px] w-[22px]';
+    // Medido desde el borde interior de la pista: el margen es igual en los dos extremos.
+    const position = !this.checked()
+      ? 'left-0.5'
+      : sm
+        ? 'left-[calc(100%-19px)]'
+        : 'left-[calc(100%-24px)]';
+    const base =
+      'absolute top-1/2 -translate-y-1/2 rounded-full bg-linear-to-b shadow-[inset_0_1px_0_rgb(255_255_255/0.6),0_1px_1px_rgb(0_0_0/0.112),0_2px_5px_rgb(0_0_0/0.224)] transition-[left] duration-200 ease-out motion-reduce:transition-none';
+    // Encendida toma el color de contraste del tema: con primarios claros, el blanco se perdería.
+    const state = this.checked()
+      ? 'from-[color-mix(in_oklab,var(--color-primary-foreground),white_12%)] to-[color-mix(in_oklab,var(--color-primary-foreground),black_8%)]'
+      : 'from-white to-[oklch(0.94_0.004_286)]';
+    return [base, dims, position, state].join(' ');
   });
 
   // --- ControlValueAccessor ---

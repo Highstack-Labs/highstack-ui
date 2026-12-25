@@ -12,6 +12,8 @@ import {
   weekday,
   weekdayLabels,
 } from './date-utils';
+import { CONTROL_FOCUS, CONTROL_PIECE } from '../../shared/field-styles';
+import { PANEL_ITEM_HOVER, PANEL_ROUND_KEY, PANEL_SURFACE } from '../../shared/panel-styles';
 
 /** Una celda del grid, ya resuelta para el template. */
 export interface CalendarDay {
@@ -33,6 +35,25 @@ export interface CalendarDay {
   host: { class: 'block' },
 })
 export class CalendarComponent {
+  protected readonly panelClasses = `inline-block rounded-2xl p-3.5 ${PANEL_SURFACE}`;
+  protected readonly navClasses = `size-8 ${PANEL_ROUND_KEY}`;
+
+  protected dayClasses(day: CalendarDay): string {
+    const base = `size-9 rounded-[10px] text-sm transition-colors ${CONTROL_FOCUS}`;
+    // Hoy lleva un punto bajo el número: un contorno competiría con el día elegido.
+    const today = day.isToday
+      ? 'relative after:absolute after:bottom-1 after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-current'
+      : '';
+    const state = day.selected
+      ? `${CONTROL_PIECE} font-medium`
+      : day.disabled
+        ? 'text-[var(--color-muted-foreground)]/40 cursor-not-allowed'
+        : day.outside
+          ? `${PANEL_ITEM_HOVER} opacity-45 cursor-pointer`
+          : `${PANEL_ITEM_HOVER} cursor-pointer`;
+    return [base, today, state].join(' ');
+  }
+
   /** Fecha seleccionada en ISO 'YYYY-MM-DD', o '' si no hay. */
   readonly value = model<string>('');
 

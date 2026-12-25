@@ -453,7 +453,7 @@ describe('PhoneInputComponent — panel', () => {
     await openPanel(fixture);
     const isos = options().map((o) => o.getAttribute('data-iso2'));
     expect(isos.slice(0, 2)).toEqual(['EC', 'MX']);
-    expect(panel()!.querySelectorAll('[data-list] > div.border-t').length).toBe(1);
+    expect(panel()!.querySelectorAll('[data-list] > [data-separator]').length).toBe(1);
   });
 
   it('el buscador filtra por nombre y por prefijo', async () => {

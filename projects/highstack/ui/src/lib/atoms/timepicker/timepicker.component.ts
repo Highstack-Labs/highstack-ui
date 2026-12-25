@@ -36,6 +36,8 @@ import {
   to12Hour,
   toIsoTime,
 } from './time-utils';
+import { CONTROL_FOCUS, CONTROL_PIECE } from '../../shared/field-styles';
+import { PANEL_FLOAT, PANEL_ITEM_HOVER, PANEL_SURFACE } from '../../shared/panel-styles';
 
 export type TimepickerSize = 'sm' | 'md' | 'lg';
 
@@ -95,6 +97,19 @@ let nextId = 0;
   ],
 })
 export class TimepickerComponent implements ControlValueAccessor {
+  protected readonly panelClasses = `fixed outline-none ${PANEL_SURFACE} ${PANEL_FLOAT}`;
+  protected readonly doneClasses = `cursor-pointer rounded-lg px-3 py-1 text-xs font-medium ${CONTROL_PIECE} ${CONTROL_FOCUS}`;
+
+  protected optionClasses(opt: TimeOption): string {
+    const base = `shrink-0 rounded-[10px] px-3 py-1.5 text-sm tabular-nums transition-colors ${CONTROL_FOCUS}`;
+    const state = opt.selected
+      ? `${CONTROL_PIECE} font-medium`
+      : opt.disabled
+        ? 'text-[var(--color-muted-foreground)]/40 cursor-not-allowed'
+        : `${PANEL_ITEM_HOVER} cursor-pointer`;
+    return [base, state].join(' ');
+  }
+
   /** Hora en 24h: `'HH:mm'`, o `'HH:mm:ss'` con `showSeconds`. `''` si no hay. */
   readonly value = model<string>('');
 
@@ -521,7 +536,9 @@ export class TimepickerComponent implements ControlValueAccessor {
     const trigger = this.el.nativeElement.querySelector('[data-trigger]') as HTMLElement | null;
     if (!panel || !trigger) return;
 
-    const t = trigger.getBoundingClientRect();
+    // Se ancla a la caja del campo y no al botón, que es más bajo: así el panel no pisa el borde.
+    const field = trigger.closest('ui-input')?.querySelector('input')?.parentElement ?? trigger;
+    const t = field.getBoundingClientRect();
     const p = panel.getBoundingClientRect();
     const placement = positionOverlay(
       { top: t.top, left: t.left, width: t.width, height: t.height },

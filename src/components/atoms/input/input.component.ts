@@ -1,6 +1,7 @@
 import { Component, booleanAttribute, computed, forwardRef, input, model, signal } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { LabelComponent } from '../label/label.component';
+import { FIELD_EDGE, FIELD_WELL } from '../../shared/field-styles';
 
 export type InputSize = 'sm' | 'md' | 'lg';
 export type InputType = 'text' | 'email' | 'password' | 'number' | 'search' | 'tel' | 'url';
@@ -88,17 +89,16 @@ export class InputComponent implements ControlValueAccessor {
   protected readonly wrapperClasses = computed(() => {
     // Radio ligado al tamaño: menos alto -> menos redondez (estilo shadcn).
     const sizeMap: Record<InputSize, string> = {
-      sm: 'h-8 px-2.5 gap-2 text-xs rounded-lg',
-      md: 'h-9 px-3 gap-2 text-sm rounded-[10px]',
-      lg: 'h-10 px-3.5 gap-2 text-base rounded-[10px]',
+      sm: 'h-8 px-2.5 gap-2 text-xs rounded-[10px]',
+      md: 'h-9 px-3 gap-2 text-sm rounded-xl',
+      lg: 'h-10 px-3.5 gap-2 text-base rounded-[14px]',
     };
 
-    const base =
-      'flex items-center border bg-[var(--color-background)] transition-all';
+    const base = `flex items-center transition-[color,background-color,border-color,box-shadow,opacity] ${FIELD_WELL}`;
 
     const state = this.hasError()
-      ? 'border-[var(--color-destructive)] focus-within:ring-[3px] focus-within:ring-[var(--color-destructive)]/25'
-      : 'border-[var(--color-input)] focus-within:border-[var(--color-ring)] focus-within:ring-[3px] focus-within:ring-[var(--color-ring)]/40';
+      ? 'border-[var(--color-destructive)] focus-within:shadow-[0_1px_2px_rgb(0_0_0/0.048),0_5px_12px_-4px_rgb(0_0_0/0.128)]'
+      : `${FIELD_EDGE} focus-within:border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_32%)] focus-within:shadow-[0_1px_2px_rgb(0_0_0/0.048),0_5px_12px_-4px_rgb(0_0_0/0.128)]`;
 
     const disabled = this.isDisabled()
       ? 'opacity-50 cursor-not-allowed bg-[var(--color-muted)]/40'

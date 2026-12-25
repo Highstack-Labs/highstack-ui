@@ -9,6 +9,12 @@ import {
   signal,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import {
+  CONTROL_FOCUS_PEER,
+  CONTROL_PIECE,
+  CONTROL_SOCKET,
+  FIELD_EDGE,
+} from '../../shared/field-styles';
 
 export type RadioSize = 'sm' | 'md';
 export type RadioOrientation = 'vertical' | 'horizontal';
@@ -138,29 +144,26 @@ export class RadioComponent {
   protected readonly checked = computed(() => this.group.value() === this.value());
   protected readonly isDisabled = computed(() => this.group.isDisabled() || this.disabled());
 
+  /** Hueco redondo donde encaja la esfera. */
   protected readonly circleClasses = computed(() => {
-    const sizeMap: Record<RadioSize, string> = { sm: 'size-4', md: 'size-5' };
-    const base =
-      'shrink-0 flex items-center justify-center rounded-full border transition-all peer-focus-visible:ring-[3px] peer-focus-visible:ring-[var(--color-ring)]/40';
-    const state = this.checked()
-      ? 'border-[var(--color-primary)]'
-      : this.group.hasError()
-        ? 'border-[var(--color-destructive)]'
-        : 'border-[var(--color-input)]';
+    const sizeMap: Record<RadioSize, string> = { sm: 'size-4.5', md: 'size-5.5' };
+    const base = `flex shrink-0 items-center justify-center rounded-full transition-all ${CONTROL_SOCKET} ${CONTROL_FOCUS_PEER}`;
+    const edge = this.group.hasError() ? 'border-[var(--color-destructive)]' : FIELD_EDGE;
     const disabled = this.isDisabled() ? 'opacity-50' : '';
-    return [base, sizeMap[this.group.size()], state, disabled].join(' ');
+    return [base, sizeMap[this.group.size()], edge, disabled].join(' ');
   });
 
+  /** Esfera brillante de la opción elegida. */
   protected readonly dotClasses = computed(() => {
-    const sizeMap: Record<RadioSize, string> = { sm: 'size-1.5', md: 'size-2' };
-    return `rounded-full bg-[var(--color-primary)] ${sizeMap[this.group.size()]}`;
+    const sizeMap: Record<RadioSize, string> = { sm: 'size-2.5', md: 'size-3' };
+    return `rounded-full ${CONTROL_PIECE} ${sizeMap[this.group.size()]}`;
   });
 
   protected readonly cardClasses = computed(() => {
-    const base = 'rounded-[var(--radius)] border p-4 transition-all';
+    const base = 'rounded-[var(--radius)] border-[length:var(--hairline,1px)] p-4 transition-all';
     const state = this.checked()
-      ? 'border-[var(--color-primary)] ring-1 ring-[var(--color-primary)] bg-[var(--color-primary)]/5'
-      : 'border-[var(--color-border)] hover:border-[var(--color-muted-foreground)]/40';
+      ? 'border-[var(--color-primary)] bg-[color-mix(in_oklab,var(--color-background),var(--color-primary)_4%)] shadow-[0_1px_2px_rgb(0_0_0/0.048),0_5px_12px_-4px_rgb(0_0_0/0.128)]'
+      : `${FIELD_EDGE} bg-[var(--color-background)] hover:shadow-[0_1px_2px_rgb(0_0_0/0.048)]`;
     const disabled = this.isDisabled() ? 'opacity-50' : '';
     return [base, state, disabled].join(' ');
   });

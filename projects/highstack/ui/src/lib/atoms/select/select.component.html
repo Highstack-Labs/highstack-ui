@@ -47,7 +47,7 @@
     role="listbox"
     tabindex="-1"
     (keydown)="onPanelKeydown($event)"
-    class="fixed max-h-60 overflow-y-auto rounded-[var(--radius)] border border-[var(--color-border)] bg-[var(--color-background)] p-1 shadow-md transition-opacity duration-100 outline-none"
+    [class]="panelClasses"
     [class.hidden]="!open()"
     [class.opacity-0]="!ready()"
     [style.pointerEvents]="ready() ? 'auto' : 'none'"

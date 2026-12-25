@@ -17,8 +17,15 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { LabelComponent } from '../label/label.component';
+import { FIELD_EDGE, FIELD_WELL } from '../../shared/field-styles';
 import { containsTarget } from '../../shared/overlay-container';
 import { OverlayPortalDirective } from '../../shared/overlay-portal.directive';
+import {
+  PANEL_FLOAT,
+  PANEL_ITEM,
+  PANEL_ITEM_HOVER,
+  PANEL_SURFACE,
+} from '../../shared/panel-styles';
 
 export type SelectSize = 'sm' | 'md' | 'lg';
 
@@ -63,6 +70,8 @@ export class SelectComponent implements ControlValueAccessor {
   readonly errors = input<readonly SelectValidationError[]>([]);
 
   readonly open = signal(false);
+  protected readonly panelClasses = `fixed max-h-60 overflow-y-auto p-1.5 outline-none transition-opacity duration-100 ${PANEL_SURFACE} ${PANEL_FLOAT}`;
+
   /** Oculta el panel un frame hasta posicionarlo, para que no salte. */
   protected readonly ready = signal(false);
   private readonly el = inject(ElementRef<HTMLElement>);
@@ -101,15 +110,15 @@ export class SelectComponent implements ControlValueAccessor {
 
   protected readonly triggerClasses = computed(() => {
     const sizeMap: Record<SelectSize, string> = {
-      sm: 'h-8 px-2.5 text-xs rounded-lg',
-      md: 'h-9 px-3 text-sm rounded-[10px]',
-      lg: 'h-10 px-3.5 text-base rounded-[10px]',
+      sm: 'h-8 px-2.5 text-xs rounded-[10px]',
+      md: 'h-9 px-3 text-sm rounded-xl',
+      lg: 'h-10 px-3.5 text-base rounded-[14px]',
     };
     const base =
-      'flex w-full items-center justify-between gap-2 border bg-[var(--color-background)] transition-all outline-none cursor-pointer text-left';
+      `flex w-full items-center justify-between gap-2 transition-[color,background-color,border-color,box-shadow,opacity] outline-none cursor-pointer text-left ${FIELD_WELL}`;
     const state = this.hasError()
-      ? 'border-[var(--color-destructive)] focus-visible:ring-[3px] focus-visible:ring-[var(--color-destructive)]/25'
-      : 'border-[var(--color-input)] focus-visible:border-[var(--color-ring)] focus-visible:ring-[3px] focus-visible:ring-[var(--color-ring)]/40';
+      ? 'border-[var(--color-destructive)] focus-visible:shadow-[0_1px_2px_rgb(0_0_0/0.048),0_5px_12px_-4px_rgb(0_0_0/0.128)] aria-expanded:shadow-[0_1px_2px_rgb(0_0_0/0.048),0_5px_12px_-4px_rgb(0_0_0/0.128)]'
+      : `${FIELD_EDGE} focus-visible:border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_32%)] aria-expanded:border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_32%)] focus-visible:shadow-[0_1px_2px_rgb(0_0_0/0.048),0_5px_12px_-4px_rgb(0_0_0/0.128)] aria-expanded:shadow-[0_1px_2px_rgb(0_0_0/0.048),0_5px_12px_-4px_rgb(0_0_0/0.128)]`;
     const disabled = this.isDisabled()
       ? 'opacity-50 cursor-not-allowed bg-[var(--color-muted)]/40'
       : '';
@@ -320,10 +329,10 @@ export class OptionComponent {
 
   protected readonly hostClasses = computed(() => {
     const base =
-      'flex items-center gap-2 rounded-md px-2 py-1.5 text-sm cursor-pointer select-none outline-none transition-colors text-[var(--color-foreground)]';
+      `flex items-center gap-2 cursor-pointer select-none outline-none text-[var(--color-foreground)] ${PANEL_ITEM}`;
     const state = this.disabled()
       ? 'opacity-50 pointer-events-none'
-      : 'hover:bg-[var(--color-accent)] focus-visible:bg-[var(--color-accent)] focus-visible:ring-1 focus-visible:ring-[var(--color-ring)]';
+      : PANEL_ITEM_HOVER;
     return [base, state].join(' ');
   });
 

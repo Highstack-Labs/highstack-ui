@@ -36,6 +36,14 @@ import {
   toE164,
 } from './phone-utils';
 import { BY_ISO2 } from './country-codes';
+import { FIELD_EDGE, FIELD_WELL } from '../../shared/field-styles';
+import {
+  PANEL_FLOAT,
+  PANEL_ITEM,
+  PANEL_ITEM_ACTIVE,
+  PANEL_ITEM_HOVER,
+  PANEL_SURFACE,
+} from '../../shared/panel-styles';
 
 export type PhoneInputSize = 'sm' | 'md' | 'lg';
 
@@ -83,6 +91,12 @@ let nextId = 0;
   ],
 })
 export class PhoneInputComponent implements ControlValueAccessor {
+  protected readonly panelClasses = `fixed w-72 max-w-[calc(100vw-2rem)] outline-none ${PANEL_SURFACE} ${PANEL_FLOAT}`;
+  protected readonly searchClasses = `${FIELD_WELL} ${FIELD_EDGE}`;
+  protected readonly itemClasses = PANEL_ITEM;
+  protected readonly itemActiveClasses = PANEL_ITEM_ACTIVE;
+  protected readonly itemHoverClasses = PANEL_ITEM_HOVER;
+
   /** Teléfono en E.164 (`'+593987654321'`), o `''` si no hay. */
   readonly value = model<string>('');
 
@@ -429,7 +443,9 @@ export class PhoneInputComponent implements ControlValueAccessor {
     const trigger = this.triggerEl();
     if (!panel || !trigger) return;
 
-    const t = trigger.getBoundingClientRect();
+    // Se ancla a la caja del campo y no al botón, que es más bajo: así el panel no pisa el borde.
+    const field = trigger.closest('ui-input')?.querySelector('input')?.parentElement ?? trigger;
+    const t = field.getBoundingClientRect();
     const p = panel.getBoundingClientRect();
     const placement = positionOverlay(
       { top: t.top, left: t.left, width: t.width, height: t.height },

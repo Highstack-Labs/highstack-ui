@@ -22,6 +22,7 @@ import { formatForDisplay, isValidIso, parseLocalized } from '../calendar/date-u
 import { positionOverlay } from '../../shared/overlay-position';
 import { containsTarget } from '../../shared/overlay-container';
 import { OverlayPortalDirective } from '../../shared/overlay-portal.directive';
+import { PANEL_FLOAT } from '../../shared/panel-styles';
 
 export type DatepickerSize = 'sm' | 'md' | 'lg';
 
@@ -51,6 +52,8 @@ let nextId = 0;
   ],
 })
 export class DatepickerComponent implements ControlValueAccessor {
+  protected readonly panelClasses = `fixed outline-none ${PANEL_FLOAT}`;
+
   /** Fecha en ISO 'YYYY-MM-DD', o '' si no hay. */
   readonly value = model<string>('');
 
@@ -302,7 +305,9 @@ export class DatepickerComponent implements ControlValueAccessor {
     const trigger = this.el.nativeElement.querySelector('[data-trigger]') as HTMLElement | null;
     if (!panel || !trigger) return;
 
-    const t = trigger.getBoundingClientRect();
+    // Se ancla a la caja del campo y no al botón, que es más bajo: así el panel no pisa el borde.
+    const field = trigger.closest('ui-input')?.querySelector('input')?.parentElement ?? trigger;
+    const t = field.getBoundingClientRect();
     const p = panel.getBoundingClientRect();
     const placement = positionOverlay(
       { top: t.top, left: t.left, width: t.width, height: t.height },

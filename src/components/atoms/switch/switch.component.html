@@ -4,7 +4,7 @@
   [class.cursor-pointer]="!isDisabled()"
   [class.cursor-not-allowed]="isDisabled()"
 >
-  <span class="relative inline-flex items-center">
+  <span class="relative inline-flex h-5 items-center">
     <input
       type="checkbox"
       role="switch"
@@ -22,9 +22,9 @@
   </span>
 
   @if (label() || description()) {
-    <span class="flex flex-col gap-0.5 -mt-px">
+    <span class="flex flex-col gap-0.5">
       @if (label()) {
-        <span class="text-sm font-medium text-[var(--color-foreground)] leading-tight">
+        <span class="text-sm font-medium text-[var(--color-foreground)] leading-5">
           {{ label() }}
           @if (required()) {
             <span class="text-[var(--color-destructive)]">*</span>

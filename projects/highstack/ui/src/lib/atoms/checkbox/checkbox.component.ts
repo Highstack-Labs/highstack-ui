@@ -8,6 +8,12 @@ import {
   signal,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import {
+  CONTROL_FOCUS_PEER,
+  CONTROL_PIECE,
+  CONTROL_SOCKET,
+  FIELD_EDGE,
+} from '../../shared/field-styles';
 
 export type CheckboxSize = 'sm' | 'md';
 
@@ -74,22 +80,27 @@ export class CheckboxComponent implements ControlValueAccessor {
     this.errorMessage() || this.hint() ? `${this.id()}-desc` : null,
   );
 
+  /** Hueco donde encaja la casilla. */
   protected readonly boxClasses = computed(() => {
     const sizeMap: Record<CheckboxSize, string> = {
-      sm: 'size-4',
-      md: 'size-5',
+      sm: 'size-4.5 rounded-[6px]',
+      md: 'size-5.5 rounded-[7px]',
     };
-    const on = this.checked() || this.indeterminate();
-    const base =
-      'shrink-0 flex items-center justify-center rounded-[6px] border transition-all outline-none';
-    const state = on
-      ? 'bg-[var(--color-primary)] border-[var(--color-primary)] text-[var(--color-primary-foreground)]'
-      : this.hasError()
-        ? 'border-[var(--color-destructive)] bg-[var(--color-background)]'
-        : 'border-[var(--color-input)] bg-[var(--color-background)]';
-    const focus = 'peer-focus-visible:ring-[3px] peer-focus-visible:ring-[var(--color-ring)]/40';
+    const base = `relative block shrink-0 transition-all ${CONTROL_SOCKET} ${CONTROL_FOCUS_PEER}`;
+    const edge = this.hasError() ? 'border-[var(--color-destructive)]' : FIELD_EDGE;
     const disabled = this.isDisabled() ? 'opacity-50' : '';
-    return [base, sizeMap[this.size()], state, focus, disabled].join(' ');
+    return [base, sizeMap[this.size()], edge, disabled].join(' ');
+  });
+
+  /** Pieza brillante que aparece dentro del hueco al marcar. */
+  protected readonly pieceClasses = computed(() => {
+    const on = this.checked() || this.indeterminate();
+    return [
+      'absolute inset-px flex items-center justify-center transition-[opacity,scale] duration-150 ease-out motion-reduce:transition-none',
+      CONTROL_PIECE,
+      this.size() === 'sm' ? 'rounded-[4px]' : 'rounded-[5px]',
+      on ? 'scale-100 opacity-100' : 'scale-60 opacity-0',
+    ].join(' ');
   });
 
   // --- ControlValueAccessor ---

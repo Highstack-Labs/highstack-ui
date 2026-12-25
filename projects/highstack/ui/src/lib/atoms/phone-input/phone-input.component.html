@@ -24,7 +24,7 @@
     [attr.aria-expanded]="open()"
     [attr.aria-label]="triggerLabel()"
     (click)="toggle()"
-    class="shrink-0 inline-flex items-center gap-1 rounded-md py-0.5 pe-1 text-[var(--color-foreground)] transition-colors hover:bg-[var(--color-muted)] cursor-pointer outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--color-ring)]/40 disabled:cursor-not-allowed disabled:hover:bg-transparent"
+    class="shrink-0 inline-flex items-center gap-1 rounded-md py-0.5 pe-1 text-[var(--color-foreground)] transition-colors hover:bg-[var(--color-muted)] cursor-pointer focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[color-mix(in_oklab,var(--color-ring),var(--color-foreground)_35%)] disabled:cursor-not-allowed disabled:hover:bg-transparent"
   >
     @if (selected()) {
       <!--
@@ -72,10 +72,10 @@
     [style.left.px]="panelLeft()"
     [class.opacity-0]="!ready()"
     [style.pointerEvents]="ready() ? 'auto' : 'none'"
-    class="fixed w-72 max-w-[calc(100vw-2rem)] outline-none shadow-lg rounded-[var(--radius)] border border-[var(--color-border)] bg-[var(--color-background)]"
+    [class]="panelClasses"
   >
     @if (showSearch()) {
-      <div class="border-b border-[var(--color-border)] p-1.5">
+      <div class="p-1.5 pb-0">
         <input
           #searchBox
           type="text"
@@ -88,7 +88,8 @@
           [placeholder]="searchPlaceholder()"
           [value]="search()"
           (input)="onSearch($any($event.target).value)"
-          class="w-full rounded-md bg-transparent px-2 py-1 text-sm text-[var(--color-foreground)] outline-none placeholder:text-[var(--color-muted-foreground)]"
+          [class]="searchClasses"
+          class="h-8 w-full rounded-[10px] px-2.5 text-sm text-[var(--color-foreground)] outline-none placeholder:text-[var(--color-muted-foreground)]"
         />
       </div>
     }
@@ -98,7 +99,7 @@
       [id]="listboxId()"
       role="listbox"
       aria-label="Países"
-      class="max-h-72 overflow-y-auto p-1"
+      class="max-h-72 overflow-y-auto p-1.5"
     >
       @for (country of filtered(); track country.iso2; let i = $index) {
         <div
@@ -110,10 +111,9 @@
           (mousedown)="$event.preventDefault()"
           (click)="pickCountry(country.iso2)"
           [class]="
-            'flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm transition-colors ' +
+            'flex cursor-pointer items-center gap-2.5 ' + itemClasses + ' ' +
             (i === activeIndex()
-              ? 'bg-[var(--color-muted)] text-[var(--color-foreground)]'
-              : 'text-[var(--color-foreground)] hover:bg-[var(--color-muted)]/60')
+              ? itemActiveClasses : itemHoverClasses)
           "
         >
           <span aria-hidden="true" class="text-base leading-none">{{ country.flag }}</span>
@@ -122,7 +122,7 @@
         </div>
 
         @if (i === separatorAfter()) {
-          <div class="my-1 border-t border-[var(--color-border)]"></div>
+          <div data-separator class="mx-2.5 my-1.5 h-[var(--hairline,1px)] bg-[color-mix(in_oklab,var(--color-foreground)_14%,transparent)]"></div>
         }
       } @empty {
         <p role="status" class="px-2 py-3 text-center text-sm text-[var(--color-muted-foreground)]">

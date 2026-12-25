@@ -44,4 +44,12 @@ describe('SegmentedComponent', () => {
     expect(host.querySelector('p')).toBeNull();
     expect(host.querySelector('[role="radiogroup"]')?.getAttribute('aria-describedby')).toBeNull();
   });
+
+  it('comparte la altura de ui-button en cada tamaño', () => {
+    const alturas = { xs: 'h-6', sm: 'h-8', md: 'h-9', lg: 'h-10' };
+    for (const [size, altura] of Object.entries(alturas)) {
+      const track = create({ size }).querySelector('[role="radiogroup"]')!;
+      expect(track.classList.contains(altura)).toBe(true);
+    }
+  });
 });
