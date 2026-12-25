@@ -1,10 +1,39 @@
 <div class="doc">
-  <header class="mx-auto hs-measure px-5 pt-4 sm:px-10 sm:pt-7">
-    <h1 class="max-w-[18ch] text-3xl font-semibold tracking-[-0.035em] text-balance sm:text-4xl">
+  <!-- Presentación -->
+  <div class="mx-auto hs-measure px-5 pt-3 sm:px-10 sm:pt-5">
+    <section class="hs-hero @container" aria-labelledby="hero-name">
+      <div class="flex flex-col gap-8 @lg:flex-row-reverse @lg:items-center @lg:justify-between">
+        <!-- El símbolo de la marca, con el material de los botones -->
+        <div class="hs-symbol" aria-hidden="true"><i></i><i></i><i></i></div>
+
+        <div class="min-w-0">
+          <h1 id="hero-name" class="text-[clamp(2.125rem,10cqi,4.75rem)]">
+            <app-brand-lockup product="UI Kit" adaptive [symbol]="false" />
+          </h1>
+          <p
+            class="mt-5 max-w-[42ch] text-base leading-relaxed text-pretty text-[var(--hs-muted)] @2xl:text-lg"
+          >
+            La librería de componentes de Highstack Labs: las mismas piezas y el mismo estilo en
+            todas nuestras apps.
+          </p>
+          <ul class="mt-6 flex flex-wrap gap-2">
+            @for (fact of facts; track fact) {
+              <li>
+                <ui-badge variant="plain">{{ fact }}</ui-badge>
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <header class="mx-auto hs-measure px-5 pt-10 sm:px-10 sm:pt-12">
+    <h2 class="max-w-[22ch] text-2xl font-semibold tracking-[-0.03em] text-balance sm:text-3xl">
       Componentes Angular listos para tu producto
-    </h1>
+    </h2>
     <p class="doc-p mt-3 text-pretty">
-      <strong>Highstack UI Kit</strong> reúne formularios, overlays, tablas y avisos para
+      Formularios, paneles flotantes, tablas y avisos para
       <strong>Angular 22</strong>. Todos son standalone, usan Signals y traen su CSS compilado.
     </p>
     <div class="mt-5 flex flex-wrap gap-3">

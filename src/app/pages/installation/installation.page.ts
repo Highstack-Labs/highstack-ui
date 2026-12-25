@@ -12,7 +12,10 @@ import { ProgressComponent } from '../../../components/atoms/loading/loading.com
 import { SegmentedComponent } from '../../../components/atoms/segmented/segmented.component';
 import { SwitchComponent } from '../../../components/atoms/switch/switch.component';
 import { CodeBlockComponent } from '../../shared/code-block/code-block.component';
+import { BrandLockupComponent } from '../../shared/brand/product-mark.component';
 import { IconComponent } from '../../shared/icon/icon.component';
+import { ThemeService } from '../../shared/theme.service';
+import { NAV } from '../../shell/nav';
 
 @Component({
   selector: 'app-installation-page',
@@ -22,6 +25,7 @@ import { IconComponent } from '../../shared/icon/icon.component';
     AvatarComponent,
     AvatarGroupComponent,
     BadgeComponent,
+    BrandLockupComponent,
     ButtonComponent,
     InputComponent,
     ProgressComponent,
@@ -34,6 +38,14 @@ import { IconComponent } from '../../shared/icon/icon.component';
 })
 export class InstallationPage {
   protected readonly router = inject(Router);
+
+  /** Salen del menú y de los temas para no quedar viejos al agregar componentes. */
+  protected readonly facts = [
+    `${NAV.flatMap((g) => g.items).filter((i) => i.route.startsWith('/atoms/')).length} componentes`,
+    `${inject(ThemeService).themes.length} temas`,
+    'Claro y oscuro',
+    'Angular 22',
+  ];
   protected readonly plans = [
     { value: 'month', label: 'Mensual' },
     { value: 'year', label: 'Anual' },
