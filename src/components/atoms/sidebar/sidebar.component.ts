@@ -2,7 +2,6 @@ import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
   DestroyRef,
-  Injector,
   Signal,
   booleanAttribute,
   computed,
@@ -14,9 +13,10 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { Router, RouterLink, isActive } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { DrawerComponent } from '../drawer/drawer.component';
 import { TooltipDirective } from '../tooltip/tooltip.directive';
+import { MOBILE_NAV, activeLink } from '../../shared/active-link';
 import { CONTROL_FOCUS } from '../../shared/field-styles';
 import {
   PANEL_DIVIDER,
@@ -29,9 +29,6 @@ import { IconComponent } from '../icon/icon.component';
 import { iconChevronRight, iconSidebar } from '../icon/icons';
 
 export type SidebarVariant = 'flat' | 'floating';
-
-/** Por debajo de este ancho el menú pasa a ser un panel que se abre encima (px). */
-const MOBILE = 768;
 
 let nextId = 0;
 
@@ -82,7 +79,7 @@ export class SidebarComponent {
   readonly compact = computed(() => this.collapsed() && !this.mobile());
 
   constructor() {
-    const query = window.matchMedia?.(`(max-width: ${MOBILE - 1}px)`);
+    const query = window.matchMedia?.(`(max-width: ${MOBILE_NAV - 1}px)`);
     if (!query) return;
     const update = () => this.mobile.set(query.matches);
     update();
@@ -155,7 +152,6 @@ export class SidebarItemComponent {
   /** Al pulsarla. En las que se despliegan no se emite. */
   readonly select = output<void>();
 
-  private readonly injector = inject(Injector);
   private readonly sidebar = inject(SidebarComponent);
   private readonly parent = inject(SidebarItemComponent, { optional: true, skipSelf: true });
   private readonly children = contentChildren(SidebarItemComponent);
@@ -165,19 +161,8 @@ export class SidebarItemComponent {
   protected readonly compact = this.sidebar.compact;
   protected readonly expandable = computed(() => this.children().length > 0);
 
-  private readonly route = computed(() => {
-    const link = this.link();
-    // El router se pide solo si hace falta: la librería también se usa en apps sin rutas.
-    return link
-      ? isActive(link, this.injector.get(Router), {
-          paths: this.exact() ? 'exact' : 'subset',
-          queryParams: 'ignored',
-          fragment: 'ignored',
-          matrixParams: 'ignored',
-        })
-      : null;
-  });
-  readonly current = computed(() => this.active() || !!this.route()?.());
+  private readonly routed = activeLink(this.link, this.exact);
+  readonly current = computed(() => this.active() || this.routed());
   /** Alguna de las de dentro es la página actual. */
   private readonly holdsCurrent: Signal<boolean> = computed(() =>
     this.children().some((child) => child.current() || child.holdsCurrent()),
