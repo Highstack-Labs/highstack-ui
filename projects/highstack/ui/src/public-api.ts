@@ -18,6 +18,7 @@ export * from './lib/atoms/dialog/dialog.service';
 export * from './lib/atoms/dialog/dialog-outlet.component';
 export * from './lib/atoms/drawer/drawer.component';
 export * from './lib/atoms/dropdown/dropdown.component';
+export * from './lib/atoms/file-upload/file-upload.component';
 export * from './lib/atoms/input/input.component';
 export * from './lib/atoms/label/label.component';
 export * from './lib/atoms/popover/popover.component';

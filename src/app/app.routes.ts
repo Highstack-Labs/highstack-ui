@@ -135,6 +135,10 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/atoms/phone-input/phone-input.page').then((m) => m.PhoneInputPage),
       },
       {
+        path: 'atoms/file-upload',
+        loadComponent: () => import('./pages/atoms/file-upload/file-upload.page').then((m) => m.FileUploadPage),
+      },
+      {
         path: 'atoms/accordion',
         loadComponent: () => import('./pages/atoms/accordion/accordion.page').then((m) => m.AccordionPage),
       },

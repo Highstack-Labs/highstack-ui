@@ -101,7 +101,7 @@ export class MiComponente {}
 
 ## Formularios
 
-Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Select, Combobox, Segmented, Datepicker**) soportan tres formas de enlace sobre la misma fuente de verdad:
+Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Select, Combobox, Segmented, Datepicker, File Upload**) soportan tres formas de enlace sobre la misma fuente de verdad:
 
 ```html
 <!-- a) Two-way simple -->
@@ -116,7 +116,7 @@ Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Selec
 <ui-input [formField]="form.email" />
 ```
 
-Input, Textarea, Select, Segmented y Datepicker usan `value` (string); Combobox usa `value` (string, o `string[]` con `multiple`); Checkbox y Switch usan `checked` (boolean); Radio usa `value` en el **grupo**.
+Input, Textarea, Select, Segmented y Datepicker usan `value` (string); Combobox usa `value` (string, o `string[]` con `multiple`); File Upload usa `value` (`File[]`); Checkbox y Switch usan `checked` (boolean); Radio usa `value` en el **grupo**.
 
 ### Errores y textos de ayuda
 
@@ -198,6 +198,48 @@ Etiqueta suelta para controles propios. `<ui-input>`, `<ui-textarea>` y `<ui-sel
 | `autoGrow` | `boolean` (crece con el contenido) | `false` |
 
 Más `label`, `hint`, `error`, `placeholder`, `disabled`, `readonly`, `required` y el contrato de validación.
+
+### `<ui-file-upload>`
+
+Zona para arrastrar o elegir archivos, con su lista. **No sube nada por sí sola**: avisa con eventos y pinta el avance que le devuelvas en `states`.
+
+```html
+<ui-file-upload
+  label="Documentos"
+  multiple
+  accept=".pdf,image/*"
+  [maxSize]="5 * 1024 * 1024"
+  [maxFiles]="3"
+  [(value)]="archivos"
+  [states]="avance()"
+  (filesAdded)="subir($event)"
+  (fileRemoved)="cancelar($event)"
+/>
+```
+
+```ts
+avance = signal<ReadonlyMap<File, FileUploadState>>(new Map());
+
+marcar(archivo: File, estado: FileUploadState) {
+  this.avance.update((mapa) => new Map(mapa).set(archivo, estado));
+}
+```
+
+| Prop       | Tipo                                         | Default |
+| ---------- | -------------------------------------------- | ------- |
+| `value`    | `File[]` (model), también con un solo archivo | `[]`    |
+| `states`   | `ReadonlyMap<File, FileUploadState>`         | vacío   |
+| `multiple` | `boolean`                                    | `false` |
+| `accept`   | `string` (`'.pdf,image/*'`)                  | `''`    |
+| `maxSize`  | `number` (bytes)                             | —       |
+| `maxFiles` | `number`                                     | —       |
+| `size`     | `'sm' \| 'md' \| 'lg'`                       | `'md'`  |
+| `placeholder`, `label`, `hint`, `error` | `string`        | `''`    |
+| `disabled`, `readonly`, `required`      | `boolean`       | `false` |
+
+Outputs: `(filesAdded)` → `File[]`, `(fileRemoved)` → `File`, `(filesRejected)` → `FileRejection[]` (`{ file, reason: 'type' | 'size' | 'count', message }`).
+
+`FileUploadState`: `{ progress?: number, error?: string }`, con `progress` de 0 a 100. Los límites son una ayuda para quien sube: valida también en tu servidor.
 
 ### `<ui-checkbox>`
 
@@ -824,7 +866,7 @@ Pon `decorative="false"` si el separador divide grupos con significado semántic
 ## Índice de exports
 
 ```
-ButtonComponent, InputComponent, TextareaComponent, LabelComponent, CheckboxComponent, SwitchComponent,
+ButtonComponent, InputComponent, TextareaComponent, FileUploadComponent, FileUploadState (tipo), FileRejection (tipo), LabelComponent, CheckboxComponent, SwitchComponent,
 RadioGroupComponent, RadioComponent, SegmentedComponent, SelectComponent, OptionComponent, ComboboxComponent, ComboboxOption (tipo),
 CalendarComponent, DatepickerComponent,
 BadgeComponent, AvatarComponent, AvatarGroupComponent,

@@ -81,7 +81,7 @@ O manual:
 
 ## 3. Cómo funcionan los FORMULARIOS (importante)
 
-Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Select, Combobox, Segmented, Datepicker, Timepicker, Timezone Select**) soportan **3 formas** de enlace, todas sobre la misma fuente de verdad:
+Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Select, Combobox, Segmented, Datepicker, Timepicker, Timezone Select, File Upload**) soportan **3 formas** de enlace, todas sobre la misma fuente de verdad:
 
 ```html
 <!-- a) Two-way simple -->
@@ -96,7 +96,7 @@ Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Selec
 <ui-input [formField]="form.email" />
 ```
 
-- Input/Textarea/Select/Segmented usan `value` (string). Combobox usa `value` (string, o `string[]` con `multiple`). Checkbox/Switch usan `checked` (boolean). Radio usa `value` en el **grupo**.
+- Input/Textarea/Select/Segmented usan `value` (string). Combobox usa `value` (string, o `string[]` con `multiple`). File Upload usa `value` (`File[]`, siempre lista). Checkbox/Switch usan `checked` (boolean). Radio usa `value` en el **grupo**.
 
 **Errores y textos de ayuda** — mismo contrato en Input, Textarea, Select, Combobox, Checkbox, Radio (en el grupo) y Segmented:
 
@@ -187,6 +187,30 @@ protected readonly puedeEnviar = computed(() => checkE164(this.telefono()) === '
 <ui-phone-input label="Teléfono" defaultCountry="MX" [preferredCountries]="['MX','US','EC']" [(value)]="telefono" />
 <ui-phone-input label="Teléfono" [countries]="['EC','CO','PE']" (countryChange)="pais.set($event)" [(value)]="telefono" />
 <ui-phone-input label="Teléfono" [formField]="form.telefono" />
+```
+
+### File Upload
+`FileUploadComponent` · `<ui-file-upload>`
+- Zona para arrastrar o elegir archivos, con la lista de los elegidos (avance, error y quitar).
+- **NO sube nada.** Avisa con `(filesAdded)`; tú subes cada archivo y devuelves cómo va en `[states]`, un `Map` con el propio `File` como clave. Crea un `Map` nuevo en cada cambio: si mutas el mismo, la vista no se entera.
+- **El valor es siempre `File[]`, también con un solo archivo.** Sin `multiple`, el nuevo reemplaza al anterior.
+- `value` (model), `states` (`ReadonlyMap<File, FileUploadState>`), `multiple`, `accept` (como el atributo nativo: `'.pdf,image/*'`), `maxSize` (**bytes**), `maxFiles`, `placeholder`, `label`, `hint`, `error`, `size` (`'sm'|'md'|'lg'`), `id`, `disabled`, `readonly`, `required`, `invalid`, `touched`, `errors`.
+- Outputs: `filesAdded` (`File[]`), `fileRemoved` (`File`, para cancelar la subida), `filesRejected` (`FileRejection[]`: `{ file, reason: 'type'|'size'|'count', message }`).
+- `FileUploadState`: `{ progress?: number /* 0-100 */, error?: string }`. Los límites se escriben solos dentro de la zona, y los rechazados se muestran con su motivo sin entrar en `value`.
+- Los límites son una ayuda, no seguridad: valida también en el servidor.
+- Forms: `[(value)]`, `[formField]`, `formControlName`, `ngModel`. Para exigir un archivo en Signal Forms usa `minLength(path.x, 1)`.
+
+```ts
+avance = signal<ReadonlyMap<File, FileUploadState>>(new Map());
+marcar(archivo: File, estado: FileUploadState) {
+  this.avance.update((mapa) => new Map(mapa).set(archivo, estado));
+}
+```
+
+```html
+<ui-file-upload label="Contrato" accept=".pdf" [(value)]="archivos" />
+<ui-file-upload label="Documentos" multiple accept=".pdf,image/*" [maxSize]="5 * 1024 * 1024" [maxFiles]="3"
+  [(value)]="archivos" [states]="avance()" (filesAdded)="subir($event)" (fileRemoved)="cancelar($event)" />
 ```
 
 ### Checkbox
@@ -700,7 +724,7 @@ cols: TableColumn[] = [
 ## 6. Lista rápida de imports (todos desde `@highstacklabs2026/ui`)
 
 ```
-ButtonComponent, InputComponent, TextareaComponent, PhoneInputComponent, LabelComponent, CheckboxComponent, SwitchComponent,
+ButtonComponent, InputComponent, TextareaComponent, PhoneInputComponent, FileUploadComponent, FileUploadState (tipo), FileRejection (tipo), LabelComponent, CheckboxComponent, SwitchComponent,
 RadioGroupComponent, RadioComponent, SegmentedComponent, SelectComponent, OptionComponent, ComboboxComponent, ComboboxOption (tipo),
 CalendarComponent, DatepickerComponent, TimepickerComponent, TimezoneSelectComponent,
 BadgeComponent, AvatarComponent, AvatarGroupComponent,

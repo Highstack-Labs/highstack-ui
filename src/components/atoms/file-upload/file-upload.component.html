@@ -1,0 +1,197 @@
+@if (label()) {
+  <ui-label [for]="id()" [required]="required()">{{ label() }}</ui-label>
+}
+
+<div class="relative">
+  <!-- El campo nativo sigue ahí, invisible: aporta el teclado y el selector de archivos. -->
+  <input
+    #picker
+    type="file"
+    class="peer sr-only"
+    [id]="id()"
+    [accept]="accept()"
+    [multiple]="multiple()"
+    [disabled]="!editable()"
+    [attr.aria-invalid]="hasError() || null"
+    [attr.aria-describedby]="describedById()"
+    (change)="onPick($event)"
+    (blur)="onTouched()"
+  />
+  <label
+    data-dropzone
+    [attr.for]="id()"
+    [class]="zoneClasses()"
+    (dragover)="onDragOver($event)"
+    (dragleave)="dragging.set(false)"
+    (drop)="onDrop($event)"
+  >
+    <!-- `pointer-events-none`: pasar por encima del ícono o del texto no cuenta como salir. -->
+    <svg
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="pointer-events-none shrink-0 text-[var(--color-muted-foreground)]"
+      [class]="size() === 'sm' ? 'size-4.5' : 'size-6'"
+    >
+      <path d="M12 16V4M7 9l5-5 5 5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
+    </svg>
+    <span class="pointer-events-none min-w-0 space-y-0.5">
+      <span class="block font-medium text-[var(--color-foreground)]">{{ prompt() }}</span>
+      @if (limits()) {
+        <span class="block text-xs text-[var(--color-muted-foreground)]">{{ limits() }}</span>
+      }
+    </span>
+  </label>
+</div>
+
+@if (errorMessage()) {
+  <p [id]="describedById()" class="mt-1.5 text-xs text-[var(--color-destructive)]">
+    {{ errorMessage() }}
+  </p>
+} @else if (hint()) {
+  <p [id]="describedById()" class="mt-1.5 text-xs text-[var(--color-muted-foreground)]">
+    {{ hint() }}
+  </p>
+}
+
+@if (rows().length) {
+  <ul class="mt-2 space-y-2" aria-label="Archivos elegidos">
+    @for (row of rows(); track row.file; let i = $index) {
+      <li [class]="rowClasses">
+        <svg
+          aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="shrink-0"
+          [class]="
+            row.error ? 'text-[var(--color-destructive)]' : 'text-[var(--color-muted-foreground)]'
+          "
+        >
+          <path [attr.d]="row.error ? icons.alert : icons.file" />
+        </svg>
+        <div class="min-w-0 flex-1">
+          <p class="truncate font-medium">{{ row.file.name }}</p>
+          @if (row.error) {
+            <p role="alert" class="text-xs text-[var(--color-destructive)]">{{ row.error }}</p>
+          } @else {
+            <p class="text-xs text-[var(--color-muted-foreground)] tabular-nums">
+              {{ row.size }}
+              @if (row.uploading) {
+                · {{ row.progress }} %
+              } @else if (row.done) {
+                · Listo
+              }
+            </p>
+          }
+          @if (row.uploading) {
+            <ui-progress
+              size="sm"
+              class="mt-1.5 mb-0.5"
+              [value]="row.progress"
+              [attr.aria-label]="'Subiendo ' + row.file.name"
+            />
+          }
+        </div>
+        @if (row.done) {
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="shrink-0 text-[var(--color-primary)]"
+          >
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+        }
+        <button
+          type="button"
+          data-remove
+          [disabled]="!editable()"
+          [attr.aria-label]="'Quitar ' + row.file.name"
+          [class]="removeClasses"
+          (click)="remove(row.file, i)"
+        >
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </li>
+    }
+  </ul>
+}
+
+<!-- Siempre presente, para que el lector de pantalla anuncie los rechazos al aparecer. -->
+<div role="alert">
+  @for (rejection of rejections(); track rejection; let i = $index) {
+    <div class="mt-2" [class]="rowClasses">
+      <svg
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="shrink-0 text-[var(--color-destructive)]"
+      >
+        <path [attr.d]="icons.alert" />
+      </svg>
+      <div class="min-w-0 flex-1">
+        <p class="truncate font-medium">{{ rejection.file.name }}</p>
+        <p class="text-xs text-[var(--color-destructive)]">{{ rejection.message }}</p>
+      </div>
+      <button
+        type="button"
+        data-remove
+        [attr.aria-label]="'Descartar aviso de ' + rejection.file.name"
+        [class]="removeClasses"
+        (click)="dismiss(rejection, i)"
+      >
+        <svg
+          aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg"
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  }
+</div>

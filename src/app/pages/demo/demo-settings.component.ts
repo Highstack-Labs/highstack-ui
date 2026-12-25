@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { AvatarComponent } from '../../../components/atoms/avatar/avatar.component';
 import { ButtonComponent } from '../../../components/atoms/button/button.component';
 import {
@@ -10,6 +10,7 @@ import {
   CardTitleComponent,
 } from '../../../components/atoms/card/card.component';
 import { CheckboxComponent } from '../../../components/atoms/checkbox/checkbox.component';
+import { FileUploadComponent } from '../../../components/atoms/file-upload/file-upload.component';
 import { InputComponent } from '../../../components/atoms/input/input.component';
 import { LabelComponent } from '../../../components/atoms/label/label.component';
 import { LoadingOverlayComponent } from '../../../components/atoms/loading/loading.component';
@@ -30,6 +31,7 @@ import { SwitchComponent } from '../../../components/atoms/switch/switch.compone
 import { TextareaComponent } from '../../../components/atoms/textarea/textarea.component';
 import { TimezoneSelectComponent } from '../../../components/atoms/timezone-select/timezone-select.component';
 import { ToastService } from '../../../components/atoms/toast/toast.service';
+import { FakeUploads } from '../../shared/fake-uploads';
 
 /** Ajustes: perfil, avisos y cambio de plan en un modal. */
 @Component({
@@ -44,6 +46,7 @@ import { ToastService } from '../../../components/atoms/toast/toast.service';
     CardHeaderComponent,
     CardTitleComponent,
     CheckboxComponent,
+    FileUploadComponent,
     InputComponent,
     LabelComponent,
     LoadingOverlayComponent,
@@ -65,11 +68,16 @@ import { ToastService } from '../../../components/atoms/toast/toast.service';
 export class DemoSettingsComponent {
   private readonly toast = inject(ToastService);
 
+  protected readonly uploads = new FakeUploads();
   protected readonly saving = signal(false);
   protected readonly planOpen = signal(false);
   protected readonly plan = signal('Pro');
   /** Plan marcado en el modal; solo se aplica al confirmar. */
   protected readonly draft = signal('Pro');
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => this.uploads.destroy());
+  }
 
   protected save() {
     this.saving.set(true);
