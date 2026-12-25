@@ -38,7 +38,7 @@ export class BadgePage implements AfterViewInit {
     { id: 'instalacion', label: 'Instalación' },
     { id: 'styles', label: 'Estilos' },
     { id: 'colors', label: 'Colores' },
-    { id: 'fondo-blanco', label: 'Sobre fondo blanco' },
+    { id: 'fondo-blanco', label: 'Sobre el fondo de la app' },
     { id: 'dot', label: 'Con punto' },
     { id: 'icon', label: 'Con ícono' },
     { id: 'glass', label: 'Cristal' },

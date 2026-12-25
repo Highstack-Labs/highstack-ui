@@ -38,7 +38,7 @@ export class SwitchPage implements AfterViewInit {
   private readonly sections: PageSection[] = [
     { id: 'instalacion', label: 'Instalación' },
     { id: 'basic', label: 'Básico' },
-    { id: 'fondo-blanco', label: 'Sobre fondo blanco' },
+    { id: 'fondo-blanco', label: 'Sobre el fondo de la app' },
     { id: 'description', label: 'Con descripción' },
     { id: 'sizes', label: 'Tamaños' },
     { id: 'states', label: 'Estados' },

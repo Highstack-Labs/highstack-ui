@@ -41,7 +41,7 @@ export class OtpInputPage implements AfterViewInit {
   private readonly sections: PageSection[] = [
     { id: 'instalacion', label: 'Instalación' },
     { id: 'basic', label: 'Básico' },
-    { id: 'fondo-blanco', label: 'Sobre fondo blanco' },
+    { id: 'fondo-blanco', label: 'Sobre el fondo de la app' },
     { id: 'groups', label: 'En grupos' },
     { id: 'type', label: 'Largo, letras y oculto' },
     { id: 'sizes', label: 'Tamaños' },

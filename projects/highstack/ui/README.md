@@ -66,6 +66,7 @@ O directamente con clases en el `<body>`:
 
 - Clases de tema: `theme-indigo | theme-teal | theme-violet | theme-rose | theme-orange | theme-cyan | theme-lavender`. Sin clase = paleta por defecto (zinc).
 - Modo oscuro: clase `dark`.
+- La clase `dark` también activa `color-scheme: dark`, para que el navegador pinte en oscuro sus barras de scroll y controles.
 - `provideHighstack(config)` acepta `{ theme?: HighstackTheme; dark?: boolean }` y aplica las clases al `<body>` al arrancar.
 
 ### Re-tematizar
@@ -1107,8 +1108,8 @@ cols: TableColumn[] = [
 | `selectable`   | `boolean`                  | `false`                        |
 | `emptyMessage` | `string`                   | `'No hay resultados'`          |
 | `size`         | `'sm' \| 'md' \| 'lg'`   | `'md'`                         |
-| `headerColor`  | `string` (CSS)             | casi blanco, con tono frío     |
-| `contentColor` | `string` (CSS)             | `'var(--color-background)'`    |
+| `headerColor`  | `string` (CSS)             | la superficie, con tono frío    |
+| `contentColor` | `string` (CSS)             | la superficie de la tabla       |
 
 Outputs: `(sortChange)` → `{ field, direction }`, `(selectionChange)` → `T[]`.
 

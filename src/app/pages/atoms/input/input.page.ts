@@ -52,7 +52,7 @@ export class InputPage implements AfterViewInit {
   private readonly sections: PageSection[] = [
     { id: 'instalacion', label: 'Instalación' },
     { id: 'basic', label: 'Básico' },
-    { id: 'fondo-blanco', label: 'Sobre fondo blanco' },
+    { id: 'fondo-blanco', label: 'Sobre el fondo de la app' },
     { id: 'label-hint', label: 'Etiqueta y ayuda' },
     { id: 'icons', label: 'Con íconos' },
     { id: 'sizes', label: 'Tamaños' },

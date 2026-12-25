@@ -33,6 +33,16 @@ export class TableCellDirective {
 }
 
 /**
+ * Color de texto legible sobre un fondo fijo: negro o blanco según su claridad, con `strength` % de
+ * intensidad. `null` si el fondo sigue al tema (`var()`) o es translúcido: ahí ya vale el de la app.
+ */
+function textOn(color: string, strength: number): string | null {
+  if (/var\(|transparent|\/|rgba|hsla|^#(\w{4}|\w{8})$/.test(color.trim())) return null;
+  const ink = `oklch(from ${color} clamp(0, (0.62 - l) * 1000, 1) 0 0)`;
+  return `color-mix(in oklab, ${ink} ${strength}%, ${color})`;
+}
+
+/**
  * Tabla data-driven. Pinta `columns` automáticamente (incluido anidado);
  * para render custom, declara <ng-template tableCell="<field>"> y se usa solo
  * en esa columna. Soporta sorting, selección, loading y estado vacío.
@@ -54,16 +64,20 @@ export class TableComponent {
   readonly size = input<TableSize>('md');
   /**
    * Color de fondo del header (acepta cualquier valor CSS: hex, rgb, var()).
-   * Por defecto usa el token del tema (casi blanco, con un tono frío) para adaptarse a modo claro/oscuro.
+   * Por defecto, la superficie de la tabla con un tono frío. Si es un color fijo (`#e0f2fe`), el texto
+   * pasa a claro u oscuro para leerse encima en los dos modos.
    */
   readonly headerColor = input<string>(
-    'color-mix(in oklab, var(--color-background), oklch(0.55 0.07 286) 5%)',
+    'color-mix(in oklab, oklch(0.55 0.07 286) 5%, transparent)',
   );
   /**
-   * Color de fondo del contenido/filas (acepta cualquier valor CSS).
-   * Por defecto usa el token del tema (blanco en claro, oscuro en dark mode).
+   * Color de fondo del contenido/filas (acepta cualquier valor CSS). Por defecto se ve la superficie
+   * de la tabla, la misma de una card. Con un color fijo, el texto se ajusta igual que en el header.
    */
-  readonly contentColor = input<string>('var(--color-background)');
+  readonly contentColor = input<string>('transparent');
+
+  protected readonly headerText = computed(() => textOn(this.headerColor(), 68));
+  protected readonly contentText = computed(() => textOn(this.contentColor(), 90));
 
   readonly sortChange = output<SortState>();
   readonly selectionChange = output<Row[]>();

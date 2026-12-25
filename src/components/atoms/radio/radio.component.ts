@@ -162,8 +162,8 @@ export class RadioComponent {
   protected readonly cardClasses = computed(() => {
     const base = 'rounded-[var(--radius)] border-[length:var(--hairline,1px)] p-4 transition-all';
     const state = this.checked()
-      ? 'border-[var(--color-primary)] bg-[color-mix(in_oklab,var(--color-background),var(--color-primary)_4%)] shadow-[0_1px_2px_rgb(0_0_0/0.048),0_5px_12px_-4px_rgb(0_0_0/0.128)]'
-      : `${FIELD_EDGE} bg-[var(--color-background)] hover:shadow-[0_1px_2px_rgb(0_0_0/0.048)]`;
+      ? 'border-[var(--color-primary)] bg-[color-mix(in_oklab,color-mix(in_oklab,var(--color-background),white_6%),var(--color-primary)_4%)] shadow-[0_1px_2px_rgb(0_0_0/0.048),0_5px_12px_-4px_rgb(0_0_0/0.128)]'
+      : `${FIELD_EDGE} bg-[color-mix(in_oklab,var(--color-background),white_6%)] hover:shadow-[0_1px_2px_rgb(0_0_0/0.048)]`;
     const disabled = this.isDisabled() ? 'opacity-50' : '';
     return [base, state, disabled].join(' ');
   });

@@ -43,7 +43,7 @@ export class NumberInputPage implements AfterViewInit {
   private readonly sections: PageSection[] = [
     { id: 'instalacion', label: 'Instalación' },
     { id: 'basic', label: 'Básico' },
-    { id: 'fondo-blanco', label: 'Sobre fondo blanco' },
+    { id: 'fondo-blanco', label: 'Sobre el fondo de la app' },
     { id: 'affixes', label: 'Prefijo y sufijo' },
     { id: 'step', label: 'Paso y decimales' },
     { id: 'sizes', label: 'Tamaños' },

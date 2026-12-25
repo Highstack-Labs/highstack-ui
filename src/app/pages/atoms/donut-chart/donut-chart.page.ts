@@ -71,7 +71,7 @@ export class DonutChartPage implements AfterViewInit {
   private readonly sections: PageSection[] = [
     { id: 'instalacion', label: 'Instalación' },
     { id: 'basic', label: 'Básico' },
-    { id: 'fondo-blanco', label: 'Sobre fondo blanco' },
+    { id: 'fondo-blanco', label: 'Sobre el fondo de la app' },
     { id: 'others', label: 'Más de seis partes' },
     { id: 'colors', label: 'Colores con significado' },
     { id: 'sizes', label: 'Tamaños' },

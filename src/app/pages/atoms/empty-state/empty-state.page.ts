@@ -41,7 +41,7 @@ export class EmptyStatePage implements AfterViewInit {
   private readonly sections: PageSection[] = [
     { id: 'instalacion', label: 'Instalación' },
     { id: 'basic', label: 'Básico' },
-    { id: 'fondo-blanco', label: 'Sobre fondo blanco' },
+    { id: 'fondo-blanco', label: 'Sobre el fondo de la app' },
     { id: 'icon', label: 'Tu propio ícono' },
     { id: 'card', label: 'En una tarjeta' },
     { id: 'sizes', label: 'Tamaños' },

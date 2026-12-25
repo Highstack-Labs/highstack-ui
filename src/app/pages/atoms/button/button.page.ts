@@ -25,7 +25,7 @@ export class ButtonPage implements AfterViewInit {
   private readonly sections: PageSection[] = [
     { id: 'instalacion', label: 'Instalación' },
     { id: 'variants', label: 'Variantes' },
-    { id: 'fondo-blanco', label: 'Sobre fondo blanco' },
+    { id: 'fondo-blanco', label: 'Sobre el fondo de la app' },
     { id: 'sizes', label: 'Tamaños' },
     { id: 'pill', label: 'Forma de píldora' },
     { id: 'full-width', label: 'Ancho completo' },

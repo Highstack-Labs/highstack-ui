@@ -91,7 +91,7 @@
       @for (group of groups(); track group.region) {
         @if (group.regionLabel) {
           <div
-            class="sticky top-0 z-10 bg-[color-mix(in_oklab,var(--color-background),white_6%)] px-2.5 py-1.5 text-xs font-medium text-[var(--color-muted-foreground)]"
+            class="sticky top-0 z-10 bg-[var(--surface,var(--color-background))] px-2.5 py-1.5 text-xs font-medium text-[var(--color-muted-foreground)]"
           >
             {{ group.regionLabel }}
           </div>
@@ -128,7 +128,7 @@
                 stroke-width="2.5"
                 stroke-linecap="round"
                 stroke-linejoin="round"
-                class="shrink-0 text-[var(--color-primary)]"
+                class="shrink-0 text-[color-mix(in_oklab,var(--color-primary),var(--color-foreground)_var(--primary-ink,0%))]"
               >
                 <polyline points="20 6 9 17 4 12" />
               </svg>

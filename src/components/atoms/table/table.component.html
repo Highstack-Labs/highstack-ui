@@ -3,6 +3,7 @@
     <thead
       class="text-[var(--color-muted-foreground)]"
       [style.background-color]="headerColor()"
+      [style.color]="headerText()"
     >
       <tr>
         @if (selectable()) {
@@ -24,7 +25,8 @@
               <button
                 type="button"
                 (click)="toggleSort(col)"
-                class="inline-flex items-center gap-1 hover:text-[var(--color-foreground)] transition-colors cursor-pointer"
+                class="inline-flex items-center gap-1 transition-colors cursor-pointer"
+                [class.hover:text-[var(--color-foreground)]]="!headerText()"
               >
                 {{ col.header }}
                 <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -46,7 +48,11 @@
       </tr>
     </thead>
 
-    <tbody class="text-[var(--color-foreground)]" [style.background-color]="contentColor()">
+    <tbody
+      class="text-[var(--color-foreground)]"
+      [style.background-color]="contentColor()"
+      [style.color]="contentText()"
+    >
       @if (loading()) {
         @for (s of skeletonRows; track s) {
           <tr [class]="rowClasses">

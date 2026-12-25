@@ -54,7 +54,7 @@ export class TimezoneSelectPage implements AfterViewInit {
   private readonly sections: PageSection[] = [
     { id: 'instalacion', label: 'Instalación' },
     { id: 'basic', label: 'Básico' },
-    { id: 'fondo-blanco', label: 'Sobre fondo blanco' },
+    { id: 'fondo-blanco', label: 'Sobre el fondo de la app' },
     { id: 'zona-local', label: 'Zona local' },
     { id: 'agrupacion', label: 'Agrupación' },
     { id: 'estados', label: 'Estados' },

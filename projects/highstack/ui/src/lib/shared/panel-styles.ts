@@ -5,17 +5,23 @@
  * Las clases van completas y literales: Tailwind las detecta leyendo el código.
  */
 
-/** Superficie: el fondo de la app, un punto más clara para despegarse en modo oscuro. */
+/**
+ * Superficie: el fondo de la app, un punto más clara para despegarse en modo oscuro, donde la sombra
+ * no se ve. Lo que flota sube más (`--panel-lift`). En claro es blanco sobre blanco y no cambia nada.
+ *
+ * `--surface` queda disponible para lo que va dentro y tiene que fundirse con ella, como el aro de un
+ * avatar.
+ */
 export const PANEL_SURFACE =
-  'border-[length:var(--hairline,1px)] border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_3%)] bg-[color-mix(in_oklab,var(--color-background),white_6%)] text-[var(--color-foreground)]';
+  'border-[length:var(--hairline,1px)] border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_3%)] [--surface:color-mix(in_oklab,var(--color-background),white_var(--panel-lift,6%))] bg-[var(--surface)] text-[var(--color-foreground)]';
 
 /** Paneles pequeños anclados a un disparador. */
 export const PANEL_FLOAT =
-  'rounded-2xl shadow-[0_1px_2px_rgb(16_16_30/0.048),0_16px_32px_-14px_rgb(16_16_30/0.24)]';
+  '[--panel-lift:10%] rounded-2xl shadow-[0_1px_2px_rgb(16_16_30/0.048),0_16px_32px_-14px_rgb(16_16_30/0.24)]';
 
 /** Modal y drawer: más redondos y con una sombra más amplia. */
 export const PANEL_SHEET =
-  'rounded-[22px] shadow-[0_2px_6px_rgb(16_16_30/0.048),0_32px_64px_-24px_rgb(16_16_30/0.36)]';
+  '[--panel-lift:8%] rounded-[22px] shadow-[0_2px_6px_rgb(16_16_30/0.048),0_32px_64px_-24px_rgb(16_16_30/0.36)]';
 
 /** Superficies apoyadas en la página: card, table y accordion. */
 export const PANEL_REST =

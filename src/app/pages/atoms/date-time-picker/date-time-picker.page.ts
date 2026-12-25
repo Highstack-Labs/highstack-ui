@@ -32,7 +32,7 @@ export class DateTimePickerPage implements AfterViewInit {
   private readonly sections: PageSection[] = [
     { id: 'instalacion', label: 'Instalación' },
     { id: 'basic', label: 'Básico' },
-    { id: 'fondo-blanco', label: 'Sobre fondo blanco' },
+    { id: 'fondo-blanco', label: 'Sobre el fondo de la app' },
     { id: 'limits', label: 'Horario de atención' },
     { id: 'states', label: 'Tamaños y estados' },
     { id: 'forms', label: 'Signal Forms' },

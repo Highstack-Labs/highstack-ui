@@ -38,7 +38,7 @@ export class TextareaPage implements AfterViewInit {
   private readonly sections: PageSection[] = [
     { id: 'instalacion', label: 'Instalación' },
     { id: 'basic', label: 'Básico' },
-    { id: 'fondo-blanco', label: 'Sobre fondo blanco' },
+    { id: 'fondo-blanco', label: 'Sobre el fondo de la app' },
     { id: 'autogrow', label: 'Altura automática' },
     { id: 'states', label: 'Estados' },
     { id: 'signal-forms', label: 'Signal Forms' },

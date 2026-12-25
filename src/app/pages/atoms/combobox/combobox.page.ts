@@ -97,7 +97,7 @@ export class ComboboxPage implements AfterViewInit {
   private readonly sections: PageSection[] = [
     { id: 'instalacion', label: 'Instalación' },
     { id: 'basic', label: 'Básico' },
-    { id: 'fondo-blanco', label: 'Sobre fondo blanco' },
+    { id: 'fondo-blanco', label: 'Sobre el fondo de la app' },
     { id: 'multiple', label: 'Selección múltiple' },
     { id: 'sizes', label: 'Tamaños' },
     { id: 'description', label: 'Descripción' },

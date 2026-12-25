@@ -205,7 +205,7 @@ cols: TableColumn[] = [
   contentColor="#f8fafc"
 />
 
-<!-- Defaults: headerColor='var(--color-muted)', contentColor='var(--color-background)' (adaptan a dark mode) -->`;
+<!-- Con un color fijo, el texto se ajusta solo para leerse en claro y en oscuro -->`;
 
   protected readonly apiRows: ApiRow[] = [
     ['data', 'T[]', '[]'],
@@ -221,7 +221,7 @@ cols: TableColumn[] = [
     [
       'headerColor / contentColor',
       'string (valor CSS: hex, rgb, var())',
-      'casi blanco / var(--color-background)',
+      'los de la superficie',
     ],
     ['loading / emptyMessage', 'boolean / string', "false / 'No hay resultados'"],
     ['(sortChange) / (selectionChange)', 'SortState / T[]', '—'],

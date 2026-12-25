@@ -109,8 +109,11 @@
   --btn-fg: var(--color-primary-foreground);
 }
 .ui-btn-destructive {
-  /* Un punto menos de saturación que el token: a pleno relleno el rojo puro vibra */
-  --btn-bg: color-mix(in oklab, var(--color-destructive) 86%, oklch(0.5 0 0));
+  /* Un punto menos de saturación que el token: a pleno relleno el rojo puro vibra. En oscuro el
+     token es más claro; se baja al del claro para que el blanco encima se lea. */
+  --btn-bg: oklch(
+    from color-mix(in oklab, var(--color-destructive) 86%, oklch(0.5 0 0)) min(l, 0.566) c h
+  );
   --btn-fg: var(--color-destructive-foreground);
   --btn-ring: var(--color-destructive);
 }
@@ -210,7 +213,7 @@
 }
 
 .ui-btn-link {
-  color: var(--color-primary);
+  color: color-mix(in oklab, var(--color-primary), var(--color-foreground) var(--primary-ink, 0%));
   text-underline-offset: 4px;
 }
 .ui-btn-link:hover {

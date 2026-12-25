@@ -33,7 +33,7 @@ export class StatPage implements AfterViewInit {
     { id: 'instalacion', label: 'Instalación' },
     { id: 'basic', label: 'Básico' },
     { id: 'chart', label: 'Con mini gráfica' },
-    { id: 'fondo-blanco', label: 'Sobre fondo blanco' },
+    { id: 'fondo-blanco', label: 'Sobre el fondo de la app' },
     { id: 'lower', label: 'Bajar es bueno' },
     { id: 'icon', label: 'Ícono y carga' },
     { id: 'api', label: 'API' },

@@ -64,7 +64,7 @@ export class PhoneInputPage implements AfterViewInit {
   private readonly sections: PageSection[] = [
     { id: 'instalacion', label: 'Instalación' },
     { id: 'basic', label: 'Básico' },
-    { id: 'fondo-blanco', label: 'Sobre fondo blanco' },
+    { id: 'fondo-blanco', label: 'Sobre el fondo de la app' },
     { id: 'paises', label: 'Países' },
     { id: 'estados', label: 'Estados' },
     { id: 'dentro-de-paneles', label: 'Dentro de paneles' },

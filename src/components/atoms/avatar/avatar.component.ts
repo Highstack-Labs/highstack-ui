@@ -65,7 +65,7 @@ export class AvatarComponent {
     const s = this.status();
     if (!s) return '';
     return [
-      'absolute bottom-0 right-0 rounded-full ring-2 ring-[var(--color-background)]',
+      'absolute bottom-0 right-0 rounded-full ring-2 ring-[var(--surface,var(--color-background))]',
       STATUS_DOT[this.size()],
       STATUS_COLOR[s],
     ].join(' ');
@@ -105,7 +105,7 @@ export class AvatarComponent {
   `,
   host: {
     class:
-      'flex items-center [&>ui-avatar]:ring-2 [&>ui-avatar]:ring-[var(--color-background)] [&>ui-avatar:not(:first-child)]:-ml-1.5',
+      'flex items-center [&>ui-avatar]:ring-2 [&>ui-avatar]:ring-[var(--surface,var(--color-background))] [&>ui-avatar:not(:first-child)]:-ml-1.5',
   },
 })
 export class AvatarGroupComponent {

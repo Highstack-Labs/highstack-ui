@@ -61,7 +61,8 @@
   --hs-card: #212129;
   --hs-key: linear-gradient(180deg, #30303b, #2a2a34);
   --hs-well: #131318;
-  --hs-tray: #15151a;
+  /* Más oscuro que las tarjetas: así se despegan, igual que en claro. */
+  --hs-tray: #0f0f13;
   --hs-text: #f8f9fc;
   --hs-muted: #b8b8c7;
   --hs-accent: #ff94c2;

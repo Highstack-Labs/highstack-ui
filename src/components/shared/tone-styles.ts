@@ -21,14 +21,15 @@ export const TONE: Record<Tone, string> = {
   success: '[--wash:oklch(0.7_0.18_155)] [--tone:oklch(0.55_0.13_158)] [--tone-fg:oklch(0.99_0_0)]',
   // Texto oscuro: ni el blanco sobre ámbar ni el ámbar sobre claro alcanzan contraste legible.
   warning: '[--ink:oklch(0.55_0.13_72)] [--tone:oklch(0.8_0.16_78)] [--tone-fg:oklch(0.3_0.07_50)]',
-  // Un punto menos de saturación que el token, igual que en ui-button.
+  // Un punto menos de saturación que el token, igual que en ui-button. El rojo del modo oscuro es más
+  // claro, para leerse como texto; de relleno se baja al del claro, o el blanco encima no se lee.
   destructive:
-    '[--tone:color-mix(in_oklab,var(--color-destructive)_86%,oklch(0.5_0_0))] [--tone-fg:var(--color-destructive-foreground)]',
+    '[--tone:oklch(from_color-mix(in_oklab,var(--color-destructive)_86%,oklch(0.5_0_0))_min(l,0.566)_c_h)] [--tone-fg:var(--color-destructive-foreground)]',
 };
 
 /** Texto del tono: se acerca al color de texto para leerse en claro y en oscuro. */
 export const TONE_TEXT =
-  'text-[color-mix(in_oklab,var(--ink,var(--tone)),var(--color-foreground)_var(--ink-mix,34%))]';
+  'text-[color-mix(in_oklab,var(--ink,var(--tone)),var(--color-foreground)_var(--ink-mix,var(--tone-ink,34%)))]';
 
 /** Teñido para piezas pequeñas: claro arriba, más color hacia la esquina de abajo. */
 export const TONE_SOFT =

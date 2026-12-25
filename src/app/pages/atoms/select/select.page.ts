@@ -45,7 +45,7 @@ export class SelectPage implements AfterViewInit {
   private readonly sections: PageSection[] = [
     { id: 'instalacion', label: 'Instalación' },
     { id: 'basic', label: 'Básico' },
-    { id: 'fondo-blanco', label: 'Sobre fondo blanco' },
+    { id: 'fondo-blanco', label: 'Sobre el fondo de la app' },
     { id: 'label-hint', label: 'Etiqueta y ayuda' },
     { id: 'sizes', label: 'Tamaños' },
     { id: 'disabled-opt', label: 'Opción deshabilitada' },

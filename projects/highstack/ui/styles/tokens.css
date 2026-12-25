@@ -71,6 +71,14 @@
    en el <body> (o <html>). Va antes de los .theme-* para que el color de cada
    tema gane sobre el primario por defecto. */
 .dark {
+  /* Controles, barras de scroll y autocompletado del navegador también en oscuro. */
+  color-scheme: dark;
+
+  /* Cuánto se acerca al texto un color usado como texto. Los tonos están pensados para fondo
+     blanco; sobre oscuro, sin esto, un enlace índigo o un aviso ámbar casi no se leen. */
+  --primary-ink: 35%;
+  --tone-ink: 50%;
+
   --color-background: oklch(0.145 0.005 285.82);
   --color-foreground: oklch(0.985 0 0);
 

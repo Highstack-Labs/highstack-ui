@@ -45,7 +45,7 @@ export class DatepickerPage implements AfterViewInit {
   private readonly sections: PageSection[] = [
     { id: 'instalacion', label: 'Instalación' },
     { id: 'basic', label: 'Básico' },
-    { id: 'fondo-blanco', label: 'Sobre fondo blanco' },
+    { id: 'fondo-blanco', label: 'Sobre el fondo de la app' },
     { id: 'restricciones', label: 'Restricciones' },
     { id: 'estados', label: 'Estados' },
     { id: 'signal-forms', label: 'Signal Forms' },

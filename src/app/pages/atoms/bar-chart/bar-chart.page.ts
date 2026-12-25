@@ -74,7 +74,7 @@ export class BarChartPage implements AfterViewInit {
     { id: 'series', label: 'Varias series' },
     { id: 'stacked', label: 'Apiladas' },
     { id: 'horizontal', label: 'Horizontales' },
-    { id: 'fondo-blanco', label: 'Sobre fondo blanco' },
+    { id: 'fondo-blanco', label: 'Sobre el fondo de la app' },
     { id: 'colors', label: 'Seis series' },
     { id: 'states', label: 'Vacía y cargando' },
     { id: 'api', label: 'API' },
