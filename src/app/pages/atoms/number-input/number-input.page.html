@@ -1,0 +1,174 @@
+<div class="doc">
+  <app-page-header
+    section="Number Input"
+    subtitle="Un campo para números, con botones para sumar y restar, límites, decimales y unidades."
+  />
+
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
+        <!-- Instalación -->
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">Importa el componente en tu archivo TypeScript:</p>
+          </div>
+          <app-code-block [code]="importExample" lang="typescript" />
+        </section>
+
+        <!-- Básico -->
+        <app-demo-block
+          tray
+          id="basic"
+          title="Básico"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-xs">
+            <ui-number-input
+              label="Cantidad"
+              hint="Entre 1 y 99."
+              [min]="1"
+              [max]="99"
+              [(value)]="quantity"
+            />
+          </div>
+        </app-demo-block>
+
+        <app-demo-block
+          id="fondo-blanco"
+          title="Sobre fondo blanco"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-xs">
+            <ui-number-input label="Cantidad" [min]="1" [max]="99" [value]="1" />
+          </div>
+        </app-demo-block>
+
+        <!-- Prefijo y sufijo -->
+        <app-demo-block
+          tray
+          id="affixes"
+          title="Prefijo y sufijo"
+          [code]="affixesCode"
+          class="block scroll-mt-20"
+        >
+          <div class="grid w-full max-w-xl gap-4 sm:grid-cols-2">
+            <ui-number-input
+              label="Precio"
+              prefix="$"
+              suffix="MXN"
+              [min]="0"
+              [step]="100"
+              [decimals]="2"
+              [value]="1250"
+            />
+            <ui-number-input label="Peso" suffix="kg" [min]="0" [step]="0.5" [value]="12.5" />
+          </div>
+        </app-demo-block>
+
+        <!-- Paso y decimales -->
+        <app-demo-block
+          tray
+          id="step"
+          title="Paso y decimales"
+          [code]="stepCode"
+          class="block scroll-mt-20"
+        >
+          <div class="grid w-full max-w-xl gap-4 sm:grid-cols-2">
+            <ui-number-input label="De 5 en 5" [min]="0" [max]="100" [step]="5" [value]="25" />
+            <ui-number-input label="De 0.1 en 0.1" [step]="0.1" [value]="0.3" />
+          </div>
+        </app-demo-block>
+
+        <!-- Tamaños -->
+        <app-demo-block
+          tray
+          id="sizes"
+          title="Tamaños"
+          [code]="sizesCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-xs space-y-4">
+            @for (size of sizes; track size) {
+              <ui-number-input [size]="size" [min]="0" [value]="10" />
+            }
+          </div>
+        </app-demo-block>
+
+        <!-- Estados -->
+        <app-demo-block
+          tray
+          id="states"
+          title="Estados"
+          [code]="statesCode"
+          class="block scroll-mt-20"
+        >
+          <div class="grid w-full max-w-xl gap-4 sm:grid-cols-2">
+            <ui-number-input label="Con error" required error="Escribe una cantidad" />
+            <ui-number-input label="Vacío" placeholder="0" />
+            <ui-number-input label="Deshabilitado" disabled [value]="8" />
+            <ui-number-input label="Solo lectura" readonly [value]="8" />
+          </div>
+        </app-demo-block>
+
+        <!-- Signal Forms -->
+        <section id="signal-forms" class="space-y-6 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Signal Forms</h2>
+            <p class="doc-p mt-1">
+              Los límites salen de los validadores <code class="font-mono text-xs">min()</code> y
+              <code class="font-mono text-xs">max()</code>.
+            </p>
+          </div>
+          <div class="hs-stage hs-tray p-6 sm:p-8">
+            <div class="w-full max-w-xs">
+              <ui-number-input label="Personas" [formField]="signalForm.seats" />
+              <p class="mt-3 text-xs text-[var(--color-muted-foreground)]">
+                Form válido: <span class="font-mono">{{ signalForm().valid() }}</span>
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-col gap-y-4">
+            <app-code-block [code]="signalFormsCode" lang="typescript" />
+            <app-code-block [code]="signalFormsTemplate" lang="html" />
+          </div>
+        </section>
+
+        <!-- Reactive Forms -->
+        <section id="reactive-forms" class="space-y-6 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Reactive Forms</h2>
+            <p class="doc-p mt-1">
+              Funciona con <code class="font-mono text-xs">[formControl]</code> y
+              <code class="font-mono text-xs">[(ngModel)]</code>.
+            </p>
+          </div>
+          <div class="hs-stage hs-tray p-6 sm:p-8">
+            <div class="w-full max-w-xs">
+              <ui-number-input label="Horas" suffix="h" [min]="0" [formControl]="reactiveCtrl" />
+              <p class="mt-3 text-xs text-[var(--color-muted-foreground)]">
+                Valor: <span class="font-mono">{{ reactiveCtrl.value ?? 'null' }}</span>
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-col gap-y-4">
+            <app-code-block [code]="reactiveFormsCode" lang="typescript" />
+            <app-code-block [code]="reactiveFormsTemplate" lang="html" />
+          </div>
+        </section>
+
+        <!-- API -->
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" />
+          <p class="text-xs text-[var(--color-muted-foreground)]">
+            Teclado: ↑ y ↓ mueven un paso; AvPág y RePág, diez. Lo escrito se ajusta a los límites
+            al salir del campo o con Enter.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

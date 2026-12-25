@@ -31,6 +31,10 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/atoms/input/input.page').then((m) => m.InputPage),
       },
       {
+        path: 'atoms/number-input',
+        loadComponent: () => import('./pages/atoms/number-input/number-input.page').then((m) => m.NumberInputPage),
+      },
+      {
         path: 'atoms/label',
         loadComponent: () => import('./pages/atoms/label/label.page').then((m) => m.LabelPage),
       },

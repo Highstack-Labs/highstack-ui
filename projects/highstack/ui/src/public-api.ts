@@ -26,6 +26,7 @@ export * from './lib/atoms/popover/popover.component';
 export * from './lib/atoms/separator/separator.component';
 export * from './lib/atoms/loading/loading.component';
 export * from './lib/atoms/modal/modal.component';
+export * from './lib/atoms/number-input/number-input.component';
 export * from './lib/atoms/pagination/pagination.component';
 export * from './lib/atoms/phone-input/phone-input.component';
 /**

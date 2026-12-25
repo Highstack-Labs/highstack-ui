@@ -22,6 +22,7 @@ import {
 } from '../../../components/atoms/dropdown/dropdown.component';
 import { EmptyStateComponent } from '../../../components/atoms/empty-state/empty-state.component';
 import { InputComponent } from '../../../components/atoms/input/input.component';
+import { NumberInputComponent } from '../../../components/atoms/number-input/number-input.component';
 import { PaginationComponent } from '../../../components/atoms/pagination/pagination.component';
 import { PhoneInputComponent } from '../../../components/atoms/phone-input/phone-input.component';
 import {
@@ -63,6 +64,7 @@ import { Product, ProductMarkComponent } from '../../shared/brand/product-mark.c
     EmptyStateComponent,
     IconComponent,
     InputComponent,
+    NumberInputComponent,
     OptionComponent,
     PaginationComponent,
     PhoneInputComponent,
@@ -140,6 +142,7 @@ export class DemoCustomersComponent {
     'Empresa grande',
   ].map((tag) => ({ value: tag, label: tag }));
   protected readonly tags = signal<string[]>([]);
+  protected readonly amount = signal<number | null>(0);
   protected readonly nameError = signal('');
   protected readonly saving = signal(false);
 
@@ -179,8 +182,8 @@ export class DemoCustomersComponent {
         name: this.name().trim(),
         company: this.company().trim() || 'Sin empresa',
         product: this.product() as Product,
-        status: 'prueba',
-        amount: 0,
+        status: this.amount() ? 'activo' : 'prueba',
+        amount: this.amount() ?? 0,
       };
       this.customers.update((list) => [customer, ...list]);
       this.saving.set(false);
@@ -189,6 +192,7 @@ export class DemoCustomersComponent {
       this.name.set('');
       this.company.set('');
       this.tags.set([]);
+      this.amount.set(0);
       this.toast.success(`${customer.name} ya está en tu lista.`, { title: 'Cliente creado' });
     }, 900);
   }

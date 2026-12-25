@@ -101,7 +101,7 @@ export class MiComponente {}
 
 ## Formularios
 
-Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Select, Combobox, Segmented, Datepicker, File Upload, Slider**) soportan tres formas de enlace sobre la misma fuente de verdad:
+Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Select, Combobox, Segmented, Datepicker, File Upload, Slider, Number Input**) soportan tres formas de enlace sobre la misma fuente de verdad:
 
 ```html
 <!-- a) Two-way simple -->
@@ -116,7 +116,7 @@ Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Selec
 <ui-input [formField]="form.email" />
 ```
 
-Input, Textarea, Select, Segmented y Datepicker usan `value` (string); Combobox usa `value` (string, o `string[]` con `multiple`); File Upload usa `value` (`File[]`); Slider usa `value` (`number`, o `[desde, hasta]` con `range`); Checkbox y Switch usan `checked` (boolean); Radio usa `value` en el **grupo**.
+Input, Textarea, Select, Segmented y Datepicker usan `value` (string); Combobox usa `value` (string, o `string[]` con `multiple`); File Upload usa `value` (`File[]`); Slider usa `value` (`number`, o `[desde, hasta]` con `range`); Number Input usa `value` (`number | null`); Checkbox y Switch usan `checked` (boolean); Radio usa `value` en el **grupo**.
 
 ### Errores y textos de ayuda
 
@@ -170,6 +170,29 @@ El mensaje se renderiza debajo del control (en Radio, debajo del grupo). Con Rea
 | `invalid`, `touched`, `errors`                        | estado de validación               | —        |
 
 Slots: `[slot=prefix]` y `[slot=suffix]` para íconos.
+
+### `<ui-number-input>`
+
+Campo numérico con botones − y +. El valor es un `number`, o `null` si está vacío.
+
+```html
+<ui-number-input label="Cantidad" [min]="1" [max]="99" [(value)]="cantidad" />
+<ui-number-input label="Precio" prefix="$" suffix="MXN" [min]="0" [decimals]="2" [(value)]="precio" />
+```
+
+| Prop               | Tipo                     | Default          |
+| ------------------ | ------------------------ | ---------------- |
+| `value`            | `number \| null` (model) | `null`           |
+| `min`, `max`       | `number`                 | sin límite       |
+| `step`             | `number`                 | `1`              |
+| `decimals`         | `number`                 | los de `step`    |
+| `prefix`, `suffix` | `string`                 | `''`             |
+| `locale`           | `string`                 | `'es-MX'`        |
+| `size`             | `'sm' \| 'md' \| 'lg'`   | `'md'`           |
+| `placeholder`, `label`, `hint`, `error` | `string`  | `''`       |
+| `disabled`, `readonly`, `required`      | `boolean` | `false`    |
+
+Lo escrito se ajusta a los límites al salir del campo o al pulsar Enter. Con `[formField]`, `min` y `max` salen de los validadores `min()` y `max()`.
 
 ### `<ui-label>`
 
@@ -908,7 +931,7 @@ Pon `decorative="false"` si el separador divide grupos con significado semántic
 ## Índice de exports
 
 ```
-ButtonComponent, InputComponent, TextareaComponent, FileUploadComponent, FileUploadState (tipo), FileRejection (tipo), LabelComponent, CheckboxComponent, SwitchComponent, SliderComponent,
+ButtonComponent, InputComponent, NumberInputComponent, TextareaComponent, FileUploadComponent, FileUploadState (tipo), FileRejection (tipo), LabelComponent, CheckboxComponent, SwitchComponent, SliderComponent,
 RadioGroupComponent, RadioComponent, SegmentedComponent, SelectComponent, OptionComponent, ComboboxComponent, ComboboxOption (tipo),
 CalendarComponent, DatepickerComponent,
 BadgeComponent, AvatarComponent, AvatarGroupComponent,

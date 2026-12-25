@@ -1,0 +1,111 @@
+@if (label()) {
+  <ui-label [for]="id()" [required]="required()">{{ label() }}</ui-label>
+}
+
+<div [class]="fieldClasses()">
+  @if (prefix()) {
+    <span aria-hidden="true" class="shrink-0 text-[var(--color-muted-foreground)]">{{
+      prefix()
+    }}</span>
+  }
+
+  <!-- `text` y no `number`: el nativo no admite separador de miles y cambia con la rueda del ratón. -->
+  <input
+    type="text"
+    role="spinbutton"
+    autocomplete="off"
+    [id]="id()"
+    [attr.inputmode]="inputMode()"
+    [placeholder]="placeholder()"
+    [disabled]="isDisabled()"
+    [readonly]="readonly()"
+    [value]="text()"
+    [attr.aria-valuenow]="value()"
+    [attr.aria-valuemin]="min()"
+    [attr.aria-valuemax]="max()"
+    [attr.aria-valuetext]="valueText()"
+    [attr.aria-required]="required() || null"
+    [attr.aria-invalid]="hasError() || null"
+    [attr.aria-describedby]="describedById()"
+    (focus)="onFocus()"
+    (beforeinput)="onBeforeInput($any($event))"
+    (input)="onInput($event)"
+    (keydown)="onKeydown($event)"
+    (blur)="onBlur()"
+    class="h-full w-full min-w-0 border-0 bg-transparent p-0 text-[var(--color-foreground)] tabular-nums outline-none placeholder:text-[var(--color-muted-foreground)] disabled:cursor-not-allowed"
+  />
+
+  @if (suffix()) {
+    <span aria-hidden="true" class="shrink-0 pr-1 text-[var(--color-muted-foreground)]">{{
+      suffix()
+    }}</span>
+  }
+
+  <!-- Fuera del Tab: con el teclado, las flechas hacen lo mismo desde el campo. -->
+  <div class="flex h-full shrink-0">
+    <button
+      type="button"
+      tabindex="-1"
+      aria-label="Disminuir"
+      [disabled]="!canDecrease()"
+      [class]="buttonClasses()"
+      (mousedown)="$event.preventDefault()"
+      (pointerdown)="hold(-1, $event)"
+      (pointerup)="release()"
+      (pointerleave)="release()"
+      (pointercancel)="release()"
+      (click)="onStepClick(-1, $event)"
+    >
+      <svg
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <path d="M5 12h14" />
+      </svg>
+    </button>
+    <button
+      type="button"
+      tabindex="-1"
+      aria-label="Aumentar"
+      [disabled]="!canIncrease()"
+      [class]="buttonClasses()"
+      (mousedown)="$event.preventDefault()"
+      (pointerdown)="hold(1, $event)"
+      (pointerup)="release()"
+      (pointerleave)="release()"
+      (pointercancel)="release()"
+      (click)="onStepClick(1, $event)"
+    >
+      <svg
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <path d="M12 5v14M5 12h14" />
+      </svg>
+    </button>
+  </div>
+</div>
+
+@if (errorMessage()) {
+  <p [id]="describedById()" class="mt-1.5 text-xs text-[var(--color-destructive)]">
+    {{ errorMessage() }}
+  </p>
+} @else if (hint()) {
+  <p [id]="describedById()" class="mt-1.5 text-xs text-[var(--color-muted-foreground)]">
+    {{ hint() }}
+  </p>
+}

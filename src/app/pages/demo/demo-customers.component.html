@@ -116,6 +116,16 @@
           <ui-option [value]="p.name">Highstack {{ p.name }}</ui-option>
         }
       </ui-select>
+      <ui-number-input
+        label="Valor al mes"
+        prefix="$"
+        suffix="USD"
+        hint="Déjalo en 0 si empieza con una prueba."
+        [min]="0"
+        [max]="maxAmount"
+        [step]="10"
+        [(value)]="amount"
+      />
       <ui-combobox
         multiple
         label="Etiquetas"

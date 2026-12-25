@@ -81,7 +81,7 @@ O manual:
 
 ## 3. Cómo funcionan los FORMULARIOS (importante)
 
-Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Select, Combobox, Segmented, Datepicker, Timepicker, Timezone Select, File Upload, Slider**) soportan **3 formas** de enlace, todas sobre la misma fuente de verdad:
+Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Select, Combobox, Segmented, Datepicker, Timepicker, Timezone Select, File Upload, Slider, Number Input**) soportan **3 formas** de enlace, todas sobre la misma fuente de verdad:
 
 ```html
 <!-- a) Two-way simple -->
@@ -96,7 +96,7 @@ Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Selec
 <ui-input [formField]="form.email" />
 ```
 
-- Input/Textarea/Select/Segmented usan `value` (string). Combobox usa `value` (string, o `string[]` con `multiple`). File Upload usa `value` (`File[]`, siempre lista). Slider usa `value` (`number`, o `[desde, hasta]` con `range`). Checkbox/Switch usan `checked` (boolean). Radio usa `value` en el **grupo**.
+- Input/Textarea/Select/Segmented usan `value` (string). Combobox usa `value` (string, o `string[]` con `multiple`). File Upload usa `value` (`File[]`, siempre lista). Slider usa `value` (`number`, o `[desde, hasta]` con `range`). Number Input usa `value` (`number | null`). Checkbox/Switch usan `checked` (boolean). Radio usa `value` en el **grupo**.
 
 **Errores y textos de ayuda** — mismo contrato en Input, Textarea, Select, Combobox, Checkbox, Radio (en el grupo) y Segmented:
 
@@ -143,6 +143,23 @@ Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Selec
 <ui-input label="Email" type="email" placeholder="tu@correo.com" [(value)]="email" hint="No lo compartiremos." />
 <ui-input placeholder="Buscar…"><svg slot="prefix">…</svg></ui-input>
 <ui-input label="Contraseña" type="password" />  <!-- trae ojito; [passwordToggle]="false" para quitarlo -->
+```
+
+### Number Input
+`NumberInputComponent` · `<ui-number-input>`
+- Campo numérico con botones − y + (se pueden dejar pulsados). Úsalo en vez de `<ui-input type="number">`.
+- **El valor es un `number`, o `null` si está vacío. Nunca un string.** Tipa el signal como `signal<number | null>(null)`.
+- `value` (model), `min`, `max`, `step` (def. `1`), `decimals` (def. los de `step`), `prefix`, `suffix`, `locale` (def. `'es-MX'`), `placeholder`, `label`, `hint`, `error`, `size` (`'sm'|'md'|'lg'`), `id`, `disabled`, `readonly`, `required`, `invalid`, `touched`, `errors`.
+- **Sin `decimals`, un paso entero redondea lo escrito** (`4.6` → `5`). Para dinero pon `[decimals]="2"`.
+- Al escribir, el valor puede salirse un momento de los límites; al salir del campo o pulsar Enter se ajusta.
+- Con `[min]="0"` (o más) el móvil abre el teclado numérico; sin mínimo abre el normal, porque el numérico no trae el signo menos.
+- Con `[formField]`, `min` y `max` salen solos de los validadores `min()` y `max()` del schema.
+- Teclado: ↑/↓ un paso, AvPág/RePág diez pasos.
+- Forms: `[(value)]`, `[formField]`, `formControlName`, `ngModel`.
+
+```html
+<ui-number-input label="Cantidad" [min]="1" [max]="99" [(value)]="cantidad" />
+<ui-number-input label="Precio" prefix="$" suffix="MXN" [min]="0" [step]="10" [decimals]="2" [(value)]="precio" />
 ```
 
 ### Label
@@ -752,7 +769,7 @@ cols: TableColumn[] = [
 ## 6. Lista rápida de imports (todos desde `@highstacklabs2026/ui`)
 
 ```
-ButtonComponent, InputComponent, TextareaComponent, PhoneInputComponent, FileUploadComponent, FileUploadState (tipo), FileRejection (tipo), LabelComponent, CheckboxComponent, SwitchComponent, SliderComponent,
+ButtonComponent, InputComponent, NumberInputComponent, TextareaComponent, PhoneInputComponent, FileUploadComponent, FileUploadState (tipo), FileRejection (tipo), LabelComponent, CheckboxComponent, SwitchComponent, SliderComponent,
 RadioGroupComponent, RadioComponent, SegmentedComponent, SelectComponent, OptionComponent, ComboboxComponent, ComboboxOption (tipo),
 CalendarComponent, DatepickerComponent, TimepickerComponent, TimezoneSelectComponent,
 BadgeComponent, AvatarComponent, AvatarGroupComponent,
