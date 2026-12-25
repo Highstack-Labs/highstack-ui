@@ -4,6 +4,9 @@
 >
   <ng-content />
   @if (required()) {
-    <span class="text-[var(--color-destructive)]">*</span>
+    <span
+      class="text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]"
+      >*</span
+    >
   }
 </label>

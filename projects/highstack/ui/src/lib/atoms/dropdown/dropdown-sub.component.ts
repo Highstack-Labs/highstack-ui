@@ -14,7 +14,7 @@ import {
 import { OverlayPortalDirective } from '../../shared/overlay-portal.directive';
 import { positionBeside } from '../../shared/overlay-position';
 import { trackOverlay } from '../../shared/overlay-track';
-import { PANEL_FLOAT, PANEL_SURFACE } from '../../shared/panel-styles';
+import { PANEL_ENTER, PANEL_FLOAT, PANEL_SURFACE } from '../../shared/panel-styles';
 import { MenuLevel, menuItemClasses } from './menu-level';
 import { IconComponent } from '../icon/icon.component';
 import { iconChevronRight } from '../icon/icons';
@@ -47,7 +47,7 @@ export class DropdownSubComponent extends MenuLevel {
     () =>
       `${menuItemClasses(this.disabled())} aria-expanded:bg-[color-mix(in_oklab,var(--color-accent),oklch(0.55_0.07_286)_2%)]`,
   );
-  protected readonly panelClasses = `pointer-events-auto fixed min-w-44 p-1.5 outline-none transition-opacity duration-100 starting:opacity-0 motion-reduce:transition-none ${PANEL_SURFACE} ${PANEL_FLOAT}`;
+  protected readonly panelClasses = `pointer-events-auto fixed min-w-44 p-1.5 outline-none ${PANEL_ENTER} ${PANEL_SURFACE} ${PANEL_FLOAT}`;
 
   constructor() {
     super();

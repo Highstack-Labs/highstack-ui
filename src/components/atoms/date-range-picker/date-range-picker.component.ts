@@ -37,6 +37,7 @@ import { positionOverlay } from '../../shared/overlay-position';
 import { trackOverlay, visibleBottom } from '../../shared/overlay-track';
 import {
   PANEL_DIVIDER,
+  PANEL_ENTER,
   PANEL_FLOAT,
   PANEL_ITEM,
   PANEL_ITEM_ACTIVE,
@@ -336,7 +337,7 @@ export class DateRangePickerComponent implements ControlValueAccessor {
   protected readonly iconClasses =
     'flex size-5 shrink-0 cursor-pointer items-center justify-center text-[var(--color-muted-foreground)] transition-colors hover:text-[var(--color-foreground)] disabled:pointer-events-none';
 
-  protected readonly panelClasses = `pointer-events-auto fixed max-w-[calc(100vw-1rem)] outline-none transition-opacity duration-100 starting:opacity-0 motion-reduce:transition-none ${TONE.primary} ${PANEL_SURFACE} ${PANEL_FLOAT}`;
+  protected readonly panelClasses = `pointer-events-auto fixed max-w-[calc(100vw-1rem)] outline-none ${PANEL_ENTER} ${TONE.primary} ${PANEL_SURFACE} ${PANEL_FLOAT}`;
   private readonly small = computed(() => this.size() === 'sm');
   protected readonly bodyClasses = computed(() => (this.small() ? 'p-2.5' : 'p-3.5'));
   protected readonly navClasses = computed(

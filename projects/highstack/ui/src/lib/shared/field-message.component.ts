@@ -9,7 +9,9 @@ import { Component, input } from '@angular/core';
         [id]="for() + '-desc'"
         class="mt-1.5 text-xs"
         [class]="
-          error() ? 'text-[var(--color-destructive)]' : 'text-[var(--color-muted-foreground)]'
+          error()
+            ? 'text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]'
+            : 'text-[var(--color-muted-foreground)]'
         "
       >
         {{ text }}

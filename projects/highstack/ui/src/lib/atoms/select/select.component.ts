@@ -21,7 +21,7 @@ import { FIELD_EDGE, FIELD_WELL } from '../../shared/field-styles';
 import { containsTarget } from '../../shared/overlay-container';
 import { OverlayPortalDirective } from '../../shared/overlay-portal.directive';
 import {
-  PANEL_FLOAT,
+  PANEL_ENTER, PANEL_FLOAT,
   PANEL_ITEM,
   PANEL_ITEM_HOVER,
   PANEL_SURFACE,
@@ -74,7 +74,7 @@ export class SelectComponent implements ControlValueAccessor {
   readonly errors = input<readonly SelectValidationError[]>([]);
 
   readonly open = signal(false);
-  protected readonly panelClasses = `fixed max-h-60 overflow-y-auto p-1.5 outline-none transition-opacity duration-100 ${PANEL_SURFACE} ${PANEL_FLOAT}`;
+  protected readonly panelClasses = `fixed max-h-60 overflow-y-auto p-1.5 outline-none ${PANEL_ENTER} ${PANEL_SURFACE} ${PANEL_FLOAT}`;
 
   /** Oculta el panel un frame hasta posicionarlo, para que no salte. */
   protected readonly ready = signal(false);

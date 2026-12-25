@@ -41,7 +41,7 @@
 </div>
 
 @if (errorMessage()) {
-  <p [id]="describedById()" class="mt-1.5 text-xs text-[var(--color-destructive)]">
+  <p [id]="describedById()" class="mt-1.5 text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]">
     {{ errorMessage() }}
   </p>
 } @else if (hint()) {
@@ -59,13 +59,13 @@
           size="18"
           class="shrink-0"
           [class]="
-            row.error ? 'text-[var(--color-destructive)]' : 'text-[var(--color-muted-foreground)]'
+            row.error ? 'text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]' : 'text-[var(--color-muted-foreground)]'
           "
         />
         <div class="min-w-0 flex-1">
           <p class="truncate font-medium">{{ row.file.name }}</p>
           @if (row.error) {
-            <p role="alert" class="text-xs text-[var(--color-destructive)]">{{ row.error }}</p>
+            <p role="alert" class="text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]">{{ row.error }}</p>
           } @else {
             <p class="text-xs text-[var(--color-muted-foreground)] tabular-nums">
               {{ row.size }}
@@ -107,10 +107,10 @@
 <div role="alert">
   @for (rejection of rejections(); track rejection; let i = $index) {
     <div class="mt-2" [class]="rowClasses">
-      <ui-icon [icon]="iconAlert" size="18" class="shrink-0 text-[var(--color-destructive)]" />
+      <ui-icon [icon]="iconAlert" size="18" class="shrink-0 text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]" />
       <div class="min-w-0 flex-1">
         <p class="truncate font-medium">{{ rejection.file.name }}</p>
-        <p class="text-xs text-[var(--color-destructive)]">{{ rejection.message }}</p>
+        <p class="text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]">{{ rejection.message }}</p>
       </div>
       <button
         type="button"

@@ -22,7 +22,7 @@
           class="text-xs tabular-nums"
           [class]="
             isOver(column)
-              ? 'font-semibold text-[var(--color-destructive)]'
+              ? 'font-semibold text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]'
               : 'text-[color-mix(in_oklab,var(--color-muted-foreground),var(--color-foreground)_25%)]'
           "
         >

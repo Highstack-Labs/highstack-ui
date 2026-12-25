@@ -18,7 +18,7 @@ import { FieldBase } from './field-base';
 import { containsTarget } from './overlay-container';
 import { positionOverlay } from './overlay-position';
 import { trackOverlay, visibleBottom } from './overlay-track';
-import { PANEL_FLOAT, PANEL_SURFACE } from './panel-styles';
+import { PANEL_ENTER, PANEL_FLOAT, PANEL_SURFACE } from './panel-styles';
 
 export type { FieldSize as PickerSize } from './field-base';
 
@@ -68,7 +68,7 @@ export abstract class PickerBase extends FieldBase<string> implements ControlVal
   protected readonly low = computed(() => this.bounds()?.[0] || this.min());
   protected readonly high = computed(() => this.bounds()?.[1] || this.max());
 
-  protected readonly panelClasses = `pointer-events-auto fixed max-w-[calc(100vw-1rem)] outline-none transition-opacity duration-100 starting:opacity-0 motion-reduce:transition-none ${PANEL_SURFACE} ${PANEL_FLOAT}`;
+  protected readonly panelClasses = `pointer-events-auto fixed max-w-[calc(100vw-1rem)] outline-none ${PANEL_ENTER} ${PANEL_SURFACE} ${PANEL_FLOAT}`;
   protected readonly iconClasses =
     'relative flex shrink-0 cursor-pointer items-center text-[var(--color-muted-foreground)] transition-colors after:absolute after:-inset-1 hover:text-[var(--color-foreground)] disabled:cursor-not-allowed';
 

@@ -18,6 +18,10 @@ export const FIELD_WELL =
  */
 export const FIELD_NO_ZOOM = 'supports-[-webkit-touch-callout:none]:text-[16px]';
 
+/** Contorno de casillas, radios y switches: en oscuro sube (`--control-edge`), o vacíos no se ven. */
+export const CONTROL_EDGE =
+  'border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_var(--control-edge,12%))]';
+
 /**
  * Los controles se arman con dos piezas: un hueco hundido (CONTROL_SOCKET) y una pieza con
  * volumen dentro (CONTROL_PIECE, el mismo material brillante de ui-button).
@@ -29,7 +33,7 @@ export const CONTROL_TRACK =
   'border-[length:var(--hairline,1px)] bg-linear-to-b from-[color-mix(in_oklab,var(--color-background),var(--color-foreground)_17%)] to-[color-mix(in_oklab,var(--color-background),var(--color-foreground)_10%)] shadow-[inset_0_1px_2px_rgb(0_0_0/0.08),0_1px_0_color-mix(in_oklab,var(--color-background),transparent_40%)]';
 export const CONTROL_PIECE =
   'bg-[image:radial-gradient(70%_60%_at_35%_0%,rgb(255_255_255/0.4),transparent),linear-gradient(color-mix(in_oklab,var(--color-primary),white_18%),var(--color-primary)_60%,color-mix(in_oklab,var(--color-primary),black_12%))] text-[var(--color-primary-foreground)] shadow-[inset_0_0.5px_0_rgb(255_255_255/0.4),0_1px_1.5px_rgb(0_0_0/0.16),0_2px_3px_-1px_rgb(0_0_0/0.1)]';
-/** Tirador de ui-slider: la pieza clara del switch apagado, igual en claro y en oscuro. */
+/** Tirador de ui-slider: clara igual en los dos modos. */
 export const CONTROL_KNOB =
   'border-[length:var(--hairline,1px)] border-black/12 bg-linear-to-b from-white to-[oklch(0.94_0.004_286)] shadow-[inset_0_1px_0_rgb(255_255_255/0.6),0_1px_1px_rgb(0_0_0/0.08),0_1px_3px_rgb(0_0_0/0.14)]';
 

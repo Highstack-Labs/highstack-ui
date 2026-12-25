@@ -38,7 +38,7 @@ import {
 import { BY_ISO2 } from './country-codes';
 import { FIELD_EDGE, FIELD_NO_ZOOM, FIELD_WELL } from '../../shared/field-styles';
 import {
-  PANEL_FLOAT,
+  PANEL_ENTER, PANEL_FLOAT,
   PANEL_ITEM,
   PANEL_ITEM_ACTIVE,
   PANEL_ITEM_HOVER,
@@ -96,7 +96,7 @@ export class PhoneInputComponent implements ControlValueAccessor {
   protected readonly noZoom = FIELD_NO_ZOOM;
   protected readonly iconChevronDown = iconChevronDown;
 
-  protected readonly panelClasses = `fixed w-72 max-w-[calc(100vw-2rem)] outline-none ${PANEL_SURFACE} ${PANEL_FLOAT}`;
+  protected readonly panelClasses = `fixed w-72 max-w-[calc(100vw-2rem)] outline-none ${PANEL_ENTER} ${PANEL_SURFACE} ${PANEL_FLOAT}`;
   protected readonly searchClasses = `${FIELD_WELL} ${FIELD_EDGE}`;
   protected readonly itemClasses = PANEL_ITEM;
   protected readonly itemActiveClasses = PANEL_ITEM_ACTIVE;

@@ -18,7 +18,7 @@
     <span [class]="selectedLabel() ? 'text-[var(--color-foreground)]' : 'text-[var(--color-muted-foreground)]'" class="truncate">
       {{ selectedLabel() || placeholder() }}
     </span>
-    <ui-icon [icon]="iconChevronDown" class="shrink-0 text-[var(--color-muted-foreground)] transition-transform" [class.rotate-180]="open()" />
+    <ui-icon [icon]="iconChevronDown" class="shrink-0 text-[var(--color-muted-foreground)] transition-transform motion-reduce:transition-none" [class.rotate-180]="open()" />
   </button>
 
   <!--
@@ -36,6 +36,7 @@
     [class]="panelClasses"
     [class.hidden]="!open()"
     [class.opacity-0]="!ready()"
+    [class.-translate-y-1]="!ready()"
     [style.pointerEvents]="ready() ? 'auto' : 'none'"
   >
     <ng-content />
@@ -43,7 +44,7 @@
 </div>
 
 @if (errorMessage()) {
-  <p [id]="describedById()" class="mt-1.5 text-xs text-[var(--color-destructive)]">{{ errorMessage() }}</p>
+  <p [id]="describedById()" class="mt-1.5 text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]">{{ errorMessage() }}</p>
 } @else if (hint()) {
   <p [id]="describedById()" class="mt-1.5 text-xs text-[var(--color-muted-foreground)]">{{ hint() }}</p>
 }

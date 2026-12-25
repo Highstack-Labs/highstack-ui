@@ -111,7 +111,7 @@ export class ModalComponent {
   protected readonly closeClasses = `absolute right-6 top-5 z-10 size-8 ${PANEL_ROUND_KEY}`;
 
   protected readonly panelClasses = computed(() => {
-    const base = `relative w-full flex flex-col gap-5 py-5 transition-all duration-200 ${PANEL_SURFACE} ${PANEL_SHEET}`;
+    const base = `relative w-full flex flex-col gap-5 py-5 transition-[opacity,scale] duration-200 ease-out ${PANEL_SURFACE} ${PANEL_SHEET}`;
     const sizeMap: Record<ModalSize, string> = {
       sm: 'max-w-sm',
       md: 'max-w-md',
@@ -119,7 +119,7 @@ export class ModalComponent {
       xl: 'max-w-2xl',
       full: 'max-w-[calc(100vw-2rem)] h-[calc(100vh-2rem)]',
     };
-    const anim = this.shown() ? 'opacity-100 scale-100' : 'opacity-0 scale-95';
+    const anim = this.shown() ? 'opacity-100 scale-100' : 'opacity-0 scale-95 motion-reduce:scale-100';
     return [base, sizeMap[this.size()], anim].join(' ');
   });
 

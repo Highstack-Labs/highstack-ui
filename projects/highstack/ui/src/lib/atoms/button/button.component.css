@@ -203,7 +203,11 @@
 .ui-btn-outline-destructive {
   --btn-edge: color-mix(in oklab, var(--color-foreground) 20%, transparent);
   --btn-ring: var(--color-destructive);
-  color: var(--color-destructive);
+  color: color-mix(
+    in oklab,
+    var(--color-destructive),
+    var(--color-foreground) var(--destructive-ink, 0%)
+  );
 }
 .ui-btn-outline-destructive:hover {
   background-color: color-mix(in oklab, var(--color-destructive) 6%, transparent);

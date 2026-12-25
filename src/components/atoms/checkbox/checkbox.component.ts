@@ -9,10 +9,10 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import {
+  CONTROL_EDGE,
   CONTROL_FOCUS_PEER,
   CONTROL_PIECE,
   CONTROL_SOCKET,
-  FIELD_EDGE,
 } from '../../shared/field-styles';
 
 export type CheckboxSize = 'sm' | 'md';
@@ -88,8 +88,8 @@ export class CheckboxComponent implements ControlValueAccessor {
       sm: 'size-4.5 rounded-[6px]',
       md: 'size-5.5 rounded-[7px]',
     };
-    const base = `relative block shrink-0 transition-all ${CONTROL_SOCKET} ${CONTROL_FOCUS_PEER}`;
-    const edge = this.hasError() ? 'border-[var(--color-destructive)]' : FIELD_EDGE;
+    const base = `relative block shrink-0 transition-[border-color,opacity] ${CONTROL_SOCKET} ${CONTROL_FOCUS_PEER}`;
+    const edge = this.hasError() ? 'border-[var(--color-destructive)]' : CONTROL_EDGE;
     const disabled = this.isDisabled() ? 'opacity-50' : '';
     return [base, sizeMap[this.size()], edge, disabled].join(' ');
   });

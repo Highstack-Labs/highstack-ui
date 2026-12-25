@@ -14,7 +14,7 @@ import { containsTarget } from '../../shared/overlay-container';
 import { overlayLayer } from '../../shared/overlay-layer';
 import { OverlayPortalDirective } from '../../shared/overlay-portal.directive';
 import { announceTrigger, focusableIn } from '../../shared/trigger';
-import { PANEL_FLOAT, PANEL_SURFACE } from '../../shared/panel-styles';
+import { PANEL_ENTER, PANEL_FLOAT, PANEL_SURFACE } from '../../shared/panel-styles';
 
 export type PopoverSide = 'bottom' | 'top' | 'left' | 'right';
 export type PopoverAlign = 'start' | 'center' | 'end';
@@ -101,8 +101,8 @@ export class PopoverComponent {
 
   protected readonly panelClasses = computed(() => {
     const base =
-      `fixed w-72 max-w-[calc(100vw-2rem)] p-4 transition-opacity duration-100 ${PANEL_SURFACE} ${PANEL_FLOAT}`;
-    return [base, this.ready() ? 'opacity-100' : 'opacity-0'].join(' ');
+      `fixed w-72 max-w-[calc(100vw-2rem)] p-4 ${PANEL_ENTER} ${PANEL_SURFACE} ${PANEL_FLOAT}`;
+    return [base, this.ready() ? 'opacity-100' : 'opacity-0 -translate-y-1'].join(' ');
   });
 
   toggle() {

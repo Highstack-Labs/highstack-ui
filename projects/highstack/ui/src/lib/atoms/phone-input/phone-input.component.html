@@ -59,6 +59,7 @@
     [style.top.px]="panelTop()"
     [style.left.px]="panelLeft()"
     [class.opacity-0]="!ready()"
+    [class.-translate-y-1]="!ready()"
     [style.pointerEvents]="ready() ? 'auto' : 'none'"
     [class]="panelClasses"
   >

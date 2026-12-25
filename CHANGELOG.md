@@ -25,6 +25,9 @@ Rediseño completo de la librería, 39 componentes nuevos y modo oscuro revisado
 
 - **Tabla:** filtros por columna, detalle por fila, cabecera fija, modo `manual` para datos del servidor y `[(selectedKeys)]` para controlar la selección desde fuera.
 - **Dropdown:** submenús, opciones marcables, clic derecho, y teclado completo.
+- **Animaciones:** todos los paneles flotantes entran igual, los radios crecen al elegirse, y con movimiento reducido se quitan los desplazamientos.
+- **Modo oscuro:** se leen mejor los textos rojos y se distinguen las casillas, los radios y los switches vacíos.
+- **`ui-accordion`:** el tabulador ya no entra en lo que está cerrado.
 - **Tema Lavanda**, y nuevas variantes en Alert, Toast, Badge, Tabs, Tooltip, Stepper y Loading.
 - **`ui-input`:** `inputMode` y `autocomplete`. También acepta `aria-label`, igual que `ui-timepicker`.
 - **Tamaño pequeño:** `size="sm"` en Calendar, Scheduler, Kanban, Alert y Toast. Los selectores de fecha y hora pequeños abren también un panel pequeño.

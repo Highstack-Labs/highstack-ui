@@ -19,6 +19,13 @@ export const PANEL_SURFACE =
 export const PANEL_FLOAT =
   '[--panel-lift:10%] rounded-2xl shadow-[0_1px_2px_rgb(16_16_30/0.035),0_10px_22px_-12px_rgb(16_16_30/0.15)]';
 
+/**
+ * Entrada de los paneles pequeños: aparecen y bajan hasta su sitio. Los que se miden antes de
+ * colocarse esperan con `opacity-0 -translate-y-1`, y al quitarlo hacen este mismo recorrido.
+ */
+export const PANEL_ENTER =
+  'transition-[opacity,translate] duration-150 ease-out starting:opacity-0 starting:-translate-y-1 motion-reduce:transition-none';
+
 /** Modal y drawer: más redondos y con una sombra más amplia. */
 export const PANEL_SHEET =
   '[--panel-lift:8%] rounded-[22px] shadow-[0_2px_4px_rgb(16_16_30/0.035),0_20px_44px_-22px_rgb(16_16_30/0.22)]';

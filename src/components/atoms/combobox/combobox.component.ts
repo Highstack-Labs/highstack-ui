@@ -24,6 +24,7 @@ import { OverlayPortalDirective } from '../../shared/overlay-portal.directive';
 import { positionOverlay } from '../../shared/overlay-position';
 import { trackOverlay, visibleBottom } from '../../shared/overlay-track';
 import {
+  PANEL_ENTER,
   PANEL_FLOAT,
   PANEL_ITEM,
   PANEL_ITEM_ACTIVE,
@@ -277,7 +278,7 @@ export class ComboboxComponent<
   protected readonly iconClasses =
     'flex size-5 shrink-0 cursor-pointer items-center justify-center text-[var(--color-muted-foreground)] transition-colors hover:text-[var(--color-foreground)] disabled:pointer-events-none';
 
-  protected readonly panelClasses = `pointer-events-auto fixed overflow-y-auto overscroll-contain p-1.5 outline-none transition-opacity duration-100 starting:opacity-0 motion-reduce:transition-none ${PANEL_SURFACE} ${PANEL_FLOAT}`;
+  protected readonly panelClasses = `pointer-events-auto fixed overflow-y-auto overscroll-contain p-1.5 outline-none ${PANEL_ENTER} ${PANEL_SURFACE} ${PANEL_FLOAT}`;
 
   protected optionClasses(option: ComboboxOption, index: number) {
     const state = option.disabled

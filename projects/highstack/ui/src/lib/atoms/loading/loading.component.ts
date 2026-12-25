@@ -229,7 +229,7 @@ export class SkeletonComponent {
   selector: 'ui-progress',
   template: `
     <div
-      class="h-full rounded-full transition-[width] duration-300"
+      class="h-full rounded-full transition-[width] duration-300 motion-reduce:transition-none"
       [class]="fillClasses"
       [class.animate-progress-indeterminate]="indeterminate()"
       [class.w-2/5]="indeterminate()"
@@ -270,7 +270,7 @@ export class ProgressComponent {
         pathLength="100"
         stroke-linecap="round"
         stroke-dasharray="100"
-        class="stroke-[var(--color-primary)] transition-[stroke-dashoffset,opacity] duration-500 ease-out"
+        class="stroke-[var(--color-primary)] transition-[stroke-dashoffset,opacity] duration-500 ease-out motion-reduce:transition-none"
         [class.opacity-0]="clamped() === 0"
         [attr.stroke-dashoffset]="100 - clamped()"
       />
@@ -320,7 +320,7 @@ export class ProgressRingComponent {
     <div [attr.inert]="active() ? '' : null"><ng-content /></div>
     @if (active()) {
       <div
-        class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2.5 rounded-[inherit] bg-[color-mix(in_oklab,var(--color-background)_65%,transparent)] text-[var(--color-foreground)] backdrop-blur-[2px]"
+        class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2.5 rounded-[inherit] bg-[color-mix(in_oklab,var(--color-background)_65%,transparent)] text-[var(--color-foreground)] backdrop-blur-[2px] transition-opacity duration-150 starting:opacity-0"
       >
         <ui-spinner [variant]="variant()" />
         @if (label()) {

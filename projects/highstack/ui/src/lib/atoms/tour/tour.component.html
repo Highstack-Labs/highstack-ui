@@ -2,7 +2,7 @@
   <!-- `mousedown`: pulsar el velo no hace nada, tampoco quitarle el foco a la tarjeta. -->
   <div
     uiOverlayPortal
-    class="pointer-events-auto fixed inset-0"
+    class="pointer-events-auto fixed inset-0 transition-opacity duration-200 starting:opacity-0"
     (mousedown)="$event.preventDefault()"
   >
     <svg aria-hidden="true" class="absolute inset-0 size-full">

@@ -78,6 +78,9 @@
      blanco; sobre oscuro, sin esto, un enlace índigo o un aviso ámbar casi no se leen. */
   --primary-ink: 35%;
   --tone-ink: 50%;
+  --destructive-ink: 18%;
+  /* Lo mismo para el contorno de casillas, radios y switches, que vacíos apenas se veían. */
+  --control-edge: 26%;
 
   --color-background: oklch(0.145 0.005 285.82);
   --color-foreground: oklch(0.985 0 0);

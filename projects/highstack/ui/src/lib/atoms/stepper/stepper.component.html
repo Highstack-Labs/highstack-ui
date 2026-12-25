@@ -91,7 +91,7 @@
         <div class="absolute left-[calc(var(--step)/2)] right-[calc(var(--step)/2)] top-[calc(var(--step)/2)] h-[var(--bar)] -translate-y-1/2 rounded-full" [class]="trackClasses"></div>
         <!-- Relleno -->
         <div
-          class="absolute left-[calc(var(--step)/2)] top-[calc(var(--step)/2)] h-[var(--bar)] -translate-y-1/2 rounded-full transition-[width] duration-500 ease-out"
+          class="absolute left-[calc(var(--step)/2)] top-[calc(var(--step)/2)] h-[var(--bar)] -translate-y-1/2 rounded-full transition-[width] duration-500 ease-out motion-reduce:transition-none"
           [class]="fillClasses"
           [style.width]="'calc((100% - var(--step)) * ' + progressPct() + ' / 100)'"
         ></div>
@@ -137,7 +137,7 @@
       <div class="relative w-[var(--step)] shrink-0 self-stretch">
         <div class="absolute left-1/2 top-[calc(var(--step)/2)] bottom-[calc(var(--step)/2)] w-[var(--bar)] -translate-x-1/2 rounded-full" [class]="trackClasses"></div>
         <div
-          class="absolute left-1/2 top-[calc(var(--step)/2)] w-[var(--bar)] -translate-x-1/2 rounded-full transition-[height] duration-500 ease-out"
+          class="absolute left-1/2 top-[calc(var(--step)/2)] w-[var(--bar)] -translate-x-1/2 rounded-full transition-[height] duration-500 ease-out motion-reduce:transition-none"
           [class]="fillClasses"
           [style.height]="'calc((100% - var(--step)) * ' + progressPct() + ' / 100)'"
         ></div>

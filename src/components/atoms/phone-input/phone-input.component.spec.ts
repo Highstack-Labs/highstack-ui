@@ -38,9 +38,8 @@ function blur(fixture: Fixture) {
 
 function errorText(fixture: Fixture): string {
   return (
-    fixture.nativeElement
-      .querySelector('p.text-\\[var\\(--color-destructive\\)\\]')
-      ?.textContent?.trim() ?? ''
+    fixture.nativeElement.querySelector('p[class*="--color-destructive"]')?.textContent?.trim() ??
+    ''
   );
 }
 

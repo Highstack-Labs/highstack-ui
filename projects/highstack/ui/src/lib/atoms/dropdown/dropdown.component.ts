@@ -17,7 +17,7 @@ import {
 } from '@angular/core';
 import { containsTarget } from '../../shared/overlay-container';
 import { OverlayPortalDirective } from '../../shared/overlay-portal.directive';
-import { PANEL_FLOAT, PANEL_SURFACE } from '../../shared/panel-styles';
+import { PANEL_ENTER, PANEL_FLOAT, PANEL_SURFACE } from '../../shared/panel-styles';
 import { announceTrigger, focusableIn } from '../../shared/trigger';
 import { MenuLevel, menuItemClasses } from './menu-level';
 
@@ -79,10 +79,10 @@ export class DropdownComponent extends MenuLevel {
 
   protected readonly panelClasses = computed(() => {
     const base =
-      `fixed min-w-52 p-1.5 outline-none transition-opacity duration-100 ${PANEL_SURFACE} ${PANEL_FLOAT}`;
+      `fixed min-w-52 p-1.5 outline-none ${PANEL_ENTER} ${PANEL_SURFACE} ${PANEL_FLOAT}`;
     // `pointer-events-auto` reactiva los eventos que el contenedor de overlays
     // desactiva para no tapar la app entera.
-    const visibility = this.ready() ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none';
+    const visibility = this.ready() ? 'opacity-100 pointer-events-auto' : 'opacity-0 -translate-y-1 pointer-events-none';
     return [base, visibility].join(' ');
   });
 
@@ -264,7 +264,7 @@ export class DropdownItemComponent {
     menuItemClasses(
       this.disabled(),
       this.destructive()
-        ? 'text-[var(--color-destructive)] hover:bg-[var(--color-destructive)]/10 focus:bg-[var(--color-destructive)]/10'
+        ? 'text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))] hover:bg-[var(--color-destructive)]/10 focus:bg-[var(--color-destructive)]/10'
         : undefined,
     ),
   );

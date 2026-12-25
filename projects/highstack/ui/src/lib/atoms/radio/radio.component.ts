@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import {
+  CONTROL_EDGE,
   CONTROL_FOCUS_PEER,
   CONTROL_PIECE,
   CONTROL_SOCKET,
@@ -39,7 +40,10 @@ let nextId = 0;
   template: `
     <div [class]="listClasses()"><ng-content /></div>
     @if (errorMessage()) {
-      <p [id]="describedById()" class="mt-1.5 text-xs text-[var(--color-destructive)]">
+      <p
+        [id]="describedById()"
+        class="mt-1.5 text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]"
+      >
         {{ errorMessage() }}
       </p>
     } @else if (hint()) {
@@ -147,23 +151,25 @@ export class RadioComponent {
   /** Hueco redondo donde encaja la esfera. */
   protected readonly circleClasses = computed(() => {
     const sizeMap: Record<RadioSize, string> = { sm: 'size-4.5', md: 'size-5.5' };
-    const base = `flex shrink-0 items-center justify-center rounded-full transition-all ${CONTROL_SOCKET} ${CONTROL_FOCUS_PEER}`;
-    const edge = this.group.hasError() ? 'border-[var(--color-destructive)]' : FIELD_EDGE;
+    const base = `flex shrink-0 items-center justify-center rounded-full transition-[border-color,opacity] ${CONTROL_SOCKET} ${CONTROL_FOCUS_PEER}`;
+    const edge = this.group.hasError() ? 'border-[var(--color-destructive)]' : CONTROL_EDGE;
     const disabled = this.isDisabled() ? 'opacity-50' : '';
     return [base, sizeMap[this.group.size()], edge, disabled].join(' ');
   });
 
-  /** Esfera brillante de la opción elegida. */
+  /** Esfera brillante de la opción elegida. Siempre está, para que al cambiar aparezca creciendo. */
   protected readonly dotClasses = computed(() => {
     const sizeMap: Record<RadioSize, string> = { sm: 'size-2.5', md: 'size-3' };
-    return `rounded-full ${CONTROL_PIECE} ${sizeMap[this.group.size()]}`;
+    const state = this.checked() ? 'scale-100 opacity-100' : 'scale-40 opacity-0';
+    return `rounded-full transition-[opacity,scale] duration-150 ease-out motion-reduce:transition-none ${CONTROL_PIECE} ${sizeMap[this.group.size()]} ${state}`;
   });
 
   protected readonly cardClasses = computed(() => {
-    const base = 'rounded-[var(--radius)] border-[length:var(--hairline,1px)] p-4 transition-all';
+    const base =
+      'rounded-[var(--radius)] border-[length:var(--hairline,1px)] p-4 transition-[background-color,border-color,box-shadow,opacity]';
     const state = this.checked()
       ? 'border-[var(--color-primary)] bg-[color-mix(in_oklab,color-mix(in_oklab,var(--color-background),white_6%),var(--color-primary)_4%)] shadow-[0_1px_2px_rgb(0_0_0/0.035),0_3px_8px_-3px_rgb(0_0_0/0.07)]'
-      : `${FIELD_EDGE} bg-[color-mix(in_oklab,var(--color-background),white_6%)] hover:shadow-[0_1px_2px_rgb(0_0_0/0.035)]`;
+      : `${FIELD_EDGE} bg-[color-mix(in_oklab,var(--color-background),white_6%)] hover:bg-[color-mix(in_oklab,var(--color-background),white_9%)] hover:shadow-[0_1px_2px_rgb(0_0_0/0.035)]`;
     const disabled = this.isDisabled() ? 'opacity-50' : '';
     return [base, state, disabled].join(' ');
   });

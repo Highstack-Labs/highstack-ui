@@ -79,6 +79,17 @@ O directamente con clases en el `<body>`:
 - Clases de tema: `theme-indigo | theme-teal | theme-violet | theme-rose | theme-orange | theme-cyan | theme-lavender`. Sin clase = paleta por defecto (zinc).
 - Modo oscuro: clase `dark`.
 - La clase `dark` también activa `color-scheme: dark`, para que el navegador pinte en oscuro sus barras de scroll y controles.
+- Para que al cambiar de modo todo cambie a la vez, y no por partes, hazlo dentro de una transición de vista y apaga mientras tanto las de los componentes:
+
+```ts
+alternar() {
+  const raiz = document.documentElement;
+  const cambiar = () => document.body.classList.toggle('dark');
+  if (!document.startViewTransition) return cambiar();
+  raiz.classList.add('cambiando'); // .cambiando * { transition: none !important; }
+  document.startViewTransition(cambiar).finished.finally(() => raiz.classList.remove('cambiando'));
+}
+```
 - `provideHighstack(config)` acepta `{ theme?: HighstackTheme; dark?: boolean }` y aplica las clases al `<body>` al arrancar.
 
 ### Re-tematizar

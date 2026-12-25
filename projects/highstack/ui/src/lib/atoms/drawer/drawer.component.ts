@@ -108,7 +108,7 @@ export class DrawerComponent {
 
   protected readonly panelClasses = computed(() => {
     const side = this.side();
-    const base = `relative flex flex-col gap-5 py-5 transition-transform duration-300 ease-out ${PANEL_SURFACE} ${PANEL_SHEET}`;
+    const base = `relative flex flex-col gap-5 py-5 transition-transform duration-300 ease-out motion-reduce:transition-none ${PANEL_SURFACE} ${PANEL_SHEET}`;
 
     // Posición. El panel flota: la separación del borde es el `p-2` del contenedor.
     const sideMap: Record<DrawerSide, string> = {

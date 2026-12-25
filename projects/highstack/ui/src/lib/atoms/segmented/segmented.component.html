@@ -26,7 +26,7 @@
 </div>
 
 @if (errorMessage()) {
-  <p [id]="describedById()" class="mt-1.5 text-xs text-[var(--color-destructive)]">{{ errorMessage() }}</p>
+  <p [id]="describedById()" class="mt-1.5 text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]">{{ errorMessage() }}</p>
 } @else if (hint()) {
   <p [id]="describedById()" class="mt-1.5 text-xs text-[var(--color-muted-foreground)]">{{ hint() }}</p>
 }

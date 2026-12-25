@@ -55,4 +55,14 @@ describe('AccordionComponent', () => {
     const id = buttons[0].getAttribute('aria-controls');
     expect(fixture.nativeElement.querySelector(`#${id}`).textContent).toContain('A todo el país.');
   });
+
+  it('el tabulador no entra en lo que está cerrado', () => {
+    const { fixture, buttons, click } = create();
+    const content: HTMLElement = fixture.nativeElement.querySelector(
+      `#${buttons[0].getAttribute('aria-controls')}`,
+    );
+    expect(content.classList.contains('invisible')).toBe(true);
+    click(0);
+    expect(content.classList.contains('invisible')).toBe(false);
+  });
 });

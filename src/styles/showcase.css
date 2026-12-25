@@ -326,3 +326,14 @@
 .doc-stack > section > p {
   color: var(--hs-muted);
 }
+
+/* Al cambiar de modo o de tema, la página entera se funde (ThemeService). */
+.hs-recolor *,
+.hs-recolor *::before,
+.hs-recolor *::after {
+  transition: none !important;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+}

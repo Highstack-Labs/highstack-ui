@@ -21,7 +21,7 @@ export class CardComponent {
       outline: PANEL_SURFACE,
       soft:
         'border-[length:var(--hairline,1px)] border-transparent bg-[color-mix(in_oklab,var(--color-background),oklch(0.55_0.07_286)_5%)] text-[var(--color-foreground)]',
-      interactive: `${PANEL_SURFACE} ${PANEL_REST} cursor-pointer transition-all hover:shadow-[0_1px_2px_rgb(16_16_30/0.035),0_10px_20px_-12px_rgb(16_16_30/0.16)] active:shadow-none`,
+      interactive: `${PANEL_SURFACE} ${PANEL_REST} cursor-pointer transition-[background-color,box-shadow] hover:[--panel-lift:10%] hover:shadow-[0_1px_2px_rgb(16_16_30/0.035),0_10px_20px_-12px_rgb(16_16_30/0.16)] active:shadow-none`,
     };
 
     return `${base} ${variantMap[this.variant()]}`;

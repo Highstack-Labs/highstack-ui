@@ -22,7 +22,7 @@ import { formatForDisplay, isValidIso, parseLocalized } from '../calendar/date-u
 import { positionOverlay } from '../../shared/overlay-position';
 import { containsTarget } from '../../shared/overlay-container';
 import { OverlayPortalDirective } from '../../shared/overlay-portal.directive';
-import { PANEL_FLOAT } from '../../shared/panel-styles';
+import { PANEL_ENTER, PANEL_FLOAT } from '../../shared/panel-styles';
 import { IconComponent } from '../icon/icon.component';
 import { iconCalendar } from '../icon/icons';
 
@@ -56,7 +56,7 @@ let nextId = 0;
 export class DatepickerComponent implements ControlValueAccessor {
   protected readonly iconCalendar = iconCalendar;
 
-  protected readonly panelClasses = `fixed outline-none ${PANEL_FLOAT}`;
+  protected readonly panelClasses = `fixed outline-none ${PANEL_ENTER} ${PANEL_FLOAT}`;
 
   /** Fecha en ISO 'YYYY-MM-DD', o '' si no hay. */
   readonly value = model<string>('');

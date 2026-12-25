@@ -11,6 +11,16 @@
 .animate-progress-indeterminate {
   animation: progress-indeterminate 1.2s ease-in-out infinite;
 }
+/* Con movimiento reducido, la barra entera respira en vez de correr. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-progress-indeterminate {
+    width: 100%;
+    animation: progress-breathe 1.8s ease-in-out infinite;
+  }
+}
+@keyframes progress-breathe {
+  50% { opacity: 0.4; }
+}
 
 /*
  * Autofill del navegador.

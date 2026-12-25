@@ -8,7 +8,7 @@ import {
   signal,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { CONTROL_FOCUS_PEER, CONTROL_TRACK, FIELD_EDGE } from '../../shared/field-styles';
+import { CONTROL_EDGE, CONTROL_FOCUS_PEER, CONTROL_TRACK } from '../../shared/field-styles';
 
 export type SwitchSize = 'sm' | 'md';
 
@@ -50,7 +50,7 @@ export class SwitchComponent implements ControlValueAccessor {
     // Encendida, la pista sigue siendo un hueco: más oscura arriba y con el color del tema.
     const state = this.checked()
       ? 'border-[length:var(--hairline,1px)] border-[color-mix(in_oklab,var(--color-primary),black_18%)] bg-linear-to-b from-[color-mix(in_oklab,var(--color-primary),black_22%)] to-[color-mix(in_oklab,var(--color-primary),white_16%)] shadow-[inset_0_1px_2px_rgb(0_0_0/0.18)]'
-      : `${CONTROL_TRACK} ${FIELD_EDGE}`;
+      : `${CONTROL_TRACK} ${CONTROL_EDGE}`;
     const disabled = this.isDisabled() ? 'opacity-50' : '';
     return [base, sizeMap[this.size()], state, disabled].join(' ');
   });
@@ -66,10 +66,11 @@ export class SwitchComponent implements ControlValueAccessor {
         : 'left-[calc(100%-24px)]';
     const base =
       'absolute top-1/2 -translate-y-1/2 rounded-full bg-linear-to-b shadow-[inset_0_1px_0_rgb(255_255_255/0.6),0_1px_1px_rgb(0_0_0/0.08),0_1px_3px_rgb(0_0_0/0.14)] transition-[left] duration-200 ease-out motion-reduce:transition-none';
+    // En oscuro, apagada va en gris: en blanco llamaría más la atención que encendida.
     // Encendida toma el color de contraste del tema: con primarios claros, el blanco se perdería.
     const state = this.checked()
       ? 'from-[color-mix(in_oklab,var(--color-primary-foreground),white_12%)] to-[color-mix(in_oklab,var(--color-primary-foreground),black_8%)]'
-      : 'from-white to-[oklch(0.94_0.004_286)]';
+      : 'from-white to-[oklch(0.94_0.004_286)] in-[.dark]:from-[oklch(0.74_0.01_286)] in-[.dark]:to-[oklch(0.66_0.01_286)]';
     return [base, dims, position, state].join(' ');
   });
 

@@ -33,7 +33,7 @@ import {
   toIsoTime,
 } from './time-utils';
 import { CONTROL_FOCUS, CONTROL_PIECE } from '../../shared/field-styles';
-import { PANEL_FLOAT, PANEL_SURFACE } from '../../shared/panel-styles';
+import { PANEL_ENTER, PANEL_FLOAT, PANEL_SURFACE } from '../../shared/panel-styles';
 import { IconComponent } from '../icon/icon.component';
 import { iconClock } from '../icon/icons';
 
@@ -80,7 +80,7 @@ let nextId = 0;
 export class TimepickerComponent implements ControlValueAccessor {
   protected readonly iconClock = iconClock;
 
-  protected readonly panelClasses = `fixed outline-none ${PANEL_SURFACE} ${PANEL_FLOAT}`;
+  protected readonly panelClasses = `fixed outline-none ${PANEL_ENTER} ${PANEL_SURFACE} ${PANEL_FLOAT}`;
   protected readonly doneClasses = `cursor-pointer rounded-lg px-3 py-1 text-xs font-medium ${CONTROL_PIECE} ${CONTROL_FOCUS}`;
 
   /** Hora en 24h: `'HH:mm'`, o `'HH:mm:ss'` con `showSeconds`. `''` si no hay. */
