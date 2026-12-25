@@ -34,7 +34,8 @@ export type DataListColumns = 1 | 2 | 3;
   selector: 'ui-data-list',
   template: `<div role="list" [class]="listClasses()"><ng-content /></div>`,
   // `@container`: las columnas dependen del ancho de la lista, no del de la pantalla.
-  host: { class: '@container block' },
+  // `relative`: ancla los textos ocultos, que si no alargarían la página entera.
+  host: { class: '@container relative block' },
 })
 export class DataListComponent {
   /** `row`: nombre a la izquierda y valor a la derecha. `stacked`: nombre encima del valor. */

@@ -35,7 +35,8 @@ let nextId = 0;
   selector: 'ui-tag-input',
   templateUrl: './tag-input.component.html',
   imports: [BadgeComponent, FieldMessageComponent, LabelComponent],
-  host: { class: 'block' },
+  // `relative`: ancla el texto oculto, que si no alargaría la página entera.
+  host: { class: 'relative block' },
   providers: [
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => TagInputComponent), multi: true },
   ],

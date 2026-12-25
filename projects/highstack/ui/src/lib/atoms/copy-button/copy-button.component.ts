@@ -31,7 +31,8 @@ import { iconCheck, iconCopy } from '../icon/icons';
     </ui-button>
     <span class="sr-only" aria-live="polite">{{ copied() ? copiedLabel() : '' }}</span>
   `,
-  host: { class: 'inline-block' },
+  // `relative`: ancla el texto oculto, que si no alargaría la página entera.
+  host: { class: 'relative inline-block' },
 })
 export class CopyButtonComponent {
   /** Lo que se copia. */
