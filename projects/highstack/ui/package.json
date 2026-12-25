@@ -3,7 +3,10 @@
   "version": "1.8.0",
   "peerDependencies": {
     "@angular/common": "^22.3.4",
-    "@angular/core": "^22.3.4"
+    "@angular/core": "^22.3.4",
+    "@angular/forms": "^22.3.4",
+    "@angular/platform-browser": "^22.3.4",
+    "@angular/router": "^22.3.4"
   },
   "sideEffects": [
     "**/*.css"

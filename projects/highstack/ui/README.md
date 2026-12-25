@@ -14,10 +14,13 @@ Requiere Angular 22.3.4 o superior (dentro de la 22):
 
 ```jsonc
 "@angular/common": "^22.3.4",
-"@angular/core": "^22.3.4"
+"@angular/core": "^22.3.4",
+"@angular/forms": "^22.3.4",
+"@angular/platform-browser": "^22.3.4",
+"@angular/router": "^22.3.4"
 ```
 
-Los componentes de formulario requieren además `@angular/forms`. Para Signal Forms (`[formField]`, experimental en Angular 22) se usa `@angular/forms/signals`.
+Son los paquetes de cualquier app de Angular; npm instala solo los que falten. Para Signal Forms (`[formField]`, experimental en Angular 22) se usa `@angular/forms/signals`.
 
 ### Actualizar Angular en tu proyecto
 

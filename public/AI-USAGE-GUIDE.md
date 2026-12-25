@@ -11,7 +11,7 @@
 3. **Selectores con prefijo `ui-`** (componentes) o `ui*`/`[ui...]` (directivas).
 4. **Theming por CSS variables.** Nunca hardcodees colores; todo sale de tokens `--color-*`. Para personalizar, redefine los tokens, no toques los componentes.
 5. **No inventes inputs.** Usa solo los listados aquí. Si algo no está, no existe.
-6. Requiere `@angular/forms` (CVA/Reactive) y, para Signal Forms, `@angular/forms/signals` (experimental en Angular 22).
+6. Requiere `@angular/forms` (CVA/Reactive), `@angular/router` y `@angular/platform-browser`, que npm instala si faltan. Signal Forms viene en `@angular/forms/signals` (experimental en Angular 22).
 
 ---
 
