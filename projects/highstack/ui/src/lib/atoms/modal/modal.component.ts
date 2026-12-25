@@ -12,6 +12,12 @@ import {
   output,
   signal,
 } from '@angular/core';
+import {
+  PANEL_BACKDROP,
+  PANEL_ROUND_KEY,
+  PANEL_SHEET,
+  PANEL_SURFACE,
+} from '../../shared/panel-styles';
 
 export type ModalSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
 
@@ -38,7 +44,7 @@ export type ModalSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
  *   </ui-modal-content>
  *
  *   <ui-modal-footer>
- *     <ui-button variant="ghost" (click)="open.set(false)">Cancelar</ui-button>
+ *     <ui-button variant="outline-destructive" (click)="open.set(false)">Cancelar</ui-button>
  *     <ui-button variant="destructive" (click)="confirmar()">Eliminar</ui-button>
  *   </ui-modal-footer>
  * </ui-modal>
@@ -89,9 +95,12 @@ export class ModalComponent {
   /** Elemento que tenía el foco antes de abrir, para restaurarlo al cerrar. */
   private previousActive: HTMLElement | null = null;
 
+  protected readonly backdropClasses = `${PANEL_BACKDROP} transition-opacity duration-200`;
+  protected readonly closeClasses = `absolute right-6 top-5 z-10 size-8 ${PANEL_ROUND_KEY}`;
+
   protected readonly panelClasses = computed(() => {
     const base =
-      'relative w-full flex flex-col gap-6 py-6 rounded-[var(--radius)] border border-[var(--color-border)] bg-[var(--color-background)] text-[var(--color-foreground)] shadow-xl transition-all duration-200';
+      `relative w-full flex flex-col gap-5 py-5 transition-all duration-200 ${PANEL_SURFACE} ${PANEL_SHEET}`;
     const sizeMap: Record<ModalSize, string> = {
       sm: 'max-w-sm',
       md: 'max-w-md',
@@ -165,7 +174,7 @@ export class ModalComponent {
 @Component({
   selector: 'ui-modal-header',
   template: `<ng-content />`,
-  host: { class: 'flex flex-col gap-1.5 px-6 pr-12' },
+  host: { class: 'flex flex-col gap-1 pl-6 pr-16' },
 })
 export class ModalHeaderComponent {}
 
@@ -203,6 +212,6 @@ export class ModalContentComponent {}
 @Component({
   selector: 'ui-modal-footer',
   template: `<ng-content />`,
-  host: { class: 'flex items-center justify-end gap-3 px-6' },
+  host: { class: 'flex items-center justify-end gap-2.5 px-6' },
 })
 export class ModalFooterComponent {}

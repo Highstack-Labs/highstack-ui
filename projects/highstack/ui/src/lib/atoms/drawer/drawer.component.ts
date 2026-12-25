@@ -12,6 +12,12 @@ import {
   output,
   signal,
 } from '@angular/core';
+import {
+  PANEL_BACKDROP,
+  PANEL_ROUND_KEY,
+  PANEL_SHEET,
+  PANEL_SURFACE,
+} from '../../shared/panel-styles';
 
 export type DrawerSide = 'right' | 'left' | 'top' | 'bottom';
 export type DrawerSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
@@ -35,7 +41,7 @@ export type DrawerSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
  *   </ui-drawer-header>
  *   <ui-drawer-content>…</ui-drawer-content>
  *   <ui-drawer-footer>
- *     <ui-button variant="ghost" (click)="open.set(false)">Cancelar</ui-button>
+ *     <ui-button variant="outline-destructive" (click)="open.set(false)">Cancelar</ui-button>
  *     <ui-button (click)="open.set(false)">Aplicar</ui-button>
  *   </ui-drawer-footer>
  * </ui-drawer>
@@ -85,17 +91,20 @@ export class DrawerComponent {
   /** ¿El panel entra horizontalmente (left/right) o verticalmente (top/bottom)? */
   private readonly horizontal = computed(() => this.side() === 'left' || this.side() === 'right');
 
+  protected readonly backdropClasses = `${PANEL_BACKDROP} transition-opacity duration-300`;
+  protected readonly closeClasses = `absolute right-6 top-5 z-10 size-8 ${PANEL_ROUND_KEY}`;
+
   protected readonly panelClasses = computed(() => {
     const side = this.side();
     const base =
-      'relative flex flex-col gap-6 py-6 border-[var(--color-border)] bg-[var(--color-background)] text-[var(--color-foreground)] shadow-xl transition-transform duration-300 ease-out';
+      `relative flex flex-col gap-5 py-5 transition-transform duration-300 ease-out ${PANEL_SURFACE} ${PANEL_SHEET}`;
 
-    // Posición / borde / redondeo del lado interno.
+    // Posición. El panel flota: la separación del borde es el `p-2` del contenedor.
     const sideMap: Record<DrawerSide, string> = {
-      right: 'ml-auto h-full border-l rounded-l-[var(--radius)]',
-      left: 'mr-auto h-full border-r rounded-r-[var(--radius)]',
-      top: 'mb-auto w-full border-b rounded-b-[var(--radius)]',
-      bottom: 'mt-auto w-full border-t rounded-t-[var(--radius)]',
+      right: 'ml-auto h-full',
+      left: 'mr-auto h-full',
+      top: 'mb-auto w-full',
+      bottom: 'mt-auto w-full',
     };
 
     // Tamaño según orientación.
@@ -117,10 +126,10 @@ export class DrawerComponent {
 
     // Transform de entrada/salida según el borde.
     const closedMap: Record<DrawerSide, string> = {
-      right: 'translate-x-full',
-      left: '-translate-x-full',
-      top: '-translate-y-full',
-      bottom: 'translate-y-full',
+      right: 'translate-x-[calc(100%+0.5rem)]',
+      left: '-translate-x-[calc(100%+0.5rem)]',
+      top: '-translate-y-[calc(100%+0.5rem)]',
+      bottom: 'translate-y-[calc(100%+0.5rem)]',
     };
     const anim = this.shown() ? 'translate-x-0 translate-y-0' : closedMap[side];
 
@@ -181,7 +190,7 @@ export class DrawerComponent {
 @Component({
   selector: 'ui-drawer-header',
   template: `<ng-content />`,
-  host: { class: 'flex flex-col gap-1.5 px-6 pr-12' },
+  host: { class: 'flex flex-col gap-1 pl-6 pr-16' },
 })
 export class DrawerHeaderComponent {}
 
@@ -213,6 +222,6 @@ export class DrawerContentComponent {}
 @Component({
   selector: 'ui-drawer-footer',
   template: `<ng-content />`,
-  host: { class: 'flex items-center justify-end gap-3 px-6' },
+  host: { class: 'flex items-center justify-end gap-2.5 px-6' },
 })
 export class DrawerFooterComponent {}

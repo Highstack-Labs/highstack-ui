@@ -12,6 +12,7 @@ import {
 } from '@angular/core';
 import { containsTarget } from '../../shared/overlay-container';
 import { OverlayPortalDirective } from '../../shared/overlay-portal.directive';
+import { PANEL_FLOAT, PANEL_SURFACE } from '../../shared/panel-styles';
 
 export type PopoverSide = 'bottom' | 'top' | 'left' | 'right';
 export type PopoverAlign = 'start' | 'center' | 'end';
@@ -96,7 +97,7 @@ export class PopoverComponent {
 
   protected readonly panelClasses = computed(() => {
     const base =
-      'fixed w-72 max-w-[calc(100vw-2rem)] rounded-[var(--radius)] border border-[var(--color-border)] bg-[var(--color-background)] p-4 shadow-md text-[var(--color-foreground)] transition-opacity duration-100';
+      `fixed w-72 max-w-[calc(100vw-2rem)] p-4 transition-opacity duration-100 ${PANEL_SURFACE} ${PANEL_FLOAT}`;
     return [base, this.ready() ? 'opacity-100' : 'opacity-0'].join(' ');
   });
 

@@ -46,4 +46,40 @@ describe('TooltipDirective', () => {
     expect(tip()).toBeNull();
     expect(button.hasAttribute('aria-describedby')).toBe(false);
   });
+
+  it('sigue al trigger si la página se desplaza, y deja de escuchar al cerrarse', async () => {
+    const fixture = TestBed.createComponent(TooltipHost);
+    fixture.detectChanges();
+    const button: HTMLElement = fixture.nativeElement.querySelector('button');
+    const rect = vi.spyOn(button, 'getBoundingClientRect');
+    rect.mockReturnValue(new DOMRect(100, 300, 80, 36));
+
+    button.dispatchEvent(new MouseEvent('mouseenter'));
+    await new Promise((r) => setTimeout(r, 0));
+    const before = parseFloat(tip()!.style.top);
+
+    rect.mockReturnValue(new DOMRect(100, 260, 80, 36));
+    window.dispatchEvent(new Event('scroll'));
+    expect(parseFloat(tip()!.style.top)).toBe(before - 40);
+
+    button.dispatchEvent(new MouseEvent('mouseleave'));
+    rect.mockClear();
+    window.dispatchEvent(new Event('scroll'));
+    expect(rect).not.toHaveBeenCalled();
+  });
+
+  it('se cierra si el trigger sale de la pantalla al desplazarse', async () => {
+    const fixture = TestBed.createComponent(TooltipHost);
+    fixture.detectChanges();
+    const button: HTMLElement = fixture.nativeElement.querySelector('button');
+    const rect = vi.spyOn(button, 'getBoundingClientRect');
+    rect.mockReturnValue(new DOMRect(100, 300, 80, 36));
+    button.dispatchEvent(new MouseEvent('mouseenter'));
+    await new Promise((r) => setTimeout(r, 0));
+
+    rect.mockReturnValue(new DOMRect(100, -60, 80, 36));
+    window.dispatchEvent(new Event('scroll'));
+
+    expect(tip()).toBeNull();
+  });
 });

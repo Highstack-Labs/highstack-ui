@@ -17,6 +17,12 @@ import {
 } from '@angular/core';
 import { containsTarget } from '../../shared/overlay-container';
 import { OverlayPortalDirective } from '../../shared/overlay-portal.directive';
+import {
+  PANEL_FLOAT,
+  PANEL_ITEM,
+  PANEL_ITEM_HOVER,
+  PANEL_SURFACE,
+} from '../../shared/panel-styles';
 
 export type DropdownSide = 'bottom' | 'top';
 export type DropdownAlign = 'start' | 'end';
@@ -62,7 +68,7 @@ export class DropdownComponent {
 
   protected readonly panelClasses = computed(() => {
     const base =
-      'fixed min-w-48 rounded-[var(--radius)] border border-[var(--color-border)] bg-[var(--color-background)] p-1 shadow-md text-[var(--color-foreground)] outline-none transition-opacity duration-100';
+      `fixed min-w-52 p-1.5 outline-none transition-opacity duration-100 ${PANEL_SURFACE} ${PANEL_FLOAT}`;
     // `pointer-events-auto` reactiva los eventos que el contenedor de overlays
     // desactiva para no tapar la app entera.
     const visibility = this.ready() ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none';
@@ -240,10 +246,10 @@ export class DropdownItemComponent {
 
   protected readonly hostClasses = computed(() => {
     const base =
-      'flex items-center gap-2 rounded-md px-2 py-1.5 text-sm cursor-pointer select-none outline-none transition-colors';
+      `flex items-center gap-2.5 cursor-pointer select-none outline-none ${PANEL_ITEM}`;
     const tone = this.destructive()
       ? 'text-[var(--color-destructive)] hover:bg-[var(--color-destructive)]/10 focus:bg-[var(--color-destructive)]/10'
-      : 'text-[var(--color-foreground)] hover:bg-[var(--color-accent)] focus:bg-[var(--color-accent)]';
+      : PANEL_ITEM_HOVER;
     const disabled = this.disabled() ? 'opacity-50 pointer-events-none' : '';
     return [base, tone, disabled].join(' ');
   });
@@ -268,7 +274,7 @@ export class DropdownItemComponent {
   template: `<ng-content />`,
   host: {
     class:
-      'block px-2 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-[var(--color-muted-foreground)]',
+      'block px-2.5 pt-2 pb-1 text-xs font-medium text-[var(--color-muted-foreground)]',
   },
 })
 export class DropdownLabelComponent {}
@@ -277,6 +283,6 @@ export class DropdownLabelComponent {}
 @Component({
   selector: 'ui-dropdown-separator',
   template: '',
-  host: { class: '-mx-1 my-1 block h-px bg-[var(--color-border)]' },
+  host: { class: 'mx-2.5 my-1.5 block h-[var(--hairline,1px)] bg-[color-mix(in_oklab,var(--color-foreground)_14%,transparent)]' },
 })
 export class DropdownSeparatorComponent {}

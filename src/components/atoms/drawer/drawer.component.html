@@ -1,9 +1,9 @@
 @if (visible()) {
   <!-- Contenedor a pantalla completa; el panel se ancla al borde elegido. -->
-  <div class="fixed inset-0 z-[var(--z-modal)] flex" (click)="onBackdropClick()">
+  <div class="fixed inset-0 z-[var(--z-modal)] flex p-2" (click)="onBackdropClick()">
     <!-- Backdrop oscuro con transición de opacidad. -->
     <div
-      class="absolute inset-0 bg-black/50 transition-opacity duration-300"
+      [class]="backdropClasses"
       [class.opacity-100]="shown()"
       [class.opacity-0]="!shown()"
     ></div>
@@ -22,9 +22,9 @@
           type="button"
           (click)="close()"
           aria-label="Cerrar"
-          class="absolute right-4 top-4 z-10 flex items-center justify-center size-7 rounded-md text-[var(--color-muted-foreground)] hover:text-[var(--color-foreground)] hover:bg-[var(--color-accent)] transition-colors cursor-pointer"
+          [class]="closeClasses"
         >
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
         </button>
       }
 
