@@ -48,6 +48,7 @@ export * from './lib/atoms/table/table.types';
 export * from './lib/atoms/table/table.component';
 export * from './lib/atoms/tabs/tabs.component';
 export * from './lib/atoms/textarea/textarea.component';
+export * from './lib/atoms/timeline/timeline.component';
 export * from './lib/atoms/timepicker/timepicker.component';
 export * from './lib/atoms/timezone-select/timezone-select.component';
 /**

@@ -1,0 +1,19 @@
+<span aria-hidden="true" [class]="lineClasses()"></span>
+<div aria-hidden="true" [class]="railClasses()">
+  <span [class]="markerClasses()">
+    <span [class]="'peer/piece ' + pieceClasses()"><ng-content select="[slot=icon]" /></span>
+    <span data-dot [class]="dotClasses()"></span>
+  </span>
+</div>
+<div [class]="bodyClasses()">
+  <div class="flex items-baseline justify-between gap-3">
+    <p [class]="titleClasses()">{{ title() }}</p>
+    @if (time()) {
+      <span class="shrink-0 text-xs text-[var(--color-muted-foreground)]">{{ time() }}</span>
+    }
+  </div>
+  @if (pending()) {
+    <span class="sr-only">Pendiente</span>
+  }
+  <div class="text-[var(--color-muted-foreground)] empty:hidden"><ng-content /></div>
+</div>

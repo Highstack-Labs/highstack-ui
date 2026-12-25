@@ -1,0 +1,152 @@
+<div class="doc">
+  <app-page-header
+    section="Timeline"
+    subtitle="La historia de un cliente, un pedido o un documento, suceso a suceso."
+  />
+
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
+        <!-- Instalación -->
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">Importa la línea y sus sucesos:</p>
+          </div>
+          <app-code-block [code]="importExample" lang="typescript" />
+        </section>
+
+        <!-- Básico -->
+        <app-demo-block
+          tray
+          id="basic"
+          title="Básico"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <ui-timeline class="w-full max-w-sm">
+            <ui-timeline-item title="Contrato firmado" time="3 dic" color="success">
+              Café Nube aceptó el plan Pro.
+            </ui-timeline-item>
+            <ui-timeline-item title="Propuesta enviada" time="28 nov" color="info">
+              La preparó Sara Gil.
+            </ui-timeline-item>
+            <ui-timeline-item title="Primera llamada" time="21 nov" />
+          </ui-timeline>
+        </app-demo-block>
+
+        <app-demo-block
+          id="fondo-blanco"
+          title="Sobre fondo blanco"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <ui-timeline class="w-full max-w-sm">
+            <ui-timeline-item title="Contrato firmado" time="3 dic" color="success">
+              Café Nube aceptó el plan Pro.
+            </ui-timeline-item>
+            <ui-timeline-item title="Primera llamada" time="21 nov" />
+          </ui-timeline>
+        </app-demo-block>
+
+        <!-- Íconos y pendientes -->
+        <app-demo-block
+          tray
+          id="icons"
+          title="Con íconos y pasos pendientes"
+          [code]="iconsCode"
+          class="block scroll-mt-20"
+        >
+          <ui-timeline class="w-full max-w-sm">
+            <ui-timeline-item title="Pago recibido" time="10:24" color="success">
+              <app-icon slot="icon" name="check" />
+              $240 con tarjeta.
+            </ui-timeline-item>
+            <ui-timeline-item title="Pedido en camino" time="12:10" color="primary">
+              <app-icon slot="icon" name="arrow" />
+              Salió del almacén de Guadalajara.
+            </ui-timeline-item>
+            <ui-timeline-item title="Entrega" time="Mañana" pending>
+              <app-icon slot="icon" name="download" />
+              Entre 9:00 y 14:00.
+            </ui-timeline-item>
+          </ui-timeline>
+        </app-demo-block>
+
+        <!-- Contenido libre -->
+        <app-demo-block
+          tray
+          id="content"
+          title="Con cualquier contenido"
+          [code]="contentCode"
+          class="block scroll-mt-20"
+        >
+          <ui-timeline class="w-full max-w-md">
+            <ui-timeline-item title="Iván Peña comentó" time="Hace 1 h" color="info">
+              <app-icon slot="icon" name="message" />
+              <ui-card class="mt-2">
+                <ui-card-content class="text-sm">
+                  ¿Podemos adelantar la entrega al jueves?
+                </ui-card-content>
+              </ui-card>
+            </ui-timeline-item>
+            <ui-timeline-item title="Solicitud creada" time="Ayer">
+              <div class="mt-2 flex gap-2">
+                <ui-badge>Diseño</ui-badge>
+                <ui-badge color="warning">Prioritario</ui-badge>
+              </div>
+            </ui-timeline-item>
+          </ui-timeline>
+        </app-demo-block>
+
+        <!-- Colores -->
+        <app-demo-block
+          tray
+          id="colors"
+          title="Colores"
+          [code]="colorsCode"
+          class="block scroll-mt-20"
+        >
+          <ui-timeline class="w-36">
+            @for (color of colors; track color) {
+              <ui-timeline-item [title]="color" [color]="color" />
+            }
+          </ui-timeline>
+          <ui-timeline class="w-36">
+            @for (color of colors; track color) {
+              <ui-timeline-item [title]="color" [color]="color">
+                <app-icon slot="icon" name="check" />
+              </ui-timeline-item>
+            }
+          </ui-timeline>
+        </app-demo-block>
+
+        <!-- Tamaños -->
+        <app-demo-block
+          tray
+          id="sizes"
+          title="Tamaño pequeño"
+          [code]="sizesCode"
+          class="block scroll-mt-20"
+        >
+          <ui-timeline size="sm" class="w-full max-w-xs">
+            <ui-timeline-item title="Archivo aprobado" time="Hoy" color="success">
+              <app-icon slot="icon" name="check" />
+              Por Ana Ruiz.
+            </ui-timeline-item>
+            <ui-timeline-item title="Archivo subido" time="Ayer">Por Iván Peña.</ui-timeline-item>
+          </ui-timeline>
+        </app-demo-block>
+
+        <!-- API -->
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table
+            [rows]="apiRows"
+            [headers]="['Componente / Prop', 'Tipo', 'Por defecto']"
+          />
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

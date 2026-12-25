@@ -111,19 +111,17 @@
             <ui-avatar size="sm" name="Luis Mora" />
           </ui-avatar-group>
         </div>
-        @for (a of activity; track a.who; let last = $last) {
-          <div class="flex items-center gap-3">
-            <ui-avatar size="sm" [name]="a.who" />
-            <p class="min-w-0 flex-1 text-sm">
-              <span class="font-medium">{{ a.who }}</span>
-              <span class="text-[var(--color-muted-foreground)]"> {{ a.what }}</span>
-            </p>
-            <span class="shrink-0 text-xs text-[var(--color-muted-foreground)]">{{ a.when }}</span>
-          </div>
-          @if (!last) {
-            <ui-separator />
+        <ui-timeline size="sm">
+          @for (a of activity; track a.title) {
+            <ui-timeline-item
+              [title]="a.title"
+              [time]="a.when"
+              [color]="a.color"
+              [pending]="a.pending"
+              >{{ a.detail }}</ui-timeline-item
+            >
           }
-        }
+        </ui-timeline>
       </ui-card-content>
     </ui-card>
 

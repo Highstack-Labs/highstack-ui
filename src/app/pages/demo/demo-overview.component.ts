@@ -25,10 +25,14 @@ import {
   LoadingOverlayComponent,
   ProgressRingComponent,
 } from '../../../components/atoms/loading/loading.component';
-import { SeparatorComponent } from '../../../components/atoms/separator/separator.component';
 import { StatComponent } from '../../../components/atoms/stat/stat.component';
 import { StepperComponent } from '../../../components/atoms/stepper/stepper.component';
 import { SwitchComponent } from '../../../components/atoms/switch/switch.component';
+import {
+  TimelineColor,
+  TimelineComponent,
+  TimelineItemComponent,
+} from '../../../components/atoms/timeline/timeline.component';
 import { PRODUCTS } from './demo-data';
 import { BrandLockupComponent } from '../../shared/brand/product-mark.component';
 
@@ -51,10 +55,11 @@ import { BrandLockupComponent } from '../../shared/brand/product-mark.component'
     DateRangePickerComponent,
     LoadingOverlayComponent,
     ProgressRingComponent,
-    SeparatorComponent,
     StatComponent,
     StepperComponent,
     SwitchComponent,
+    TimelineComponent,
+    TimelineItemComponent,
   ],
   templateUrl: './demo-overview.component.html',
 })
@@ -121,10 +126,38 @@ export class DemoOverviewComponent {
     { label: 'Listo' },
   ];
 
-  protected readonly activity = [
-    { who: 'Sara Gil', what: 'cerró la venta con Café Nube', when: 'Hace 5 min' },
-    { who: 'Iván Peña', what: 'subió 3 documentos', when: 'Hace 40 min' },
-    { who: 'Ana Ruiz', what: 'agendó una llamada', when: 'Ayer' },
+  protected readonly activity: {
+    title: string;
+    detail: string;
+    when: string;
+    color: TimelineColor;
+    pending?: boolean;
+  }[] = [
+    {
+      title: 'Entrega de Studio',
+      detail: 'La lleva Sara Gil',
+      when: 'Mañana',
+      color: 'secondary',
+      pending: true,
+    },
+    {
+      title: 'Venta cerrada',
+      detail: 'Sara Gil, con Café Nube',
+      when: 'Hace 5 min',
+      color: 'success',
+    },
+    {
+      title: 'Tres documentos nuevos',
+      detail: 'Los subió Iván Peña',
+      when: 'Hace 40 min',
+      color: 'info',
+    },
+    {
+      title: 'Llamada agendada',
+      detail: 'Ana Ruiz, con Faro Legal',
+      when: 'Ayer',
+      color: 'primary',
+    },
   ];
 }
 

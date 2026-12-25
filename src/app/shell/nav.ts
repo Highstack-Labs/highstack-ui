@@ -23,6 +23,7 @@ const NEW = [
   'Date Range Picker',
   'Command',
   'Stat',
+  'Timeline',
 ];
 
 const atom = (label: string): NavItem => ({
@@ -70,7 +71,10 @@ export const NAV: NavGroup[] = [
     label: 'Navegación',
     items: ['Tabs', 'Accordion', 'Breadcrumb', 'Pagination', 'Stepper'].map(atom),
   },
-  { label: 'Datos', items: ['Card', 'Stat', 'Table', 'Badge', 'Avatar', 'Separator'].map(atom) },
+  {
+    label: 'Datos',
+    items: ['Card', 'Stat', 'Table', 'Badge', 'Avatar', 'Timeline', 'Separator'].map(atom),
+  },
   { label: 'Estado', items: ['Alert', 'Toast', 'Loading', 'Empty State'].map(atom) },
 ];
 

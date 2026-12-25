@@ -879,6 +879,19 @@ API **híbrida**: los pasos se declaran por array `[steps]` o por componentes `<
 | `linear`      | `boolean` (solo navega a pasos ya completados) | `false` |
 | `clickable`   | `boolean`                         | `true`         |
 
+### `<ui-timeline>` + `<ui-timeline-item>`
+
+La historia de un cliente, un pedido o un documento, suceso a suceso.
+
+```html
+<ui-timeline>
+  <ui-timeline-item title="Pago recibido" time="Hoy, 10:24" color="success">Café Nube pagó $240.</ui-timeline-item>
+  <ui-timeline-item title="Entrega" time="Mañana" pending />
+</ui-timeline>
+```
+
+`<ui-timeline>`: `size` (`'sm' | 'md'`). `<ui-timeline-item>`: `title` (**requerido**), `time`, `color` (`'primary' | 'secondary' | 'info' | 'success' | 'warning' | 'destructive'`), `pending`, y el slot `[slot=icon]` con un `<svg>`.
+
 ### `<ui-table>`
 
 Tabla **data-driven**: pasas `[data]` y `[columns]` y renderiza todo, incluido acceso anidado por path (`'direccion.ciudad'`). Para celdas con render custom, declaras un `<ng-template tableCell="FIELD">` y solo esa columna lo usa. No se escriben filas ni celdas a mano.
@@ -1006,7 +1019,7 @@ ModalComponent, ModalHeaderComponent, ModalTitleComponent, ModalDescriptionCompo
 DrawerComponent, DrawerHeaderComponent, DrawerTitleComponent, DrawerDescriptionComponent, DrawerContentComponent, DrawerFooterComponent,
 PopoverComponent, PopoverTriggerDirective, SeparatorComponent,
 DialogService, DialogRef, DIALOG_DATA, DialogOutletComponent,
-StepperComponent, StepComponent,
+StepperComponent, StepComponent, TimelineComponent, TimelineItemComponent,
 AlertComponent, TooltipDirective,
 DropdownComponent, DropdownTriggerDirective, DropdownItemComponent, DropdownLabelComponent, DropdownSeparatorComponent,
 CommandComponent, CommandItem (tipo),

@@ -749,6 +749,19 @@ this.toast.show({ type: 'info', message: 'Eliminado', action: { label: 'Deshacer
 </ui-stepper>
 ```
 
+### Timeline
+`TimelineComponent` + `TimelineItemComponent` · `<ui-timeline>` + `<ui-timeline-item>`
+- La historia de algo, suceso a suceso. Para un proceso con pasos fijos y uno activo usa `ui-stepper`.
+- Línea: `size` (`'sm'|'md'`).
+- Suceso: `title` (**requerido**), `time` (string ya escrito: «Hace 5 min»), `color` (`'primary'|'secondary'|'info'|'success'|'warning'|'destructive'`, def. `'secondary'`), `pending` (todavía no ocurre: punto hueco y línea punteada). El contenido es el detalle. Slot `[slot=icon]` (**un `<svg>`**) cambia el punto por una pieza con ícono.
+
+```html
+<ui-timeline>
+  <ui-timeline-item title="Pago recibido" time="Hoy, 10:24" color="success">Café Nube pagó $240.</ui-timeline-item>
+  <ui-timeline-item title="Entrega" time="Mañana" pending />
+</ui-timeline>
+```
+
 ### Table (el más complejo — leer con atención)
 `TableComponent` + `TableCellDirective` + tipo `TableColumn` · `<ui-table>` + `<ng-template tableCell="…">`
 
@@ -823,7 +836,7 @@ ModalComponent, ModalHeaderComponent, ModalTitleComponent, ModalDescriptionCompo
 DrawerComponent, DrawerHeaderComponent, DrawerTitleComponent, DrawerDescriptionComponent, DrawerContentComponent, DrawerFooterComponent,
 PopoverComponent, PopoverTriggerDirective, SeparatorComponent,
 DialogService, DialogRef, DIALOG_DATA,
-StepperComponent, StepComponent,
+StepperComponent, StepComponent, TimelineComponent, TimelineItemComponent,
 AlertComponent, TooltipDirective,
 DropdownComponent, DropdownTriggerDirective, DropdownItemComponent, DropdownLabelComponent, DropdownSeparatorComponent,
 CommandComponent, CommandItem (tipo),
