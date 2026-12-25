@@ -48,8 +48,8 @@ describe('StatComponent', () => {
       create({ data })
         .el.querySelector('path[stroke]:not([stroke=currentColor])')!
         .getAttribute('d')!;
-    expect(line([10, 20])).toBe('M0,100C50,100 50,0 100,0');
-    expect(line([7, 7])).toBe('M0,50C50,50 50,50 100,50');
+    expect(line([10, 20])).toBe('M0,100C33.333,66.667 66.667,33.333 100,0');
+    expect(line([7, 7])).toBe('M0,50C33.333,50 66.667,50 100,50');
   });
 
   it('resume la historia para el lector de pantalla', () => {

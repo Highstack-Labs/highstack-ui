@@ -94,7 +94,10 @@ describe('BarChartComponent', () => {
     });
     c.hover(0);
     expect(c.tooltip()).toBe('EneVentas$100Gastos$50Total$150');
-    expect(c.groups().map((g) => g.classList.contains('opacity-40'))).toEqual([false, true, true]);
+    const dimmed = (g: Element) => !!g.querySelector('.opacity-50');
+    expect(c.groups().map(dimmed)).toEqual([false, true, true]);
+    const band = (g: Element) => g.querySelector('[data-band]')!.classList.contains('opacity-100');
+    expect(c.groups().map(band)).toEqual([true, false, false]);
     c.plot().dispatchEvent(new Event('pointerleave'));
     c.fixture.detectChanges();
     expect(c.tooltip()).toBeUndefined();

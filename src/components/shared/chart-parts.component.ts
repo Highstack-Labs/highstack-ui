@@ -1,5 +1,5 @@
 import { Component, booleanAttribute, input } from '@angular/core';
-import { PANEL_FLOAT, PANEL_SURFACE } from './panel-styles';
+import { PANEL_DIVIDER, PANEL_FLOAT, PANEL_SURFACE } from './panel-styles';
 
 /** Nombre y color de una serie. */
 export interface ChartKey {
@@ -21,7 +21,7 @@ export interface ChartReadout {
     @for (item of items(); track item.name) {
       <span class="flex items-center gap-1.5">
         <span
-          [class]="line() ? 'h-0.5 w-3.5 rounded-full' : 'size-2.5 rounded-[3px]'"
+          [class]="line() ? 'h-[3px] w-3 rounded-full' : 'size-2 rounded-[3px]'"
           [style.background]="item.color"
         ></span
         >{{ item.name }}
@@ -45,7 +45,7 @@ export class ChartLegendComponent {
     <p class="font-medium text-[var(--color-foreground)]">{{ readout().title }}</p>
     @for (row of readout().rows; track row.name) {
       <p class="flex items-center gap-2">
-        <span class="h-0.5 w-3 rounded-full" [style.background]="row.color"></span>
+        <span class="h-3 w-[3px] rounded-full" [style.background]="row.color"></span>
         <span>{{ row.name }}</span>
         <span class="ml-auto pl-3 font-semibold text-[var(--color-foreground)]">{{
           row.text
@@ -53,7 +53,7 @@ export class ChartLegendComponent {
       </p>
     }
     @if (readout().total) {
-      <p class="flex items-center justify-between gap-3 pt-0.5">
+      <p [class]="totalClasses">
         <span>Total</span>
         <span class="font-semibold text-[var(--color-foreground)]">{{ readout().total }}</span>
       </p>
@@ -62,10 +62,11 @@ export class ChartLegendComponent {
   host: {
     'data-tooltip': '',
     'aria-hidden': 'true',
-    class: `pointer-events-none absolute z-10 block min-w-32 space-y-1 px-3 py-2 text-xs whitespace-nowrap text-[var(--color-muted-foreground)] tabular-nums ${PANEL_SURFACE} ${PANEL_FLOAT} rounded-xl!`,
+    class: `pointer-events-none absolute z-10 block min-w-32 space-y-1.5 px-3 py-2.5 text-xs whitespace-nowrap text-[var(--color-muted-foreground)] tabular-nums ${PANEL_SURFACE} ${PANEL_FLOAT} rounded-xl!`,
   },
 })
 export class ChartTooltipComponent {
+  protected readonly totalClasses = `mt-2 flex items-center justify-between gap-3 border-t-[length:var(--hairline,1px)] pt-1.5 ${PANEL_DIVIDER}`;
   readonly readout = input.required<ChartReadout>();
 }
 
@@ -124,7 +125,7 @@ export class ChartTableComponent {
       }
     </div>
   `,
-  host: { 'aria-hidden': 'true', class: 'relative block shrink-0 pr-3' },
+  host: { 'aria-hidden': 'true', class: 'relative block shrink-0 pr-3 text-[11px]' },
 })
 export class ChartAxisComponent {
   readonly ticks = input.required<readonly { value: number; at: number; label: string }[]>();

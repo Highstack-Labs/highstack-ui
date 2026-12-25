@@ -41,14 +41,14 @@ describe('DonutChartComponent', () => {
 
   it('reparte el anillo según el valor, una parte tras otra', () => {
     const c = create();
-    const length = (slice: SVGElement) => parseFloat(slice.style.strokeDasharray);
-    const [crm, cloud, ai] = c.slices().map(length);
-    expect(crm).toBeGreaterThan(48);
-    expect(crm).toBeLessThan(50); // el hueco entre partes
-    expect(crm - cloud).toBeCloseTo(20, 5);
-    expect(cloud - ai).toBeCloseTo(10, 5);
-    const starts = c.slices().map((s) => -Number(s.getAttribute('stroke-dashoffset')));
-    expect(starts[1] - starts[0]).toBeCloseTo(50, 5);
+    // Dónde empieza el borde exterior de cada parte, en vueltas de 0 a 100 desde arriba.
+    const starts = c.slices().map((slice) => {
+      const [x, y] = slice.getAttribute('d')!.slice(1).split('A')[0].split(',').map(Number);
+      return ((Math.atan2(x - 50, 50 - y) / (2 * Math.PI) + 1) % 1) * 100;
+    });
+    expect(starts[0]).toBeLessThan(2); // el hueco y la esquina
+    expect(starts[1] - starts[0]).toBeCloseTo(50, 1);
+    expect(starts[2] - starts[1]).toBeCloseTo(30, 1);
   });
 
   it('la leyenda lleva valor y porcentaje, y el centro el total', () => {
@@ -95,7 +95,7 @@ describe('DonutChartComponent', () => {
         { name: 'C', value: -2 },
       ],
     });
-    expect(c.slices().map((s) => s.getAttribute('stroke'))).toEqual(['var(--chart-2)']);
+    expect(c.slices().map((s) => s.getAttribute('fill'))).toEqual(['var(--chart-2)']);
     expect(c.legend()).toEqual(['B5100%']);
   });
 

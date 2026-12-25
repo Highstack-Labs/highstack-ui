@@ -1,4 +1,4 @@
-import { axisFormatter, labelStep, niceScale, seriesColor } from './chart';
+import { axisFormatter, labelStep, niceScale, ringSlice, seriesColor, smoothPath } from './chart';
 
 describe('niceScale', () => {
   it('usa números redondos y siempre incluye el cero', () => {
@@ -51,5 +51,48 @@ describe('ejes', () => {
     expect(labelStep(months, 800)).toBe(1);
     expect(labelStep(months, 200)).toBe(2);
     expect(labelStep(months, 0)).toBe(1);
+  });
+});
+
+describe('smoothPath', () => {
+  const curve = (ys: number[]) =>
+    [...smoothPath(ys.map((y, i) => ({ x: i * 30, y }))).matchAll(/[\d.-]+,([\d.-]+)/g)].map(
+      ([, y]) => Number(y),
+    );
+
+  it('nunca pasa de los valores reales', () => {
+    const ys = [10, 80, 75, 20, 90];
+    const drawn = curve(ys);
+    ys.slice(1).forEach((y, i) => {
+      const [low, high] = [Math.min(ys[i], y), Math.max(ys[i], y)];
+      // Los dos puntos de control y el final de cada tramo.
+      for (const value of drawn.slice(1 + i * 3, 4 + i * 3)) {
+        expect(value).toBeGreaterThanOrEqual(low);
+        expect(value).toBeLessThanOrEqual(high);
+      }
+    });
+  });
+
+  it('con una pendiente constante dibuja una recta, sin escalones', () => {
+    expect(curve([0, 30, 60])).toEqual([0, 10, 20, 30, 40, 50, 60]);
+  });
+
+  it('aguanta series sin puntos o con uno', () => {
+    expect(smoothPath([])).toBe('');
+    expect(smoothPath([{ x: 5, y: 7 }])).toBe('M5,7');
+  });
+});
+
+describe('ringSlice', () => {
+  const ring = { outer: 49, inner: 36, corner: 2, gap: 1.5 };
+
+  it('usa el arco largo solo al pasar de media vuelta', () => {
+    expect(ringSlice(0, 70, ring)).toContain('A49,49 0 1 1');
+    expect(ringSlice(0, 30, ring)).toContain('A49,49 0 0 1');
+  });
+
+  it('el total es un anillo entero y una parte mínima no se rompe', () => {
+    expect(ringSlice(0, 100, ring).match(/Z/g)).toHaveLength(2);
+    expect(ringSlice(40, 40.01, ring)).not.toContain('NaN');
   });
 });

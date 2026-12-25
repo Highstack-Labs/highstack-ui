@@ -8,7 +8,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { SkeletonComponent } from '../loading/loading.component';
-import { CHART_COLORS, moveActive } from '../../shared/chart';
+import { CHART_COLORS, moveActive, ringSlice } from '../../shared/chart';
 import { ChartTableComponent } from '../../shared/chart-parts.component';
 import { CONTROL_FOCUS } from '../../shared/field-styles';
 import { PANEL_ITEM_ACTIVE } from '../../shared/panel-styles';
@@ -23,10 +23,11 @@ export interface DonutSegment {
   color?: string;
 }
 
-/** Diámetro (px) y grosor del anillo en unidades del dibujo, que mide 100 × 100. */
+/** Diámetro (px). El anillo va en unidades del dibujo, que mide 100 × 100. */
 const DIAMETER: Record<DonutChartSize, number> = { sm: 132, md: 176, lg: 220 };
-const STROKE = 13;
-const RADIUS = 50 - STROKE / 2 - 1;
+const OUTER = 49;
+const INNER = 36.5;
+const CORNER = 2.2;
 
 /**
  * Gráfica de dona: cómo se reparte un total entre pocas partes.
@@ -66,7 +67,6 @@ export class DonutChartComponent {
   private readonly plotRef = viewChild<ElementRef<HTMLElement>>('plot');
 
   protected readonly diameter = computed(() => DIAMETER[this.size()]);
-  protected readonly radius = RADIUS;
 
   /** Las partes que se pintan: sin ceros ni negativos, y las que sobran juntas en «Otros». */
   private readonly parts = computed<Required<DonutSegment>[]>(() => {
@@ -83,9 +83,13 @@ export class DonutChartComponent {
   protected readonly empty = computed(() => !this.parts().length);
 
   protected readonly slices = computed(() => {
-    // Entre dos partes queda un hueco de 2 px, medido sobre la circunferencia.
-    const gap =
-      this.parts().length > 1 ? ((2 / this.diameter()) * 100 * 100) / (2 * Math.PI * RADIUS) : 0;
+    // Entre dos partes queda un hueco de 2.5 px.
+    const ring = {
+      outer: OUTER,
+      inner: INNER,
+      corner: CORNER,
+      gap: (2.5 / this.diameter()) * 100,
+    };
     let from = 0;
     return this.parts().map(({ name, value, color }) => {
       const share = (value / this.total()) * 100;
@@ -94,11 +98,8 @@ export class DonutChartComponent {
         color,
         text: this.write(value),
         percent: this.percent(value / this.total()),
-        from,
         to: from + share,
-        // Una parte mínima sigue siendo visible.
-        dash: `${Math.max(0.4, share - gap)} 100`,
-        offset: -(from + gap / 2),
+        path: ringSlice(from, this.parts().length > 1 ? from + share : 100, ring),
       };
       from += share;
       return slice;
@@ -143,7 +144,7 @@ export class DonutChartComponent {
     const y = (event.clientY - rect.top) * scale - 50;
     const distance = Math.hypot(x, y);
     // Con unos píxeles de margen a cada lado del anillo.
-    if (distance > 54 || distance < RADIUS - STROKE / 2 - 5) return this.active.set(null);
+    if (distance > 54 || distance < INNER - 5) return this.active.set(null);
     // Desde arriba y en el sentido del reloj, de 0 a 100.
     const turn = ((Math.atan2(x, -y) / (2 * Math.PI) + 1) % 1) * 100;
     const index = this.slices().findIndex((slice) => turn < slice.to);
@@ -172,13 +173,13 @@ export class DonutChartComponent {
   protected readonly plotClasses = `relative shrink-0 rounded-full outline-none ${CONTROL_FOCUS}`;
   protected sliceClasses(index: number): string {
     const active = this.active();
-    const dimmed = active !== null && active !== index ? 'opacity-35' : '';
-    // Al aparecer, cada parte crece desde su inicio.
-    return `transition-[opacity,stroke-dasharray,stroke-width] duration-500 ease-out starting:[stroke-dasharray:0_100] motion-reduce:transition-none ${dimmed}`;
+    // La parte señalada se acerca un poco; las demás se atenúan.
+    const state = active === null ? '' : active === index ? 'scale-[1.03]' : 'opacity-35';
+    return `origin-center transition-[opacity,scale] duration-200 ease-out motion-reduce:transition-none ${state}`;
   }
-  protected strokeWidth(index: number): number {
-    return this.active() === index ? STROKE + 2 : STROKE;
-  }
+  /** Al aparecer, el anillo gira hasta su sitio. */
+  protected readonly ringClasses =
+    'size-full overflow-visible transition-[rotate,scale,opacity] duration-700 ease-[cubic-bezier(0.3,0.9,0.4,1)] starting:-rotate-90 starting:scale-95 starting:opacity-0 motion-reduce:transition-none';
   protected rowClasses(index: number): string {
     return `-mx-2 flex items-center gap-2 rounded-lg px-2 py-1.5 transition-colors ${this.active() === index ? PANEL_ITEM_ACTIVE : ''}`;
   }

@@ -29,25 +29,17 @@
       (pointerdown)="onPoint($event)"
       (pointerleave)="active.set(null)"
     >
-      <!-- Girado un cuarto de vuelta para empezar arriba. -->
       <svg
         aria-hidden="true"
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 100 100"
-        class="size-full -rotate-90 overflow-visible"
+        [class]="ringClasses"
       >
         @for (slice of slices(); track slice.name; let i = $index) {
-          <circle
+          <path
             data-slice
-            cx="50"
-            cy="50"
-            [attr.r]="radius"
-            fill="none"
-            pathLength="100"
-            [attr.stroke]="slice.color"
-            [attr.stroke-width]="strokeWidth(i)"
-            [attr.stroke-dashoffset]="slice.offset"
-            [style.stroke-dasharray]="slice.dash"
+            [attr.d]="slice.path"
+            [attr.fill]="slice.color"
             [class]="sliceClasses(i)"
           />
         }
@@ -74,7 +66,7 @@
           (pointerenter)="active.set(i)"
           (pointerleave)="active.set(null)"
         >
-          <span class="size-2.5 shrink-0 rounded-[3px]" [style.background]="slice.color"></span>
+          <span class="size-2 shrink-0 rounded-[3px]" [style.background]="slice.color"></span>
           <span class="min-w-0 truncate text-[var(--color-muted-foreground)]">{{
             slice.name
           }}</span>

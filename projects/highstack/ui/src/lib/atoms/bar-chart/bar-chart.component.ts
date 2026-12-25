@@ -1,6 +1,13 @@
 import { Component, booleanAttribute, computed, input } from '@angular/core';
 import { SkeletonComponent } from '../loading/loading.component';
-import { axisFormatter, labelStep, niceScale } from '../../shared/chart';
+import {
+  CHART_BASELINE,
+  CHART_GRID,
+  CHART_LABEL_ACTIVE,
+  axisFormatter,
+  labelStep,
+  niceScale,
+} from '../../shared/chart';
 import { ChartBase } from '../../shared/chart-base';
 import {
   ChartAxisComponent,
@@ -184,26 +191,31 @@ export class BarChartComponent extends ChartBase {
   }
 
   protected barClasses(bar: Bar): string {
-    // Redonda solo en la punta: la base recta deja claro dónde empieza.
+    // Redonda en la punta: la base recta deja claro dónde empieza. Los tramos de en medio, apenas.
     const [grow, tip] = this.horizontal()
       ? [
           `inset-y-0 starting:scale-x-0 ${bar.negative ? 'origin-right' : 'origin-left'}`,
-          bar.negative ? 'rounded-l-[4px]' : 'rounded-r-[4px]',
+          bar.negative ? 'rounded-l-[6px]' : 'rounded-r-[6px]',
         ]
       : [
           `inset-x-0 starting:scale-y-0 ${bar.negative ? 'origin-top' : 'origin-bottom'}`,
-          bar.negative ? 'rounded-b-[4px]' : 'rounded-t-[4px]',
+          bar.negative ? 'rounded-b-[6px]' : 'rounded-t-[6px]',
         ];
+    // Un filo de luz arriba, como el resto de las piezas del kit.
     const paint =
-      'bg-linear-to-b from-[color-mix(in_oklab,var(--bar),white_14%)] to-[var(--bar)] to-60%';
-    return `absolute ${grow} ${bar.tip ? tip : ''} ${paint} transition-[scale,height,width,bottom,left] duration-500 ease-[cubic-bezier(0.3,0.9,0.4,1)] motion-reduce:transition-none`;
+      'bg-linear-to-b from-[color-mix(in_oklab,var(--bar),white_18%)] to-[var(--bar)] shadow-[inset_0_0.5px_0_rgb(255_255_255/0.3)]';
+    return `absolute ${grow} ${this.stacked() ? 'rounded-[2px]' : ''} ${bar.tip ? tip : ''} ${paint} transition-[scale,height,width,bottom,left] duration-500 ease-[cubic-bezier(0.3,0.9,0.4,1)] motion-reduce:transition-none`;
   }
 
   protected readonly plotClasses = `rounded-md outline-none ${CONTROL_FOCUS}`;
-  protected readonly gridClasses =
-    'pointer-events-none absolute border-[color-mix(in_oklab,var(--color-foreground)_9%,transparent)]';
-  protected readonly baselineClasses =
-    'pointer-events-none absolute border-[color-mix(in_oklab,var(--color-foreground)_26%,transparent)]';
+  protected readonly gridClasses = CHART_GRID;
+  protected readonly baselineClasses = CHART_BASELINE;
+  protected readonly activeLabel = CHART_LABEL_ACTIVE;
+  /** Franja suave detrás de la categoría señalada. */
+  protected bandClasses(index: number): string {
+    const shown = this.active() === index ? 'opacity-100' : 'opacity-0';
+    return `absolute inset-0 rounded-lg bg-[color-mix(in_oklab,oklch(0.55_0.07_286)_8%,transparent)] transition-opacity duration-150 motion-reduce:transition-none ${shown}`;
+  }
 
   protected override total(row: readonly (number | null)[]) {
     return this.stacked() && row.length > 1 ? sum(row) : null;

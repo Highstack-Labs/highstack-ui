@@ -34,19 +34,15 @@
       >
         @for (tick of ticks(); track tick.value) {
           <span
-            class="pointer-events-none absolute inset-x-0 border-t-[length:var(--hairline,1px)]"
-            [class]="
-              tick.value
-                ? 'border-[color-mix(in_oklab,var(--color-foreground)_9%,transparent)]'
-                : 'border-[color-mix(in_oklab,var(--color-foreground)_26%,transparent)]'
-            "
+            class="inset-x-0 border-t-[length:var(--hairline,1px)]"
+            [class]="tick.value ? gridClasses : baselineClasses"
             [style.bottom.%]="tick.at"
           ></span>
         }
         @if (crosshair() !== null) {
           <span
             data-crosshair
-            class="pointer-events-none absolute inset-y-0 border-l-[length:var(--hairline,1px)] border-[color-mix(in_oklab,var(--color-foreground)_34%,transparent)]"
+            class="pointer-events-none absolute inset-y-0 w-px -translate-x-1/2 bg-linear-to-b from-transparent via-[color-mix(in_oklab,var(--color-foreground)_28%,transparent)] via-15% to-[color-mix(in_oklab,var(--color-foreground)_28%,transparent)]"
             [style.left.%]="crosshair()"
           ></span>
         }
@@ -62,8 +58,8 @@
             @if (area()) {
               <defs>
                 <linearGradient [attr.id]="gradientId + '-' + $index" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" [attr.stop-color]="line.color" stop-opacity="0.2" />
-                  <stop offset="1" [attr.stop-color]="line.color" stop-opacity="0.02" />
+                  <stop offset="0" [attr.stop-color]="line.shade" stop-opacity="0.26" />
+                  <stop offset="1" [attr.stop-color]="line.shade" stop-opacity="0" />
                 </linearGradient>
               </defs>
               <path
@@ -86,10 +82,11 @@
         </svg>
 
         @for (marker of markers(); track $index) {
-          <!-- El aro del color de la superficie separa el punto de la línea que cruza. -->
+          <!-- El aro del color de la superficie separa el punto de la línea; el halo lo hace fácil de ver. -->
           <span
             data-marker
-            class="pointer-events-none absolute size-2 -translate-1/2 rounded-full shadow-[0_0_0_2px_var(--surface,var(--color-background))]"
+            class="pointer-events-none absolute size-2 -translate-1/2 rounded-full shadow-[0_0_0_2px_var(--surface,var(--color-background)),0_0_0_5px_color-mix(in_oklab,var(--dot)_16%,transparent)]"
+            [style.--dot]="marker.color"
             [style.background]="marker.color"
             [style.left.%]="marker.x"
             [style.top.%]="marker.y"
@@ -121,9 +118,11 @@
 
       <div aria-hidden="true" class="mt-2 flex h-4">
         @for (label of categoryLabels(); track $index) {
-          <span class="flex min-w-0 flex-1 justify-center leading-4 whitespace-nowrap">{{
-            label
-          }}</span>
+          <span
+            class="flex min-w-0 flex-1 justify-center leading-4 whitespace-nowrap transition-colors"
+            [class]="active() === $index ? activeLabel : ''"
+            >{{ label }}</span
+          >
         }
       </div>
     </div>

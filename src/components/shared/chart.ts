@@ -21,6 +21,14 @@ export function seriesColor(series: readonly ChartSeries[], index: number): stri
   return index < CHART_COLORS ? `var(--chart-${index + 1})` : 'var(--color-muted-foreground)';
 }
 
+/** Cuadrícula y línea del cero: guían la vista sin competir con los datos. */
+export const CHART_GRID =
+  'pointer-events-none absolute border-[color-mix(in_oklab,var(--color-foreground)_7%,transparent)]';
+export const CHART_BASELINE =
+  'pointer-events-none absolute border-[color-mix(in_oklab,var(--color-foreground)_18%,transparent)]';
+/** Etiqueta de la categoría señalada. */
+export const CHART_LABEL_ACTIVE = 'font-medium text-[var(--color-foreground)]';
+
 export interface ChartScale {
   min: number;
   max: number;
@@ -93,14 +101,67 @@ export function moveActive(
   active.set(target[event.key]);
 }
 
-/** Línea suave por los puntos dados, que nunca pasa de los valores reales. */
+/**
+ * Línea suave por los puntos dados, que nunca pasa de los valores reales: solo se aplana en los
+ * picos y los valles, y entre ellos sigue su pendiente (interpolación cúbica monótona).
+ */
 export function smoothPath(points: readonly { x: number; y: number }[]): string {
+  if (!points.length) return '';
+  const slopes = points.slice(1).map((p, i) => (p.y - points[i].y) / (p.x - points[i].x));
+  const tangents = points.map((_, i) => {
+    const [before, after] = [slopes[i - 1], slopes[i]];
+    if (before === undefined || after === undefined) return before ?? after ?? 0;
+    // Media armónica: con pendientes de signo contrario es un pico, y ahí va plana.
+    return before * after > 0 ? (2 * before * after) / (before + after) : 0;
+  });
   return points
     .map(({ x, y }, i) => {
       if (!i) return `M${x},${y}`;
-      const previous = points[i - 1];
-      const middle = (previous.x + x) / 2;
-      return `C${middle},${previous.y} ${middle},${y} ${x},${y}`;
+      const from = points[i - 1];
+      const third = (x - from.x) / 3;
+      const [leave, arrive] = [from.y + tangents[i - 1] * third, y - tangents[i] * third];
+      return `C${round(from.x + third)},${round(leave)} ${round(x - third)},${round(arrive)} ${x},${y}`;
     })
     .join('');
 }
+
+/**
+ * Parte de un anillo con las esquinas redondeadas, en un dibujo de 100 × 100. `from` y `to` van de
+ * 0 a 100, desde arriba y en el sentido del reloj; `gap` es el hueco con la vecina.
+ */
+export function ringSlice(
+  from: number,
+  to: number,
+  { outer, inner, corner, gap }: { outer: number; inner: number; corner: number; gap: number },
+): string {
+  const at = (radius: number, angle: number) =>
+    `${round(50 + radius * Math.sin(angle))},${round(50 - radius * Math.cos(angle))}`;
+  if (to - from >= 100) {
+    const ring = (r: number, sweep: number) =>
+      `M${at(r, 0)}A${r},${r} 0 1 ${sweep} ${at(r, Math.PI)}A${r},${r} 0 1 ${sweep} ${at(r, 0)}Z`;
+    return ring(outer, 1) + ring(inner, 0);
+  }
+
+  const middle = (outer + inner) / 2;
+  const [center, half] = [((from + to) / 100) * Math.PI, ((to - from) / 100) * Math.PI];
+  // El hueco mide lo mismo por dentro y por fuera. Una parte mínima sigue siendo visible.
+  const reach = (radius: number) => Math.max(0.35 / middle, half - gap / 2 / radius);
+  const [a, b] = [reach(outer), reach(inner)];
+  // La esquina se encoge en las partes finas, para no deformarlas.
+  const r = Math.min(corner, (outer - inner) / 2, a * outer, b * inner);
+  const [cut, notch] = [r / outer, r / inner];
+  const large = (angle: number) => (angle * 2 > Math.PI ? 1 : 0);
+  return [
+    `M${at(outer, center - a + cut)}`,
+    `A${outer},${outer} 0 ${large(a - cut)} 1 ${at(outer, center + a - cut)}`,
+    `Q${at(outer, center + a)} ${at(outer - r, center + a)}`,
+    `L${at(inner + r, center + b)}`,
+    `Q${at(inner, center + b)} ${at(inner, center + b - notch)}`,
+    `A${inner},${inner} 0 ${large(b - notch)} 0 ${at(inner, center - b + notch)}`,
+    `Q${at(inner, center - b)} ${at(inner + r, center - b)}`,
+    `L${at(outer - r, center - a)}`,
+    `Q${at(outer, center - a)} ${at(outer, center - a + cut)}Z`,
+  ].join('');
+}
+
+const round = (value: number) => Number(value.toFixed(3));

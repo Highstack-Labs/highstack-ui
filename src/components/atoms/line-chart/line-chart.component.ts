@@ -1,6 +1,14 @@
 import { Component, booleanAttribute, computed, input } from '@angular/core';
 import { SkeletonComponent } from '../loading/loading.component';
-import { axisFormatter, labelStep, niceScale, smoothPath } from '../../shared/chart';
+import {
+  CHART_BASELINE,
+  CHART_GRID,
+  CHART_LABEL_ACTIVE,
+  axisFormatter,
+  labelStep,
+  niceScale,
+  smoothPath,
+} from '../../shared/chart';
 import { ChartBase } from '../../shared/chart-base';
 import {
   ChartAxisComponent,
@@ -9,6 +17,7 @@ import {
   ChartTooltipComponent,
 } from '../../shared/chart-parts.component';
 import { CONTROL_FOCUS } from '../../shared/field-styles';
+import { TONE } from '../../shared/tone-styles';
 
 interface Point {
   x: number;
@@ -99,6 +108,11 @@ export class LineChartComponent extends ChartBase {
       const runs = splitRuns(points);
       return {
         color: this.legend()[s].color,
+        // Un primario casi negro, diluido, se ve gris sucio: la sombra conserva su matiz.
+        shade:
+          this.legend()[s].color === 'var(--color-primary)'
+            ? 'var(--wash)'
+            : this.legend()[s].color,
         points,
         path: runs.map(smoothPath).join(''),
         area: runs
@@ -126,10 +140,12 @@ export class LineChartComponent extends ChartBase {
     return active === null ? null : this.center(active);
   });
 
+  protected readonly gridClasses = CHART_GRID;
+  protected readonly baselineClasses = CHART_BASELINE;
+  protected readonly activeLabel = CHART_LABEL_ACTIVE;
   protected readonly plotClasses = `relative rounded-md outline-none ${CONTROL_FOCUS}`;
   // La línea se descubre de izquierda a derecha. El recorte sobra por fuera para no cortar trazos.
-  protected readonly drawingClasses =
-    'absolute inset-0 size-full overflow-visible transition-[clip-path] duration-700 ease-out [clip-path:inset(-12px)] starting:[clip-path:inset(-12px_100%_-12px_-12px)] motion-reduce:transition-none';
+  protected readonly drawingClasses = `${TONE.primary} absolute inset-0 size-full overflow-visible transition-[clip-path] duration-700 ease-out [clip-path:inset(-12px)] starting:[clip-path:inset(-12px_100%_-12px_-12px)] motion-reduce:transition-none`;
 }
 
 /** Parte la serie en tramos seguidos: donde falta un dato la línea se corta, no se inventa. */
