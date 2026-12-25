@@ -1,0 +1,113 @@
+<div class="doc">
+  <app-page-header
+    section="Data List"
+    subtitle="Los datos de una ficha: el nombre de cada uno y su valor. Para un cliente, una factura o un pedido."
+  />
+
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">Importa la lista y sus datos:</p>
+          </div>
+          <app-code-block [code]="importExample" lang="typescript" />
+        </section>
+
+        <app-demo-block
+          tray
+          id="basic"
+          title="Básico"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <ui-data-list divided class="w-full max-w-md">
+            <ui-data-item label="Correo" value="ana@cafenube.mx" copyable />
+            <ui-data-item label="Ciudad" value="Guadalajara" />
+            <ui-data-item label="Teléfono" />
+          </ui-data-list>
+        </app-demo-block>
+
+        <app-demo-block
+          id="fondo-blanco"
+          title="Sobre fondo blanco"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <ui-data-list divided class="w-full max-w-md">
+            <ui-data-item label="Correo" value="ana@cafenube.mx" copyable />
+            <ui-data-item label="Ciudad" value="Guadalajara" />
+            <ui-data-item label="Teléfono" />
+          </ui-data-list>
+        </app-demo-block>
+
+        <app-demo-block
+          tray
+          id="card"
+          title="En una ficha"
+          [code]="cardCode"
+          class="block scroll-mt-20"
+        >
+          <ui-card class="w-full max-w-md">
+            <ui-card-header><ui-card-title>Factura de diciembre</ui-card-title></ui-card-header>
+            <ui-card-content>
+              <ui-data-list>
+                <ui-data-item label="Estado"
+                  ><ui-badge color="success" dot>Pagada</ui-badge></ui-data-item
+                >
+                <ui-data-item label="Atendió">
+                  <span class="flex items-center gap-2"
+                    ><ui-avatar size="sm" name="Sara Gil" />Sara Gil</span
+                  >
+                </ui-data-item>
+                <ui-data-item label="Folio" value="F-2041" copyable />
+                <ui-data-item label="Total" value="$1,240.00" />
+              </ui-data-list>
+            </ui-card-content>
+          </ui-card>
+        </app-demo-block>
+
+        <app-demo-block
+          tray
+          id="columns"
+          title="En columnas"
+          [code]="columnsCode"
+          class="block scroll-mt-20"
+        >
+          <ui-data-list layout="stacked" [columns]="3" class="w-full">
+            <ui-data-item label="Empresa" value="Café Nube" />
+            <ui-data-item label="Plan" value="Pro" />
+            <ui-data-item label="Renovación" value="14 ene 2027" />
+            <ui-data-item label="Notas" fullWidth value="Prefiere que le escriban por la mañana." />
+          </ui-data-list>
+        </app-demo-block>
+
+        <app-demo-block
+          tray
+          id="sizes"
+          title="Tamaño pequeño"
+          [code]="sizesCode"
+          class="block scroll-mt-20"
+        >
+          <ui-data-list size="sm" divided class="w-full max-w-xs">
+            <ui-data-item label="Creado" value="3 dic 2026" />
+            <ui-data-item label="Actualizado" value="Hace 2 h" />
+            <ui-data-item label="Versión" [value]="4" />
+          </ui-data-list>
+        </app-demo-block>
+
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table
+            [rows]="apiRows"
+            [headers]="['Componente / Prop', 'Tipo', 'Por defecto']"
+          />
+          <p class="text-xs text-[var(--color-muted-foreground)]">
+            Un dato sin valor muestra «—». Para muchas filas iguales usa ui-table.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

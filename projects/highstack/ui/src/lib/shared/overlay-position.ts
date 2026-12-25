@@ -57,6 +57,36 @@ export function positionOverlay(
   };
 }
 
+/** Lo que sube el submenú para que su primera opción quede a la altura de la que lo abre. */
+const SUB_INSET = 7;
+const SUB_GAP = 4;
+
+/**
+ * Coloca un submenú al lado de la opción que lo abre: a la derecha, a la izquierda si no cabe, o
+ * debajo si no cabe en ninguno de los dos, como en un teléfono.
+ */
+export function positionBeside(
+  trigger: Rect,
+  panel: { width: number; height: number },
+  viewport: Viewport,
+): { top: number; left: number } {
+  const right = trigger.left + trigger.width + SUB_GAP;
+  const left = trigger.left - SUB_GAP - panel.width;
+  const fitsRight = right + panel.width + MARGIN <= viewport.width;
+  const fitsLeft = left >= MARGIN;
+  const beside = fitsRight || fitsLeft;
+
+  const top = beside ? trigger.top - SUB_INSET : trigger.top + trigger.height + SUB_GAP;
+  return {
+    top: clamp(top, MARGIN, viewport.height - panel.height - MARGIN),
+    left: fitsRight
+      ? right
+      : fitsLeft
+        ? left
+        : clamp(trigger.left + 2 * MARGIN, MARGIN, viewport.width - panel.width - MARGIN),
+  };
+}
+
 /** Clampea respetando el mínimo cuando el rango es inválido (panel gigante). */
 function clamp(value: number, min: number, max: number): number {
   if (max < min) return min;

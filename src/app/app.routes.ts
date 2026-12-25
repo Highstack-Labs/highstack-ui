@@ -206,6 +206,28 @@ export const routes: Routes = [
         path: 'atoms/donut-chart',
         loadComponent: () => import('./pages/atoms/donut-chart/donut-chart.page').then((m) => m.DonutChartPage),
       },
+      {
+        path: 'atoms/data-list',
+        loadComponent: () =>
+          import('./pages/atoms/data-list/data-list.page').then((m) => m.DataListPage),
+      },
+      {
+        path: 'atoms/month-picker',
+        loadComponent: () =>
+          import('./pages/atoms/month-picker/month-picker.page').then((m) => m.MonthPickerPage),
+      },
+      {
+        path: 'atoms/date-time-picker',
+        loadComponent: () =>
+          import('./pages/atoms/date-time-picker/date-time-picker.page').then(
+            (m) => m.DateTimePickerPage,
+          ),
+      },
+      {
+        path: 'atoms/sidebar',
+        loadComponent: () =>
+          import('./pages/atoms/sidebar/sidebar.page').then((m) => m.SidebarPage),
+      },
     ],
   },
 ];

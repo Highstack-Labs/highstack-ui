@@ -1,5 +1,5 @@
 <div class="doc">
-  <app-page-header section="Dropdown" subtitle="Menú de acciones desplegable. Compositional y sin dependencias." />
+  <app-page-header section="Dropdown" subtitle="Menú de acciones desplegable, con submenús, opciones marcables y clic derecho." />
 
   <div class="py-7">
     <div class="mx-auto hs-measure px-5 sm:px-10">
@@ -67,6 +67,64 @@
           </ui-dropdown>
         </app-demo-block>
 
+        <!-- Opciones marcables -->
+        <app-demo-block tray id="choices" title="Opciones marcables" [code]="choicesCode" class="block scroll-mt-20">
+          <ui-dropdown>
+            <ui-button uiDropdownTrigger variant="outline">Vista</ui-button>
+            <ui-dropdown-label>Columnas</ui-dropdown-label>
+            <ui-dropdown-checkbox-item [(checked)]="showEmail">Correo</ui-dropdown-checkbox-item>
+            <ui-dropdown-checkbox-item [(checked)]="showPhone">Teléfono</ui-dropdown-checkbox-item>
+            <ui-dropdown-checkbox-item disabled>Dirección</ui-dropdown-checkbox-item>
+            <ui-dropdown-separator />
+            <ui-dropdown-label>Densidad</ui-dropdown-label>
+            <ui-dropdown-radio-group ariaLabel="Densidad" [(value)]="density">
+              <ui-dropdown-radio-item value="normal">Normal</ui-dropdown-radio-item>
+              <ui-dropdown-radio-item value="compacta">Compacta</ui-dropdown-radio-item>
+            </ui-dropdown-radio-group>
+          </ui-dropdown>
+        </app-demo-block>
+
+        <!-- Submenús -->
+        <app-demo-block tray id="submenus" title="Submenús" [code]="submenusCode" class="block scroll-mt-20">
+          <ui-dropdown>
+            <ui-button uiDropdownTrigger variant="outline">Archivo</ui-button>
+            <ui-dropdown-item (select)="act('Abrir')">Abrir</ui-dropdown-item>
+            <ui-dropdown-sub label="Mover a">
+              <ui-dropdown-item (select)="act('Mover a Ventas')">Ventas</ui-dropdown-item>
+              <ui-dropdown-item (select)="act('Mover a Soporte')">Soporte</ui-dropdown-item>
+              <ui-dropdown-sub label="Más carpetas">
+                <ui-dropdown-item (select)="act('Mover a Archivo 2025')">Archivo 2025</ui-dropdown-item>
+                <ui-dropdown-item (select)="act('Mover a Archivo 2024')">Archivo 2024</ui-dropdown-item>
+              </ui-dropdown-sub>
+            </ui-dropdown-sub>
+            <ui-dropdown-separator />
+            <ui-dropdown-item destructive (select)="act('Eliminar')">Eliminar</ui-dropdown-item>
+          </ui-dropdown>
+        </app-demo-block>
+
+        <!-- Clic derecho -->
+        <app-demo-block tray id="context" title="Clic derecho" [code]="contextCode" class="block scroll-mt-20">
+          <ui-dropdown class="w-full max-w-md">
+            <div
+              uiDropdownContextTrigger
+              class="flex h-32 items-center justify-center rounded-2xl border border-dashed border-[color-mix(in_oklab,var(--color-foreground)_30%,transparent)] text-sm text-[var(--color-muted-foreground)] select-none"
+            >
+              Haz clic derecho aquí
+            </div>
+            <ui-dropdown-item (select)="act('Abrir')">Abrir</ui-dropdown-item>
+            <ui-dropdown-item (select)="act('Duplicar')">Duplicar</ui-dropdown-item>
+            <ui-dropdown-sub label="Compartir">
+              <ui-dropdown-item (select)="act('Copiar enlace')">Copiar enlace</ui-dropdown-item>
+              <ui-dropdown-item (select)="act('Enviar por correo')">Enviar por correo</ui-dropdown-item>
+            </ui-dropdown-sub>
+            <ui-dropdown-separator />
+            <ui-dropdown-item destructive (select)="act('Eliminar')">Eliminar</ui-dropdown-item>
+          </ui-dropdown>
+          <p class="mt-3 text-xs text-[var(--color-muted-foreground)]">
+            En iPhone y iPad no existe el clic derecho: ofrece las mismas acciones también en un botón.
+          </p>
+        </app-demo-block>
+
         <!-- Posición -->
         <app-demo-block tray id="placement" title="Posición" [code]="placementCode" class="block scroll-mt-20">
           <p class="mb-4 text-sm text-[var(--color-muted-foreground)]">
@@ -122,7 +180,7 @@
           <app-api-table [rows]="apiRows" [headers]="['Componente / Prop', 'Tipo', 'Por defecto']" />
           <p class="text-xs text-[var(--color-muted-foreground)]">
             Abre/cierra al click en el disparador, cierra al hacer click afuera o con Escape;
-            navega con ↑/↓.
+            navega con ↑/↓, Inicio y Fin, o escribiendo la primera letra. → entra a un submenú y ← vuelve.
           </p>
         </section>
       </div>

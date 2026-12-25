@@ -81,7 +81,7 @@ O manual:
 
 ## 3. Cómo funcionan los FORMULARIOS (importante)
 
-Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Select, Combobox, Segmented, Datepicker, Timepicker, Timezone Select, File Upload, Slider, Number Input, Date Range Picker, OTP Input**) soportan **3 formas** de enlace, todas sobre la misma fuente de verdad:
+Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Select, Combobox, Segmented, Datepicker, Timepicker, Timezone Select, File Upload, Slider, Number Input, Date Range Picker, Month Picker, Date Time Picker, OTP Input**) soportan **3 formas** de enlace, todas sobre la misma fuente de verdad:
 
 ```html
 <!-- a) Two-way simple -->
@@ -96,7 +96,7 @@ Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Selec
 <ui-input [formField]="form.email" />
 ```
 
-- Input/Textarea/Select/Segmented/OTP Input usan `value` (string). Combobox usa `value` (string, o `string[]` con `multiple`). File Upload usa `value` (`File[]`, siempre lista). Slider usa `value` (`number`, o `[desde, hasta]` con `range`). Number Input usa `value` (`number | null`). Date Range Picker usa `value` (`{ start, end }`). Checkbox/Switch usan `checked` (boolean). Radio usa `value` en el **grupo**.
+- Input/Textarea/Select/Segmented/OTP Input/Month Picker/Date Time Picker usan `value` (string). Combobox usa `value` (string, o `string[]` con `multiple`). File Upload usa `value` (`File[]`, siempre lista). Slider usa `value` (`number`, o `[desde, hasta]` con `range`). Number Input usa `value` (`number | null`). Date Range Picker usa `value` (`{ start, end }`). Checkbox/Switch usan `checked` (boolean). Radio usa `value` en el **grupo**.
 
 **Errores y textos de ayuda** — mismo contrato en Input, Textarea, Select, Combobox, Checkbox, Radio (en el grupo) y Segmented:
 
@@ -380,6 +380,20 @@ marcar(archivo: File, estado: FileUploadState) {
 <ui-date-range-picker label="Reserva" [min]="hoy" [dateDisabled]="esDomingo" [(value)]="reserva" />
 ```
 
+### Month Picker (mes y año)
+`MonthPickerComponent` · `<ui-month-picker>`
+- Para el periodo de un reporte, una nómina o un vencimiento. Tocar el año pasa a una lista de años.
+- **El valor es un string `'YYYY-MM'`, o `''` si no hay. NUNCA un `Date` ni una fecha con día.**
+- `value` (model), `min`, `max` (`'YYYY-MM'`), `bounds` (`[mín, máx]`), `monthDisabled` (`(month: string) => boolean`), `clearable` (def. `true`), `locale` (def. `'es-MX'`), `placeholder`, `label`, `hint`, `error`, `size` (`'sm'|'md'|'lg'`), `id`, `name`, `disabled`, `readonly`, `required`, `invalid`, `touched`, `errors`.
+- Con `[formField]` no se pueden poner `[min]`/`[max]` en la plantilla: usa `[bounds]="['2026-01', '']"`.
+- Forms: `[(value)]`, `[formField]`, `formControlName`, `ngModel`.
+
+```html
+<!-- periodo = signal('');  // '2026-12' -->
+<ui-month-picker label="Periodo" [(value)]="periodo" />
+<ui-month-picker label="Reporte" min="2026-01" max="2026-12" [monthDisabled]="cerrado" [formControl]="ctrl" />
+```
+
 ### Timepicker
 `TimepickerComponent` · `<ui-timepicker>`
 - Campo de hora: compone `ui-input` (campo, label y mensaje) con un panel de columnas (horas | minutos | [segundos] | AM·PM).
@@ -399,6 +413,21 @@ marcar(archivo: File, estado: FileUploadState) {
 <ui-timepicker label="Turno" [hourFormat]="24" [minuteStep]="15" [(value)]="hora" />
 <ui-timepicker label="Cita" min="09:00" max="18:00" [formField]="form.cita" />
 <ui-timepicker label="Marca" [showSeconds]="true" [formControl]="ctrl" />
+```
+
+### Date Time Picker (fecha y hora)
+`DateTimePickerComponent` · `<ui-date-time-picker>`
+- Fecha y hora en un solo campo. Si son dos datos independientes, usa `ui-datepicker` y `ui-timepicker`.
+- **El valor es un string `'YYYY-MM-DDTHH:mm'` (hora de pared, sin zona horaria), o `''`. NUNCA un `Date`.** Acepta segundos al recibirlo, pero no los conserva. No le pases un ISO con `Z`: lo trata como vacío.
+- **Siempre está completo**: al elegir el día propone `defaultTime`, o la hora actual; si está ocupada, la siguiente libre.
+- `value` (model), `defaultTime` (`'HH:mm'`), `minuteStep` (def. `5`), `hourFormat` (`12 | 24 | 'auto'`), `min`, `max` (`'YYYY-MM-DD'` o con hora; un máximo sin hora incluye el día entero), `bounds` (`[mín, máx]`, para usar con `[formField]`), `dateDisabled` (recibe `'YYYY-MM-DD'`), `timeDisabled` (recibe el valor **completo**, `'YYYY-MM-DDTHH:mm'`), `weekStartsOn`, `clearable` (def. `true`), `locale`, `placeholder`, `label`, `hint`, `error`, `size`, `id`, `name`, `disabled`, `readonly`, `required`, `invalid`, `touched`, `errors`.
+- Elegir no cierra el panel: se cierra con «Listo», Escape o un clic afuera.
+- Forms: `[(value)]`, `[formField]`, `formControlName`, `ngModel`.
+
+```html
+<!-- cita = signal('');  // '2026-08-14T09:00' -->
+<ui-date-time-picker label="Cita" defaultTime="09:00" [minuteStep]="15" [(value)]="cita" />
+<ui-date-time-picker label="Entrega" [bounds]="['2026-08-01', '']" [formField]="form.entrega" />
 ```
 
 ### Timezone Select
@@ -632,6 +661,32 @@ export class EditarUsuarioComponent {
 </ui-dropdown>
 ```
 
+**Marcables, submenús y clic derecho** (mismas piezas, dentro de `ui-dropdown`):
+- `<ui-dropdown-checkbox-item>`: `checked` (model), `disabled`. No cierra el menú al marcar.
+- `<ui-dropdown-radio-group>` (`value` model string, `ariaLabel`) con `<ui-dropdown-radio-item>` (`value` **requerido**, `disabled`). Cierra al elegir.
+- `<ui-dropdown-sub>`: `label` (**requerido**), `disabled`, slot `[slot=icon]`. Dentro van las mismas piezas, incluido otro submenú. Se abre al pasar el ratón, con un clic o con →.
+- `[uiDropdownContextTrigger]` en lugar de `[uiDropdownTrigger]`: la zona abre el menú con el clic derecho. iOS no tiene ese gesto: ofrece las acciones también en un botón.
+
+```html
+<ui-dropdown>
+  <ui-button uiDropdownTrigger variant="outline">Vista</ui-button>
+  <ui-dropdown-checkbox-item [(checked)]="verCorreo">Correo</ui-dropdown-checkbox-item>
+  <ui-dropdown-radio-group ariaLabel="Orden" [(value)]="orden">
+    <ui-dropdown-radio-item value="nombre">Por nombre</ui-dropdown-radio-item>
+    <ui-dropdown-radio-item value="fecha">Por fecha</ui-dropdown-radio-item>
+  </ui-dropdown-radio-group>
+  <ui-dropdown-sub label="Mover a">
+    <ui-dropdown-item (select)="mover('ventas')">Ventas</ui-dropdown-item>
+  </ui-dropdown-sub>
+</ui-dropdown>
+
+<!-- Menú de clic derecho -->
+<ui-dropdown>
+  <div uiDropdownContextTrigger>Archivo.pdf</div>
+  <ui-dropdown-item (select)="abrir()">Abrir</ui-dropdown-item>
+</ui-dropdown>
+```
+
 ### Command (buscador ⌘K)
 `CommandComponent` · `<ui-command>`
 - Ventana para ir a cualquier parte o hacer algo escribiendo. Se abre con ⌘K en Mac y Ctrl+K en el resto, o con `[(open)]`.
@@ -662,6 +717,33 @@ private toast = inject(ToastService);
 this.toast.success('Guardado');
 this.toast.error('Falló', { title: 'Error', duration: 8000 });
 this.toast.show({ type: 'info', message: 'Eliminado', action: { label: 'Deshacer', handler: () => undo() } });
+```
+
+### Sidebar (navegación lateral)
+`SidebarComponent` + `SidebarGroupComponent` + `SidebarItemComponent` · `<ui-sidebar>` + `<ui-sidebar-group>` + `<ui-sidebar-item>`
+- Va dentro de un contenedor `flex` con alto definido, junto al contenido. Por debajo de 768 px se convierte en un panel que se abre con `open` y se cierra al navegar: pon tú el botón que lo abre.
+- `<ui-sidebar>`: `open` (model, móvil), `collapsed` (model, solo iconos), `collapsible` (def. `true`), `variant` (`'flat'|'floating'`), `ariaLabel`. Slots `[slot=header]` y `[slot=footer]`.
+- `<ui-sidebar-group>`: `label`.
+- `<ui-sidebar-item>`: `label` (**requerido**), `link` (routerLink string; la activa sale de la ruta), `exact` (úsalo en `/`), `active` (a mano, sin `link`), `badge`, `disabled`, output `(select)`, slot `[slot=icon]`. Con otras `ui-sidebar-item` dentro se vuelve desplegable.
+- Pon ícono en todas las de primer nivel: contraído es lo único que se ve.
+
+```html
+<div class="flex h-dvh">
+  <ui-sidebar [(open)]="menu" [(collapsed)]="contraido">
+    <strong slot="header">Mi app</strong>
+    <ui-sidebar-group label="Ventas">
+      <ui-sidebar-item label="Clientes" link="/clientes" [badge]="12"><svg slot="icon">…</svg></ui-sidebar-item>
+      <ui-sidebar-item label="Reportes"><svg slot="icon">…</svg>
+        <ui-sidebar-item label="Por mes" link="/reportes/mes" />
+      </ui-sidebar-item>
+    </ui-sidebar-group>
+    <div slot="footer">…</div>
+  </ui-sidebar>
+  <main class="min-w-0 flex-1 overflow-y-auto">
+    <ui-button class="md:hidden" (click)="menu.set(true)">Menú</ui-button>
+    <router-outlet />
+  </main>
+</div>
 ```
 
 ### Tabs
@@ -803,6 +885,20 @@ this.toast.show({ type: 'info', message: 'Eliminado', action: { label: 'Deshacer
 <ui-donut-chart ariaLabel="Clientes por producto" centerLabel="Clientes" [segments]="productos" />
 ```
 
+### Data List (ficha de datos)
+`DataListComponent` + `DataItemComponent` · `<ui-data-list>` + `<ui-data-item>`
+- Los datos de **una** cosa (un cliente, una factura). Para muchas filas iguales usa `ui-table`.
+- Lista: `layout` (`'row'|'stacked'`), `columns` (`1|2|3`, según el ancho disponible), `divided`, `size` (`'sm'|'md'`).
+- Dato: `label` (**requerido**), `value` (string, número o `null`), `copyable`, `fullWidth` (todas las columnas). Si el valor es más que texto, va como contenido. Sin valor muestra «—»: no lo escribas tú.
+
+```html
+<ui-data-list divided>
+  <ui-data-item label="Correo" value="ana@cafenube.mx" copyable />
+  <ui-data-item label="Estado"><ui-badge color="success">Activo</ui-badge></ui-data-item>
+  <ui-data-item label="Teléfono" />
+</ui-data-list>
+```
+
 ### Timeline
 `TimelineComponent` + `TimelineItemComponent` · `<ui-timeline>` + `<ui-timeline-item>`
 - La historia de algo, suceso a suceso. Para un proceso con pasos fijos y uno activo usa `ui-stepper`.
@@ -873,7 +969,7 @@ cols: TableColumn[] = [
 - **Phone Input: el valor es un string E.164 (`'+593987654321'`), no un objeto ni dos campos.** Si necesitas el país aparte, escucha `countryChange` (te da el ISO2); no partas el string a mano. Si le pasas basura (`'+'`, un número) lo normaliza a `''`, y un número sin `+` se toma como número **nacional** del país actual.
 - **Phone Input: un número incompleto o demasiado largo llega igual a tu `value`.** El campo pinta el error al salir del foco, pero sigue publicando el E.164, así que si tu botón de envío solo comprueba "no está vacío", `+3499388394824` acaba en el back-end. Cierra el botón con `checkE164(value) === 'ok'`.
 - **Phone Input: con prefijos compartidos (`+1` → US/CA/PR, `+7` → RU/KZ) el valor siempre es correcto, pero la bandera puede no serlo.** Si el usuario eligió el país, su elección se respeta; un número que llega de fuera sin elección previa se muestra con el país principal (Estados Unidos, Rusia). Distinguirlos exige la metadata de operadoras que este componente evita a propósito.
-- **Un select / combobox / datepicker / date range picker / timepicker / phone input / dropdown / popover dentro de un modal o un drawer se ve correctamente por encima, sin recortes.** No hay que hacer nada: sus paneles se montan en un contenedor `[data-ui-overlay-root]` a nivel de `<body>`. Si necesitas cambiar las capas, redefine los tokens `--z-modal` (1000), `--z-overlay` (1100) y `--z-toast` (1200) — no pongas `z-index` a mano en los componentes.
+- **Un select / combobox / datepicker / date range picker / month picker / date time picker / timepicker / phone input / dropdown / popover dentro de un modal o un drawer se ve correctamente por encima, sin recortes.** No hay que hacer nada: sus paneles se montan en un contenedor `[data-ui-overlay-root]` a nivel de `<body>`. Si necesitas cambiar las capas, redefine los tokens `--z-modal` (1000), `--z-overlay` (1100) y `--z-toast` (1200) — no pongas `z-index` a mano en los componentes.
 - **Radio/Select/Tabs/Dropdown/Accordion/Breadcrumb** son **compositional**: el contenedor (`ui-*-group`/`ui-*`) y los items deben importarse AMBOS y usarse juntos (los items se inyectan del padre por DI).
 
 ---
@@ -883,7 +979,7 @@ cols: TableColumn[] = [
 ```
 ButtonComponent, InputComponent, NumberInputComponent, TextareaComponent, PhoneInputComponent, OtpInputComponent, FileUploadComponent, FileUploadState (tipo), FileRejection (tipo), LabelComponent, CheckboxComponent, SwitchComponent, SliderComponent,
 RadioGroupComponent, RadioComponent, SegmentedComponent, SelectComponent, OptionComponent, ComboboxComponent, ComboboxOption (tipo),
-CalendarComponent, DatepickerComponent, DateRangePickerComponent, DateRange (tipo), DateRangePreset (tipo), commonDateRanges, TimepickerComponent, TimezoneSelectComponent,
+CalendarComponent, DatepickerComponent, DateRangePickerComponent, DateRange (tipo), DateRangePreset (tipo), commonDateRanges, MonthPickerComponent, DateTimePickerComponent, TimepickerComponent, TimezoneSelectComponent,
 BadgeComponent, AvatarComponent, AvatarGroupComponent,
 CardComponent, CardHeaderComponent, CardTitleComponent, CardDescriptionComponent, CardContentComponent, CardFooterComponent, StatComponent, BarChartComponent, LineChartComponent, DonutChartComponent, ChartSeries (tipo), DonutSegment (tipo),
 ModalComponent, ModalHeaderComponent, ModalTitleComponent, ModalDescriptionComponent, ModalContentComponent, ModalFooterComponent,
@@ -893,6 +989,8 @@ DialogService, DialogRef, DIALOG_DATA,
 StepperComponent, StepComponent, TimelineComponent, TimelineItemComponent,
 AlertComponent, TooltipDirective,
 DropdownComponent, DropdownTriggerDirective, DropdownItemComponent, DropdownLabelComponent, DropdownSeparatorComponent,
+DropdownSubComponent, DropdownCheckboxItemComponent, DropdownRadioGroupComponent, DropdownRadioItemComponent, DropdownContextTriggerDirective,
+SidebarComponent, SidebarGroupComponent, SidebarItemComponent, DataListComponent, DataItemComponent,
 CommandComponent, CommandItem (tipo),
 ToastService, TabsComponent, TabComponent,
 AccordionComponent, AccordionItemComponent, BreadcrumbComponent, BreadcrumbItemComponent,

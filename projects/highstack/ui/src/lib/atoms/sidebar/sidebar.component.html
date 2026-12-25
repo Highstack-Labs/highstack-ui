@@ -1,0 +1,40 @@
+<!-- El mismo contenido en los dos sitios; solo uno existe a la vez. -->
+<ng-template #body>
+  <div class="flex min-h-14 shrink-0 items-center gap-2 px-4 pt-3 pb-1" [class.justify-center]="compact()">
+    <div class="min-w-0 flex-1 truncate empty:hidden" [class.hidden]="compact()"><ng-content select="[slot=header]" /></div>
+    @if (collapsible() && !mobile()) {
+      <button
+        type="button"
+        [class]="toggleClasses"
+        [attr.aria-label]="collapsed() ? 'Expandir menú' : 'Contraer menú'"
+        [attr.aria-expanded]="!collapsed()"
+        (click)="collapsed.set(!collapsed())"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="3" /><path d="M9 3v18" /></svg>
+      </button>
+    }
+  </div>
+
+  <nav
+    [attr.aria-label]="ariaLabel()"
+    class="min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-3 py-2 [scrollbar-width:thin]"
+  >
+    <ng-content />
+  </nav>
+
+  <div class="shrink-0 px-3 pt-2 pb-3 empty:hidden"><ng-content select="[slot=footer]" /></div>
+</ng-template>
+
+@if (mobile()) {
+  <ui-drawer
+    side="left"
+    size="sm"
+    [ariaLabel]="ariaLabel()"
+    [(open)]="open"
+    class="[&_[role=dialog]]:max-w-72 [&_[role=dialog]]:gap-0 [&_[role=dialog]]:py-0"
+  >
+    <ng-container [ngTemplateOutlet]="body" />
+  </ui-drawer>
+} @else {
+  <aside [class]="asideClasses()"><ng-container [ngTemplateOutlet]="body" /></aside>
+}

@@ -104,7 +104,7 @@ export class MiComponente {}
 
 ## Formularios
 
-Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Select, Combobox, Segmented, Datepicker, File Upload, Slider, Number Input, Date Range Picker, OTP Input**) soportan tres formas de enlace sobre la misma fuente de verdad:
+Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Select, Combobox, Segmented, Datepicker, File Upload, Slider, Number Input, Date Range Picker, Month Picker, Date Time Picker, OTP Input**) soportan tres formas de enlace sobre la misma fuente de verdad:
 
 ```html
 <!-- a) Two-way simple -->
@@ -119,7 +119,7 @@ Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Selec
 <ui-input [formField]="form.email" />
 ```
 
-Input, Textarea, Select, Segmented, OTP Input y Datepicker usan `value` (string); Combobox usa `value` (string, o `string[]` con `multiple`); File Upload usa `value` (`File[]`); Slider usa `value` (`number`, o `[desde, hasta]` con `range`); Number Input usa `value` (`number | null`); Date Range Picker usa `value` (`{ start, end }`); Checkbox y Switch usan `checked` (boolean); Radio usa `value` en el **grupo**.
+Input, Textarea, Select, Segmented, OTP Input, Datepicker, Month Picker y Date Time Picker usan `value` (string); Combobox usa `value` (string, o `string[]` con `multiple`); File Upload usa `value` (`File[]`); Slider usa `value` (`number`, o `[desde, hasta]` con `range`); Number Input usa `value` (`number | null`); Date Range Picker usa `value` (`{ start, end }`); Checkbox y Switch usan `checked` (boolean); Radio usa `value` en el **grupo**.
 
 ### Errores y textos de ayuda
 
@@ -488,6 +488,38 @@ Selector de un periodo, con dos meses a la vista y atajos opcionales.
 
 Más `placeholder`, `label`, `hint`, `error`, `weekStartsOn`, `disabled`, `readonly`, `required` y el contrato de validación. Los dos días están incluidos, y el valor solo cambia cuando el rango está completo.
 
+### `<ui-month-picker>`
+
+Mes y año: el periodo de un reporte, una nómina o un vencimiento. El valor es un string `'YYYY-MM'`.
+
+```html
+<!-- periodo = signal('');  // '2026-12' -->
+<ui-month-picker label="Periodo" [(value)]="periodo" />
+<ui-month-picker label="Reporte" min="2026-01" max="2026-12" [monthDisabled]="cerrado" [formControl]="ctrl" />
+```
+
+Props: `min`, `max`, `bounds`, `monthDisabled` (`(month) => boolean`), `clearable`, `locale`, más las comunes de los campos.
+
+### `<ui-date-time-picker>`
+
+Fecha y hora en un solo campo. El valor es un string `'YYYY-MM-DDTHH:mm'`, sin zona horaria.
+
+```html
+<!-- cita = signal('');  // '2026-08-14T09:00' -->
+<ui-date-time-picker label="Cita" defaultTime="09:00" [minuteStep]="15" [(value)]="cita" />
+<ui-date-time-picker label="Entrega" [bounds]="['2026-08-01', '']" [formField]="form.entrega" />
+```
+
+| Prop            | Tipo                                             | Default     |
+| --------------- | ------------------------------------------------ | ----------- |
+| `defaultTime`   | `'HH:mm'`: la que se propone al elegir el día    | la actual   |
+| `minuteStep`    | `number`                                         | `5`         |
+| `hourFormat`    | `12 \| 24 \| 'auto'`                             | `'auto'`    |
+| `min` / `max`   | `'YYYY-MM-DD'` o `'YYYY-MM-DDTHH:mm'`            | `''`        |
+| `bounds`        | `[mín, máx]`, para usar con `[formField]`        | —           |
+| `dateDisabled`  | `(date: string) => boolean`                      | —           |
+| `timeDisabled`  | `(dateTime: string) => boolean` (valor completo) | —           |
+
 ### `<ui-badge>`
 
 ```html
@@ -756,6 +788,30 @@ Menú de acciones anclado a un botón, con auto-flip igual que el popover.
 
 `<ui-dropdown-item>`: output `(select)`, props `destructive`, `disabled`, slots `[slot=icon]` / `[slot=shortcut]`. Exporta `DropdownComponent`, `DropdownTriggerDirective`, `DropdownItemComponent`, `DropdownLabelComponent`, `DropdownSeparatorComponent`.
 
+También admite opciones marcables, submenús y clic derecho:
+
+```html
+<ui-dropdown>
+  <ui-button uiDropdownTrigger variant="outline">Vista</ui-button>
+  <ui-dropdown-checkbox-item [(checked)]="verCorreo">Correo</ui-dropdown-checkbox-item>
+  <ui-dropdown-radio-group ariaLabel="Orden" [(value)]="orden">
+    <ui-dropdown-radio-item value="nombre">Por nombre</ui-dropdown-radio-item>
+    <ui-dropdown-radio-item value="fecha">Por fecha</ui-dropdown-radio-item>
+  </ui-dropdown-radio-group>
+  <ui-dropdown-sub label="Mover a">
+    <ui-dropdown-item (select)="mover('ventas')">Ventas</ui-dropdown-item>
+  </ui-dropdown-sub>
+</ui-dropdown>
+
+<!-- Menú de clic derecho -->
+<ui-dropdown>
+  <div uiDropdownContextTrigger>Archivo.pdf</div>
+  <ui-dropdown-item (select)="abrir()">Abrir</ui-dropdown-item>
+</ui-dropdown>
+```
+
+Exporta además `DropdownSubComponent`, `DropdownCheckboxItemComponent`, `DropdownRadioGroupComponent`, `DropdownRadioItemComponent` y `DropdownContextTriggerDirective`.
+
 ### `<ui-command>` (buscador ⌘K)
 
 Ventana para ir a cualquier parte o hacer algo escribiendo. Se abre con ⌘K o Ctrl+K, o con `[(open)]`. Pon uno solo por app.
@@ -831,6 +887,31 @@ this.toast.show({
 - `opts`: `{ type?, variant?, title?, message, duration? (ms, 0 = no auto-cierra), action?: { label, handler } }`.
 - `variant`: `'soft'` (def., tarjeta teñida del color del tipo) o `'plain'` (tarjeta clara; solo el ícono lleva color).
 - Posiciones: `'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right'` (def. `'bottom-right'`). Llama a `setPosition()` una vez al inicio; cambiarla en caliente descarta los toasts visibles.
+
+### `<ui-sidebar>` + `<ui-sidebar-group>` + `<ui-sidebar-item>`
+
+Navegación lateral. Se contrae a solo iconos y, por debajo de 768 px, se abre como panel.
+
+```html
+<div class="flex h-dvh">
+  <ui-sidebar [(open)]="menu" [(collapsed)]="contraido">
+    <strong slot="header">Mi app</strong>
+    <ui-sidebar-group label="Ventas">
+      <ui-sidebar-item label="Clientes" link="/clientes" [badge]="12"><svg slot="icon">…</svg></ui-sidebar-item>
+      <ui-sidebar-item label="Reportes"><svg slot="icon">…</svg>
+        <ui-sidebar-item label="Por mes" link="/reportes/mes" />
+      </ui-sidebar-item>
+    </ui-sidebar-group>
+    <div slot="footer">…</div>
+  </ui-sidebar>
+  <main class="min-w-0 flex-1 overflow-y-auto">
+    <ui-button class="md:hidden" (click)="menu.set(true)">Menú</ui-button>
+    <router-outlet />
+  </main>
+</div>
+```
+
+`<ui-sidebar>`: `open` y `collapsed` (two-way), `collapsible` (`true`), `variant` (`'flat' | 'floating'`), `ariaLabel`, slots `[slot=header]` y `[slot=footer]`. `<ui-sidebar-item>`: `label` (**requerido**), `link`, `exact`, `active`, `badge`, `disabled`, output `(select)`, slot `[slot=icon]`; con otras dentro se vuelve desplegable.
 
 ### `<ui-tabs>` + `<ui-tab>`
 
@@ -962,6 +1043,20 @@ Cómo se reparte un total entre pocas partes, con el total al centro y la leyend
 | `size`        | `'sm' \| 'md' \| 'lg'`            | `'md'`    |
 
 Más `formatValue`, `loading`, `emptyMessage` y `locale`. `DonutSegment`: `{ name, value, color? }`. Desde la séptima parte se juntan en «Otros».
+
+### `<ui-data-list>` + `<ui-data-item>`
+
+Los datos de una ficha: el nombre de cada uno y su valor. Sin valor se muestra «—».
+
+```html
+<ui-data-list divided>
+  <ui-data-item label="Correo" value="ana@cafenube.mx" copyable />
+  <ui-data-item label="Estado"><ui-badge color="success">Activo</ui-badge></ui-data-item>
+  <ui-data-item label="Teléfono" />
+</ui-data-list>
+```
+
+`<ui-data-list>`: `layout` (`'row' | 'stacked'`), `columns` (`1 | 2 | 3`), `divided`, `size` (`'sm' | 'md'`). `<ui-data-item>`: `label` (**requerido**), `value`, `copyable`, `fullWidth`.
 
 ### `<ui-timeline>` + `<ui-timeline-item>`
 
@@ -1096,7 +1191,7 @@ Pon `decorative="false"` si el separador divide grupos con significado semántic
 ```
 ButtonComponent, InputComponent, NumberInputComponent, OtpInputComponent, TextareaComponent, FileUploadComponent, FileUploadState (tipo), FileRejection (tipo), LabelComponent, CheckboxComponent, SwitchComponent, SliderComponent,
 RadioGroupComponent, RadioComponent, SegmentedComponent, SelectComponent, OptionComponent, ComboboxComponent, ComboboxOption (tipo),
-CalendarComponent, DatepickerComponent, DateRangePickerComponent, DateRange (tipo), DateRangePreset (tipo), commonDateRanges,
+CalendarComponent, DatepickerComponent, DateRangePickerComponent, DateRange (tipo), DateRangePreset (tipo), commonDateRanges, MonthPickerComponent, DateTimePickerComponent,
 BadgeComponent, AvatarComponent, AvatarGroupComponent,
 CardComponent, CardHeaderComponent, CardTitleComponent, CardDescriptionComponent, CardContentComponent, CardFooterComponent, StatComponent, BarChartComponent, LineChartComponent, DonutChartComponent, ChartSeries (tipo), DonutSegment (tipo),
 ModalComponent, ModalHeaderComponent, ModalTitleComponent, ModalDescriptionComponent, ModalContentComponent, ModalFooterComponent,
@@ -1106,6 +1201,8 @@ DialogService, DialogRef, DIALOG_DATA, DialogOutletComponent,
 StepperComponent, StepComponent, TimelineComponent, TimelineItemComponent,
 AlertComponent, TooltipDirective,
 DropdownComponent, DropdownTriggerDirective, DropdownItemComponent, DropdownLabelComponent, DropdownSeparatorComponent,
+DropdownSubComponent, DropdownCheckboxItemComponent, DropdownRadioGroupComponent, DropdownRadioItemComponent, DropdownContextTriggerDirective,
+SidebarComponent, SidebarGroupComponent, SidebarItemComponent, DataListComponent, DataItemComponent,
 CommandComponent, CommandItem (tipo),
 ToastService, TabsComponent, TabComponent,
 AccordionComponent, AccordionItemComponent, BreadcrumbComponent, BreadcrumbItemComponent,

@@ -1,0 +1,107 @@
+<div class="doc">
+  <app-page-header
+    section="Date Time Picker"
+    subtitle="Fecha y hora en un solo campo, con el calendario y las horas lado a lado."
+  />
+
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">Importa el selector:</p>
+          </div>
+          <app-code-block [code]="importExample" lang="typescript" />
+        </section>
+
+        <app-demo-block
+          tray
+          id="basic"
+          title="Básico"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-xs space-y-4">
+            <div>
+              <ui-date-time-picker label="Cita" defaultTime="09:00" [(value)]="appointment" />
+              <p class="mt-3 text-xs text-[var(--color-muted-foreground)]">
+                Valor: <span class="font-mono">{{ appointment() || '—' }}</span>
+              </p>
+            </div>
+          </div>
+        </app-demo-block>
+
+        <app-demo-block
+          id="fondo-blanco"
+          title="Sobre fondo blanco"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-xs space-y-4">
+            <ui-date-time-picker label="Cita" />
+          </div>
+        </app-demo-block>
+
+        <app-demo-block
+          tray
+          id="limits"
+          title="Horario de atención"
+          [code]="limitsCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-xs space-y-4">
+            <ui-date-time-picker
+              label="Visita"
+              hint="De lunes a sábado, de 9:00 a 18:00."
+              defaultTime="09:00"
+              [minuteStep]="30"
+              [dateDisabled]="isSunday"
+              [timeDisabled]="isOutOfHours"
+              [(value)]="visit"
+            />
+          </div>
+        </app-demo-block>
+
+        <app-demo-block
+          tray
+          id="states"
+          title="Tamaños y estados"
+          [code]="statesCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-xs space-y-4">
+            <ui-date-time-picker size="sm" label="Pequeño" />
+            <ui-date-time-picker label="En 24 horas" [hourFormat]="24" value="2026-12-28T16:30" />
+            <ui-date-time-picker label="Deshabilitado" disabled value="2026-12-28T16:30" />
+            <ui-date-time-picker label="Con error" error="Ese horario ya está ocupado" />
+          </div>
+        </app-demo-block>
+
+        <app-demo-block
+          tray
+          id="forms"
+          title="Signal Forms"
+          [code]="formsCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-xs space-y-4">
+            <ui-date-time-picker label="Empieza" [formField]="eventForm.start" />
+            <p class="text-xs text-[var(--color-muted-foreground)]">
+              Form válido: <span class="font-mono">{{ eventForm().valid() }}</span>
+            </p>
+          </div>
+        </app-demo-block>
+
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" />
+          <p class="text-xs text-[var(--color-muted-foreground)]">
+            El valor es la hora de pared, sin zona horaria. Si la hora que ya tenías no está libre
+            en el día nuevo, se propone la siguiente que sí lo esté.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

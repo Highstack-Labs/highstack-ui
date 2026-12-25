@@ -1,4 +1,4 @@
-import { positionOverlay, type Rect } from './overlay-position';
+import { positionBeside, positionOverlay, type Rect } from './overlay-position';
 
 /** jsdom no hace layout, así que los rects se fabrican a mano. */
 function rect(left: number, top: number, width: number, height: number): Rect {
@@ -51,5 +51,24 @@ describe('positionOverlay', () => {
   it('clampea el top cuando el panel es más alto que el viewport', () => {
     const p = positionOverlay(rect(100, 100, 200, 36), { width: 280, height: 900 }, VIEWPORT);
     expect(p.top).toBe(8); // MARGIN
+  });
+});
+
+describe('positionBeside', () => {
+  const panel = { width: 180, height: 200 };
+
+  it('se pone a la derecha de la opción que lo abre', () => {
+    const p = positionBeside(rect(100, 100, 200, 36), panel, VIEWPORT);
+    expect(p).toEqual({ left: 304, top: 93 });
+  });
+
+  it('pasa a la izquierda si a la derecha no cabe', () => {
+    const p = positionBeside(rect(760, 100, 200, 36), panel, VIEWPORT);
+    expect(p.left).toBe(576); // 760 - 4 - 180
+  });
+
+  it('en una pantalla angosta va debajo, sin salirse', () => {
+    const p = positionBeside(rect(80, 100, 208, 36), panel, { width: 375, height: 667 });
+    expect(p).toEqual({ left: 96, top: 140 });
   });
 });

@@ -28,6 +28,10 @@ const NEW = [
   'Bar Chart',
   'Line Chart',
   'Donut Chart',
+  'Data List',
+  'Month Picker',
+  'Date Time Picker',
+  'Sidebar',
 ];
 
 const atom = (label: string): NavItem => ({
@@ -67,18 +71,22 @@ export const NAV: NavGroup[] = [
       'Calendar',
       'Datepicker',
       'Date Range Picker',
+      'Month Picker',
       'Timepicker',
+      'Date Time Picker',
       'Timezone Select',
     ].map(atom),
   },
   { label: 'Superposición', items: ['Modal', 'Dialog', 'Drawer', 'Popover', 'Tooltip'].map(atom) },
   {
     label: 'Navegación',
-    items: ['Tabs', 'Accordion', 'Breadcrumb', 'Pagination', 'Stepper'].map(atom),
+    items: ['Sidebar', 'Tabs', 'Accordion', 'Breadcrumb', 'Pagination', 'Stepper'].map(atom),
   },
   {
     label: 'Datos',
-    items: ['Card', 'Stat', 'Table', 'Badge', 'Avatar', 'Timeline', 'Separator'].map(atom),
+    items: ['Card', 'Stat', 'Data List', 'Table', 'Badge', 'Avatar', 'Timeline', 'Separator'].map(
+      atom,
+    ),
   },
   { label: 'Gráficas', items: ['Bar Chart', 'Line Chart', 'Donut Chart'].map(atom) },
   { label: 'Estado', items: ['Alert', 'Toast', 'Loading', 'Empty State'].map(atom) },

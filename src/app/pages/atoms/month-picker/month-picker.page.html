@@ -1,0 +1,106 @@
+<div class="doc">
+  <app-page-header
+    section="Month Picker"
+    subtitle="Selector de mes y año: el periodo de un reporte, una nómina o un vencimiento."
+  />
+
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">Importa el selector:</p>
+          </div>
+          <app-code-block [code]="importExample" lang="typescript" />
+        </section>
+
+        <app-demo-block
+          tray
+          id="basic"
+          title="Básico"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-xs space-y-4">
+            <div>
+              <ui-month-picker label="Periodo" [(value)]="month" />
+              <p class="mt-3 text-xs text-[var(--color-muted-foreground)]">
+                Valor: <span class="font-mono">{{ month() || '—' }}</span>
+              </p>
+            </div>
+          </div>
+        </app-demo-block>
+
+        <app-demo-block
+          id="fondo-blanco"
+          title="Sobre fondo blanco"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-xs space-y-4">
+            <ui-month-picker label="Periodo" />
+          </div>
+        </app-demo-block>
+
+        <app-demo-block
+          tray
+          id="limits"
+          title="Límites y meses bloqueados"
+          [code]="limitsCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-xs space-y-4">
+            <ui-month-picker
+              label="Reporte"
+              hint="De marzo a diciembre de 2026. Junio está cerrado."
+              min="2026-03"
+              max="2026-12"
+              [monthDisabled]="isClosed"
+              [(value)]="report"
+            />
+          </div>
+        </app-demo-block>
+
+        <app-demo-block
+          tray
+          id="states"
+          title="Tamaños y estados"
+          [code]="statesCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-xs space-y-4">
+            <ui-month-picker size="sm" label="Pequeño" />
+            <ui-month-picker label="En inglés" locale="en-US" value="2026-12" />
+            <ui-month-picker label="Deshabilitado" disabled value="2026-12" />
+            <ui-month-picker label="Con error" error="Ese periodo ya está cerrado" />
+          </div>
+        </app-demo-block>
+
+        <app-demo-block
+          tray
+          id="forms"
+          title="Signal Forms"
+          [code]="formsCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-xs space-y-4">
+            <ui-month-picker label="Vencimiento" [formField]="cardForm.expires" />
+            <p class="text-xs text-[var(--color-muted-foreground)]">
+              Form válido: <span class="font-mono">{{ cardForm().valid() }}</span>
+            </p>
+          </div>
+        </app-demo-block>
+
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" />
+          <p class="text-xs text-[var(--color-muted-foreground)]">
+            Toca el año para saltar a otro. Con el teclado: flechas para moverte, Re Pág y Av Pág
+            para cambiar de año. También funciona con Reactive Forms y ngModel.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

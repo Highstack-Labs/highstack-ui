@@ -1,0 +1,23 @@
+<span [class]="labelClasses()">{{ label() }}</span>
+<div class="flex min-w-0 items-center gap-1.5 text-[var(--color-foreground)]">
+  <!-- Pegado y en una línea: un espacio dentro impediría reconocerlo como vacío (:empty). -->
+  <div #content class="peer min-w-0 font-medium break-words empty:hidden"><ng-content />{{ text() }}</div>
+  <span class="hidden text-[var(--color-muted-foreground)] peer-empty:inline">
+    <span aria-hidden="true">—</span><span class="sr-only">Sin dato</span>
+  </span>
+  @if (copyable()) {
+    <button
+      type="button"
+      [class]="'peer-empty:hidden ' + copyClasses"
+      [attr.aria-label]="'Copiar ' + label()"
+      (click)="copy()"
+    >
+      @if (copied()) {
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+      } @else {
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" /><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2" /></svg>
+      }
+    </button>
+    <span class="sr-only" aria-live="polite">{{ copied() ? 'Copiado' : '' }}</span>
+  }
+</div>

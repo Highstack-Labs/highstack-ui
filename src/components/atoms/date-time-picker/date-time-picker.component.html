@@ -1,0 +1,91 @@
+<ui-input
+  [id]="id()"
+  [name]="name()"
+  [label]="label()"
+  [hint]="hint()"
+  [error]="error()"
+  [placeholder]="placeholder()"
+  [size]="size()"
+  [disabled]="isDisabled()"
+  readonly
+  [required]="required()"
+  [invalid]="invalid()"
+  [touched]="touched()"
+  [errors]="errors()"
+  [value]="text()"
+  [attr.data-picker-only]="editable() ? '' : null"
+  (click)="onFieldClick($event)"
+  (keydown)="onFieldKeydown($event)"
+>
+  <span slot="suffix" class="flex items-center gap-2">
+    @if (canClear()) {
+      <button
+        type="button"
+        aria-label="Borrar"
+        [class]="iconClasses"
+        (click)="clear(); $event.stopPropagation()"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+      </button>
+    }
+    <button
+      type="button"
+      tabindex="-1"
+      aria-haspopup="dialog"
+      [attr.aria-expanded]="open()"
+      aria-label="Elegir fecha y hora"
+      [disabled]="!editable()"
+      [class]="iconClasses"
+      (click)="toggle(); $event.stopPropagation()"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5M16 2v4M8 2v4M3 10h5" /><circle cx="16" cy="16" r="6" /><path d="M16 13.5V16l1.75 1.25" /></svg>
+    </button>
+  </span>
+</ui-input>
+
+@if (open()) {
+  <div
+    #panel
+    uiOverlayPortal
+    role="dialog"
+    aria-label="Elegir fecha y hora"
+    tabindex="-1"
+    [class]="panelClasses"
+    (keydown)="onPanelKeydown($event)"
+    (focusout)="onFocusOut($event)"
+  >
+    <div class="max-h-[calc(100dvh-1rem)] overflow-y-auto rounded-[inherit]">
+      <div class="flex max-sm:flex-col">
+        <ui-calendar
+          [class]="calendarClasses"
+          [value]="date()"
+          [month]="date() ? '' : startDate()"
+          [locale]="locale()"
+          [weekStartsOn]="weekStartsOn()"
+          [min]="minDate()"
+          [max]="maxDate()"
+          [dateDisabled]="isDateDisabled()"
+          (valueChange)="pickDate($event)"
+        />
+        <ui-time-columns
+          [class]="timeClasses"
+          [value]="time()"
+          [locale]="locale()"
+          [hourFormat]="hourFormat()"
+          [minuteStep]="minuteStep()"
+          [isDisabled]="isTimeDisabled"
+          (picked)="pickTime($event)"
+          (keydown)="onTimeKeydown($event)"
+        />
+      </div>
+
+      <!-- Elegir no cierra el panel (faltaría la otra mitad), así que hace falta una salida. -->
+      <div [class]="footerClasses">
+        <p class="text-xs text-[var(--color-muted-foreground)]" aria-live="polite">
+          {{ text() || 'Elige el día y la hora.' }}
+        </p>
+        <button type="button" data-action="done" [class]="doneClasses" (click)="close()">Listo</button>
+      </div>
+    </div>
+  </div>
+}
