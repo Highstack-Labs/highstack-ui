@@ -21,6 +21,7 @@ import {
   TableSize,
   getByPath,
 } from './table.types';
+import { PANEL_DIVIDER, PANEL_REST, PANEL_SURFACE } from '../../shared/panel-styles';
 
 type Row = Record<string, unknown>;
 
@@ -53,9 +54,11 @@ export class TableComponent {
   readonly size = input<TableSize>('md');
   /**
    * Color de fondo del header (acepta cualquier valor CSS: hex, rgb, var()).
-   * Por defecto usa el token del tema (plomo suave) para adaptarse a modo claro/oscuro.
+   * Por defecto usa el token del tema (casi blanco, con un tono frío) para adaptarse a modo claro/oscuro.
    */
-  readonly headerColor = input<string>('var(--color-muted)');
+  readonly headerColor = input<string>(
+    'color-mix(in oklab, var(--color-background), oklch(0.55 0.07 286) 5%)',
+  );
   /**
    * Color de fondo del contenido/filas (acepta cualquier valor CSS).
    * Por defecto usa el token del tema (blanco en claro, oscuro en dark mode).
@@ -71,6 +74,9 @@ export class TableComponent {
 
   // Filas de skeleton para el estado de carga.
   protected readonly skeletonRows = [0, 1, 2, 3, 4];
+
+  protected readonly surfaceClasses = `w-full overflow-x-auto rounded-2xl ${PANEL_SURFACE} ${PANEL_REST}`;
+  protected readonly rowClasses = `border-t-[length:var(--hairline,1px)] transition-colors ${PANEL_DIVIDER}`;
 
   // --- Densidad (tamaño) ---
   /** Tamaño de fuente de la tabla según `size`. */

@@ -1,5 +1,5 @@
-<div class="w-full overflow-x-auto rounded-[var(--radius)] border border-[var(--color-border)]">
-  <table class="w-full text-left" [class]="textClass()">
+<div [class]="surfaceClasses">
+  <table class="w-full border-collapse text-left" [class]="textClass()">
     <thead
       class="text-[var(--color-muted-foreground)]"
       [style.background-color]="headerColor()"
@@ -49,7 +49,7 @@
     <tbody class="text-[var(--color-foreground)]" [style.background-color]="contentColor()">
       @if (loading()) {
         @for (s of skeletonRows; track s) {
-          <tr class="border-t border-[var(--color-border)]">
+          <tr [class]="rowClasses">
             @if (selectable()) {
               <td [class]="bodyPad()"><ui-skeleton width="1rem" height="1rem" /></td>
             }
@@ -69,7 +69,11 @@
         </tr>
       } @else {
         @for (row of rows(); track trackRow($index, row)) {
-          <tr class="border-t border-[var(--color-border)] hover:bg-[var(--color-muted)]/40 transition-colors">
+          <tr
+            [class]="rowClasses"
+            [class.bg-[color-mix(in_oklab,var(--color-primary)_5%,transparent)]]="isSelected(row)"
+            class="hover:bg-[color-mix(in_oklab,oklch(0.55_0.07_286)_5%,transparent)]"
+          >
             @if (selectable()) {
               <td [class]="bodyPad()">
                 <ui-checkbox [checked]="isSelected(row)" (checkedChange)="toggleRow(row)" />

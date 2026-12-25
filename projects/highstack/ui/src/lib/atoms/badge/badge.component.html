@@ -1,20 +1,29 @@
 <span [class]="hostClasses()">
   @if (dot()) {
-    <span class="size-1.5 rounded-full bg-current"></span>
+    <span [class]="dotClasses()"></span>
   }
 
-  <ng-content select="[slot=icon]" />
+  <span [class]="iconClasses()"><ng-content select="[slot=icon]" /></span>
 
   <ng-content />
 
   @if (removable()) {
-    <button
-      type="button"
-      (click)="remove.emit()"
-      aria-label="Quitar"
-      class="-mr-0.5 flex items-center justify-center rounded-full opacity-70 hover:opacity-100 transition-opacity cursor-pointer"
-    >
-      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+    <button type="button" (click)="remove.emit()" aria-label="Quitar" [class]="removeClasses">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+        width="10"
+        height="10"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </svg>
     </button>
   }
 </span>

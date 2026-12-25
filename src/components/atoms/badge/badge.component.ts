@@ -1,12 +1,28 @@
 import { Component, booleanAttribute, computed, input, output } from '@angular/core';
+import { CONTROL_FOCUS } from '../../shared/field-styles';
+import { TONE, TONE_GLOSS, TONE_PLAIN, TONE_SOFT, TONE_TEXT, Tone } from '../../shared/tone-styles';
 
-export type BadgeVariant = 'solid' | 'soft' | 'outline' | 'glass';
-export type BadgeColor = 'primary' | 'secondary' | 'success' | 'warning' | 'destructive';
+/**
+ * `soft`: teñido del color. `plain`: claro, solo el punto o el ícono lleva color.
+ * `solid`: relleno brillante. `outline`: solo contorno. `glass`: translúcido, para imágenes.
+ */
+export type BadgeVariant = 'solid' | 'soft' | 'plain' | 'outline' | 'glass';
+export type BadgeColor = 'primary' | 'secondary' | 'info' | 'success' | 'warning' | 'destructive';
 export type BadgeSize = 'sm' | 'md';
+
+const FINISH: Record<BadgeVariant, string> = {
+  soft: `${TONE_TEXT} ${TONE_SOFT}`,
+  plain: TONE_PLAIN,
+  solid: TONE_GLOSS,
+  outline: `${TONE_TEXT} border-[length:var(--hairline,1px)] border-[color-mix(in_oklab,var(--tone)_55%,transparent)]`,
+  // Texto blanco en todos: siempre va sobre una imagen o un fondo con color.
+  glass:
+    'border-[length:var(--hairline,1px)] border-white/35 bg-[color-mix(in_oklab,var(--glass,var(--tone))_42%,rgb(255_255_255/0.16))] text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_1px_3px_rgb(0_0_0/0.12)] backdrop-blur-md',
+};
 
 /**
  * Etiqueta compacta para estados, tags y contadores.
- * Dos ejes: variant (solid/soft/outline) × color, más dot, ícono y removible.
+ * Dos ejes: variant × color, más punto, ícono y removible.
  */
 @Component({
   selector: 'ui-badge',
@@ -23,55 +39,30 @@ export class BadgeComponent {
   /** Se emite al pulsar la × (solo si removable). */
   readonly remove = output<void>();
 
-  protected readonly hostClasses = computed(() => {
-    const base =
-      'inline-flex items-center gap-1.5 rounded-full font-medium whitespace-nowrap align-middle';
-
-    const sizeMap: Record<BadgeSize, string> = {
-      sm: 'h-5 px-2 text-[11px]',
-      md: 'h-6 px-2.5 text-xs',
-    };
-
-    // color × variant. solid: fondo lleno · soft: tinte suave · outline: solo borde ·
-    // glass: translúcido con desenfoque (luce sobre imágenes/fondos con color).
-    const styleMap: Record<BadgeColor, Record<BadgeVariant, string>> = {
-      primary: {
-        solid: 'bg-[var(--color-primary)] text-[var(--color-primary-foreground)]',
-        soft: 'bg-[var(--color-primary)]/12 text-[var(--color-primary)]',
-        outline: 'border border-[var(--color-primary)]/40 text-[var(--color-primary)]',
-        glass:
-          'backdrop-blur-md bg-[var(--color-primary)]/20 border border-[var(--color-primary)]/30 text-[var(--color-primary)] shadow-sm',
-      },
-      secondary: {
-        solid: 'bg-[var(--color-secondary)] text-[var(--color-secondary-foreground)]',
-        soft: 'bg-[var(--color-muted)] text-[var(--color-muted-foreground)]',
-        outline: 'border border-[var(--color-border)] text-[var(--color-muted-foreground)]',
-        glass:
-          'backdrop-blur-md bg-white/15 border border-white/25 text-white shadow-sm',
-      },
-      success: {
-        solid: 'bg-emerald-500 text-white',
-        soft: 'bg-emerald-500/12 text-emerald-600',
-        outline: 'border border-emerald-500/40 text-emerald-600',
-        glass:
-          'backdrop-blur-md bg-emerald-400/25 border border-emerald-200/40 text-emerald-50 shadow-sm',
-      },
-      warning: {
-        solid: 'bg-amber-500 text-white',
-        soft: 'bg-amber-500/15 text-amber-600',
-        outline: 'border border-amber-500/40 text-amber-600',
-        glass:
-          'backdrop-blur-md bg-amber-400/25 border border-amber-200/40 text-amber-50 shadow-sm',
-      },
-      destructive: {
-        solid: 'bg-[var(--color-destructive)] text-[var(--color-destructive-foreground)]',
-        soft: 'bg-[var(--color-destructive)]/12 text-[var(--color-destructive)]',
-        outline: 'border border-[var(--color-destructive)]/40 text-[var(--color-destructive)]',
-        glass:
-          'backdrop-blur-md bg-[var(--color-destructive)]/25 border border-white/30 text-white shadow-sm',
-      },
-    };
-
-    return [base, sizeMap[this.size()], styleMap[this.color()][this.variant()]].join(' ');
+  private readonly tone = computed<Tone>(() => {
+    const color = this.color();
+    return color === 'secondary' ? 'neutral' : color;
   });
+
+  protected readonly hostClasses = computed(() => {
+    const base = 'inline-flex items-center font-medium whitespace-nowrap align-middle';
+    const sizeMap: Record<BadgeSize, string> = {
+      sm: 'h-5 gap-1 px-1.5 text-[11px] rounded-[7px]',
+      md: 'h-6 gap-1.5 px-2 text-xs rounded-[9px]',
+    };
+    return [base, sizeMap[this.size()], TONE[this.tone()], FINISH[this.variant()]].join(' ');
+  });
+
+  /** En los acabados claros el punto lleva el color puro; en los rellenos, el del texto. */
+  protected readonly dotClasses = computed(() => {
+    const filled = this.variant() === 'solid' || this.variant() === 'glass';
+    return `size-1.5 shrink-0 rounded-full ${filled ? 'bg-current' : 'bg-[var(--tone)] bg-[image:radial-gradient(circle_at_35%_25%,rgb(255_255_255/0.5),transparent_60%)]'}`;
+  });
+
+  /** `contents` deja el ícono en la fila sin agregar un hueco cuando no hay ninguno. */
+  protected readonly iconClasses = computed(
+    () => `contents ${this.variant() === 'plain' ? 'text-[var(--tone)]' : ''}`,
+  );
+
+  protected readonly removeClasses = `-mr-1 flex size-4 cursor-pointer items-center justify-center rounded-full opacity-70 transition hover:bg-[color-mix(in_oklab,currentColor_14%,transparent)] hover:opacity-100 ${CONTROL_FOCUS}`;
 }

@@ -7,7 +7,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { Toast, ToastOptions, ToastPosition, ToastType } from './toast.types';
+import { Toast, ToastOptions, ToastPosition, ToastType, ToastVariant } from './toast.types';
 import { ToasterComponent } from './toaster.component';
 
 const MAX_TOASTS = 5;
@@ -37,6 +37,7 @@ export class ToastService {
     const toast: Toast = {
       id,
       type: opts.type ?? 'info',
+      variant: opts.variant ?? 'soft',
       title: opts.title,
       message: opts.message,
       action: opts.action,
@@ -87,4 +88,4 @@ export class ToastService {
   }
 }
 
-export type { ToastType };
+export type { ToastType, ToastVariant };
