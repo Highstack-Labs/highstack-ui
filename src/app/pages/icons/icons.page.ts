@@ -1,20 +1,20 @@
 import { AfterViewInit, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 
-import { ButtonComponent } from '../../../../components/atoms/button/button.component';
-import { EmptyStateComponent } from '../../../../components/atoms/empty-state/empty-state.component';
-import { IconComponent, IconLook } from '../../../../components/atoms/icon/icon.component';
-import * as set from '../../../../components/atoms/icon/icons';
-import { InputComponent } from '../../../../components/atoms/input/input.component';
+import { ButtonComponent } from '../../../components/atoms/button/button.component';
+import { EmptyStateComponent } from '../../../components/atoms/empty-state/empty-state.component';
+import { IconComponent, IconLook } from '../../../components/atoms/icon/icon.component';
+import * as set from '../../../components/atoms/icon/icons';
+import { InputComponent } from '../../../components/atoms/input/input.component';
 import {
   SegmentedComponent,
   SegmentedOption,
-} from '../../../../components/atoms/segmented/segmented.component';
-import { StatComponent } from '../../../../components/atoms/stat/stat.component';
-import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.component';
-import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
-import { DemoBlockComponent } from '../../../shared/demo-block/demo-block.component';
-import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
-import { PageNavService, PageSection } from '../../../shared/page-nav.service';
+} from '../../../components/atoms/segmented/segmented.component';
+import { StatComponent } from '../../../components/atoms/stat/stat.component';
+import { ApiRow, ApiTableComponent } from '../../shared/api-table/api-table.component';
+import { CodeBlockComponent } from '../../shared/code-block/code-block.component';
+import { DemoBlockComponent } from '../../shared/demo-block/demo-block.component';
+import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
+import { PageNavService, PageSection } from '../../shared/page-nav.service';
 import { ICON_WORDS } from './icon-words';
 
 /** Minúsculas y sin acentos, para que «grafica» encuentre «gráfica». */
@@ -26,7 +26,7 @@ const normalize = (text: string) =>
     .trim();
 
 @Component({
-  selector: 'app-icon-page',
+  selector: 'app-icons-page',
   imports: [
     ApiTableComponent,
     ButtonComponent,
@@ -39,9 +39,9 @@ const normalize = (text: string) =>
     SegmentedComponent,
     StatComponent,
   ],
-  templateUrl: './icon.page.html',
+  templateUrl: './icons.page.html',
 })
-export class IconPage implements AfterViewInit {
+export class IconsPage implements AfterViewInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly pageNav = inject(PageNavService);
 

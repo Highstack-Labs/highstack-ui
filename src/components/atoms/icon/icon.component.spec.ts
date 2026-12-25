@@ -16,40 +16,36 @@ describe('IconComponent', () => {
     const [body, detail] = svg.querySelectorAll('path');
     expect(body.getAttribute('d')).toBe(set.iconCalendar.body);
     expect(body.getAttribute('fill')).toBe('none');
-    expect(body.getAttribute('stroke')).toBe('currentColor');
     expect(detail.getAttribute('d')).toBe(set.iconCalendar.detail);
-    expect(svg.querySelector('linearGradient')).toBeNull();
+    expect(svg.getAttribute('stroke')).toBe('currentColor');
   });
 
-  it('en suave rellena el cuerpo, cada icono con su propio degradado', () => {
-    const fills = [1, 2].map(() => {
-      const { svg } = render({ icon: set.iconCloud, look: 'soft' });
-      const id = svg.querySelector('linearGradient')!.id;
-      expect(svg.querySelector('path')!.getAttribute('fill')).toBe(`url(#${id})`);
-      return id;
-    });
-    expect(fills[0]).not.toBe(fills[1]);
+  it('en suave rellena solo el cuerpo, con el color del tema', () => {
+    const { el, svg } = render({ icon: set.iconCalendar, look: 'soft' });
+    const [body, detail] = svg.querySelectorAll('path');
+    expect(body.getAttribute('fill')).toBe('var(--wash)');
+    expect(detail.hasAttribute('fill')).toBe(false);
+    expect(el.className).toContain('--tone');
   });
 
   it('en suave, un icono de puro trazo no lleva relleno', () => {
     const { svg } = render({ icon: set.iconPlus, look: 'soft' });
-    expect(svg.querySelector('linearGradient')).toBeNull();
     expect(svg.querySelectorAll('path').length).toBe(1);
+    expect(svg.querySelector('path')!.hasAttribute('fill')).toBe(false);
   });
 
   it('con `inherit`, el suave usa el color del texto', () => {
     const { el, svg } = render({ icon: set.iconCloud, look: 'soft', inherit: true });
-    expect(svg.querySelector('stop')!.getAttribute('stop-color')).toBe('currentColor');
-    expect(svg.querySelector('path')!.getAttribute('stroke')).toBe('currentColor');
+    expect(svg.querySelector('path')!.getAttribute('fill')).toBe('currentColor');
     expect(el.className).not.toContain('--tone');
   });
 
   it('afina el trazo al crecer', () => {
-    const widths = [10, 14, 16, 24].map((size) =>
+    const widths = [10, 14, 16, 24, 32].map((size) =>
       Number(render({ icon: set.iconPlus, size }).svg.getAttribute('stroke-width')),
     );
     expect(widths).toEqual([...widths].sort((a, b) => b - a));
-    expect(new Set(widths).size).toBe(4);
+    expect(new Set(widths).size).toBe(5);
   });
 
   it('es decorativo, salvo que tenga `label`', () => {

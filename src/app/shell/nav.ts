@@ -32,7 +32,6 @@ const NEW = [
   'Month Picker',
   'Date Time Picker',
   'Sidebar',
-  'Icon',
 ];
 
 const atom = (label: string): NavItem => ({
@@ -49,6 +48,7 @@ export const NAV: NavGroup[] = [
       { label: 'Instalación', route: '/installation', icon: 'download' },
       { label: 'Demo', route: '/demo', icon: 'chart' },
       { label: 'Temas', route: '/themes', icon: 'layers' },
+      { label: 'Iconos', route: '/icons', icon: 'grid', isNew: true },
       { label: 'Guía para IA', route: '/ai-guide', icon: 'agent' },
     ],
   },
@@ -85,17 +85,9 @@ export const NAV: NavGroup[] = [
   },
   {
     label: 'Datos',
-    items: [
-      'Card',
-      'Stat',
-      'Data List',
-      'Table',
-      'Badge',
-      'Avatar',
-      'Icon',
-      'Timeline',
-      'Separator',
-    ].map(atom),
+    items: ['Card', 'Stat', 'Data List', 'Table', 'Badge', 'Avatar', 'Timeline', 'Separator'].map(
+      atom,
+    ),
   },
   { label: 'Gráficas', items: ['Bar Chart', 'Line Chart', 'Donut Chart'].map(atom) },
   { label: 'Estado', items: ['Alert', 'Toast', 'Loading', 'Empty State'].map(atom) },

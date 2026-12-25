@@ -19,6 +19,10 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/themes/themes.page').then((m) => m.ThemesPage),
       },
       {
+        path: 'icons',
+        loadComponent: () => import('./pages/icons/icons.page').then((m) => m.IconsPage),
+      },
+      {
         path: 'ai-guide',
         loadComponent: () => import('./pages/ai-guide/ai-guide.page').then((m) => m.AiGuidePage),
       },
@@ -37,10 +41,6 @@ export const routes: Routes = [
       {
         path: 'atoms/label',
         loadComponent: () => import('./pages/atoms/label/label.page').then((m) => m.LabelPage),
-      },
-      {
-        path: 'atoms/icon',
-        loadComponent: () => import('./pages/atoms/icon/icon.page').then((m) => m.IconPage),
       },
       {
         path: 'atoms/badge',

@@ -40,7 +40,7 @@ export const ICON_WORDS: Record<string, string> = {
   iconMail: 'correo sobre',
   iconPhone: 'teléfono llamada',
   iconBell: 'avisos campana notificaciones',
-  iconAgent: 'agente robot ia',
+  iconAgent: 'agente inteligencia artificial ia destellos',
   iconCalendar: 'calendario fecha agenda',
   iconCalendarClock: 'calendario fecha y hora cita',
   iconClock: 'reloj hora tiempo',

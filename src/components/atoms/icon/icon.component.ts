@@ -4,8 +4,6 @@ import { IconData } from './icons';
 
 export type IconLook = 'line' | 'soft';
 
-let nextId = 0;
-
 /**
  * Icono del set de Highstack, en dos estilos con el mismo dibujo.
  *
@@ -41,29 +39,22 @@ export class IconComponent {
   /** Qué significa, cuando el icono va solo y nada más lo dice. */
   readonly label = input<string>('');
 
-  protected readonly gradientId = `ui-icon-${nextId++}`;
-
   private readonly themed = computed(() => this.look() === 'soft' && !this.inherit());
 
-  /** Más grueso en pequeño y más fino en grande: escalado tal cual, se perdería o pesaría de más. */
+  /** Compensa el tamaño para que la línea mida siempre alrededor de un píxel. */
   protected readonly strokeWidth = computed(() => {
     const size = this.size();
-    if (size < 12) return 2.75;
-    if (size < 16) return 2.25;
-    return size < 24 ? 1.75 : 1.5;
+    if (size < 12) return 2.25;
+    if (size < 16) return 1.75;
+    if (size < 24) return 1.5;
+    return size < 32 ? 1.25 : 1;
   });
 
-  protected readonly filled = computed(() => this.look() === 'soft' && !!this.icon().body);
-  protected readonly wash = computed(() => (this.themed() ? 'var(--wash)' : 'currentColor'));
-  /**
-   * En el suave, el contorno se acerca al relleno y el detalle queda con el color pleno. En oscuro
-   * (`--primary-ink`) se acerca menos: los temas profundos, como indigo, se apagaban.
-   */
-  protected readonly outline = computed(() =>
-    this.themed()
-      ? 'color-mix(in oklab, currentColor calc(65% + var(--primary-ink, 0%) / 2), var(--wash))'
-      : 'currentColor',
-  );
+  /** Relleno plano y translúcido, con el contorno y el detalle en color pleno. */
+  protected readonly fill = computed(() => {
+    if (this.look() === 'line') return 'none';
+    return this.themed() ? 'var(--wash)' : 'currentColor';
+  });
 
   protected readonly hostClasses = computed(() => {
     const color = this.themed()
