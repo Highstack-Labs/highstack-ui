@@ -2,34 +2,38 @@
 <div class="doc is-wide">
   <app-page-header
     section="Demo"
-    subtitle="Una app de ejemplo hecha solo con esta librería. Todo funciona: busca, crea, borra y agenda. Los datos son inventados."
+    subtitle="Una app de ejemplo hecha solo con esta librería, y con todos sus componentes. Todo funciona: busca, crea, borra y agenda. Los datos son inventados."
   />
 
   <div class="space-y-3 px-5 py-6 sm:px-10">
-    <div
-      class="flex items-center justify-end gap-3"
-      role="group"
-      aria-label="Tamaño de los componentes"
-    >
-      <span class="text-xs text-[var(--color-muted-foreground)]">Tamaño</span>
-      <ui-segmented
-        size="sm"
-        [options]="sizes"
-        [value]="size()"
-        (valueChange)="size.set($any($event))"
-      />
+    <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+      <p class="text-xs text-[var(--hs-muted)]">
+        Los iconos también son del kit.
+        <a
+          class="hs-focus rounded text-[var(--hs-accent)] underline underline-offset-4"
+          routerLink="/icons"
+          >Aprende a usarlos</a
+        >
+      </p>
+      <div class="flex items-center gap-3" role="group" aria-label="Tamaño de los componentes">
+        <span class="text-xs text-[var(--color-muted-foreground)]">Tamaño</span>
+        <ui-segmented
+          size="sm"
+          [options]="sizes"
+          [value]="size()"
+          (valueChange)="size.set($any($event))"
+        />
+      </div>
     </div>
 
-    <div class="hs-stage hs-tray overflow-hidden!">
-      <!-- Barra de la app -->
+    <!-- `clip` y no `hidden`: así el menú lateral puede quedarse fijo al desplazar la página. -->
+    <div class="hs-stage hs-tray overflow-clip!">
       <!-- `dark`: la barra es grafito en los dos modos, como piden los logos de producto. -->
-      <div
-        class="dark flex h-14 items-center gap-2 bg-[#1c1c24] px-3 text-[var(--color-foreground)] sm:px-5"
-      >
-        <ui-dropdown>
+      <ui-navbar class="dark bg-[#1c1c24]!" ariaLabel="App" (menu)="menuOpen.set(true)">
+        <ui-dropdown slot="brand">
           <ui-button uiDropdownTrigger variant="ghost">
             <app-brand-lockup class="text-base sm:text-xl" [product]="product()" />
-            <app-icon class="rotate-90" name="chevron" [size]="12" />
+            <ui-icon [icon]="icons.expand" size="12" />
           </ui-button>
           <ui-dropdown-label>Tus productos</ui-dropdown-label>
           @for (p of products; track p.name) {
@@ -40,98 +44,174 @@
           }
         </ui-dropdown>
 
-        <div class="ml-auto flex items-center gap-1.5">
-          <ui-button size="icon" variant="ghost" uiTooltip="Buscar" (click)="searching.set(true)">
-            <app-icon name="search" [size]="17" /><span class="sr-only">Buscar en la app</span>
-          </ui-button>
-          <ui-notification-center [(notifications)]="notifications" (select)="say($event.title)" />
+        <ui-navbar-item
+          label="Inicio"
+          [active]="section() === 'resumen'"
+          (select)="section.set('resumen')"
+        />
+        <ui-navbar-item label="Novedades" (select)="showNews()" />
+        <ui-navbar-item label="Tu opinión" (select)="askFeedback()" />
 
-          <ui-dropdown align="end">
-            <button
-              uiDropdownTrigger
-              type="button"
-              class="hs-focus cursor-pointer rounded-full"
-              aria-label="Tu cuenta"
-            >
-              <ui-avatar size="sm" name="Sara Gil" status="online" />
-            </button>
-            <ui-dropdown-label>Sara Gil</ui-dropdown-label>
-            <ui-dropdown-item (select)="tab.set('ajustes')">Ajustes</ui-dropdown-item>
-            <ui-dropdown-item (select)="say('Aquí iría tu página de ayuda.')"
-              >Ayuda</ui-dropdown-item
-            >
-            <ui-dropdown-separator />
-            <ui-dropdown-item destructive (select)="say('Es una demo, no hay sesión que cerrar.')">
-              Cerrar sesión
-            </ui-dropdown-item>
-          </ui-dropdown>
-        </div>
-      </div>
+        <ui-button
+          slot="actions"
+          size="icon"
+          variant="ghost"
+          uiTooltip="Buscar"
+          aria-label="Buscar en la app"
+          (click)="searching.set(true)"
+        >
+          <ui-icon [icon]="icons.search" size="17" />
+        </ui-button>
+        <ui-notification-center
+          slot="actions"
+          [(notifications)]="notifications"
+          (select)="say($event.title)"
+        />
+        <ui-dropdown slot="actions" align="end">
+          <button
+            uiDropdownTrigger
+            type="button"
+            class="hs-focus cursor-pointer rounded-full"
+            aria-label="Tu cuenta"
+          >
+            <ui-avatar size="sm" name="Sara Gil" status="online" />
+          </button>
+          <ui-dropdown-label>Sara Gil</ui-dropdown-label>
+          <ui-dropdown-item (select)="openSettings()">Ajustes</ui-dropdown-item>
+          <ui-dropdown-item (select)="say('Aquí iría tu página de ayuda.')">Ayuda</ui-dropdown-item>
+          <ui-dropdown-separator />
+          <ui-dropdown-item destructive (select)="say('Es una demo, no hay sesión que cerrar.')">
+            Cerrar sesión
+          </ui-dropdown-item>
+        </ui-dropdown>
+      </ui-navbar>
 
-      <!-- Contenido -->
-      <div [class]="size() === 'sm' ? 'space-y-4 p-4 ' + compact : 'space-y-5 p-4 sm:p-6'">
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <div class="space-y-1.5">
-            <ui-breadcrumb>
-              <ui-breadcrumb-item link="/demo">Highstack {{ product() }}</ui-breadcrumb-item>
-              <ui-breadcrumb-item>Panel</ui-breadcrumb-item>
-            </ui-breadcrumb>
-            <h2 class="text-xl font-semibold tracking-tight">Buenos días, Sara</h2>
-          </div>
-          <div class="flex gap-2">
-            <ui-button
-              [size]="size() === 'sm' ? 'icon-sm' : 'icon'"
-              variant="outline"
-              uiTooltip="Actualizar"
-              (click)="refresh()"
-            >
-              <app-icon name="refresh" [size]="16" /><span class="sr-only">Actualizar</span>
-            </ui-button>
-            <ui-button-group ariaLabel="Crear">
-              <ui-button [size]="size()" (click)="newCustomer()"
-                ><app-icon name="plus" [size]="15" />Nuevo cliente</ui-button
-              >
-              <ui-dropdown align="end">
-                <ui-button
-                  uiDropdownTrigger
-                  aria-label="Crear otra cosa"
-                  [size]="size() === 'sm' ? 'icon-sm' : 'icon'"
+      <div class="flex">
+        <!-- Se queda a la vista mientras el contenido pasa; 3.5rem es la barra del sitio. En el móvil
+             no: ahí el menú es un panel, y un contenedor fijo lo dejaría debajo del contenido. -->
+        <div class="flex self-start md:sticky md:top-14 md:h-[min(44rem,calc(100dvh-5rem))]">
+          <ui-sidebar
+            variant="floating"
+            ariaLabel="Secciones de la app"
+            [(open)]="menuOpen"
+            [(collapsed)]="collapsed"
+          >
+            <span slot="header" class="text-sm font-semibold">Highstack Labs</span>
+            <ui-sidebar-group label="Trabajo">
+              @for (s of work; track s.id) {
+                <ui-sidebar-item
+                  [label]="s.label"
+                  [active]="section() === s.id"
+                  [badge]="s.id === 'clientes' ? customers.count() : ''"
+                  (select)="section.set(s.id)"
                 >
-                  <app-icon class="rotate-90" name="chevron" [size]="12" />
-                </ui-button>
-                <ui-dropdown-item (select)="tab.set('agenda')">Nueva cita</ui-dropdown-item>
-                <ui-dropdown-item (select)="tab.set('mensajes')">Nuevo mensaje</ui-dropdown-item>
-              </ui-dropdown>
-            </ui-button-group>
-          </div>
+                  <ui-icon slot="icon" [icon]="s.icon" />
+                </ui-sidebar-item>
+              }
+            </ui-sidebar-group>
+            <ui-sidebar-group label="Empresa">
+              @for (s of company; track s.id) {
+                <ui-sidebar-item
+                  [label]="s.label"
+                  [active]="section() === s.id"
+                  (select)="section.set(s.id)"
+                >
+                  <ui-icon slot="icon" [icon]="s.icon" />
+                </ui-sidebar-item>
+              }
+              <ui-sidebar-item label="Ajustes">
+                <ui-icon slot="icon" [icon]="icons.settings" />
+                @for (s of settings; track s.id) {
+                  <ui-sidebar-item
+                    [label]="s.label"
+                    [active]="section() === 'ajustes' && settingsTab() === s.id"
+                    (select)="openSettings(s.id)"
+                  />
+                }
+              </ui-sidebar-item>
+            </ui-sidebar-group>
+            <div slot="footer" class="space-y-2 px-2.5 pb-1" [class.md:hidden]="collapsed()">
+              <ui-progress size="sm" [value]="64" aria-label="Días de prueba usados" />
+              <p class="text-xs text-[var(--color-muted-foreground)]">Te quedan 5 días de prueba</p>
+            </div>
+          </ui-sidebar>
         </div>
 
-        <ui-tabs [size]="size()" [(value)]="tab">
-          <ui-tab value="resumen" label="Resumen">
-            <app-icon slot="icon" name="chart" [size]="15" />
-            <app-demo-overview [size]="size()" [refreshing]="refreshing()" />
-          </ui-tab>
-          <ui-tab value="clientes" label="Clientes" [badge]="customers.count()">
-            <app-icon slot="icon" name="team" [size]="15" />
-            <app-demo-customers [size]="size()" #customers [(creating)]="creating" />
-          </ui-tab>
-          <ui-tab value="ventas" label="Ventas">
-            <ui-icon slot="icon" [icon]="iconKanban" size="15" />
-            <app-demo-sales [size]="size()" />
-          </ui-tab>
-          <ui-tab value="mensajes" label="Mensajes">
-            <app-icon slot="icon" name="message" [size]="15" />
-            <app-demo-messages [size]="size()" />
-          </ui-tab>
-          <ui-tab value="agenda" label="Agenda">
-            <app-icon slot="icon" name="calendar" [size]="15" />
-            <app-demo-agenda [size]="size()" />
-          </ui-tab>
-          <ui-tab value="ajustes" label="Ajustes">
-            <app-icon slot="icon" name="settings" [size]="15" />
-            <app-demo-settings [size]="size()" />
-          </ui-tab>
-        </ui-tabs>
+        <!-- Contenido -->
+        <div
+          class="min-w-0 flex-1"
+          [class]="
+            size() === 'sm'
+              ? 'space-y-4 p-4 md:pl-1.5 ' + compact
+              : 'space-y-5 p-4 sm:p-6 md:pl-3.5'
+          "
+        >
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div class="space-y-1.5">
+              <ui-breadcrumb>
+                <ui-breadcrumb-item link="/demo">Highstack {{ product() }}</ui-breadcrumb-item>
+                <ui-breadcrumb-item>{{ sectionLabel() }}</ui-breadcrumb-item>
+              </ui-breadcrumb>
+              <h2 class="text-xl font-semibold tracking-tight">
+                {{ section() === 'resumen' ? 'Buenos días, Sara' : sectionLabel() }}
+              </h2>
+            </div>
+            <div class="flex gap-2">
+              <ui-button
+                variant="outline"
+                uiTooltip="Actualizar"
+                aria-label="Actualizar"
+                [size]="size() === 'sm' ? 'icon-sm' : 'icon'"
+                (click)="refresh()"
+              >
+                <ui-icon [icon]="icons.refresh" />
+              </ui-button>
+              <ui-button-group ariaLabel="Crear">
+                <ui-button [size]="size()" (click)="newCustomer()"
+                  ><ui-icon [icon]="icons.plus" size="15" />Nuevo cliente</ui-button
+                >
+                <ui-dropdown align="end">
+                  <ui-button
+                    uiDropdownTrigger
+                    aria-label="Crear otra cosa"
+                    [size]="size() === 'sm' ? 'icon-sm' : 'icon'"
+                  >
+                    <ui-icon [icon]="icons.expand" size="12" />
+                  </ui-button>
+                  <ui-dropdown-item (select)="section.set('agenda')">Nueva cita</ui-dropdown-item>
+                  <ui-dropdown-item (select)="section.set('mensajes')"
+                    >Nuevo mensaje</ui-dropdown-item
+                  >
+                </ui-dropdown>
+              </ui-button-group>
+            </div>
+          </div>
+
+          <!-- Todas siguen montadas: al volver a una sección, lo que hiciste sigue ahí. -->
+          <app-demo-overview
+            class="block"
+            [hidden]="section() !== 'resumen'"
+            [size]="size()"
+            [refreshing]="refreshing()"
+          />
+          <app-demo-customers
+            #customers
+            class="block"
+            [hidden]="section() !== 'clientes'"
+            [size]="size()"
+            [(creating)]="creating"
+          />
+          <app-demo-sales class="block" [hidden]="section() !== 'ventas'" [size]="size()" />
+          <app-demo-messages class="block" [hidden]="section() !== 'mensajes'" [size]="size()" />
+          <app-demo-agenda class="block" [hidden]="section() !== 'agenda'" [size]="size()" />
+          <app-demo-documents class="block" [hidden]="section() !== 'documentos'" [size]="size()" />
+          <app-demo-settings
+            class="block"
+            [hidden]="section() !== 'ajustes'"
+            [size]="size()"
+            [(tab)]="settingsTab"
+          />
+        </div>
       </div>
 
       <!-- Firma de autoría -->
@@ -156,6 +236,6 @@
   (run)="runCommand($event.id)"
 >
   <ng-template let-item>
-    <app-icon [name]="icons[item.id] ?? 'team'" [size]="16" />
+    <ui-icon [icon]="iconFor(item.id)" />
   </ng-template>
 </ui-command>

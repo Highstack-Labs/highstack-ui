@@ -1,5 +1,5 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
-import { BadgeColor, BadgeComponent } from '../../../components/atoms/badge/badge.component';
+import { BadgeComponent } from '../../../components/atoms/badge/badge.component';
 import { ButtonComponent } from '../../../components/atoms/button/button.component';
 import { CalendarComponent } from '../../../components/atoms/calendar/calendar.component';
 import {
@@ -11,11 +11,16 @@ import {
 import { ComboboxComponent } from '../../../components/atoms/combobox/combobox.component';
 import { DateTimePickerComponent } from '../../../components/atoms/date-time-picker/date-time-picker.component';
 import { EmptyStateComponent } from '../../../components/atoms/empty-state/empty-state.component';
+import { IconComponent } from '../../../components/atoms/icon/icon.component';
+import { iconCalendar } from '../../../components/atoms/icon/icons';
 import { InputComponent } from '../../../components/atoms/input/input.component';
 import { SkeletonComponent } from '../../../components/atoms/loading/loading.component';
+import {
+  SchedulerComponent,
+  SchedulerEvent,
+} from '../../../components/atoms/scheduler/scheduler.component';
 import { SegmentedComponent } from '../../../components/atoms/segmented/segmented.component';
 import { ToastService } from '../../../components/atoms/toast/toast.service';
-import { IconComponent } from '../../shared/icon/icon.component';
 import { CUSTOMERS, DemoSize, isoDay } from './demo-data';
 
 interface Appointment {
@@ -41,6 +46,7 @@ interface Appointment {
     EmptyStateComponent,
     IconComponent,
     InputComponent,
+    SchedulerComponent,
     SegmentedComponent,
     SkeletonComponent,
   ],
@@ -49,6 +55,7 @@ interface Appointment {
 export class DemoAgendaComponent {
   readonly size = input<DemoSize>('md');
   private readonly toast = inject(ToastService);
+  protected readonly iconCalendar = iconCalendar;
 
   protected readonly day = signal(isoDay());
   protected readonly loading = signal(false);
@@ -71,11 +78,22 @@ export class DemoAgendaComponent {
       month: 'long',
     }),
   );
-  protected readonly kindColor: Record<string, BadgeColor> = {
+  protected readonly kindColor: Record<string, 'info' | 'primary' | 'success'> = {
     Llamada: 'info',
     Equipo: 'primary',
     Visita: 'success',
   };
+  /** Todas las citas, de una hora cada una, para la vista de semana. */
+  protected readonly events = computed<SchedulerEvent[]>(() =>
+    this.appointments().map(({ day, time, title, kind }) => ({
+      id: `${day}T${time}-${title}`,
+      title,
+      start: `${day}T${time}`,
+      end: hourLater(day, time),
+      color: this.kindColor[kind],
+      detail: kind,
+    })),
+  );
 
   // --- Nueva cita ---
   protected readonly kinds = ['Llamada', 'Equipo', 'Visita'].map((k) => ({ value: k, label: k }));
@@ -97,6 +115,11 @@ export class DemoAgendaComponent {
     setTimeout(() => this.loading.set(false), 500);
   }
 
+  protected pickSlot(start: string) {
+    this.when.set(start);
+    this.selectDay(start.slice(0, 10));
+  }
+
   protected add() {
     const [day, time] = this.when().split('T');
     const customer = this.customer();
@@ -107,4 +130,12 @@ export class DemoAgendaComponent {
     this.customer.set('');
     this.toast.success(title, { title: 'Cita agendada', size: this.size() });
   }
+}
+
+/** Una hora después, sin pasar de ese día. */
+function hourLater(day: string, time: string): string {
+  const [hour, minute] = time.split(':');
+  return hour === '23'
+    ? `${day}T23:59`
+    : `${day}T${String(Number(hour) + 1).padStart(2, '0')}:${minute}`;
 }

@@ -13,7 +13,7 @@
       [value]="query()"
       (valueChange)="filter('query', $event)"
     >
-      <app-icon slot="prefix" name="search" [size]="15" />
+      <ui-icon slot="prefix" [icon]="icons.search" size="15" />
     </ui-input>
     <ui-select
       class="w-40"
@@ -43,6 +43,19 @@
         {{ selected() }} seleccionados
       </p>
     }
+    <ui-dropdown slot="actions" align="end">
+      <ui-button uiDropdownTrigger variant="outline" [size]="size()">
+        <ui-icon [icon]="icons.columns" size="15" />Columnas
+      </ui-button>
+      <ui-dropdown-label>Mostrar</ui-dropdown-label>
+      @for (c of optional; track c.field) {
+        <ui-dropdown-checkbox-item
+          [checked]="!hidden().includes(c.field!)"
+          (checkedChange)="toggleColumn(c.field!, $event)"
+          >{{ c.header }}</ui-dropdown-checkbox-item
+        >
+      }
+    </ui-dropdown>
   </ui-filter-bar>
 
   @if (filtered().length) {
@@ -52,7 +65,7 @@
         class="block min-w-[38rem]"
         rowKey="id"
         selectable
-        [columns]="columns"
+        [columns]="columns()"
         [data]="$any(rows())"
         (selectionChange)="selected.set($event.length)"
       >
@@ -83,7 +96,7 @@
               [size]="size() === 'sm' ? 'icon-sm' : 'icon'"
               variant="ghost"
             >
-              <app-icon name="more" [size]="16" />
+              <ui-icon [icon]="icons.more" />
               <span class="sr-only">Acciones de {{ row.name }}</span>
             </ui-button>
             <ui-dropdown-item (select)="show(row)">Ver ficha</ui-dropdown-item>
@@ -105,6 +118,23 @@
             <ui-dropdown-item destructive (select)="remove(row)">Eliminar</ui-dropdown-item>
           </ui-dropdown>
         </ng-template>
+        <ng-template tableDetail let-row>
+          <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 py-1">
+            <div class="w-44 space-y-2">
+              <p class="text-sm font-medium">Uso del plan: {{ row.usage }} %</p>
+              <ui-progress size="sm" [value]="row.usage" aria-label="Uso del plan" />
+            </div>
+            <ui-rating
+              readonly
+              half
+              showValue
+              size="sm"
+              label="Satisfacción"
+              [value]="row.rating"
+            />
+            <ui-copy-button [text]="emailOf(row)" label="Copiar correo" />
+          </div>
+        </ng-template>
       </ui-table>
     </div>
 
@@ -121,7 +151,7 @@
       title="Ningún cliente coincide"
       description="Prueba con otros filtros."
     >
-      <app-icon slot="icon" name="search" />
+      <ui-icon slot="icon" [icon]="icons.search" />
       <ui-button size="sm" variant="outline" (click)="clearFilters()">Quitar filtros</ui-button>
     </ui-empty-state>
   }
@@ -143,6 +173,13 @@
         [error]="nameError()"
       />
       <ui-input [size]="size()" label="Empresa" placeholder="Opcional" [(value)]="company" />
+      <ui-mask-input
+        [size]="size()"
+        label="RNC"
+        placeholder="000-00000-0"
+        hint="Opcional, para sus facturas."
+        [mask]="masks.rncDO"
+      />
       <ui-phone-input [size]="size()" label="Teléfono" />
       <ui-select [size]="size()" label="Producto" [(value)]="product">
         @for (p of products; track p.name) {
@@ -196,8 +233,13 @@
         <ui-data-item label="Producto" [value]="'Highstack ' + c.product" />
         <ui-data-item label="Al mes" [value]="'$' + c.amount" />
         <ui-data-item label="Número de cliente" [value]="'C-' + c.id" copyable />
+        <ui-data-item label="Correo" [value]="emailOf(c)" copyable />
         <ui-data-item label="Teléfono" />
       </ui-data-list>
+      <div class="mt-5 space-y-1.5">
+        <ui-label>Notas</ui-label>
+        <ui-rich-text-view [html]="notes" />
+      </div>
     </ui-drawer-content>
   }
 </ui-drawer>

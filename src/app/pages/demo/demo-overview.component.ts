@@ -23,13 +23,18 @@ import {
   commonDateRanges,
 } from '../../../components/atoms/date-range-picker/date-range-picker.component';
 import { DonutChartComponent } from '../../../components/atoms/donut-chart/donut-chart.component';
+import { IconComponent } from '../../../components/atoms/icon/icon.component';
+import { iconDollar, iconTeam, iconTicket } from '../../../components/atoms/icon/icons';
 import { LineChartComponent } from '../../../components/atoms/line-chart/line-chart.component';
 import {
   LoadingOverlayComponent,
   ProgressRingComponent,
 } from '../../../components/atoms/loading/loading.component';
 import { StatComponent } from '../../../components/atoms/stat/stat.component';
-import { StepperComponent } from '../../../components/atoms/stepper/stepper.component';
+import {
+  StepComponent,
+  StepperComponent,
+} from '../../../components/atoms/stepper/stepper.component';
 import { SwitchComponent } from '../../../components/atoms/switch/switch.component';
 import {
   TimelineColor,
@@ -58,10 +63,12 @@ import { BrandLockupComponent } from '../../shared/brand/product-mark.component'
     CardTitleComponent,
     DateRangePickerComponent,
     DonutChartComponent,
+    IconComponent,
     LineChartComponent,
     LoadingOverlayComponent,
     ProgressRingComponent,
     StatComponent,
+    StepComponent,
     StepperComponent,
     SwitchComponent,
     TimelineComponent,
@@ -132,6 +139,7 @@ export class DemoOverviewComponent {
       {
         ...plain,
         label: 'Ingresos',
+        icon: iconDollar,
         value: money(income.reduce((sum, day) => sum + day, 0)),
         change: 12,
         data: income,
@@ -140,6 +148,7 @@ export class DemoOverviewComponent {
       {
         ...plain,
         label: 'Clientes activos',
+        icon: iconTeam,
         value: customers.at(-1)!,
         change: 5,
         data: customers,
@@ -147,6 +156,7 @@ export class DemoOverviewComponent {
       {
         ...plain,
         label: 'Tickets abiertos',
+        icon: iconTicket,
         value: tickets.at(-1)!,
         change: -3,
         data: tickets,
@@ -157,10 +167,10 @@ export class DemoOverviewComponent {
 
   protected readonly step = signal(2);
   protected readonly steps = [
-    { label: 'Cuenta' },
-    { label: 'Equipo' },
-    { label: 'Datos' },
-    { label: 'Listo' },
+    { label: 'Cuenta', text: 'Confirma tu correo y el nombre de tu empresa.' },
+    { label: 'Equipo', text: 'Invita a quienes van a trabajar contigo.' },
+    { label: 'Datos', text: 'Sube tu lista de clientes o conéctala desde otra app.' },
+    { label: 'Listo', text: 'Ya puedes registrar tu primera venta.' },
   ];
 
   protected readonly activity: {

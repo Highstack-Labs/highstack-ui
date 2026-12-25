@@ -1,0 +1,134 @@
+<div class="@container space-y-4">
+  <div
+    class="grid grid-cols-[minmax(0,1fr)] items-start gap-4 @2xl:grid-cols-[14rem_minmax(0,1fr)]"
+  >
+    <ui-card>
+      <ui-card-header>
+        <ui-card-title>Carpetas</ui-card-title>
+      </ui-card-header>
+      <ui-card-content class="space-y-5">
+        <ui-tree ariaLabel="Carpetas" [nodes]="folders" [(selected)]="folder" [(expanded)]="open" />
+        <div class="space-y-2">
+          <ui-progress size="sm" [value]="64" aria-label="Espacio usado" />
+          <p class="text-xs text-[var(--color-muted-foreground)]">3.2 GB de 5 GB</p>
+        </div>
+      </ui-card-content>
+    </ui-card>
+
+    <ui-card>
+      <ui-card-header>
+        <div class="flex items-center justify-between gap-3">
+          <ui-card-title>{{ folderName() }}</ui-card-title>
+          <ui-popover align="end">
+            <ui-button uiPopoverTrigger size="sm" variant="outline">
+              <ui-icon [icon]="icons.share" size="15" />Compartir
+            </ui-button>
+            <div class="space-y-3.5">
+              <ui-switch
+                size="sm"
+                label="Cualquiera con el enlace"
+                description="Puede ver, no editar."
+                [(checked)]="shared"
+              />
+              @if (shared()) {
+                <ui-input size="sm" label="Enlace" readonly [value]="link()">
+                  <ui-icon slot="prefix" [icon]="icons.link" size="14" />
+                </ui-input>
+                <ui-copy-button [text]="link()" label="Copiar enlace" />
+              }
+            </div>
+          </ui-popover>
+        </div>
+      </ui-card-header>
+      <ui-card-content>
+        @for (f of files(); track f.id) {
+          <!-- El mismo menú con el clic derecho o con el botón, que también sirve en el móvil. -->
+          <ui-dropdown align="end">
+            <div
+              uiDropdownContextTrigger
+              class="-mx-2 flex items-center gap-3 rounded-xl px-2 py-1.5 text-left transition-colors hover:bg-[var(--color-accent)]"
+            >
+              <ui-icon [icon]="f.icon" look="soft" size="22" />
+              <div class="min-w-0 flex-1">
+                <p class="truncate text-sm font-medium">{{ f.name }}</p>
+                <p class="text-xs text-[var(--color-muted-foreground)]">{{ f.detail }}</p>
+              </div>
+              <ui-button
+                uiDropdownTrigger
+                size="icon-sm"
+                variant="ghost"
+                [aria-label]="'Acciones de ' + f.name"
+              >
+                <ui-icon [icon]="icons.more" />
+              </ui-button>
+            </div>
+            <ui-dropdown-item (select)="say('Descargando ' + f.name)">
+              <ui-icon slot="icon" [icon]="icons.download" />Descargar
+            </ui-dropdown-item>
+            <ui-dropdown-separator />
+            <ui-dropdown-item destructive (select)="remove(f)">
+              <ui-icon slot="icon" [icon]="icons.trash" />Eliminar
+            </ui-dropdown-item>
+          </ui-dropdown>
+        } @empty {
+          <ui-empty-state size="sm" title="Carpeta vacía" description="Aquí verás lo que archives.">
+            <ui-icon slot="icon" [icon]="icons.folder" />
+          </ui-empty-state>
+        }
+      </ui-card-content>
+    </ui-card>
+  </div>
+
+  <div class="grid grid-cols-[minmax(0,1fr)] items-start gap-4 @3xl:grid-cols-2">
+    <ui-card>
+      <ui-card-header>
+        <div class="flex items-center justify-between gap-3">
+          <ui-card-title>Nota del equipo</ui-card-title>
+          @if (saving()) {
+            <span class="flex items-center gap-2 text-xs text-[var(--color-muted-foreground)]">
+              <ui-spinner size="sm" />Guardando…
+            </span>
+          } @else if (!editing()) {
+            <ui-button size="sm" variant="ghost" (click)="edit()">
+              <ui-icon [icon]="icons.edit" size="15" />Editar
+            </ui-button>
+          }
+        </div>
+      </ui-card-header>
+      <ui-card-content class="space-y-4">
+        @if (editing()) {
+          <ui-rich-text
+            label="Contenido"
+            [size]="size()"
+            [tools]="['heading', 'bold', 'italic', 'bullets', 'link']"
+            [(value)]="draft"
+          />
+          <ui-tag-input label="Etiquetas" [size]="size()" [maxTags]="5" [(value)]="draftTags" />
+          <div class="flex justify-end gap-2">
+            <ui-button size="sm" variant="outline-destructive" (click)="editing.set(false)"
+              >Cancelar</ui-button
+            >
+            <ui-button size="sm" (click)="save()">Guardar</ui-button>
+          </div>
+        } @else {
+          <ui-rich-text-view [html]="note()" />
+          <div class="flex flex-wrap gap-1.5">
+            @for (tag of tags(); track tag) {
+              <ui-badge size="sm" variant="plain">{{ tag }}</ui-badge>
+            }
+          </div>
+        }
+      </ui-card-content>
+    </ui-card>
+
+    <ui-card>
+      <ui-card-header>
+        <ui-card-title>Fotos</ui-card-title>
+        <ui-card-description>Presiona una para verla en grande.</ui-card-description>
+      </ui-card-header>
+      <ui-card-content>
+        <ui-gallery ariaLabel="Fotos" ratio="4 / 3" [columns]="2" [max]="4" [images]="photos" />
+      </ui-card-content>
+    </ui-card>
+  </div>
+</div>

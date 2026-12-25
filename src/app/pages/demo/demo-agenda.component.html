@@ -1,67 +1,82 @@
-<div
-  class="grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-[auto_1fr] xl:grid-cols-[auto_1fr_1fr]"
->
-  <!-- En pantallas muy angostas el calendario se desplaza dentro de su caja. -->
-  <div class="max-w-full overflow-x-auto rounded-2xl max-lg:mx-auto">
-    <ui-calendar [size]="size()" [value]="day()" (valueChange)="selectDay($event)" />
+<div class="@container">
+  <div
+    class="grid grid-cols-[minmax(0,1fr)] items-start gap-4 @3xl:grid-cols-[auto_1fr] @5xl:grid-cols-[auto_1fr_1fr]"
+  >
+    <!-- En pantallas muy angostas el calendario se desplaza dentro de su caja. -->
+    <div class="max-w-full overflow-x-auto rounded-2xl @max-3xl:mx-auto">
+      <ui-calendar [size]="size()" [value]="day()" (valueChange)="selectDay($event)" />
+    </div>
+
+    <ui-card>
+      <ui-card-header>
+        <ui-card-title class="first-letter:uppercase">{{ dayLabel() }}</ui-card-title>
+      </ui-card-header>
+      <ui-card-content class="space-y-2.5">
+        @if (loading()) {
+          @for (n of [1, 2, 3]; track n) {
+            <ui-skeleton effect="shimmer" height="3.25rem" />
+          }
+        } @else {
+          @for (a of today(); track a.time + a.title) {
+            <div
+              class="flex items-center gap-3 rounded-xl border border-[var(--color-border)] px-3 py-2.5"
+            >
+              <span class="font-mono text-xs text-[var(--color-muted-foreground)]">{{
+                a.time
+              }}</span>
+              <p class="min-w-0 flex-1 truncate text-sm font-medium">{{ a.title }}</p>
+              <ui-badge size="sm" variant="plain" dot [color]="kindColor[a.kind]">{{
+                a.kind
+              }}</ui-badge>
+            </div>
+          } @empty {
+            <ui-empty-state size="sm" title="Día libre" description="No tienes citas este día.">
+              <ui-icon slot="icon" [icon]="iconCalendar" />
+            </ui-empty-state>
+          }
+        }
+      </ui-card-content>
+    </ui-card>
+
+    <ui-card class="@3xl:col-span-2 @5xl:col-span-1">
+      <ui-card-header>
+        <ui-card-title>Nueva cita</ui-card-title>
+      </ui-card-header>
+      <ui-card-content class="space-y-4">
+        <ui-combobox
+          [size]="size()"
+          label="Cliente"
+          placeholder="Busca por nombre o empresa"
+          [options]="customers"
+          [(value)]="customer"
+        />
+        <ui-input
+          [size]="size()"
+          label="Título"
+          placeholder="Demo con un cliente"
+          [(value)]="title"
+        />
+        <ui-date-time-picker
+          [size]="size()"
+          label="Cuándo"
+          [minuteStep]="15"
+          [clearable]="false"
+          [(value)]="when"
+        />
+        <ui-segmented size="sm" fullWidth [options]="kinds" [(value)]="kind" />
+        <ui-button [size]="size()" [full]="true" (click)="add()">Agendar</ui-button>
+      </ui-card-content>
+    </ui-card>
   </div>
-
-  <ui-card>
-    <ui-card-header>
-      <ui-card-title class="first-letter:uppercase">{{ dayLabel() }}</ui-card-title>
-    </ui-card-header>
-    <ui-card-content class="space-y-2.5">
-      @if (loading()) {
-        @for (n of [1, 2, 3]; track n) {
-          <ui-skeleton effect="shimmer" height="3.25rem" />
-        }
-      } @else {
-        @for (a of today(); track a.time + a.title) {
-          <div
-            class="flex items-center gap-3 rounded-xl border border-[var(--color-border)] px-3 py-2.5"
-          >
-            <span class="font-mono text-xs text-[var(--color-muted-foreground)]">{{ a.time }}</span>
-            <p class="min-w-0 flex-1 truncate text-sm font-medium">{{ a.title }}</p>
-            <ui-badge size="sm" variant="plain" dot [color]="kindColor[a.kind]">{{
-              a.kind
-            }}</ui-badge>
-          </div>
-        } @empty {
-          <ui-empty-state size="sm" title="Día libre" description="No tienes citas este día.">
-            <app-icon slot="icon" name="calendar" />
-          </ui-empty-state>
-        }
-      }
-    </ui-card-content>
-  </ui-card>
-
-  <ui-card class="lg:col-span-2 xl:col-span-1">
-    <ui-card-header>
-      <ui-card-title>Nueva cita</ui-card-title>
-    </ui-card-header>
-    <ui-card-content class="space-y-4">
-      <ui-combobox
-        [size]="size()"
-        label="Cliente"
-        placeholder="Busca por nombre o empresa"
-        [options]="customers"
-        [(value)]="customer"
-      />
-      <ui-input
-        [size]="size()"
-        label="Título"
-        placeholder="Demo con un cliente"
-        [(value)]="title"
-      />
-      <ui-date-time-picker
-        [size]="size()"
-        label="Cuándo"
-        [minuteStep]="15"
-        [clearable]="false"
-        [(value)]="when"
-      />
-      <ui-segmented size="sm" fullWidth [options]="kinds" [(value)]="kind" />
-      <ui-button [size]="size()" [full]="true" (click)="add()">Agendar</ui-button>
-    </ui-card-content>
-  </ui-card>
 </div>
+
+<!-- Las mismas citas en la semana. Un hueco libre llena la fecha de la cita nueva. -->
+<ui-scheduler
+  class="mt-4"
+  [size]="size()"
+  [date]="day()"
+  (dateChange)="selectDay($event)"
+  [events]="events()"
+  (eventSelect)="selectDay($event.start.slice(0, 10))"
+  (slotSelect)="pickSlot($event)"
+/>

@@ -8,6 +8,7 @@ import {
   DataItemComponent,
   DataListComponent,
 } from '../../../components/atoms/data-list/data-list.component';
+import { CopyButtonComponent } from '../../../components/atoms/copy-button/copy-button.component';
 import { DatepickerComponent } from '../../../components/atoms/datepicker/datepicker.component';
 import { DialogService } from '../../../components/atoms/dialog/dialog.service';
 import {
@@ -19,6 +20,7 @@ import {
   DrawerTitleComponent,
 } from '../../../components/atoms/drawer/drawer.component';
 import {
+  DropdownCheckboxItemComponent,
   DropdownRadioGroupComponent,
   DropdownRadioItemComponent,
 } from '../../../components/atoms/dropdown/dropdown-choice.component';
@@ -26,6 +28,7 @@ import { DropdownSubComponent } from '../../../components/atoms/dropdown/dropdow
 import {
   DropdownComponent,
   DropdownItemComponent,
+  DropdownLabelComponent,
   DropdownSeparatorComponent,
   DropdownTriggerDirective,
 } from '../../../components/atoms/dropdown/dropdown.component';
@@ -34,11 +37,21 @@ import {
   ActiveFilter,
   FilterBarComponent,
 } from '../../../components/atoms/filter-bar/filter-bar.component';
+import { IconComponent } from '../../../components/atoms/icon/icon.component';
+import { iconMore, iconSearch, iconTable } from '../../../components/atoms/icon/icons';
 import { InputComponent } from '../../../components/atoms/input/input.component';
+import { LabelComponent } from '../../../components/atoms/label/label.component';
+import { ProgressComponent } from '../../../components/atoms/loading/loading.component';
+import {
+  INPUT_MASKS,
+  MaskInputComponent,
+} from '../../../components/atoms/mask-input/mask-input.component';
 import { MonthPickerComponent } from '../../../components/atoms/month-picker/month-picker.component';
 import { NumberInputComponent } from '../../../components/atoms/number-input/number-input.component';
 import { PaginationComponent } from '../../../components/atoms/pagination/pagination.component';
 import { PhoneInputComponent } from '../../../components/atoms/phone-input/phone-input.component';
+import { RatingComponent } from '../../../components/atoms/rating/rating.component';
+import { RichTextViewComponent } from '../../../components/atoms/rich-text/rich-text.component';
 import {
   OptionComponent,
   SelectComponent,
@@ -47,12 +60,12 @@ import { SliderComponent } from '../../../components/atoms/slider/slider.compone
 import {
   TableCellDirective,
   TableComponent,
+  TableDetailDirective,
 } from '../../../components/atoms/table/table.component';
 import { TableColumn } from '../../../components/atoms/table/table.types';
 import { TextareaComponent } from '../../../components/atoms/textarea/textarea.component';
 import { ToastService } from '../../../components/atoms/toast/toast.service';
-import { IconComponent } from '../../shared/icon/icon.component';
-import { CUSTOMERS, Customer, DemoSize, PRODUCTS, Status } from './demo-data';
+import { CUSTOMERS, Customer, DemoSize, PRODUCTS, Status, emailOf } from './demo-data';
 import { Product, ProductMarkComponent } from '../../shared/brand/product-mark.component';
 
 /** Clientes: filtros, tabla con selección, alta en un panel lateral y borrado con confirmación. */
@@ -64,6 +77,7 @@ import { Product, ProductMarkComponent } from '../../shared/brand/product-mark.c
     ButtonComponent,
     CheckboxComponent,
     ComboboxComponent,
+    CopyButtonComponent,
     DataItemComponent,
     DataListComponent,
     DatepickerComponent,
@@ -73,8 +87,10 @@ import { Product, ProductMarkComponent } from '../../shared/brand/product-mark.c
     DrawerFooterComponent,
     DrawerHeaderComponent,
     DrawerTitleComponent,
+    DropdownCheckboxItemComponent,
     DropdownComponent,
     DropdownItemComponent,
+    DropdownLabelComponent,
     DropdownRadioGroupComponent,
     DropdownRadioItemComponent,
     DropdownSeparatorComponent,
@@ -84,16 +100,22 @@ import { Product, ProductMarkComponent } from '../../shared/brand/product-mark.c
     FilterBarComponent,
     IconComponent,
     InputComponent,
+    LabelComponent,
+    MaskInputComponent,
     MonthPickerComponent,
     NumberInputComponent,
     OptionComponent,
     PaginationComponent,
     PhoneInputComponent,
     ProductMarkComponent,
+    ProgressComponent,
+    RatingComponent,
+    RichTextViewComponent,
     SelectComponent,
     SliderComponent,
     TableCellDirective,
     TableComponent,
+    TableDetailDirective,
     TextareaComponent,
   ],
   templateUrl: './demo-customers.component.html',
@@ -106,14 +128,28 @@ export class DemoCustomersComponent {
   /** Abre el alta; la página también la abre desde su botón principal. */
   readonly creating = model(false);
 
+  protected readonly icons = { columns: iconTable, more: iconMore, search: iconSearch };
+  protected readonly masks = INPUT_MASKS;
+  protected readonly emailOf = emailOf;
   protected readonly products = PRODUCTS;
-  protected readonly columns: TableColumn[] = [
-    { field: 'name', header: 'Cliente', sortable: true },
+
+  // --- Columnas ---
+  /** Las que se pueden ocultar; el nombre y las acciones siempre están. */
+  protected readonly optional: TableColumn[] = [
     { field: 'product', header: 'Producto' },
     { field: 'status', header: 'Estado' },
     { field: 'amount', header: 'Al mes', sortable: true, align: 'right' },
-    { field: 'id', header: '', align: 'right', width: '56px' },
   ];
+  protected readonly hidden = signal<readonly string[]>([]);
+  protected readonly columns = computed<TableColumn[]>(() => [
+    { field: 'name', header: 'Cliente', sortable: true },
+    ...this.optional.filter((c) => !this.hidden().includes(c.field!)),
+    { field: 'id', header: '', align: 'right', width: '56px' },
+  ]);
+  protected toggleColumn(field: string, show: boolean) {
+    this.hidden.update((hidden) => (show ? hidden.filter((f) => f !== field) : [...hidden, field]));
+  }
+
   protected statusColor(status: Status): BadgeColor {
     return ({ activo: 'success', prueba: 'info', pausado: 'secondary' } as const)[status];
   }
@@ -148,7 +184,9 @@ export class DemoCustomersComponent {
   );
   protected readonly rows = computed(() => {
     const page = Math.min(this.page(), this.totalPages());
-    return this.filtered().slice((page - 1) * this.pageSize(), page * this.pageSize());
+    return this.filtered()
+      .slice((page - 1) * this.pageSize(), page * this.pageSize())
+      .map((c) => ({ ...c, ...healthOf(c) }));
   });
 
   // --- Alta ---
@@ -257,6 +295,9 @@ export class DemoCustomersComponent {
     { value: 'pausado', label: 'Pausado' },
   ];
 
+  protected readonly notes =
+    '<p>Prefiere que la llamada sea <strong>por la mañana</strong>.</p><ul><li>Quiere sumar a dos personas.</li><li>Paga con transferencia.</li></ul>';
+
   /** Las filas de ui-table llegan sin tipo. */
   protected show(row: unknown) {
     this.viewing.set(row as Customer);
@@ -290,4 +331,10 @@ export class DemoCustomersComponent {
   protected notify(message: string) {
     this.toast.info(message, { variant: 'plain', size: this.size() });
   }
+}
+
+/** Uso y satisfacción inventados, pero siempre los mismos para cada cliente. Uno nuevo empieza en cero. */
+function healthOf({ id }: Customer): { usage: number; rating: number } {
+  if (id > CUSTOMERS.length) return { usage: 0, rating: 0 };
+  return { usage: 20 + ((id * 37) % 76), rating: 3 + (id % 5) / 2 };
 }

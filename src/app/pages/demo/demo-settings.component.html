@@ -1,112 +1,188 @@
-<div class="grid items-start gap-4 lg:grid-cols-2">
-  <ui-loading-overlay class="rounded-[18px]" [active]="saving()" label="Guardando…" variant="dots">
-    <ui-card>
-      <ui-card-header>
-        <ui-card-title>Perfil</ui-card-title>
-        <ui-card-description>Así te ve tu equipo.</ui-card-description>
-      </ui-card-header>
-      <ui-card-content class="space-y-4">
-        <div class="flex items-center gap-3">
-          <ui-avatar
-            [size]="size() === 'sm' ? 'md' : 'lg'"
-            shape="square"
-            [src]="logo()"
-            alt="Logo de Highstack Labs"
-          />
+<!-- Los modales van fuera de `@container`: dentro, se medirían contra él y no con la pantalla. -->
+<ui-tabs class="@container" [size]="size()" [(value)]="tab">
+  <ui-tab value="perfil" label="Perfil">
+    <ui-icon slot="icon" [icon]="icons.profile" size="15" />
+    <div class="grid items-start gap-4 @3xl:grid-cols-2">
+      <ui-loading-overlay
+        class="rounded-[18px]"
+        [active]="saving()"
+        label="Guardando…"
+        variant="dots"
+      >
+        <ui-card>
+          <ui-card-header>
+            <ui-card-title>Perfil</ui-card-title>
+            <ui-card-description>Así te ve tu equipo.</ui-card-description>
+          </ui-card-header>
+          <ui-card-content class="space-y-4">
+            <div class="flex items-center gap-3">
+              <ui-avatar
+                [size]="size() === 'sm' ? 'md' : 'lg'"
+                shape="square"
+                [src]="logo()"
+                alt="Logo de Highstack Labs"
+              />
+              <div>
+                <p class="text-sm font-medium">Highstack Labs</p>
+                <p class="text-xs text-[var(--color-muted-foreground)]">Tu empresa</p>
+              </div>
+            </div>
+            <ui-file-upload
+              size="sm"
+              placeholder="Arrastra tu nuevo logo o haz clic"
+              accept="image/*"
+              [maxSize]="2 * 1024 * 1024"
+              [states]="uploads.states()"
+              (filesAdded)="frame($event)"
+              (fileRemoved)="uploads.cancel($event)"
+            />
+            <div class="grid gap-3 sm:grid-cols-2">
+              <ui-input [size]="size()" label="Nombre" value="Sara Gil" />
+              <ui-input [size]="size()" label="Correo" type="email" value="sara@example.com" />
+            </div>
+            <ui-timezone-select [size]="size()" label="Zona horaria" />
+            <ui-textarea
+              [rows]="size() === 'sm' ? 3 : 4"
+              label="Presentación"
+              placeholder="Cuéntale a tu equipo qué haces"
+              hint="Máximo 200 caracteres."
+            />
+          </ui-card-content>
+          <ui-card-footer class="justify-end">
+            <ui-button size="sm" (click)="save()">Guardar cambios</ui-button>
+          </ui-card-footer>
+        </ui-card>
+      </ui-loading-overlay>
+
+      <ui-card>
+        <ui-card-content class="flex items-center justify-between gap-4">
           <div>
-            <p class="text-sm font-medium">Highstack Labs</p>
-            <p class="text-xs text-[var(--color-muted-foreground)]">Tu empresa</p>
+            <ui-label>Plan actual</ui-label>
+            <p class="text-lg font-semibold">{{ plan() }}</p>
           </div>
-        </div>
-        <ui-file-upload
-          size="sm"
-          placeholder="Arrastra tu nuevo logo o haz clic"
-          accept="image/*"
-          [maxSize]="2 * 1024 * 1024"
-          [states]="uploads.states()"
-          (filesAdded)="frame($event)"
-          (fileRemoved)="uploads.cancel($event)"
-        />
-        <div class="grid gap-3 sm:grid-cols-2">
-          <ui-input [size]="size()" label="Nombre" value="Sara Gil" />
-          <ui-input [size]="size()" label="Correo" type="email" value="sara@example.com" />
-        </div>
-        <ui-timezone-select [size]="size()" label="Zona horaria" />
-        <ui-textarea
-          [rows]="size() === 'sm' ? 3 : 4"
-          label="Presentación"
-          placeholder="Cuéntale a tu equipo qué haces"
-          hint="Máximo 200 caracteres."
-        />
-      </ui-card-content>
-      <ui-card-footer class="justify-end">
-        <ui-button size="sm" (click)="save()">Guardar cambios</ui-button>
-      </ui-card-footer>
-    </ui-card>
-  </ui-loading-overlay>
+          <ui-button [size]="size()" variant="outline" (click)="openPlan()">Cambiar plan</ui-button>
+        </ui-card-content>
+      </ui-card>
+    </div>
+  </ui-tab>
 
-  <div class="space-y-4">
-    <ui-card>
+  <ui-tab value="avisos" label="Avisos">
+    <ui-icon slot="icon" [icon]="icons.alerts" size="15" />
+    <div class="grid items-start gap-4 @3xl:grid-cols-2">
+      <ui-card>
+        <ui-card-header>
+          <ui-card-title>Avisos</ui-card-title>
+        </ui-card-header>
+        <ui-card-content class="space-y-4">
+          <ui-switch
+            [size]="size()"
+            label="Resumen diario"
+            description="Lo que pasó desde el anterior."
+            [(checked)]="digest"
+          />
+          @if (digest()) {
+            <ui-timepicker size="sm" class="max-w-40" label="Hora del resumen" value="08:00" />
+          }
+          <ui-separator />
+          <ui-switch
+            [size]="size()"
+            label="Avisos en el navegador"
+            description="Cuando te mencionen."
+          />
+          <ui-separator />
+          <ui-checkbox [size]="size()" label="Recibir novedades de producto" [checked]="true" />
+        </ui-card-content>
+      </ui-card>
+
+      <ui-card>
+        <ui-card-header>
+          <ui-card-title>Horario de atención</ui-card-title>
+          <ui-card-description>Cuándo pueden agendar contigo.</ui-card-description>
+        </ui-card-header>
+        <ui-card-content>
+          <ui-weekly-hours [size]="size()" [weekStartsOn]="1" [(value)]="hours" />
+        </ui-card-content>
+      </ui-card>
+    </div>
+  </ui-tab>
+
+  <ui-tab value="marca" label="Marca">
+    <ui-icon slot="icon" [icon]="icons.brand" size="15" />
+    <ui-card class="max-w-xl">
       <ui-card-header>
-        <ui-card-title>Avisos</ui-card-title>
+        <ui-card-title>Color de tu marca</ui-card-title>
+        <ui-card-description>Se usa en tus botones y en tus correos.</ui-card-description>
       </ui-card-header>
-      <ui-card-content class="space-y-4">
-        <ui-switch
+      <ui-card-content class="space-y-5">
+        <ui-color-picker
+          class="max-w-60"
+          label="Color"
+          clearable
           [size]="size()"
-          label="Resumen diario"
-          description="Lo que pasó desde el anterior."
-          [(checked)]="digest"
+          [presets]="['#b82468', '#1c1c24', '#2456b8', '#0f7a55', '#b85c12']"
+          [(value)]="brand"
         />
-        @if (digest()) {
-          <ui-timepicker size="sm" class="max-w-40" label="Hora del resumen" value="08:00" />
-        }
-        <ui-separator />
-        <ui-switch
-          [size]="size()"
-          label="Avisos en el navegador"
-          description="Cuando te mencionen."
-        />
-        <ui-separator />
-        <ui-checkbox [size]="size()" label="Recibir novedades de producto" [checked]="true" />
-      </ui-card-content>
-    </ui-card>
-
-    <ui-card>
-      <ui-card-header>
-        <ui-card-title>Horario de atención</ui-card-title>
-        <ui-card-description>Cuándo pueden agendar contigo.</ui-card-description>
-      </ui-card-header>
-      <ui-card-content>
-        <ui-weekly-hours [size]="size()" [weekStartsOn]="1" [(value)]="hours" />
-      </ui-card-content>
-    </ui-card>
-
-    <ui-card>
-      <ui-card-header>
-        <ui-card-title>Seguridad</ui-card-title>
-      </ui-card-header>
-      <ui-card-content>
-        <ui-switch
-          [size]="size()"
-          label="Verificación en dos pasos"
-          description="Pide un código cada vez que entres."
-          [checked]="twoStep()"
-          (checkedChange)="toggleTwoStep($event)"
-        />
-      </ui-card-content>
-    </ui-card>
-
-    <ui-card>
-      <ui-card-content class="flex items-center justify-between gap-4">
-        <div>
-          <ui-label>Plan actual</ui-label>
-          <p class="text-lg font-semibold">{{ plan() }}</p>
+        <!-- El color cambia dos variables, y los componentes de dentro las siguen. -->
+        <div
+          class="flex flex-wrap items-center gap-4 rounded-xl border border-[var(--color-border)] p-4"
+          [style.--color-primary]="brand() || null"
+          [style.--color-primary-foreground]="brandInk()"
+        >
+          <ui-button [size]="size()">Así se ve</ui-button>
+          <ui-badge color="primary">Nuevo</ui-badge>
+          <ui-switch size="sm" label="Encendido" [checked]="true" />
+          <ui-progress class="min-w-24 flex-1" [value]="60" aria-label="Muestra de avance" />
         </div>
-        <ui-button [size]="size()" variant="outline" (click)="openPlan()">Cambiar plan</ui-button>
       </ui-card-content>
     </ui-card>
-  </div>
-</div>
+  </ui-tab>
+
+  <ui-tab value="seguridad" label="Seguridad">
+    <ui-icon slot="icon" [icon]="icons.security" size="15" />
+    <div class="grid items-start gap-4 @3xl:grid-cols-2">
+      <ui-card>
+        <ui-card-header>
+          <ui-card-title>Seguridad</ui-card-title>
+        </ui-card-header>
+        <ui-card-content>
+          <ui-switch
+            [size]="size()"
+            label="Verificación en dos pasos"
+            description="Pide un código cada vez que entres."
+            [checked]="twoStep()"
+            (checkedChange)="toggleTwoStep($event)"
+          />
+          <ui-separator class="my-4" />
+          <div class="flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <ui-label>Clave de la API</ui-label>
+              <p class="truncate font-mono text-xs text-[var(--color-muted-foreground)]">
+                {{ apiKey }}
+              </p>
+            </div>
+            <ui-copy-button iconOnly label="Copiar la clave" [text]="apiKey" />
+          </div>
+        </ui-card-content>
+      </ui-card>
+
+      <ui-card>
+        <ui-card-header>
+          <ui-card-title>Permisos del equipo</ui-card-title>
+          <ui-card-description>Qué puede hacer quien invites.</ui-card-description>
+        </ui-card-header>
+        <ui-card-content>
+          <ui-tree
+            ariaLabel="Permisos del equipo"
+            checkable
+            [nodes]="permissions"
+            [expanded]="['clientes', 'ventas']"
+            [(checked)]="granted"
+          />
+        </ui-card-content>
+      </ui-card>
+    </div>
+  </ui-tab>
+</ui-tabs>
 
 <ui-modal [(open)]="planOpen">
   <ui-modal-header>

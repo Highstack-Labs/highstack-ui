@@ -1,4 +1,5 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { AvatarComponent } from '../../../components/atoms/avatar/avatar.component';
 import {
   BreadcrumbComponent,
@@ -14,8 +15,31 @@ import {
   DropdownSeparatorComponent,
   DropdownTriggerDirective,
 } from '../../../components/atoms/dropdown/dropdown.component';
-import { IconComponent as UiIconComponent } from '../../../components/atoms/icon/icon.component';
-import { iconKanban } from '../../../components/atoms/icon/icons';
+import { DialogService } from '../../../components/atoms/dialog/dialog.service';
+import { IconComponent } from '../../../components/atoms/icon/icon.component';
+import {
+  IconData,
+  iconBell,
+  iconCalendar,
+  iconChart,
+  iconChevronDown,
+  iconFolder,
+  iconKanban,
+  iconMessage,
+  iconPalette,
+  iconPlus,
+  iconRefresh,
+  iconSearch,
+  iconSettings,
+  iconShield,
+  iconTeam,
+  iconUser,
+} from '../../../components/atoms/icon/icons';
+import { ProgressComponent } from '../../../components/atoms/loading/loading.component';
+import {
+  NavbarComponent,
+  NavbarItemComponent,
+} from '../../../components/atoms/navbar/navbar.component';
 import {
   NotificationCenterComponent,
   NotificationItem,
@@ -24,14 +48,19 @@ import {
   SegmentedComponent,
   SegmentedOption,
 } from '../../../components/atoms/segmented/segmented.component';
-import { TabComponent, TabsComponent } from '../../../components/atoms/tabs/tabs.component';
+import {
+  SidebarComponent,
+  SidebarGroupComponent,
+  SidebarItemComponent,
+} from '../../../components/atoms/sidebar/sidebar.component';
 import { ToastService } from '../../../components/atoms/toast/toast.service';
 import { TooltipDirective } from '../../../components/atoms/tooltip/tooltip.directive';
-import { IconComponent, IconName } from '../../shared/icon/icon.component';
 import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
 import { DemoAgendaComponent } from './demo-agenda.component';
 import { DemoCustomersComponent } from './demo-customers.component';
 import { CUSTOMERS, DemoSize, PRODUCTS } from './demo-data';
+import { DemoDocumentsComponent } from './demo-documents.component';
+import { DemoFeedbackComponent } from './demo-feedback.component';
 import { DemoMessagesComponent } from './demo-messages.component';
 import { DemoOverviewComponent } from './demo-overview.component';
 import { DemoSalesComponent } from './demo-sales.component';
@@ -42,7 +71,30 @@ import {
   ProductMarkComponent,
 } from '../../shared/brand/product-mark.component';
 
-/** Una app de ejemplo hecha solo con la librería, para ver los componentes trabajando juntos. */
+interface Section {
+  id: string;
+  label: string;
+  icon: IconData;
+}
+
+/** Secciones de la app, por grupo del menú. */
+const WORK: readonly Section[] = [
+  { id: 'resumen', label: 'Resumen', icon: iconChart },
+  { id: 'clientes', label: 'Clientes', icon: iconTeam },
+  { id: 'ventas', label: 'Ventas', icon: iconKanban },
+  { id: 'mensajes', label: 'Mensajes', icon: iconMessage },
+  { id: 'agenda', label: 'Agenda', icon: iconCalendar },
+];
+const COMPANY: readonly Section[] = [{ id: 'documentos', label: 'Documentos', icon: iconFolder }];
+/** Pestañas de Ajustes, que en el menú van dentro de su entrada. */
+const SETTINGS: readonly Section[] = [
+  { id: 'perfil', label: 'Perfil', icon: iconUser },
+  { id: 'avisos', label: 'Avisos', icon: iconBell },
+  { id: 'marca', label: 'Marca', icon: iconPalette },
+  { id: 'seguridad', label: 'Seguridad', icon: iconShield },
+];
+
+/** Una app de ejemplo hecha solo con la librería: usa todos sus componentes, trabajando juntos. */
 @Component({
   selector: 'app-demo-page',
   imports: [
@@ -55,6 +107,7 @@ import {
     CommandComponent,
     DemoAgendaComponent,
     DemoCustomersComponent,
+    DemoDocumentsComponent,
     DemoMessagesComponent,
     DemoOverviewComponent,
     DemoSalesComponent,
@@ -65,21 +118,33 @@ import {
     DropdownSeparatorComponent,
     DropdownTriggerDirective,
     IconComponent,
-    PageHeaderComponent,
+    NavbarComponent,
+    NavbarItemComponent,
     NotificationCenterComponent,
-    UiIconComponent,
+    PageHeaderComponent,
     ProductMarkComponent,
+    ProgressComponent,
+    RouterLink,
     SegmentedComponent,
-    TabComponent,
-    TabsComponent,
+    SidebarComponent,
+    SidebarGroupComponent,
+    SidebarItemComponent,
     TooltipDirective,
   ],
   templateUrl: './demo.page.html',
 })
 export class DemoPage {
+  private readonly dialog = inject(DialogService);
   private readonly toast = inject(ToastService);
 
-  protected readonly iconKanban = iconKanban;
+  /** Los iconos que usa la plantilla: `ui-icon` recibe la constante, no su nombre. */
+  protected readonly icons = {
+    expand: iconChevronDown,
+    plus: iconPlus,
+    refresh: iconRefresh,
+    search: iconSearch,
+    settings: iconSettings,
+  };
   protected readonly products = PRODUCTS;
   protected readonly product = signal<Product>('CRM');
   // --- Tamaño de los componentes ---
@@ -92,7 +157,25 @@ export class DemoPage {
   protected readonly compact =
     '[&_ui-card]:gap-3 [&_ui-card]:py-4 [&_ui-card-header]:px-4 [&_ui-card-content]:px-4 [&_ui-card-footer]:px-4 [&_ui-card-title]:text-sm [&_ui-card-description]:text-xs [&_ui-stat]:p-4';
 
-  protected readonly tab = signal('resumen');
+  // --- Navegación ---
+  protected readonly work = WORK;
+  protected readonly company = COMPANY;
+  protected readonly settings = SETTINGS;
+  protected readonly section = signal('resumen');
+  protected readonly settingsTab = signal('perfil');
+  protected readonly sectionLabel = computed(
+    () => [...WORK, ...COMPANY].find((s) => s.id === this.section())?.label ?? 'Ajustes',
+  );
+  /** El menú en el móvil, donde es un panel. */
+  protected readonly menuOpen = signal(false);
+  /** En pantallas medianas empieza contraído, para dejarle el ancho al contenido. */
+  protected readonly collapsed = signal(window.innerWidth < 1400);
+
+  protected openSettings(tab = 'perfil') {
+    this.settingsTab.set(tab);
+    this.section.set('ajustes');
+  }
+
   protected readonly creating = signal(false);
   protected readonly refreshing = signal(false);
 
@@ -104,16 +187,16 @@ export class DemoPage {
 
   // --- Buscador ---
   protected readonly searching = signal(false);
-  protected readonly icons: Record<string, IconName> = {
-    nuevo: 'plus',
-    actualizar: 'refresh',
-    resumen: 'chart',
-    clientes: 'team',
-    ventas: 'layers',
-    mensajes: 'message',
-    agenda: 'calendar',
-    ajustes: 'shield',
+  /** El icono de cada orden sale de sus datos; el resto son clientes. */
+  private readonly commandIcons: Record<string, IconData> = {
+    nuevo: iconPlus,
+    actualizar: iconRefresh,
+    ajustes: iconSettings,
+    ...Object.fromEntries([...WORK, ...COMPANY].map(({ id, icon }) => [id, icon])),
   };
+  protected iconFor(id: string): IconData {
+    return this.commandIcons[id] ?? iconUser;
+  }
   protected readonly commands: CommandItem[] = [
     { id: 'nuevo', label: 'Nuevo cliente', group: 'Acciones', keywords: 'crear agregar' },
     { id: 'actualizar', label: 'Actualizar los números', group: 'Acciones' },
@@ -122,6 +205,7 @@ export class DemoPage {
     { id: 'ventas', label: 'Ventas', group: 'Ir a', keywords: 'tablero negocios' },
     { id: 'mensajes', label: 'Mensajes', group: 'Ir a', keywords: 'chat conversación' },
     { id: 'agenda', label: 'Agenda', group: 'Ir a', keywords: 'citas calendario' },
+    { id: 'documentos', label: 'Documentos', group: 'Ir a', keywords: 'archivos fotos notas' },
     { id: 'ajustes', label: 'Ajustes', group: 'Ir a', keywords: 'perfil plan avisos' },
     ...CUSTOMERS.map((c) => ({
       id: `cliente:${c.name}`,
@@ -135,18 +219,36 @@ export class DemoPage {
     if (id === 'nuevo') this.newCustomer();
     else if (id === 'actualizar') this.refresh();
     else if (id.startsWith('cliente:')) this.say(`Abriendo la ficha de ${id.slice(8)}`);
-    else this.tab.set(id);
+    else this.section.set(id);
   }
 
   protected newCustomer() {
-    this.tab.set('clientes');
+    this.section.set('clientes');
     this.creating.set(true);
   }
 
   protected refresh() {
-    this.tab.set('resumen');
+    this.section.set('resumen');
     this.refreshing.set(true);
     setTimeout(() => this.refreshing.set(false), 1600);
+  }
+
+  protected showNews() {
+    this.dialog.alert({
+      title: 'Novedades',
+      message: 'Ahora puedes guardar documentos y ver tu agenda por semana.',
+      confirmText: 'Entendido',
+    });
+  }
+
+  protected async askFeedback() {
+    const stars = await this.dialog.open<number>(DemoFeedbackComponent, {
+      title: 'Tu opinión',
+      description: 'Nos ayuda a decidir qué mejorar.',
+      size: 'sm',
+      data: this.size(),
+    }).closed;
+    if (stars) this.toast.success('¡Gracias! La leemos hoy mismo.', { size: this.size() });
   }
 
   protected say(message: string) {

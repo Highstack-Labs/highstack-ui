@@ -89,6 +89,15 @@ export const CUSTOMERS: readonly Customer[] = [
   },
 ];
 
+/** Correo inventado a partir del nombre: `ana.ruiz@example.com`. */
+export const emailOf = ({ name }: Pick<Customer, 'name'>): string =>
+  `${name
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLowerCase()
+    .trim()
+    .replace(/\s+/g, '.')}@example.com`;
+
 /** Tamaño de los componentes del demo; se elige arriba de la app. */
 export type DemoSize = 'sm' | 'md';
 

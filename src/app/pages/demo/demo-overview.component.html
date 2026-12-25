@@ -1,4 +1,4 @@
-<div class="space-y-5">
+<div class="@container space-y-5">
   @if (showNotice()) {
     <ui-alert
       [size]="size()"
@@ -29,7 +29,7 @@
     label="Actualizando…"
     variant="bars"
   >
-    <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <div class="grid gap-4 @lg:grid-cols-2 @4xl:grid-cols-4">
       @for (s of stats(); track s.label) {
         <ui-stat
           [label]="s.label"
@@ -40,7 +40,9 @@
           [data]="s.data"
           [dataLabels]="days()"
           [formatData]="s.format"
-        />
+        >
+          <ui-icon slot="icon" [icon]="s.icon" look="soft" size="20" />
+        </ui-stat>
       }
       <ui-card>
         <ui-card-content class="flex h-full items-center gap-4">
@@ -71,7 +73,7 @@
     </ui-card-content>
   </ui-card>
 
-  <div class="grid gap-4 xl:grid-cols-[3fr_2fr]">
+  <div class="grid gap-4 @4xl:grid-cols-[3fr_2fr]">
     <ui-card>
       <ui-card-header>
         <ui-card-title>Ventas por producto</ui-card-title>
@@ -108,14 +110,20 @@
     </ui-card>
   </div>
 
-  <div class="grid items-start gap-4 lg:grid-cols-2">
+  <div class="grid items-start gap-4 @3xl:grid-cols-2">
     <ui-card>
       <ui-card-header>
         <ui-card-title>Puesta en marcha</ui-card-title>
         <ui-card-description>Te falta poco para tener todo listo.</ui-card-description>
       </ui-card-header>
       <ui-card-content class="space-y-6">
-        <ui-stepper [size]="size()" variant="progress" [steps]="steps" [(active)]="step" />
+        <ui-stepper [size]="size()" variant="progress" [(active)]="step">
+          @for (s of steps; track s.label) {
+            <ui-step [label]="s.label">
+              <p class="mt-5 text-sm text-[var(--color-muted-foreground)]">{{ s.text }}</p>
+            </ui-step>
+          }
+        </ui-stepper>
         <div class="flex justify-end gap-2">
           <ui-button
             size="sm"
@@ -138,10 +146,10 @@
         <ui-card-description>Enciende los que quieras usar.</ui-card-description>
       </ui-card-header>
       <ui-card-content class="space-y-3">
-        <div class="grid gap-3 sm:grid-cols-2">
+        <div class="grid gap-3 @lg:grid-cols-2">
           @for (p of products; track p.name) {
             <div
-              class="overflow-hidden rounded-xl border border-[var(--color-border)] sm:last:col-span-2"
+              class="overflow-hidden rounded-xl border border-[var(--color-border)] @lg:last:col-span-2"
             >
               <div class="flex h-14 items-center bg-[#1c1c24] px-4">
                 <app-brand-lockup class="text-base" [product]="p.name" />
