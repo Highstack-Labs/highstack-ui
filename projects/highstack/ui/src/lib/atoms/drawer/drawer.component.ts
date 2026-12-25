@@ -18,6 +18,7 @@ import {
   PANEL_SHEET,
   PANEL_SURFACE,
 } from '../../shared/panel-styles';
+import { lockScroll } from '../../shared/scroll-lock';
 
 export type DrawerSide = 'right' | 'left' | 'top' | 'bottom';
 export type DrawerSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
@@ -137,6 +138,7 @@ export class DrawerComponent {
   });
 
   constructor() {
+    lockScroll(this.open);
     overlayLayer({
       open: this.open,
       onEscape: () => this.closeOnEscape() && this.close(),
@@ -161,7 +163,6 @@ export class DrawerComponent {
     if (this.visible()) return;
     this.previousActive = this.document.activeElement as HTMLElement | null;
     this.visible.set(true);
-    this.lockScroll(true);
 
     requestAnimationFrame(() => {
       this.shown.set(true);
@@ -173,7 +174,6 @@ export class DrawerComponent {
   private onClose() {
     if (!this.visible()) return;
     this.shown.set(false);
-    this.lockScroll(false);
     this.closed.emit();
     this.previousActive?.focus?.();
 
@@ -183,10 +183,6 @@ export class DrawerComponent {
 
   private dialog(): HTMLElement | null {
     return this.el.nativeElement.querySelector('[role="dialog"]');
-  }
-
-  private lockScroll(lock: boolean) {
-    this.document.body.style.overflow = lock ? 'hidden' : '';
   }
 }
 

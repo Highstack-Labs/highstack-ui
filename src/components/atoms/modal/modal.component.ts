@@ -18,6 +18,7 @@ import {
   PANEL_SHEET,
   PANEL_SURFACE,
 } from '../../shared/panel-styles';
+import { lockScroll } from '../../shared/scroll-lock';
 
 export type ModalSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
 
@@ -112,6 +113,7 @@ export class ModalComponent {
   });
 
   constructor() {
+    lockScroll(this.open);
     overlayLayer({
       open: this.open,
       onEscape: () => this.closeOnEscape() && this.close(),
@@ -142,7 +144,6 @@ export class ModalComponent {
     if (this.visible()) return;
     this.previousActive = this.document.activeElement as HTMLElement | null;
     this.visible.set(true);
-    this.lockScroll(true);
 
     // Espera un frame para que el panel monte invisible y luego transicione.
     requestAnimationFrame(() => {
@@ -156,7 +157,6 @@ export class ModalComponent {
   private onClose() {
     if (!this.visible()) return;
     this.shown.set(false);
-    this.lockScroll(false);
     this.closed.emit();
     this.previousActive?.focus?.();
 
@@ -166,10 +166,6 @@ export class ModalComponent {
 
   private dialog(): HTMLElement | null {
     return this.el.nativeElement.querySelector('[role="dialog"]');
-  }
-
-  private lockScroll(lock: boolean) {
-    this.document.body.style.overflow = lock ? 'hidden' : '';
   }
 }
 
