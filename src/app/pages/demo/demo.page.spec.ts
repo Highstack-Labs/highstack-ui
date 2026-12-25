@@ -32,4 +32,18 @@ describe('DemoPage', () => {
     );
     expect(tab?.textContent).toContain('11');
   });
+
+  it('"Pequeño" achica los componentes de la app, y "Normal" los devuelve a su tamaño', () => {
+    const { fixture, button } = create();
+    const height = () => button('Nuevo cliente').className.match(/\bh-\d+/)?.[0];
+    expect(height()).toBe('h-9');
+
+    button('Pequeño').click();
+    fixture.detectChanges();
+    expect(height()).toBe('h-8');
+
+    button('Normal').click();
+    fixture.detectChanges();
+    expect(height()).toBe('h-9');
+  });
 });

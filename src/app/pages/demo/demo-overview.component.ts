@@ -36,7 +36,7 @@ import {
   TimelineComponent,
   TimelineItemComponent,
 } from '../../../components/atoms/timeline/timeline.component';
-import { CUSTOMERS, PRODUCTS } from './demo-data';
+import { CUSTOMERS, DemoSize, PRODUCTS } from './demo-data';
 import { BrandLockupComponent } from '../../shared/brand/product-mark.component';
 
 /** Resumen: indicadores, puesta en marcha, productos, actividad y preguntas. */
@@ -70,6 +70,7 @@ import { BrandLockupComponent } from '../../shared/brand/product-mark.component'
   templateUrl: './demo-overview.component.html',
 })
 export class DemoOverviewComponent {
+  readonly size = input<DemoSize>('md');
   readonly refreshing = input(false);
 
   protected readonly products = PRODUCTS;

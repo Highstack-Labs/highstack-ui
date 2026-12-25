@@ -41,15 +41,27 @@
     </ui-card-header>
     <ui-card-content class="space-y-4">
       <ui-combobox
+        [size]="size()"
         label="Cliente"
         placeholder="Busca por nombre o empresa"
         [options]="customers"
         [(value)]="customer"
       />
-      <ui-input label="Título" placeholder="Demo con un cliente" [(value)]="title" />
-      <ui-date-time-picker label="Cuándo" [minuteStep]="15" [clearable]="false" [(value)]="when" />
+      <ui-input
+        [size]="size()"
+        label="Título"
+        placeholder="Demo con un cliente"
+        [(value)]="title"
+      />
+      <ui-date-time-picker
+        [size]="size()"
+        label="Cuándo"
+        [minuteStep]="15"
+        [clearable]="false"
+        [(value)]="when"
+      />
       <ui-segmented size="sm" fullWidth [options]="kinds" [(value)]="kind" />
-      <ui-button [full]="true" (click)="add()">Agendar</ui-button>
+      <ui-button [size]="size()" [full]="true" (click)="add()">Agendar</ui-button>
     </ui-card-content>
   </ui-card>
 </div>

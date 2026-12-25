@@ -19,6 +19,10 @@ import {
   NotificationCenterComponent,
   NotificationItem,
 } from '../../../components/atoms/notification-center/notification-center.component';
+import {
+  SegmentedComponent,
+  SegmentedOption,
+} from '../../../components/atoms/segmented/segmented.component';
 import { TabComponent, TabsComponent } from '../../../components/atoms/tabs/tabs.component';
 import { ToastService } from '../../../components/atoms/toast/toast.service';
 import { TooltipDirective } from '../../../components/atoms/tooltip/tooltip.directive';
@@ -26,7 +30,7 @@ import { IconComponent, IconName } from '../../shared/icon/icon.component';
 import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
 import { DemoAgendaComponent } from './demo-agenda.component';
 import { DemoCustomersComponent } from './demo-customers.component';
-import { CUSTOMERS, PRODUCTS } from './demo-data';
+import { CUSTOMERS, DemoSize, PRODUCTS } from './demo-data';
 import { DemoOverviewComponent } from './demo-overview.component';
 import { DemoSalesComponent } from './demo-sales.component';
 import { DemoSettingsComponent } from './demo-settings.component';
@@ -61,6 +65,7 @@ import {
     NotificationCenterComponent,
     UiIconComponent,
     ProductMarkComponent,
+    SegmentedComponent,
     TabComponent,
     TabsComponent,
     TooltipDirective,
@@ -73,6 +78,16 @@ export class DemoPage {
   protected readonly iconKanban = iconKanban;
   protected readonly products = PRODUCTS;
   protected readonly product = signal<Product>('CRM');
+  // --- Tamaño de los componentes ---
+  protected readonly sizes: SegmentedOption[] = [
+    { value: 'md', label: 'Normal' },
+    { value: 'sm', label: 'Pequeño' },
+  ];
+  protected readonly size = signal<DemoSize>('md');
+  /** Las piezas sin `size` (tarjetas, indicadores, botones de ícono) se compactan desde aquí. */
+  protected readonly compact =
+    '[&_ui-card]:gap-3 [&_ui-card]:py-4 [&_ui-card-header]:px-4 [&_ui-card-content]:px-4 [&_ui-card-footer]:px-4 [&_ui-card-title]:text-sm [&_ui-card-description]:text-xs [&_ui-stat]:p-4 [&_.ui-btn.size-9]:size-8';
+
   protected readonly tab = signal('resumen');
   protected readonly creating = signal(false);
   protected readonly refreshing = signal(false);

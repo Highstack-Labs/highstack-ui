@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component, DestroyRef, inject, input, signal } from '@angular/core';
 import { AvatarComponent } from '../../../components/atoms/avatar/avatar.component';
 import { ButtonComponent } from '../../../components/atoms/button/button.component';
 import {
@@ -34,6 +34,7 @@ import { TimezoneSelectComponent } from '../../../components/atoms/timezone-sele
 import { TimepickerComponent } from '../../../components/atoms/timepicker/timepicker.component';
 import { ToastService } from '../../../components/atoms/toast/toast.service';
 import { FakeUploads } from '../../shared/fake-uploads';
+import { DemoSize } from './demo-data';
 
 /** Ajustes: perfil, avisos y cambio de plan en un modal. */
 @Component({
@@ -70,6 +71,7 @@ import { FakeUploads } from '../../shared/fake-uploads';
   templateUrl: './demo-settings.component.html',
 })
 export class DemoSettingsComponent {
+  readonly size = input<DemoSize>('md');
   /** Resumen diario por correo. */
   protected readonly digest = signal(true);
 

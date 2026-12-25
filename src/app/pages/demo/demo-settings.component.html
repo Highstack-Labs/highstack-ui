@@ -7,7 +7,12 @@
       </ui-card-header>
       <ui-card-content class="space-y-4">
         <div class="flex items-center gap-3">
-          <ui-avatar size="lg" shape="square" src="/hs-avatar.svg" alt="Logo de Highstack Labs" />
+          <ui-avatar
+            [size]="size() === 'sm' ? 'md' : 'lg'"
+            shape="square"
+            src="/hs-avatar.svg"
+            alt="Logo de Highstack Labs"
+          />
           <div>
             <p class="text-sm font-medium">Highstack Labs</p>
             <p class="text-xs text-[var(--color-muted-foreground)]">Tu empresa</p>
@@ -23,11 +28,12 @@
           (fileRemoved)="uploads.cancel($event)"
         />
         <div class="grid gap-3 sm:grid-cols-2">
-          <ui-input label="Nombre" value="Sara Gil" />
-          <ui-input label="Correo" type="email" value="sara@example.com" />
+          <ui-input [size]="size()" label="Nombre" value="Sara Gil" />
+          <ui-input [size]="size()" label="Correo" type="email" value="sara@example.com" />
         </div>
-        <ui-timezone-select label="Zona horaria" />
+        <ui-timezone-select [size]="size()" label="Zona horaria" />
         <ui-textarea
+          [rows]="size() === 'sm' ? 3 : 4"
           label="Presentación"
           placeholder="Cuéntale a tu equipo qué haces"
           hint="Máximo 200 caracteres."
@@ -46,6 +52,7 @@
       </ui-card-header>
       <ui-card-content class="space-y-4">
         <ui-switch
+          [size]="size()"
           label="Resumen diario"
           description="Lo que pasó desde el anterior."
           [(checked)]="digest"
@@ -54,9 +61,13 @@
           <ui-timepicker size="sm" class="max-w-40" label="Hora del resumen" value="08:00" />
         }
         <ui-separator />
-        <ui-switch label="Avisos en el navegador" description="Cuando te mencionen." />
+        <ui-switch
+          [size]="size()"
+          label="Avisos en el navegador"
+          description="Cuando te mencionen."
+        />
         <ui-separator />
-        <ui-checkbox label="Recibir novedades de producto" [checked]="true" />
+        <ui-checkbox [size]="size()" label="Recibir novedades de producto" [checked]="true" />
       </ui-card-content>
     </ui-card>
 
@@ -66,6 +77,7 @@
       </ui-card-header>
       <ui-card-content>
         <ui-switch
+          [size]="size()"
           label="Verificación en dos pasos"
           description="Pide un código cada vez que entres."
           [checked]="twoStep()"
@@ -80,7 +92,7 @@
           <ui-label>Plan actual</ui-label>
           <p class="text-lg font-semibold">{{ plan() }}</p>
         </div>
-        <ui-button variant="outline" (click)="openPlan()">Cambiar plan</ui-button>
+        <ui-button [size]="size()" variant="outline" (click)="openPlan()">Cambiar plan</ui-button>
       </ui-card-content>
     </ui-card>
   </div>
@@ -92,15 +104,17 @@
     <ui-modal-description>Puedes cambiarlo cuando quieras.</ui-modal-description>
   </ui-modal-header>
   <ui-modal-content>
-    <ui-radio-group appearance="card" [(value)]="draft">
+    <ui-radio-group [size]="size()" appearance="card" [(value)]="draft">
       <ui-radio value="Inicial" label="Inicial" description="Gratis, hasta 2 personas" />
       <ui-radio value="Pro" label="Pro" description="$29 al mes, hasta 10 personas" />
       <ui-radio value="Empresa" label="Empresa" description="$99 al mes, sin límite" />
     </ui-radio-group>
   </ui-modal-content>
   <ui-modal-footer>
-    <ui-button variant="outline-destructive" (click)="planOpen.set(false)">Cancelar</ui-button>
-    <ui-button (click)="applyPlan()">Aplicar</ui-button>
+    <ui-button [size]="size()" variant="outline-destructive" (click)="planOpen.set(false)"
+      >Cancelar</ui-button
+    >
+    <ui-button [size]="size()" (click)="applyPlan()">Aplicar</ui-button>
   </ui-modal-footer>
 </ui-modal>
 
@@ -114,6 +128,7 @@
   <ui-modal-content>
     <ui-otp-input
       #codeBox
+      [size]="size()"
       class="py-2"
       [groupSize]="3"
       [error]="codeError()"

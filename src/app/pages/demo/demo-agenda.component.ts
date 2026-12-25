@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { BadgeColor, BadgeComponent } from '../../../components/atoms/badge/badge.component';
 import { ButtonComponent } from '../../../components/atoms/button/button.component';
 import { CalendarComponent } from '../../../components/atoms/calendar/calendar.component';
@@ -16,7 +16,7 @@ import { SkeletonComponent } from '../../../components/atoms/loading/loading.com
 import { SegmentedComponent } from '../../../components/atoms/segmented/segmented.component';
 import { ToastService } from '../../../components/atoms/toast/toast.service';
 import { IconComponent } from '../../shared/icon/icon.component';
-import { CUSTOMERS, isoDay } from './demo-data';
+import { CUSTOMERS, DemoSize, isoDay } from './demo-data';
 
 interface Appointment {
   day: string;
@@ -47,6 +47,7 @@ interface Appointment {
   templateUrl: './demo-agenda.component.html',
 })
 export class DemoAgendaComponent {
+  readonly size = input<DemoSize>('md');
   private readonly toast = inject(ToastService);
 
   protected readonly day = signal(isoDay());

@@ -89,6 +89,9 @@ export const CUSTOMERS: readonly Customer[] = [
   },
 ];
 
+/** Tamaño de los componentes del demo; se elige arriba de la app. */
+export type DemoSize = 'sm' | 'md';
+
 export const PRODUCTS: readonly { name: Product; description: string }[] = [
   { name: 'CRM', description: 'Seguimiento comercial' },
   { name: 'AI', description: 'Asistentes de IA' },

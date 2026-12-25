@@ -5,7 +5,21 @@
     subtitle="Una app de ejemplo hecha solo con esta librería. Todo funciona: busca, crea, borra y agenda. Los datos son inventados."
   />
 
-  <div class="px-5 py-6 sm:px-10">
+  <div class="space-y-3 px-5 py-6 sm:px-10">
+    <div
+      class="flex items-center justify-end gap-3"
+      role="group"
+      aria-label="Tamaño de los componentes"
+    >
+      <span class="text-xs text-[var(--color-muted-foreground)]">Tamaño</span>
+      <ui-segmented
+        size="sm"
+        [options]="sizes"
+        [value]="size()"
+        (valueChange)="size.set($any($event))"
+      />
+    </div>
+
     <div class="hs-stage hs-tray overflow-hidden!">
       <!-- Barra de la app -->
       <!-- `dark`: la barra es grafito en los dos modos, como piden los logos de producto. -->
@@ -55,7 +69,7 @@
       </div>
 
       <!-- Contenido -->
-      <div class="space-y-5 p-4 sm:p-6">
+      <div [class]="size() === 'sm' ? 'space-y-4 p-4 ' + compact : 'space-y-5 p-4 sm:p-6'">
         <div class="flex flex-wrap items-end justify-between gap-4">
           <div class="space-y-1.5">
             <ui-breadcrumb>
@@ -68,20 +82,20 @@
             <ui-button size="icon" variant="outline" uiTooltip="Actualizar" (click)="refresh()">
               <app-icon name="refresh" [size]="16" /><span class="sr-only">Actualizar</span>
             </ui-button>
-            <ui-button (click)="newCustomer()"
+            <ui-button [size]="size()" (click)="newCustomer()"
               ><app-icon name="plus" [size]="15" />Nuevo cliente</ui-button
             >
           </div>
         </div>
 
-        <ui-tabs [(value)]="tab">
+        <ui-tabs [size]="size()" [(value)]="tab">
           <ui-tab value="resumen" label="Resumen">
             <app-icon slot="icon" name="chart" [size]="15" />
-            <app-demo-overview [refreshing]="refreshing()" />
+            <app-demo-overview [size]="size()" [refreshing]="refreshing()" />
           </ui-tab>
           <ui-tab value="clientes" label="Clientes" [badge]="customers.count()">
             <app-icon slot="icon" name="team" [size]="15" />
-            <app-demo-customers #customers [(creating)]="creating" />
+            <app-demo-customers [size]="size()" #customers [(creating)]="creating" />
           </ui-tab>
           <ui-tab value="ventas" label="Ventas">
             <ui-icon slot="icon" [icon]="iconKanban" size="15" />
@@ -89,11 +103,11 @@
           </ui-tab>
           <ui-tab value="agenda" label="Agenda">
             <app-icon slot="icon" name="calendar" [size]="15" />
-            <app-demo-agenda />
+            <app-demo-agenda [size]="size()" />
           </ui-tab>
           <ui-tab value="ajustes" label="Ajustes">
             <app-icon slot="icon" name="settings" [size]="15" />
-            <app-demo-settings />
+            <app-demo-settings [size]="size()" />
           </ui-tab>
         </ui-tabs>
       </div>

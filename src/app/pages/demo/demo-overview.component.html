@@ -14,6 +14,7 @@
   <div class="flex flex-wrap items-center justify-between gap-3">
     <p class="text-sm font-medium">Tus números</p>
     <ui-date-range-picker
+      [size]="size()"
       class="w-full sm:w-72"
       [clearable]="false"
       [presets]="ranges"
@@ -42,7 +43,7 @@
       }
       <ui-card>
         <ui-card-content class="flex h-full items-center gap-4">
-          <ui-progress-ring [value]="72" />
+          <ui-progress-ring [size]="size()" [value]="72" />
           <div>
             <p class="text-sm font-semibold">Meta del mes</p>
             <p class="text-xs text-[var(--color-muted-foreground)]">Faltan $540</p>
@@ -60,7 +61,7 @@
     <ui-card-content>
       <ui-line-chart
         ariaLabel="Ingresos por día, junto al periodo anterior"
-        [height]="200"
+        [height]="size() === 'sm' ? 160 : 200"
         [loading]="refreshing()"
         [categories]="days()"
         [series]="income()"
@@ -80,7 +81,7 @@
           ariaLabel="Ventas por producto en los últimos seis meses"
           stacked
           showValues
-          [height]="220"
+          [height]="size() === 'sm' ? 180 : 220"
           [loading]="refreshing()"
           [categories]="months"
           [series]="sales"
@@ -96,6 +97,7 @@
       </ui-card-header>
       <ui-card-content class="my-auto">
         <ui-donut-chart
+          [size]="size()"
           ariaLabel="Clientes por producto"
           centerLabel="Clientes"
           [loading]="refreshing()"
@@ -112,7 +114,7 @@
         <ui-card-description>Te falta poco para tener todo listo.</ui-card-description>
       </ui-card-header>
       <ui-card-content class="space-y-6">
-        <ui-stepper variant="progress" [steps]="steps" [(active)]="step" />
+        <ui-stepper [size]="size()" variant="progress" [steps]="steps" [(active)]="step" />
         <div class="flex justify-end gap-2">
           <ui-button
             size="sm"

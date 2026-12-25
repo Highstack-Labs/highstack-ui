@@ -1,4 +1,4 @@
-import { Component, computed, inject, model, signal } from '@angular/core';
+import { Component, computed, inject, input, model, signal } from '@angular/core';
 import { AvatarComponent } from '../../../components/atoms/avatar/avatar.component';
 import { BadgeColor, BadgeComponent } from '../../../components/atoms/badge/badge.component';
 import { ButtonComponent } from '../../../components/atoms/button/button.component';
@@ -52,7 +52,7 @@ import { TableColumn } from '../../../components/atoms/table/table.types';
 import { TextareaComponent } from '../../../components/atoms/textarea/textarea.component';
 import { ToastService } from '../../../components/atoms/toast/toast.service';
 import { IconComponent } from '../../shared/icon/icon.component';
-import { CUSTOMERS, Customer, PRODUCTS, Status } from './demo-data';
+import { CUSTOMERS, Customer, DemoSize, PRODUCTS, Status } from './demo-data';
 import { Product, ProductMarkComponent } from '../../shared/brand/product-mark.component';
 
 /** Clientes: filtros, tabla con selección, alta en un panel lateral y borrado con confirmación. */
@@ -99,6 +99,7 @@ import { Product, ProductMarkComponent } from '../../shared/brand/product-mark.c
   templateUrl: './demo-customers.component.html',
 })
 export class DemoCustomersComponent {
+  readonly size = input<DemoSize>('md');
   private readonly dialog = inject(DialogService);
   private readonly toast = inject(ToastService);
 

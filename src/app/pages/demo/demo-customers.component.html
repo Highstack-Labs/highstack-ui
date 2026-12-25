@@ -7,6 +7,7 @@
     (clear)="clearFilters()"
   >
     <ui-input
+      [size]="size()"
       class="w-full sm:w-64"
       placeholder="Buscar cliente o empresa"
       [value]="query()"
@@ -14,7 +15,12 @@
     >
       <app-icon slot="prefix" name="search" [size]="15" />
     </ui-input>
-    <ui-select class="w-40" [value]="status()" (valueChange)="filter('status', $event)">
+    <ui-select
+      class="w-40"
+      [size]="size()"
+      [value]="status()"
+      (valueChange)="filter('status', $event)"
+    >
       <ui-option value="todos">Todos</ui-option>
       <ui-option value="activo">Activos</ui-option>
       <ui-option value="prueba">En prueba</ui-option>
@@ -42,6 +48,7 @@
   @if (filtered().length) {
     <div class="overflow-x-auto">
       <ui-table
+        [size]="size()"
         class="block min-w-[38rem]"
         rowKey="id"
         selectable
@@ -51,7 +58,7 @@
       >
         <ng-template tableCell="name" let-row="row">
           <div class="flex items-center gap-3">
-            <ui-avatar size="sm" [name]="row.name" />
+            <ui-avatar [size]="size() === 'sm' ? 'xs' : 'sm'" [name]="row.name" />
             <div>
               <p class="font-medium">{{ row.name }}</p>
               <p class="text-xs text-[var(--color-muted-foreground)]">{{ row.company }}</p>
@@ -64,7 +71,7 @@
           </span>
         </ng-template>
         <ng-template tableCell="status" let-value>
-          <ui-badge dot [color]="statusColor(value)">{{ value }}</ui-badge>
+          <ui-badge dot [size]="size()" [color]="statusColor(value)">{{ value }}</ui-badge>
         </ng-template>
         <ng-template tableCell="amount" let-value>
           <span class="tabular-nums">{{ '$' + value }}</span>
@@ -105,7 +112,11 @@
       [totalPages]="totalPages()"
     />
   } @else {
-    <ui-empty-state title="Ningún cliente coincide" description="Prueba con otros filtros.">
+    <ui-empty-state
+      [size]="size()"
+      title="Ningún cliente coincide"
+      description="Prueba con otros filtros."
+    >
       <app-icon slot="icon" name="search" />
       <ui-button size="sm" variant="outline" (click)="clearFilters()">Quitar filtros</ui-button>
     </ui-empty-state>
@@ -120,20 +131,22 @@
   <ui-drawer-content>
     <div class="space-y-4">
       <ui-input
+        [size]="size()"
         label="Nombre"
         placeholder="Nombre y apellido"
         required
         [(value)]="name"
         [error]="nameError()"
       />
-      <ui-input label="Empresa" placeholder="Opcional" [(value)]="company" />
-      <ui-phone-input label="Teléfono" />
-      <ui-select label="Producto" [(value)]="product">
+      <ui-input [size]="size()" label="Empresa" placeholder="Opcional" [(value)]="company" />
+      <ui-phone-input [size]="size()" label="Teléfono" />
+      <ui-select [size]="size()" label="Producto" [(value)]="product">
         @for (p of products; track p.name) {
           <ui-option [value]="p.name">Highstack {{ p.name }}</ui-option>
         }
       </ui-select>
       <ui-number-input
+        [size]="size()"
         label="Valor al mes"
         prefix="$"
         suffix="USD"
@@ -144,21 +157,24 @@
         [(value)]="amount"
       />
       <ui-combobox
+        [size]="size()"
         multiple
         label="Etiquetas"
         placeholder="Agrega etiquetas"
         [options]="tagOptions"
         [(value)]="tags"
       />
-      <ui-datepicker label="Primer contacto" />
-      <ui-month-picker label="Renovación" placeholder="Elige el mes" />
+      <ui-datepicker [size]="size()" label="Primer contacto" />
+      <ui-month-picker [size]="size()" label="Renovación" placeholder="Elige el mes" />
       <ui-textarea label="Notas" placeholder="¿Qué necesita?" />
-      <ui-checkbox label="Enviarle un correo de bienvenida" [checked]="true" />
+      <ui-checkbox [size]="size()" label="Enviarle un correo de bienvenida" [checked]="true" />
     </div>
   </ui-drawer-content>
   <ui-drawer-footer>
-    <ui-button variant="outline-destructive" (click)="creating.set(false)">Cancelar</ui-button>
-    <ui-button [loading]="saving()" (click)="save()">Crear cliente</ui-button>
+    <ui-button [size]="size()" variant="outline-destructive" (click)="creating.set(false)"
+      >Cancelar</ui-button
+    >
+    <ui-button [size]="size()" [loading]="saving()" (click)="save()">Crear cliente</ui-button>
   </ui-drawer-footer>
 </ui-drawer>
 
@@ -169,9 +185,9 @@
       <ui-drawer-description>{{ c.company }}</ui-drawer-description>
     </ui-drawer-header>
     <ui-drawer-content>
-      <ui-data-list divided>
+      <ui-data-list [size]="size()" divided>
         <ui-data-item label="Estado">
-          <ui-badge dot [color]="statusColor(c.status)">{{ c.status }}</ui-badge>
+          <ui-badge dot [size]="size()" [color]="statusColor(c.status)">{{ c.status }}</ui-badge>
         </ui-data-item>
         <ui-data-item label="Producto" [value]="'Highstack ' + c.product" />
         <ui-data-item label="Al mes" [value]="'$' + c.amount" />
