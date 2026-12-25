@@ -325,8 +325,11 @@ export class TimepickerComponent implements ControlValueAccessor {
    * final. `readonly` sigue significando campo inerte: ni se teclea ni se abre
    * nada.
    */
-  protected onFieldClick() {
-    if (this.typeable()) return;
+  protected onFieldClick(event: MouseEvent) {
+    // La etiqueta y el mensaje también están dentro de ui-input. Pulsar la etiqueta ya hace clic en
+    // el campo por su cuenta: contarla aparte abriría el panel y lo cerraría en el mismo gesto.
+    const box = this.textInputEl()?.parentElement;
+    if (this.typeable() || !box?.contains(event.target as Node)) return;
     this.toggle();
   }
 

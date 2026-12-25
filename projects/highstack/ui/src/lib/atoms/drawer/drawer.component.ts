@@ -1,6 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import {
   Component,
+  DestroyRef,
   ElementRef,
   booleanAttribute,
   computed,
@@ -24,6 +25,8 @@ import { iconClose } from '../icon/icons';
 
 export type DrawerSide = 'right' | 'left' | 'top' | 'bottom';
 export type DrawerSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
+
+let nextTitleId = 0;
 
 /**
  * Panel lateral deslizante (sheet). Entra desde cualquier borde con overlay,
@@ -83,6 +86,9 @@ export class DrawerComponent {
   /** Etiqueta accesible (usa el título si lo omites). */
   readonly ariaLabel = input<string>();
 
+  /** Id del título proyectado, que da nombre al diálogo cuando no hay `ariaLabel`. */
+  readonly titleId = signal<string | null>(null);
+
   readonly opened = output<void>();
   readonly closed = output<void>();
 
@@ -102,8 +108,7 @@ export class DrawerComponent {
 
   protected readonly panelClasses = computed(() => {
     const side = this.side();
-    const base =
-      `relative flex flex-col gap-5 py-5 transition-transform duration-300 ease-out ${PANEL_SURFACE} ${PANEL_SHEET}`;
+    const base = `relative flex flex-col gap-5 py-5 transition-transform duration-300 ease-out ${PANEL_SURFACE} ${PANEL_SHEET}`;
 
     // Posición. El panel flota: la separación del borde es el `p-2` del contenedor.
     const sideMap: Record<DrawerSide, string> = {
@@ -203,9 +208,20 @@ export class DrawerHeaderComponent {}
 @Component({
   selector: 'ui-drawer-title',
   template: `<ng-content />`,
-  host: { class: 'block text-lg font-semibold tracking-tight text-[var(--color-foreground)]' },
+  host: {
+    '[id]': 'id',
+    class: 'block text-lg font-semibold tracking-tight text-[var(--color-foreground)]',
+  },
 })
-export class DrawerTitleComponent {}
+export class DrawerTitleComponent {
+  protected readonly id = `ui-drawer-title-${nextTitleId++}`;
+
+  constructor() {
+    const titleId = inject(DrawerComponent, { optional: true })?.titleId;
+    titleId?.set(this.id);
+    inject(DestroyRef).onDestroy(() => titleId?.set(null));
+  }
+}
 
 /** Descripción / subtítulo del drawer. */
 @Component({

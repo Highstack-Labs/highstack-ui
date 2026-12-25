@@ -13,6 +13,7 @@ import {
 import { containsTarget } from '../../shared/overlay-container';
 import { overlayLayer } from '../../shared/overlay-layer';
 import { OverlayPortalDirective } from '../../shared/overlay-portal.directive';
+import { announceTrigger, focusableIn } from '../../shared/trigger';
 import { PANEL_FLOAT, PANEL_SURFACE } from '../../shared/panel-styles';
 
 export type PopoverSide = 'bottom' | 'top' | 'left' | 'right';
@@ -241,7 +242,8 @@ export class PopoverComponent {
     // Si el foco estaba dentro del panel, que se va, vuelve al disparador.
     const inside = containsTarget(document.activeElement, this.panelEl());
     this.close();
-    if (inside) this.el.nativeElement.querySelector('[uiPopoverTrigger]')?.focus();
+    const trigger = this.el.nativeElement.querySelector('[uiPopoverTrigger]') as HTMLElement | null;
+    if (inside && trigger) focusableIn(trigger).focus();
   }
 }
 
@@ -254,12 +256,12 @@ function clamp(value: number, min: number, max: number): number {
 /** Marca el elemento disparador del popover. */
 @Directive({
   selector: '[uiPopoverTrigger]',
-  host: {
-    '(click)': 'pop.toggle()',
-    '[attr.aria-haspopup]': '"dialog"',
-    '[attr.aria-expanded]': 'pop.open()',
-  },
+  host: { '(click)': 'pop.toggle()' },
 })
 export class PopoverTriggerDirective {
   protected readonly pop = inject(PopoverComponent);
+
+  constructor() {
+    announceTrigger('dialog', this.pop.open);
+  }
 }

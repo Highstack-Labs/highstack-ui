@@ -1,6 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import {
   Component,
+  DestroyRef,
   ElementRef,
   booleanAttribute,
   computed,
@@ -23,6 +24,8 @@ import { IconComponent } from '../icon/icon.component';
 import { iconClose } from '../icon/icons';
 
 export type ModalSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
+
+let nextTitleId = 0;
 
 /**
  * Ventana modal (diálogo) con overlay, animación de entrada/salida, bloqueo de
@@ -83,6 +86,9 @@ export class ModalComponent {
 
   /** Etiqueta accesible del diálogo (usa el título si lo omites). */
   readonly ariaLabel = input<string>();
+
+  /** Id del título proyectado, que da nombre al diálogo cuando no hay `ariaLabel`. */
+  readonly titleId = signal<string | null>(null);
 
   /** Se emite cuando el modal termina de abrirse. */
   readonly opened = output<void>();
@@ -187,10 +193,19 @@ export class ModalHeaderComponent {}
   selector: 'ui-modal-title',
   template: `<ng-content />`,
   host: {
+    '[id]': 'id',
     class: 'block text-lg font-semibold tracking-tight text-[var(--color-foreground)]',
   },
 })
-export class ModalTitleComponent {}
+export class ModalTitleComponent {
+  protected readonly id = `ui-modal-title-${nextTitleId++}`;
+
+  constructor() {
+    const titleId = inject(ModalComponent, { optional: true })?.titleId;
+    titleId?.set(this.id);
+    inject(DestroyRef).onDestroy(() => titleId?.set(null));
+  }
+}
 
 /** Descripción / subtítulo del modal. */
 @Component({

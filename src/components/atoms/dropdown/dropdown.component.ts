@@ -18,6 +18,7 @@ import {
 import { containsTarget } from '../../shared/overlay-container';
 import { OverlayPortalDirective } from '../../shared/overlay-portal.directive';
 import { PANEL_FLOAT, PANEL_SURFACE } from '../../shared/panel-styles';
+import { announceTrigger, focusableIn } from '../../shared/trigger';
 import { MenuLevel, menuItemClasses } from './menu-level';
 
 export type DropdownSide = 'bottom' | 'top';
@@ -126,9 +127,7 @@ export class DropdownComponent extends MenuLevel {
     this.close();
     if (this.point) return this.previousFocus?.focus();
     const trigger = this.el.nativeElement.querySelector('[uiDropdownTrigger]') as HTMLElement | null;
-    // En un ui-button lo enfocable es el botón de dentro.
-    const target = trigger?.tabIndex === -1 ? trigger.querySelector('button') : trigger;
-    target?.focus();
+    if (trigger) focusableIn(trigger).focus();
   }
   protected override dismiss() {
     this.closeAll();
@@ -211,14 +210,14 @@ export class DropdownComponent extends MenuLevel {
 /** Marca el elemento disparador del dropdown. */
 @Directive({
   selector: '[uiDropdownTrigger]',
-  host: {
-    '(click)': 'dd.toggle()',
-    '[attr.aria-haspopup]': '"menu"',
-    '[attr.aria-expanded]': 'dd.open()',
-  },
+  host: { '(click)': 'dd.toggle()' },
 })
 export class DropdownTriggerDirective {
   protected readonly dd = inject(DropdownComponent);
+
+  constructor() {
+    announceTrigger('menu', this.dd.open);
+  }
 }
 
 /**

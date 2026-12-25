@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, booleanAttribute, computed, input } from '@angular/core';
 
 export type ButtonVariant =
   | 'default'
@@ -33,16 +33,19 @@ export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg' | 'icon';
   templateUrl: './button.component.html',
   styleUrl: './button.component.css',
   // Sin esto, dentro de un flex el botón `full` se quedaba del ancho de su texto.
-  host: { '[class.block]': 'full()', '[class.w-full]': 'full()' },
+  // El nombre va en el <button> de dentro: en el host, el lector de pantalla no lo leería.
+  host: { '[class.block]': 'full()', '[class.w-full]': 'full()', '[attr.aria-label]': 'null' },
 })
 export class ButtonComponent {
   readonly variant = input<ButtonVariant>('default');
   readonly size = input<ButtonSize>('md');
-  readonly disabled = input<boolean>(false);
-  readonly loading = input<boolean>(false);
+  readonly disabled = input(false, { transform: booleanAttribute });
+  readonly loading = input(false, { transform: booleanAttribute });
   readonly type = input<'button' | 'submit' | 'reset'>('button');
-  readonly pill = input<boolean>(false);
-  readonly full = input<boolean>(false);
+  readonly pill = input(false, { transform: booleanAttribute });
+  readonly full = input(false, { transform: booleanAttribute });
+  /** Nombre para el lector de pantalla; hace falta en los de solo ícono. */
+  readonly ariaLabel = input<string>('', { alias: 'aria-label' });
 
   protected readonly isDisabled = computed(() => this.disabled() || this.loading());
 
@@ -53,7 +56,9 @@ export class ButtonComponent {
       this.pill() ? 'rounded-full' : '',
       this.full() ? 'w-full' : '',
       'font-medium',
-    ].filter(Boolean).join(' ');
+    ]
+      .filter(Boolean)
+      .join(' ');
 
     const variantMap: Record<ButtonVariant, string> = {
       default: 'ui-btn-raised ui-btn-solid ui-btn-default',

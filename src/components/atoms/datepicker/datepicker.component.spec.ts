@@ -333,3 +333,14 @@ describe('DatepickerComponent — panel', () => {
     expect(panel()).not.toBeNull();
   });
 });
+
+describe('DatepickerComponent — etiqueta', () => {
+  it('un clic en la etiqueta abre el calendario', () => {
+    const fixture = create({ label: 'Cita' });
+    document.body.appendChild(fixture.nativeElement);
+    fixture.nativeElement.querySelector('label').click();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.open()).toBe(true);
+    fixture.nativeElement.remove();
+  });
+});
