@@ -1,0 +1,91 @@
+/*
+ * Barra de scroll del kit. La clase `ui-scroll` vale para ese elemento y todo lo que tenga dentro:
+ * en el <body> la usa la app entera.
+ *
+ * Solo cambia el dibujo: el desplazamiento es el del navegador (rueda, teclado, táctil).
+ *   --scroll-ink   color del que sale la barra; por defecto, el del texto
+ *   --scroll-size  ancho del carril; la barra es más fina y crece al acercar el ratón
+ *
+ * Va en `base` para que una utilidad como `[scrollbar-width:none]` siga ganando.
+ */
+@layer base {
+  /* Con el dedo se queda la barra del sistema, que no ocupa espacio. */
+  @media (hover: hover) and (pointer: fine) {
+    @supports selector(::-webkit-scrollbar) {
+      .ui-scroll,
+      .ui-scroll * {
+        /* Con otro valor, Chrome ignora todo lo de abajo. */
+        scrollbar-color: auto;
+      }
+      .ui-scroll::-webkit-scrollbar,
+      .ui-scroll *::-webkit-scrollbar {
+        width: var(--scroll-size, 11px);
+        height: var(--scroll-size, 11px);
+        background: transparent;
+      }
+      .ui-scroll::-webkit-scrollbar-track,
+      .ui-scroll *::-webkit-scrollbar-track {
+        margin: 4px;
+        background: transparent;
+      }
+      .ui-scroll::-webkit-scrollbar-corner,
+      .ui-scroll *::-webkit-scrollbar-corner {
+        background: transparent;
+      }
+      /* El borde transparente separa la barra del filo; al estrecharse, la barra crece. */
+      .ui-scroll::-webkit-scrollbar-thumb,
+      .ui-scroll *::-webkit-scrollbar-thumb {
+        min-width: 36px;
+        min-height: 36px;
+        border: 3.5px solid transparent;
+        border-radius: 999px;
+        background-color: color-mix(
+          in oklab,
+          var(--scroll-ink, var(--color-foreground)) 28%,
+          transparent
+        );
+        background-clip: padding-box;
+      }
+      .ui-scroll:hover::-webkit-scrollbar-thumb,
+      .ui-scroll *:hover::-webkit-scrollbar-thumb {
+        background-color: color-mix(
+          in oklab,
+          var(--scroll-ink, var(--color-foreground)) 40%,
+          transparent
+        );
+      }
+      .ui-scroll::-webkit-scrollbar-thumb:hover,
+      .ui-scroll *::-webkit-scrollbar-thumb:hover {
+        border-width: 2px;
+        background-color: color-mix(
+          in oklab,
+          var(--scroll-ink, var(--color-foreground)) 54%,
+          transparent
+        );
+      }
+      .ui-scroll::-webkit-scrollbar-thumb:active,
+      .ui-scroll *::-webkit-scrollbar-thumb:active {
+        border-width: 2px;
+        background-color: color-mix(
+          in oklab,
+          var(--scroll-ink, var(--color-foreground)) 70%,
+          transparent
+        );
+      }
+    }
+  }
+
+  /* Firefox no deja dibujar la barra: solo elegir su color y que sea fina. */
+  @supports not selector(::-webkit-scrollbar) {
+    .ui-scroll,
+    .ui-scroll * {
+      scrollbar-width: thin;
+      scrollbar-color: color-mix(
+          in oklab,
+          var(--scroll-ink, var(--color-foreground)) 34%,
+          transparent
+        )
+        transparent;
+    }
+  }
+}

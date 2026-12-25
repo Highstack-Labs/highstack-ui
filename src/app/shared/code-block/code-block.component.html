@@ -11,7 +11,7 @@
   </div>
 
   <pre
-    class="scrollbar-code overflow-auto px-4 pt-0.5 pb-4 font-mono text-xs leading-relaxed select-text"
+    class="overflow-auto [--scroll-ink:white] px-4 pt-0.5 pb-4 font-mono text-xs leading-relaxed select-text"
     tabindex="0"
     [style.max-height]="maxHeight() || null"
   ><code>@for (t of tokens(); track $index) {<span [class]="colors[t.type]">{{ t.text }}</span>}</code></pre>

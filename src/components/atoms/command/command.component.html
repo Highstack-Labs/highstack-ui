@@ -36,7 +36,7 @@
     <!-- Alto fijo: el modal va centrado y saltaría con cada letra. -->
     <div
       #list
-      class="relative h-[min(21rem,50dvh)] overflow-y-auto overscroll-contain p-2"
+      class="ui-scroll relative h-[min(21rem,50dvh)] overflow-y-auto overscroll-contain p-2"
       (mousedown)="$event.preventDefault()"
     >
       <div role="listbox" [id]="listId" [attr.aria-label]="placeholder()">

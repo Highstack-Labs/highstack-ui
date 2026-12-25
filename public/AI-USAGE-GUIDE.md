@@ -33,6 +33,16 @@ npx ng update @angular/core@22 @angular/cli@22
 @import '@highstacklabs2026/ui/styles.css';
 ```
 
+**Barra de scroll del kit** (opcional): la clase `ui-scroll` vale para ese elemento y todo lo que tenga dentro. Ponla una vez en el `<body>`; los paneles de la librería ya la traen.
+
+```html
+<body class="ui-scroll">
+```
+
+- Variables: `--scroll-ink` (color, def. el del texto) y `--scroll-size` (ancho del carril, def. `11px`).
+- No la combines con `scrollbar-width` ni `scrollbar-color` propios: Chrome ignoraría el estilo.
+- Si lo que se desplaza no tiene nada enfocable dentro, añade `tabindex="0"` para poder moverlo con el teclado.
+
 **Uso de un componente** (todos standalone):
 
 ```ts

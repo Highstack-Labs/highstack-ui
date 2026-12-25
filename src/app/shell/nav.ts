@@ -45,6 +45,7 @@ const NEW = [
   'Scheduler',
   'Kanban',
   'Rich Text',
+  'Scroll',
 ];
 
 const atom = (label: string): NavItem => ({
@@ -122,6 +123,7 @@ export const NAV: NavGroup[] = [
       'Badge',
       'Avatar',
       'Separator',
+      'Scroll',
     ].map(atom),
   },
   { label: 'Gráficas', items: ['Bar Chart', 'Line Chart', 'Donut Chart'].map(atom) },

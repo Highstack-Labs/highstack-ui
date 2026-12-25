@@ -223,7 +223,7 @@ export class ModalDescriptionComponent {}
 @Component({
   selector: 'ui-modal-content',
   template: `<ng-content />`,
-  host: { class: 'flex-1 min-h-0 px-6 text-sm text-[var(--color-foreground)] overflow-y-auto' },
+  host: { class: 'flex-1 min-h-0 px-6 text-sm text-[var(--color-foreground)] ui-scroll overflow-y-auto' },
 })
 export class ModalContentComponent {}
 

@@ -67,7 +67,7 @@
     </div>
   } @else {
     <!-- En pantallas angostas la semana se desplaza de lado. -->
-    <div class="overflow-x-auto">
+    <div class="ui-scroll overflow-x-auto">
       <div [class.min-w-2xl]="view() === 'week'">
         <div class="flex pl-14">
           @for (column of columns(); track column.day) {

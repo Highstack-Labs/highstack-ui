@@ -27,6 +27,7 @@ Rediseño completo de la librería, 31 componentes nuevos y modo oscuro revisado
 - **Dropdown:** submenús, opciones marcables, clic derecho, y teclado completo.
 - **Tema Lavanda**, y nuevas variantes en Alert, Toast, Badge, Tabs, Tooltip, Stepper y Loading.
 - **`ui-input`:** `inputMode` y `autocomplete`.
+- **Barra de scroll:** clase `ui-scroll`, fina y a juego con el tema. En el `<body>` la usa toda la app; los paneles del kit ya la traen.
 - **Segmented y Tabs:** la opción elegida tiene más relieve y se distingue mejor de la pista.
 
 ### Correcciones

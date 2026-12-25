@@ -47,6 +47,14 @@ La librería ya incluye su propio CSS precompilado con todas las utilidades que 
 
 No necesitas Tailwind en tu app, ni añadir `@source` apuntando a `node_modules`. El CSS **no incluye preflight** (el reset global de Tailwind), así que no pisa los estilos base de tu aplicación.
 
+### Barra de scroll
+
+La misma hoja trae una barra de scroll a juego con el tema. Es opcional: añade la clase `ui-scroll` al `<body>` para toda la app, o a un solo contenedor. Se ajusta con `--scroll-ink` (color) y `--scroll-size` (ancho).
+
+```html
+<body class="ui-scroll">
+```
+
 ## Temas y modo oscuro
 
 Hay **8 paletas** (`default`/zinc, `indigo`, `teal`, `violet`, `rose`, `orange`, `cyan`, `lavender`) y **modo oscuro**, combinables entre sí. Se activan con el provider:

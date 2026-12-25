@@ -289,7 +289,7 @@ export class RichTextComponent extends FieldBase<string> implements ControlValue
   protected readonly linkClasses = `flex items-start gap-2 border-b-[length:var(--hairline,1px)] p-2 ${PANEL_DIVIDER}`;
   protected readonly editorClasses = computed(
     () =>
-      `relative max-h-96 overflow-y-auto px-3 py-2.5 outline-none ${PROSE} ${this.empty() ? 'before:pointer-events-none before:absolute before:text-[var(--color-muted-foreground)] before:content-[attr(data-placeholder)]' : ''}`,
+      `ui-scroll relative max-h-96 overflow-y-auto px-3 py-2.5 outline-none ${PROSE} ${this.empty() ? 'before:pointer-events-none before:absolute before:text-[var(--color-muted-foreground)] before:content-[attr(data-placeholder)]' : ''}`,
   );
   protected toolClasses(on: boolean): string {
     return `flex size-8 cursor-pointer items-center justify-center rounded-lg transition-colors disabled:pointer-events-none disabled:opacity-40 ${on ? 'bg-[color-mix(in_oklab,var(--color-foreground)_10%,transparent)] text-[var(--color-foreground)]' : 'text-[var(--color-muted-foreground)] hover:bg-[color-mix(in_oklab,var(--color-foreground)_5%,transparent)] hover:text-[var(--color-foreground)]'} ${CONTROL_FOCUS}`;

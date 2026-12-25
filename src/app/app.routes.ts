@@ -281,6 +281,10 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/atoms/kanban/kanban.page').then((m) => m.KanbanPage),
       },
       {
+        path: 'atoms/scroll',
+        loadComponent: () => import('./pages/atoms/scroll/scroll.page').then((m) => m.ScrollPage),
+      },
+      {
         path: 'atoms/rich-text',
         loadComponent: () => import('./pages/atoms/rich-text/rich-text.page').then((m) => m.RichTextPage),
       },
