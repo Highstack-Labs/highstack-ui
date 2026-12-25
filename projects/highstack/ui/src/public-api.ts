@@ -19,6 +19,7 @@ export * from './lib/atoms/datepicker/datepicker.component';
 export * from './lib/atoms/dialog/dialog.types';
 export * from './lib/atoms/dialog/dialog.service';
 export * from './lib/atoms/dialog/dialog-outlet.component';
+export * from './lib/atoms/donut-chart/donut-chart.component';
 export * from './lib/atoms/drawer/drawer.component';
 export * from './lib/atoms/dropdown/dropdown.component';
 export * from './lib/atoms/empty-state/empty-state.component';

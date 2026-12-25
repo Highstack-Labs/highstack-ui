@@ -1,0 +1,133 @@
+<div class="doc">
+  <app-page-header
+    section="Donut Chart"
+    subtitle="Cómo se reparte un total entre pocas partes. La leyenda ya trae cada valor y su porcentaje."
+  />
+
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
+        <!-- Instalación -->
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">
+              No trae tarjeta ni título: ponla dentro de una y dale el nombre que quieras.
+            </p>
+          </div>
+          <app-code-block [code]="importExample" lang="typescript" />
+        </section>
+
+        <!-- Básico -->
+        <app-demo-block
+          tray
+          id="basic"
+          title="Básico"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <ui-card class="w-full max-w-md">
+            <ui-card-header>
+              <ui-card-title>Clientes por producto</ui-card-title>
+            </ui-card-header>
+            <ui-card-content>
+              <ui-donut-chart
+                ariaLabel="Clientes por producto"
+                centerLabel="Clientes"
+                [segments]="products"
+              />
+            </ui-card-content>
+          </ui-card>
+        </app-demo-block>
+
+        <app-demo-block
+          id="fondo-blanco"
+          title="Sobre fondo blanco, con dinero"
+          [code]="moneyCode"
+          class="block scroll-mt-20"
+        >
+          <ui-donut-chart
+            class="w-full max-w-md"
+            ariaLabel="Gastos del mes"
+            centerLabel="Gastos"
+            size="lg"
+            [segments]="expenses"
+            [formatValue]="money"
+          />
+        </app-demo-block>
+
+        <!-- Muchas partes -->
+        <app-demo-block
+          tray
+          id="others"
+          title="Más de seis partes"
+          [code]="othersCode"
+          class="block scroll-mt-20"
+        >
+          <ui-card class="w-full max-w-md">
+            <ui-card-content>
+              <ui-donut-chart
+                ariaLabel="Visitas por país"
+                centerLabel="Visitas"
+                [segments]="countries"
+              />
+            </ui-card-content>
+          </ui-card>
+        </app-demo-block>
+
+        <!-- Colores con significado -->
+        <app-demo-block
+          tray
+          id="colors"
+          title="Colores con significado"
+          [code]="colorsCode"
+          class="block scroll-mt-20"
+        >
+          <ui-card class="w-full max-w-md">
+            <ui-card-content>
+              <ui-donut-chart
+                ariaLabel="Estado de las facturas"
+                centerLabel="Facturas"
+                size="sm"
+                [segments]="invoices"
+              />
+            </ui-card-content>
+          </ui-card>
+        </app-demo-block>
+
+        <!-- Tamaños -->
+        <app-demo-block
+          tray
+          id="sizes"
+          title="Tamaños"
+          [code]="sizesCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-md space-y-6">
+            @for (size of sizes; track size) {
+              <ui-card>
+                <ui-card-content>
+                  <ui-donut-chart
+                    ariaLabel="Clientes por producto"
+                    [size]="size"
+                    [segments]="products"
+                  />
+                </ui-card-content>
+              </ui-card>
+            }
+          </div>
+        </app-demo-block>
+
+        <!-- API -->
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" />
+          <p class="text-xs text-[var(--color-muted-foreground)]">
+            Cada parte es un <code class="font-mono">DonutSegment</code>: name, value y color
+            (opcional). Si los valores son parecidos o hay muchos, se comparan mejor con barras.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

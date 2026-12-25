@@ -202,6 +202,10 @@ export const routes: Routes = [
         path: 'atoms/line-chart',
         loadComponent: () => import('./pages/atoms/line-chart/line-chart.page').then((m) => m.LineChartPage),
       },
+      {
+        path: 'atoms/donut-chart',
+        loadComponent: () => import('./pages/atoms/donut-chart/donut-chart.page').then((m) => m.DonutChartPage),
+      },
     ],
   },
 ];

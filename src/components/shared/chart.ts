@@ -11,7 +11,7 @@ export interface ChartSeries {
 }
 
 /** Cuántos colores de serie hay; más allá, no se distinguirían. */
-const CHART_COLORS = 6;
+export const CHART_COLORS = 6;
 
 /** Una sola serie lleva el color del tema; varias, los validados para distinguirse entre sí. */
 export function seriesColor(series: readonly ChartSeries[], index: number): string {

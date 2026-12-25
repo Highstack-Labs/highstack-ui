@@ -790,6 +790,19 @@ this.toast.show({ type: 'info', message: 'Eliminado', action: { label: 'Deshacer
 <ui-line-chart ariaLabel="Ingresos por mes" area [categories]="['Ene', 'Feb', 'Mar']" [series]="ingresos" [formatValue]="dinero" />
 ```
 
+### Donut Chart (dona)
+`DonutChartComponent` · `<ui-donut-chart>`
+- Cómo se reparte un total entre **pocas** partes. Si los valores son parecidos o hay muchos, usa `ui-bar-chart horizontal`: se comparan mejor.
+- `ariaLabel` (**requerido**), `segments` (**requerido**, `DonutSegment[]`: `{ name, value, color? }`), `centerLabel` (def. `'Total'`), `size` (`'sm'|'md'|'lg'`), `formatValue`, `loading`, `emptyMessage`, `locale`.
+- El total del centro y los porcentajes se calculan solos: pasa los valores, no los porcentajes.
+- Ordénalas de mayor a menor: desde la séptima se juntan en «Otros». Los ceros y negativos no se pintan.
+- Trae su leyenda con valores y porcentajes; no agregues otra.
+
+```html
+<!-- productos = [{ name: 'CRM', value: 124 }, { name: 'Cloud', value: 78 }] -->
+<ui-donut-chart ariaLabel="Clientes por producto" centerLabel="Clientes" [segments]="productos" />
+```
+
 ### Timeline
 `TimelineComponent` + `TimelineItemComponent` · `<ui-timeline>` + `<ui-timeline-item>`
 - La historia de algo, suceso a suceso. Para un proceso con pasos fijos y uno activo usa `ui-stepper`.
@@ -872,7 +885,7 @@ ButtonComponent, InputComponent, NumberInputComponent, TextareaComponent, PhoneI
 RadioGroupComponent, RadioComponent, SegmentedComponent, SelectComponent, OptionComponent, ComboboxComponent, ComboboxOption (tipo),
 CalendarComponent, DatepickerComponent, DateRangePickerComponent, DateRange (tipo), DateRangePreset (tipo), commonDateRanges, TimepickerComponent, TimezoneSelectComponent,
 BadgeComponent, AvatarComponent, AvatarGroupComponent,
-CardComponent, CardHeaderComponent, CardTitleComponent, CardDescriptionComponent, CardContentComponent, CardFooterComponent, StatComponent, BarChartComponent, LineChartComponent, ChartSeries (tipo),
+CardComponent, CardHeaderComponent, CardTitleComponent, CardDescriptionComponent, CardContentComponent, CardFooterComponent, StatComponent, BarChartComponent, LineChartComponent, DonutChartComponent, ChartSeries (tipo), DonutSegment (tipo),
 ModalComponent, ModalHeaderComponent, ModalTitleComponent, ModalDescriptionComponent, ModalContentComponent, ModalFooterComponent,
 DrawerComponent, DrawerHeaderComponent, DrawerTitleComponent, DrawerDescriptionComponent, DrawerContentComponent, DrawerFooterComponent,
 PopoverComponent, PopoverTriggerDirective, SeparatorComponent,

@@ -1,0 +1,95 @@
+@if (empty() && loading()) {
+  <span role="status" class="sr-only">Cargando</span>
+  <ui-skeleton class="mx-auto" circle [width]="diameter() + 'px'" [height]="diameter() + 'px'" />
+} @else if (empty()) {
+  <p
+    class="flex items-center justify-center text-sm text-[var(--color-muted-foreground)]"
+    [style.height.px]="diameter()"
+  >
+    {{ emptyMessage() }}
+  </p>
+} @else {
+  <!-- Con sitio, la leyenda va al lado; si no, baja sola. -->
+  <div
+    class="flex flex-wrap items-center justify-center gap-x-8 gap-y-5 transition-opacity"
+    [class.opacity-50]="loading()"
+    [attr.aria-busy]="loading() || null"
+  >
+    <div
+      #plot
+      role="img"
+      tabindex="0"
+      [attr.aria-label]="ariaLabel() + '. Muévete con las flechas para oír cada parte.'"
+      [class]="plotClasses"
+      [style.width.px]="diameter()"
+      [style.height.px]="diameter()"
+      (keydown)="onKeydown($event)"
+      (blur)="active.set(null)"
+      (pointermove)="onPoint($event)"
+      (pointerdown)="onPoint($event)"
+      (pointerleave)="active.set(null)"
+    >
+      <!-- Girado un cuarto de vuelta para empezar arriba. -->
+      <svg
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 100 100"
+        class="size-full -rotate-90 overflow-visible"
+      >
+        @for (slice of slices(); track slice.name; let i = $index) {
+          <circle
+            data-slice
+            cx="50"
+            cy="50"
+            [attr.r]="radius"
+            fill="none"
+            pathLength="100"
+            [attr.stroke]="slice.color"
+            [attr.stroke-width]="strokeWidth(i)"
+            [attr.stroke-dashoffset]="slice.offset"
+            [style.stroke-dasharray]="slice.dash"
+            [class]="sliceClasses(i)"
+          />
+        }
+      </svg>
+      <div
+        data-center
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-[18%] flex flex-col items-center justify-center text-center"
+      >
+        <span [class]="valueClasses()">{{ center().value }}</span>
+        <span
+          class="line-clamp-2 max-w-full text-xs leading-4 text-[var(--color-muted-foreground)]"
+          >{{ center().label }}</span
+        >
+      </div>
+    </div>
+
+    <!-- Parte del ancho de su texto: si no cabe entera al lado, baja en vez de cortar los nombres. -->
+    <ul aria-hidden="true" class="max-w-full min-w-0 grow basis-auto text-sm">
+      @for (slice of slices(); track slice.name; let i = $index) {
+        <li
+          data-legend
+          [class]="rowClasses(i)"
+          (pointerenter)="active.set(i)"
+          (pointerleave)="active.set(null)"
+        >
+          <span class="size-2.5 shrink-0 rounded-[3px]" [style.background]="slice.color"></span>
+          <span class="min-w-0 truncate text-[var(--color-muted-foreground)]">{{
+            slice.name
+          }}</span>
+          <span class="ml-auto pl-3 font-medium text-[var(--color-foreground)] tabular-nums">{{
+            slice.text
+          }}</span>
+          <span
+            class="w-12 shrink-0 text-right text-xs text-[var(--color-muted-foreground)] tabular-nums"
+            >{{ slice.percent }}</span
+          >
+        </li>
+      }
+    </ul>
+  </div>
+  <span role="status" class="sr-only">{{ status() }}</span>
+
+  <ui-chart-table [caption]="ariaLabel()" [columns]="columns" [rows]="names()" [cells]="cells()" />
+}

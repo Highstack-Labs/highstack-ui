@@ -945,6 +945,24 @@ Cómo cambia algo en el tiempo. Usa las mismas `categories` y `series` que `<ui-
 
 Más `ariaLabel`, `categories`, `series`, `height`, `formatValue`, `loading`, `emptyMessage` y `locale`, igual que en `<ui-bar-chart>`. Un `null` en los datos corta la línea.
 
+### `<ui-donut-chart>`
+
+Cómo se reparte un total entre pocas partes, con el total al centro y la leyenda al lado.
+
+```html
+<!-- productos = [{ name: 'CRM', value: 124 }, { name: 'Cloud', value: 78 }] -->
+<ui-donut-chart ariaLabel="Clientes por producto" centerLabel="Clientes" [segments]="productos" />
+```
+
+| Prop          | Tipo                              | Default   |
+| ------------- | --------------------------------- | --------- |
+| `ariaLabel`   | `string` (**requerido**)          | —         |
+| `segments`    | `DonutSegment[]` (**requerido**)  | —         |
+| `centerLabel` | `string`                          | `'Total'` |
+| `size`        | `'sm' \| 'md' \| 'lg'`            | `'md'`    |
+
+Más `formatValue`, `loading`, `emptyMessage` y `locale`. `DonutSegment`: `{ name, value, color? }`. Desde la séptima parte se juntan en «Otros».
+
 ### `<ui-timeline>` + `<ui-timeline-item>`
 
 La historia de un cliente, un pedido o un documento, suceso a suceso.
@@ -1080,7 +1098,7 @@ ButtonComponent, InputComponent, NumberInputComponent, OtpInputComponent, Textar
 RadioGroupComponent, RadioComponent, SegmentedComponent, SelectComponent, OptionComponent, ComboboxComponent, ComboboxOption (tipo),
 CalendarComponent, DatepickerComponent, DateRangePickerComponent, DateRange (tipo), DateRangePreset (tipo), commonDateRanges,
 BadgeComponent, AvatarComponent, AvatarGroupComponent,
-CardComponent, CardHeaderComponent, CardTitleComponent, CardDescriptionComponent, CardContentComponent, CardFooterComponent, StatComponent, BarChartComponent, LineChartComponent, ChartSeries (tipo),
+CardComponent, CardHeaderComponent, CardTitleComponent, CardDescriptionComponent, CardContentComponent, CardFooterComponent, StatComponent, BarChartComponent, LineChartComponent, DonutChartComponent, ChartSeries (tipo), DonutSegment (tipo),
 ModalComponent, ModalHeaderComponent, ModalTitleComponent, ModalDescriptionComponent, ModalContentComponent, ModalFooterComponent,
 DrawerComponent, DrawerHeaderComponent, DrawerTitleComponent, DrawerDescriptionComponent, DrawerContentComponent, DrawerFooterComponent,
 PopoverComponent, PopoverTriggerDirective, SeparatorComponent,

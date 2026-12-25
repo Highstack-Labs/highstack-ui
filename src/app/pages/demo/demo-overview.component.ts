@@ -22,6 +22,7 @@ import {
   DateRangePickerComponent,
   commonDateRanges,
 } from '../../../components/atoms/date-range-picker/date-range-picker.component';
+import { DonutChartComponent } from '../../../components/atoms/donut-chart/donut-chart.component';
 import { LineChartComponent } from '../../../components/atoms/line-chart/line-chart.component';
 import {
   LoadingOverlayComponent,
@@ -35,7 +36,7 @@ import {
   TimelineComponent,
   TimelineItemComponent,
 } from '../../../components/atoms/timeline/timeline.component';
-import { PRODUCTS } from './demo-data';
+import { CUSTOMERS, PRODUCTS } from './demo-data';
 import { BrandLockupComponent } from '../../shared/brand/product-mark.component';
 
 /** Resumen: indicadores, puesta en marcha, productos, actividad y preguntas. */
@@ -56,6 +57,7 @@ import { BrandLockupComponent } from '../../shared/brand/product-mark.component'
     CardHeaderComponent,
     CardTitleComponent,
     DateRangePickerComponent,
+    DonutChartComponent,
     LineChartComponent,
     LoadingOverlayComponent,
     ProgressRingComponent,
@@ -87,6 +89,11 @@ export class DemoOverviewComponent {
     { name: 'Cloud', data: [410, 430, 390, 460, 520, 560] },
     { name: 'AI', data: [90, 160, 240, 310, 420, 540] },
   ];
+
+  protected readonly customersByProduct = PRODUCTS.map(({ name }) => ({
+    name,
+    value: CUSTOMERS.filter((customer) => customer.product === name).length,
+  })).sort((a, b) => b.value - a.value);
 
   /** Cuántos días abarca el periodo; cada uno es un punto de las gráficas. */
   private readonly length = computed(() => {

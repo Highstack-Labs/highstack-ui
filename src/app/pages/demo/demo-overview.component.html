@@ -69,24 +69,41 @@
     </ui-card-content>
   </ui-card>
 
-  <ui-card>
-    <ui-card-header>
-      <ui-card-title>Ventas por producto</ui-card-title>
-      <ui-card-description>Los últimos seis meses, en dólares.</ui-card-description>
-    </ui-card-header>
-    <ui-card-content>
-      <ui-bar-chart
-        ariaLabel="Ventas por producto en los últimos seis meses"
-        stacked
-        showValues
-        [height]="220"
-        [loading]="refreshing()"
-        [categories]="months"
-        [series]="sales"
-        [formatValue]="money"
-      />
-    </ui-card-content>
-  </ui-card>
+  <div class="grid gap-4 xl:grid-cols-[3fr_2fr]">
+    <ui-card>
+      <ui-card-header>
+        <ui-card-title>Ventas por producto</ui-card-title>
+        <ui-card-description>Los últimos seis meses, en dólares.</ui-card-description>
+      </ui-card-header>
+      <ui-card-content>
+        <ui-bar-chart
+          ariaLabel="Ventas por producto en los últimos seis meses"
+          stacked
+          showValues
+          [height]="220"
+          [loading]="refreshing()"
+          [categories]="months"
+          [series]="sales"
+          [formatValue]="money"
+        />
+      </ui-card-content>
+    </ui-card>
+
+    <ui-card>
+      <ui-card-header>
+        <ui-card-title>Clientes por producto</ui-card-title>
+        <ui-card-description>Todos los de tu lista.</ui-card-description>
+      </ui-card-header>
+      <ui-card-content class="my-auto">
+        <ui-donut-chart
+          ariaLabel="Clientes por producto"
+          centerLabel="Clientes"
+          [loading]="refreshing()"
+          [segments]="customersByProduct"
+        />
+      </ui-card-content>
+    </ui-card>
+  </div>
 
   <div class="grid items-start gap-4 lg:grid-cols-2">
     <ui-card>
