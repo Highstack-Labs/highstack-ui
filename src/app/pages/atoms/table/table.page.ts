@@ -206,7 +206,11 @@ cols: TableColumn[] = [
   rowKey="id"
   [selectable]="true"
   (selectionChange)="selected.set($event)"
-/>`;
+/>
+
+<!-- Para vaciarla desde fuera o conservarla entre páginas, guarda los ids -->
+<ui-table … selectable rowKey="id" [(selectedKeys)]="ids" />
+<ui-selection-bar [count]="ids().length" (clear)="ids.set([])">…</ui-selection-bar>`;
 
   protected readonly filterCols: TableColumn[] = [
     { field: 'nombre', header: 'Nombre', sortable: true, filter: 'text' },
@@ -271,6 +275,7 @@ cols: TableColumn[] = [
     ],
     ['rowKey', 'string (id para track/selección)', '—'],
     ['selectable', 'boolean', 'false'],
+    ['selectedKeys', 'rowKey de cada fila marcada, en todas las páginas (model)', '[]'],
     ['size', "'sm' | 'md' | 'lg' (fuente + padding)", "'md'"],
     ['headerColor / contentColor', 'string (valor CSS: hex, rgb, var())', 'los de la superficie'],
     ['filters', 'TableFilters: por field (model)', '{}'],

@@ -56,6 +56,7 @@ import {
   OptionComponent,
   SelectComponent,
 } from '../../../components/atoms/select/select.component';
+import { SelectionBarComponent } from '../../../components/atoms/selection-bar/selection-bar.component';
 import { SliderComponent } from '../../../components/atoms/slider/slider.component';
 import {
   TableCellDirective,
@@ -112,6 +113,7 @@ import { Product, ProductMarkComponent } from '../../shared/brand/product-mark.c
     RatingComponent,
     RichTextViewComponent,
     SelectComponent,
+    SelectionBarComponent,
     SliderComponent,
     TableCellDirective,
     TableComponent,
@@ -165,7 +167,8 @@ export class DemoCustomersComponent {
   protected readonly money = (value: number) => `$${value}`;
   protected readonly page = signal(1);
   protected readonly pageSize = signal(5);
-  protected readonly selected = signal(0);
+  /** Ids marcados, también los de otras páginas. */
+  protected readonly selected = signal<readonly number[]>([]);
 
   protected readonly filtered = computed(() => {
     const q = this.query().trim().toLowerCase();
@@ -218,8 +221,8 @@ export class DemoCustomersComponent {
 
   private onFiltered() {
     this.page.set(1);
-    // Sin resultados la tabla desaparece, y con ella lo que estaba marcado.
-    if (!this.filtered().length) this.selected.set(0);
+    // Lo marcado podría quedar oculto, y se borraría sin verlo.
+    this.selected.set([]);
   }
 
   private readonly statusLabels: Record<string, string> = {
@@ -305,14 +308,22 @@ export class DemoCustomersComponent {
   }
 
   protected setStatus(row: { id: number }, status: string) {
-    this.customers.update((list) =>
-      list.map((c) => (c.id === row.id ? { ...c, status: status as Status } : c)),
-    );
+    this.changeStatus([row.id], status as Status);
   }
 
-  protected async remove(customer: Customer) {
+  private changeStatus(ids: readonly number[], status: Status) {
+    this.customers.update((list) => list.map((c) => (ids.includes(c.id) ? { ...c, status } : c)));
+  }
+
+  protected remove(customer: Customer) {
+    return this.removeAll([customer.id], customer.name);
+  }
+
+  /** `who`: el nombre si es uno, o cuántos son. */
+  private async removeAll(ids: readonly number[], who: string) {
+    const one = ids.length === 1;
     const ok = await this.dialog.confirm({
-      title: `¿Eliminar a ${customer.name}?`,
+      title: `¿Eliminar a ${who}?`,
       message: 'Se borrarán sus notas y su historial.',
       confirmText: 'Eliminar',
       confirmVariant: 'destructive',
@@ -320,12 +331,32 @@ export class DemoCustomersComponent {
     if (!ok) return;
 
     const before = this.customers();
-    this.customers.set(before.filter((c) => c.id !== customer.id));
-    this.toast.info(`${customer.name} salió de tu lista.`, {
+    this.customers.set(before.filter((c) => !ids.includes(c.id)));
+    this.selected.update((selected) => selected.filter((id) => !ids.includes(id)));
+    this.toast.info(`${who} ${one ? 'salió' : 'salieron'} de tu lista.`, {
       size: this.size(),
-      title: 'Cliente eliminado',
+      title: one ? 'Cliente eliminado' : 'Clientes eliminados',
       action: { label: 'Deshacer', handler: () => this.customers.set(before) },
     });
+  }
+
+  // --- Varios a la vez ---
+  protected selectAll() {
+    this.selected.set(this.filtered().map((c) => c.id));
+  }
+
+  protected setSelectedStatus(status: Status) {
+    // Con el filtro por estado puesto, los que cambian salen de la lista.
+    const ids = this.selected();
+    this.selected.set([]);
+    this.changeStatus(ids, status);
+    this.toast.success(`${this.countText(ids.length)} con el nuevo estado.`, { size: this.size() });
+  }
+
+  protected removeSelected() {
+    const ids = this.selected();
+    const only = ids.length === 1 && this.customers().find((c) => c.id === ids[0]);
+    return this.removeAll(ids, only ? only.name : this.countText(ids.length));
   }
 
   protected notify(message: string) {

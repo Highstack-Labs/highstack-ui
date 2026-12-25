@@ -55,6 +55,7 @@ import {
 } from '../../../components/atoms/sidebar/sidebar.component';
 import { ToastService } from '../../../components/atoms/toast/toast.service';
 import { TooltipDirective } from '../../../components/atoms/tooltip/tooltip.directive';
+import { TourComponent, TourStep } from '../../../components/atoms/tour/tour.component';
 import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
 import { DemoAgendaComponent } from './demo-agenda.component';
 import { DemoCustomersComponent } from './demo-customers.component';
@@ -130,6 +131,7 @@ const SETTINGS: readonly Section[] = [
     SidebarGroupComponent,
     SidebarItemComponent,
     TooltipDirective,
+    TourComponent,
   ],
   templateUrl: './demo.page.html',
 })
@@ -221,6 +223,39 @@ export class DemoPage {
     else if (id.startsWith('cliente:')) this.say(`Abriendo la ficha de ${id.slice(8)}`);
     else this.section.set(id);
   }
+
+  // --- Recorrido ---
+  protected readonly touring = signal(false);
+  protected readonly tour: readonly TourStep[] = [
+    {
+      title: 'Te damos la bienvenida',
+      text: 'Un recorrido corto por la app. Puedes salir cuando quieras.',
+      before: () => this.section.set('resumen'),
+    },
+    {
+      // En el móvil el menú es un panel: ahí se resalta el botón que lo abre.
+      target: '[data-tour="menu"], ui-navbar [aria-label="Abrir menú"]',
+      side: 'right',
+      title: 'Todo está en el menú',
+      text: 'Clientes, ventas, mensajes, agenda y documentos.',
+    },
+    {
+      target: '[data-tour="buscar"]',
+      title: 'O búscalo',
+      text: 'Encuentra un cliente o una acción por su nombre.',
+    },
+    {
+      target: '[data-tour="crear"]',
+      title: 'Empieza por un cliente',
+      text: 'Desde aquí también creas citas y mensajes.',
+    },
+    {
+      target: '[data-tour="etapas"]',
+      title: 'Ordena tus ventas a tu manera',
+      text: 'Cambia el orden de las etapas y el tablero te sigue.',
+      before: () => this.section.set('ventas'),
+    },
+  ];
 
   protected newCustomer() {
     this.section.set('clientes');

@@ -98,6 +98,12 @@ export class TableComponent {
   readonly loading = input(false, { transform: booleanAttribute });
   readonly rowKey = input<string>('');
   readonly selectable = input(false, { transform: booleanAttribute });
+  /**
+   * Filas marcadas, por su `rowKey` (sin él, las filas mismas). Two-way: `[(selectedKeys)]`. Conserva
+   * las de otras páginas y permite vaciar la selección desde fuera: `ids.set([])`.
+   */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  readonly selectedKeys = model<readonly any[]>([]);
   readonly emptyMessage = input<string>('No hay resultados');
   /** Qué lista la tabla, para el lector de pantalla. */
   readonly ariaLabel = input<string>('');
@@ -141,7 +147,7 @@ export class TableComponent {
 
   private readonly cellTemplates = contentChildren(TableCellDirective);
   protected readonly sort = signal<SortState>({ field: '', direction: null });
-  private readonly selectedKeys = signal<Set<unknown>>(new Set());
+  private readonly selectedSet = computed(() => new Set<unknown>(this.selectedKeys()));
 
   // Filas de skeleton para el estado de carga.
   protected readonly skeletonRows = [0, 1, 2, 3, 4];
@@ -302,46 +308,43 @@ export class TableComponent {
   }
 
   protected isSelected(row: Row) {
-    return this.selectedKeys().has(this.keyOf(row));
+    return this.selectedSet().has(this.keyOf(row));
   }
 
   protected toggleRow(row: Row) {
     const key = this.keyOf(row);
-    this.selectedKeys.update((set) => {
-      const next = new Set(set);
-      if (next.has(key)) next.delete(key);
-      else next.add(key);
-      return next;
-    });
+    this.selectedKeys.update((keys) =>
+      keys.includes(key) ? keys.filter((k) => k !== key) : [...keys, key],
+    );
     this.emitSelection();
   }
 
   protected readonly allSelected = computed(() => {
     const rows = this.rows();
-    return rows.length > 0 && rows.every((r) => this.selectedKeys().has(this.keyOf(r)));
+    return rows.length > 0 && rows.every((r) => this.selectedSet().has(this.keyOf(r)));
   });
   protected readonly someSelected = computed(() => {
     const rows = this.rows();
-    const sel = rows.filter((r) => this.selectedKeys().has(this.keyOf(r))).length;
+    const sel = rows.filter((r) => this.selectedSet().has(this.keyOf(r))).length;
     return sel > 0 && sel < rows.length;
   });
 
   protected toggleAll() {
     const rows = this.rows();
-    this.selectedKeys.update((set) => {
-      const next = new Set(set);
+    this.selectedKeys.update((keys) => {
+      const next = new Set<unknown>(keys);
       if (rows.every((r) => next.has(this.keyOf(r)))) {
         rows.forEach((r) => next.delete(this.keyOf(r)));
       } else {
         rows.forEach((r) => next.add(this.keyOf(r)));
       }
-      return next;
+      return [...next];
     });
     this.emitSelection();
   }
 
   private emitSelection() {
-    const sel = this.data().filter((r) => this.selectedKeys().has(this.keyOf(r)));
+    const sel = this.data().filter((r) => this.selectedSet().has(this.keyOf(r)));
     this.selectionChange.emit(sel);
   }
 

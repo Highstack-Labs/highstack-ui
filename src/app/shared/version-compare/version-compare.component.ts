@@ -25,7 +25,7 @@ import { SegmentedComponent } from '../../../components/atoms/segmented/segmente
     <div
       role="group"
       aria-label="Versión del sitio"
-      class="fixed bottom-4 left-1/2 z-[60] -translate-x-1/2 rounded-[10px] shadow-[0_4px_12px_-6px_rgb(16_16_20/0.18)]"
+      class="fixed right-4 bottom-4 z-[60] rounded-[10px] shadow-[0_4px_12px_-6px_rgb(16_16_20/0.18)]"
     >
       <ui-segmented
         size="sm"

@@ -38,6 +38,14 @@ import {
   SpinnerComponent,
 } from '../../../components/atoms/loading/loading.component';
 import {
+  ModalComponent,
+  ModalContentComponent,
+  ModalDescriptionComponent,
+  ModalFooterComponent,
+  ModalHeaderComponent,
+  ModalTitleComponent,
+} from '../../../components/atoms/modal/modal.component';
+import {
   PopoverComponent,
   PopoverTriggerDirective,
 } from '../../../components/atoms/popover/popover.component';
@@ -45,6 +53,7 @@ import {
   RichTextComponent,
   RichTextViewComponent,
 } from '../../../components/atoms/rich-text/rich-text.component';
+import { SignatureComponent } from '../../../components/atoms/signature/signature.component';
 import { SwitchComponent } from '../../../components/atoms/switch/switch.component';
 import { TagInputComponent } from '../../../components/atoms/tag-input/tag-input.component';
 import { ToastService } from '../../../components/atoms/toast/toast.service';
@@ -81,11 +90,18 @@ interface DocumentFile {
     GalleryComponent,
     IconComponent,
     InputComponent,
+    ModalComponent,
+    ModalContentComponent,
+    ModalDescriptionComponent,
+    ModalFooterComponent,
+    ModalHeaderComponent,
+    ModalTitleComponent,
     PopoverComponent,
     PopoverTriggerDirective,
     ProgressComponent,
     RichTextComponent,
     RichTextViewComponent,
+    SignatureComponent,
     SpinnerComponent,
     SwitchComponent,
     TagInputComponent,
@@ -166,6 +182,31 @@ export class DemoDocumentsComponent {
       title: 'Archivo eliminado',
       action: { label: 'Deshacer', handler: () => this.all.set(before) },
     });
+  }
+
+  // --- Firmar ---
+  /** El contrato que se está firmando. */
+  protected readonly signing = signal<DocumentFile | null>(null);
+  protected readonly signature = signal('');
+  /** La firma guardada de cada archivo. */
+  protected readonly signatures = signal<Readonly<Record<string, string>>>({});
+  /** Hay una firma, y no es la que ya estaba guardada. */
+  protected readonly canSign = computed(() => {
+    const file = this.signing();
+    return !!file && !!this.signature() && this.signature() !== this.signatures()[file.id];
+  });
+
+  protected openSigning(file: DocumentFile) {
+    this.signature.set(this.signatures()[file.id] ?? '');
+    this.signing.set(file);
+  }
+
+  protected sign() {
+    const file = this.signing();
+    if (!file) return;
+    this.signatures.update((all) => ({ ...all, [file.id]: this.signature() }));
+    this.signing.set(null);
+    this.toast.success(file.name, { size: this.size(), title: 'Contrato firmado' });
   }
 
   // --- Compartir ---

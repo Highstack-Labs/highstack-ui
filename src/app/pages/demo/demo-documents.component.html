@@ -53,6 +53,9 @@
                 <p class="truncate text-sm font-medium">{{ f.name }}</p>
                 <p class="text-xs text-[var(--color-muted-foreground)]">{{ f.detail }}</p>
               </div>
+              @if (signatures()[f.id]) {
+                <ui-badge size="sm" color="success">Firmado</ui-badge>
+              }
               <ui-button
                 uiDropdownTrigger
                 size="icon-sm"
@@ -65,6 +68,13 @@
             <ui-dropdown-item (select)="say('Descargando ' + f.name)">
               <ui-icon slot="icon" [icon]="icons.download" />Descargar
             </ui-dropdown-item>
+            @if (f.folder === 'contratos') {
+              <ui-dropdown-item (select)="openSigning(f)">
+                <ui-icon slot="icon" [icon]="icons.edit" />{{
+                  signatures()[f.id] ? 'Ver la firma' : 'Firmar'
+                }}
+              </ui-dropdown-item>
+            }
             <ui-dropdown-separator />
             <ui-dropdown-item destructive (select)="remove(f)">
               <ui-icon slot="icon" [icon]="icons.trash" />Eliminar
@@ -132,3 +142,19 @@
     </ui-card>
   </div>
 </div>
+
+<ui-modal [open]="!!signing()" (openChange)="$event || signing.set(null)">
+  <ui-modal-header>
+    <ui-modal-title>Firma el contrato</ui-modal-title>
+    <ui-modal-description>{{ signing()?.name }}</ui-modal-description>
+  </ui-modal-header>
+  <ui-modal-content>
+    <ui-signature label="Tu firma" [size]="size()" [(value)]="signature" />
+  </ui-modal-content>
+  <ui-modal-footer>
+    <ui-button [size]="size()" variant="outline-destructive" (click)="signing.set(null)"
+      >Cancelar</ui-button
+    >
+    <ui-button [size]="size()" [disabled]="!canSign()" (click)="sign()">Guardar</ui-button>
+  </ui-modal-footer>
+</ui-modal>

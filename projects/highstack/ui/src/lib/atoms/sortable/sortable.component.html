@@ -1,0 +1,49 @@
+<ul
+  #list
+  role="list"
+  class="relative flex flex-col"
+  [class]="small() ? 'gap-1.5' : 'gap-2'"
+  [class.select-none]="lifted()"
+  [attr.aria-label]="ariaLabel()"
+>
+  @for (item of items(); track keyOf(item); let i = $index) {
+    <li [class]="rowClasses(i)" [style.translate]="shiftOf(i)">
+      @if (!readonly()) {
+        <button
+          type="button"
+          [class]="handleClasses()"
+          [class.outline-none]="lifted()?.from === i"
+          [attr.aria-label]="'Mover ' + labelOf(item)"
+          [attr.aria-pressed]="lifted()?.from === i"
+          [attr.aria-describedby]="helpId"
+          (pointerdown)="onPointerDown($event, i)"
+          (click)="onClick($event, i)"
+          (keydown)="onKeydown($event, i)"
+        >
+          <ui-icon [icon]="iconDrag" [size]="small() ? 14 : 16" />
+        </button>
+      }
+      <div class="min-w-0 flex-1">
+        <ng-container
+          [ngTemplateOutlet]="itemTemplate() ?? plain"
+          [ngTemplateOutletContext]="{ $implicit: item, index: positionOf(i) }"
+        />
+      </div>
+    </li>
+  } @empty {
+    <li
+      class="flex items-center justify-center rounded-xl border border-dashed border-[color-mix(in_oklab,var(--color-foreground)_18%,transparent)] text-xs text-[var(--color-muted-foreground)]"
+      [class]="small() ? 'h-10' : 'h-14'"
+    >
+      {{ emptyMessage() }}
+    </li>
+  }
+</ul>
+
+<p class="sr-only" [id]="helpId">
+  Espacio para tomarla, flechas para moverla, Espacio para soltarla y Escape para dejarla donde
+  estaba.
+</p>
+<span class="sr-only" aria-live="assertive">{{ status() }}</span>
+
+<ng-template #plain let-item>{{ labelOf(item) }}</ng-template>

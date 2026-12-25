@@ -306,6 +306,10 @@
     .hs-stage > * {
       max-width: 100%;
     }
+    /* Con scroll propio, la barra se fijaría a la caja y no a la pantalla. */
+    .hs-stage:has(ui-selection-bar) {
+      overflow-x: visible;
+    }
   }
 
   /* Bloque de código: placa de grafito. */

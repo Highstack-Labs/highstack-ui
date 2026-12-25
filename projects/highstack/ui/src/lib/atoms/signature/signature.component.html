@@ -1,0 +1,91 @@
+@if (label()) {
+  <span
+    [id]="id() + '-label'"
+    class="mb-1.5 block text-sm font-medium text-[var(--color-foreground)]"
+  >
+    {{ label() }}
+    @if (required()) {
+      <span class="text-[var(--color-destructive)]">*</span>
+    }
+  </span>
+}
+<div
+  role="group"
+  tabindex="-1"
+  [id]="id()"
+  [class]="boxClasses()"
+  [attr.aria-label]="label() ? null : 'Firma'"
+  [attr.aria-labelledby]="label() ? id() + '-label' : null"
+  [attr.aria-describedby]="describedById()"
+  [attr.aria-disabled]="isDisabled() || null"
+>
+  <div
+    #area
+    data-area
+    [class]="areaClasses()"
+    (pointerdown)="onPointerDown($event)"
+    (pointermove)="onPointerMove($event)"
+    (pointerup)="onPointerUp($event)"
+    (pointercancel)="onPointerUp($event)"
+  >
+    <!-- La línea para firmar encima, como en el papel. No sale en la imagen. -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-x-6 bottom-[24%] border-b border-dashed border-[color-mix(in_oklab,var(--color-foreground)_16%,transparent)] pb-1.5 text-center text-xs text-[var(--color-muted-foreground)]"
+    >
+      <span class="transition-opacity" [class.opacity-0]="!blank() || !editable()">{{
+        placeholder()
+      }}</span>
+    </div>
+    <svg
+      #sheet
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 size-full text-[var(--color-foreground)]"
+      [attr.viewBox]="viewBox()"
+      [style.color]="ink() || null"
+    >
+      @for (line of lines(); track $index) {
+        <path fill="currentColor" [attr.d]="line" />
+      }
+    </svg>
+    @if (saved()) {
+      <!-- La tinta guardada es oscura: en modo oscuro se invierte para que se lea. -->
+      <img
+        alt=""
+        draggable="false"
+        class="pointer-events-none absolute inset-0 size-full object-contain px-6 py-4 in-[.dark]:hue-rotate-180 in-[.dark]:invert"
+        [src]="saved()"
+      />
+    }
+  </div>
+  @if (signed() && editable()) {
+    <!-- Al firmar no estorban: el trazo puede empezar o pasar por debajo. -->
+    <div
+      class="absolute top-1.5 right-1.5 flex transition-opacity"
+      [class]="drawing() ? 'pointer-events-none opacity-0' : ''"
+    >
+      @if (canUndo()) {
+        <button
+          type="button"
+          title="Deshacer"
+          aria-label="Deshacer el último trazo"
+          [class]="buttonClasses"
+          (click)="undo()"
+        >
+          <ui-icon [icon]="iconUndo" size="16" />
+        </button>
+      }
+      <button
+        type="button"
+        title="Borrar"
+        aria-label="Borrar la firma"
+        [class]="buttonClasses"
+        (click)="clear()"
+      >
+        <ui-icon [icon]="iconTrash" size="16" />
+      </button>
+    </div>
+  }
+  <span class="sr-only" aria-live="polite">{{ signed() ? 'Firmado' : 'Sin firmar' }}</span>
+</div>
+<ui-field-message [for]="id()" [error]="errorMessage()" [hint]="hint()" />

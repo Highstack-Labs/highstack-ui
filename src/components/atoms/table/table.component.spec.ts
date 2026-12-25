@@ -167,3 +167,45 @@ describe('TableComponent — filtros y detalle', () => {
     expect(el.querySelectorAll('th').length).toBe(3);
   });
 });
+
+@Component({
+  imports: [TableComponent],
+  template: `<ui-table
+    selectable
+    rowKey="id"
+    [data]="page()"
+    [columns]="columns"
+    [(selectedKeys)]="ids"
+  />`,
+})
+class SelectionHost {
+  readonly page = signal([{ id: 1 }, { id: 2 }]);
+  readonly columns: TableColumn[] = [{ field: 'id', header: 'Id' }];
+  readonly ids = signal<readonly number[]>([]);
+}
+
+describe('TableComponent — selección', () => {
+  it('conserva lo marcado en otras páginas y se puede vaciar desde fuera', () => {
+    const fixture = TestBed.createComponent(SelectionHost);
+    const host = fixture.componentInstance;
+    fixture.detectChanges();
+    const boxes = () => [
+      ...(fixture.nativeElement as HTMLElement).querySelectorAll<HTMLInputElement>('input'),
+    ];
+    // La primera casilla es la de «todas».
+    boxes()[0].click();
+    fixture.detectChanges();
+    expect(host.ids()).toEqual([1, 2]);
+
+    host.page.set([{ id: 3 }, { id: 4 }]);
+    fixture.detectChanges();
+    expect(boxes().map((b) => b.checked)).toEqual([false, false, false]);
+    boxes()[1].click();
+    fixture.detectChanges();
+    expect(host.ids()).toEqual([1, 2, 3]);
+
+    host.ids.set([]);
+    fixture.detectChanges();
+    expect(boxes().some((b) => b.checked)).toBe(false);
+  });
+});

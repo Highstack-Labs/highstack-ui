@@ -1,0 +1,98 @@
+<div class="doc">
+  <app-page-header
+    section="Signature"
+    subtitle="Un campo para firmar con el dedo, el lápiz o el ratón. Entrega la firma como imagen, para contratos, entregas y permisos."
+  />
+
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">Importa la firma:</p>
+          </div>
+          <app-code-block [code]="importExample" lang="typescript" />
+        </section>
+
+        <app-demo-block
+          tray
+          id="basic"
+          title="Básico"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-md space-y-4">
+            <ui-signature label="Firma del cliente" required [(value)]="signature" />
+            <div>
+              <p class="mb-1.5 text-xs text-[var(--color-muted-foreground)]">La imagen</p>
+              <!-- Sobre blanco, como en el documento donde acabará. -->
+              <div
+                class="flex h-24 items-center justify-center rounded-xl border border-dashed border-[var(--color-border)] bg-white p-3 text-xs text-neutral-500"
+              >
+                @if (signature()) {
+                  <img class="max-h-full" alt="Firma del cliente" [src]="signature()" />
+                } @else {
+                  Firma arriba para verla
+                }
+              </div>
+            </div>
+          </div>
+        </app-demo-block>
+
+        <app-demo-block
+          tray
+          id="archivo"
+          title="Como archivo"
+          [code]="fileCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-md space-y-3">
+            <ui-signature #field label="Firma" />
+            <ui-button size="sm" [disabled]="!field.value()" (click)="download(field)"
+              >Descargar JPG</ui-button
+            >
+          </div>
+        </app-demo-block>
+
+        <app-demo-block
+          tray
+          id="estados"
+          title="Estados"
+          [code]="statesCode"
+          class="block scroll-mt-20"
+        >
+          <div class="grid w-full gap-5 sm:grid-cols-2">
+            <ui-signature label="Ya firmado" readonly [value]="stored" />
+            <ui-signature label="Guardada, se puede cambiar" [value]="stored" />
+            <ui-signature label="Con error" error="Falta tu firma" />
+            <ui-signature label="Deshabilitado" disabled />
+          </div>
+        </app-demo-block>
+
+        <app-demo-block
+          tray
+          id="tamanos"
+          title="Tamaños y tinta"
+          [code]="sizesCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-md space-y-5">
+            <ui-signature size="sm" label="Iniciales" placeholder="Tus iniciales" />
+            <ui-signature size="lg" label="Firma con tinta azul" ink="#2447b8" />
+          </div>
+        </app-demo-block>
+
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" />
+          <p class="text-xs text-[var(--color-muted-foreground)]">
+            Dibujar no es posible para todo el mundo: ofrece también otra forma de aceptar, como una
+            casilla o escribir el nombre. La imagen por sí sola no demuestra quién firmó; guarda
+            además la fecha y el usuario.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

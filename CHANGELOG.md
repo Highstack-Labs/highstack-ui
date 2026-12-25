@@ -2,7 +2,7 @@
 
 ## 2.0.0
 
-Rediseño completo de la librería, 35 componentes nuevos y modo oscuro revisado.
+Rediseño completo de la librería, 39 componentes nuevos y modo oscuro revisado.
 
 ### Antes de actualizar
 
@@ -16,14 +16,14 @@ Rediseño completo de la librería, 35 componentes nuevos y modo oscuro revisado
 
 ### Componentes nuevos
 
-- **Formularios:** Combobox, File Upload, Slider, Number Input, Mask Input, Tag Input, OTP Input, Date Range Picker, Month Picker, Date Time Picker, Color Picker, Rating, Rich Text, Image Cropper y Weekly Hours.
-- **Datos:** Data List, Stat, Timeline, Tree, Kanban, Scheduler, Chat, Gallery, Filter Bar, y las gráficas de barras, líneas y dona.
+- **Formularios:** Combobox, File Upload, Slider, Number Input, Mask Input, Tag Input, OTP Input, Date Range Picker, Month Picker, Date Time Picker, Color Picker, Rating, Rich Text, Image Cropper, Signature y Weekly Hours.
+- **Datos:** Data List, Stat, Timeline, Tree, Sortable, Kanban, Scheduler, Chat, Gallery, Filter Bar, Selection Bar, y las gráficas de barras, líneas y dona.
 - **Navegación:** Navbar, Sidebar y Command.
-- **Otros:** Button Group, Copy Button, Empty State, Notification Center e Icon, con más de 260 iconos.
+- **Otros:** Button Group, Copy Button, Empty State, Notification Center, Tour e Icon, con más de 260 iconos.
 
 ### Mejoras
 
-- **Tabla:** filtros por columna, detalle por fila, cabecera fija y modo `manual` para datos del servidor.
+- **Tabla:** filtros por columna, detalle por fila, cabecera fija, modo `manual` para datos del servidor y `[(selectedKeys)]` para controlar la selección desde fuera.
 - **Dropdown:** submenús, opciones marcables, clic derecho, y teclado completo.
 - **Tema Lavanda**, y nuevas variantes en Alert, Toast, Badge, Tabs, Tooltip, Stepper y Loading.
 - **`ui-input`:** `inputMode` y `autocomplete`. También acepta `aria-label`, igual que `ui-timepicker`.

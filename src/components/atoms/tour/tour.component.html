@@ -1,0 +1,68 @@
+@if (current(); as step) {
+  <!-- `mousedown`: pulsar el velo no hace nada, tampoco quitarle el foco a la tarjeta. -->
+  <div
+    uiOverlayPortal
+    class="pointer-events-auto fixed inset-0"
+    (mousedown)="$event.preventDefault()"
+  >
+    <svg aria-hidden="true" class="absolute inset-0 size-full">
+      <path fill="rgb(16 16 24 / 0.5)" fill-rule="evenodd" [attr.d]="veil()" />
+      <path fill="none" stroke="rgb(255 255 255 / 0.55)" [attr.d]="ring()" />
+    </svg>
+    <div
+      #card
+      role="dialog"
+      aria-modal="true"
+      tabindex="-1"
+      [attr.aria-labelledby]="id + '-title'"
+      [attr.aria-describedby]="step.text ? id + '-text' : null"
+      [class]="cardClasses()"
+      [style.top.px]="place().top"
+      [style.left.px]="place().left"
+      (keydown)="onKeydown($event)"
+    >
+      <div class="flex items-start gap-3">
+        <!-- El foco no se mueve al avanzar: así el lector de pantalla lee cada paso nuevo. -->
+        <div aria-live="polite" class="min-w-0 flex-1">
+          <p
+            [id]="id + '-title'"
+            class="font-semibold tracking-tight"
+            [class]="small() ? 'text-sm' : 'text-base'"
+          >
+            {{ step.title }}
+          </p>
+          @if (step.text) {
+            <p
+              [id]="id + '-text'"
+              class="mt-1 whitespace-pre-line text-[var(--color-muted-foreground)]"
+              [class]="small() ? 'text-xs' : 'text-sm'"
+            >
+              {{ step.text }}
+            </p>
+          }
+        </div>
+        <button
+          type="button"
+          [title]="closeLabel()"
+          [attr.aria-label]="closeLabel()"
+          [class]="closeClasses"
+          (click)="skip()"
+        >
+          <ui-icon [icon]="iconClose" size="12" />
+        </button>
+      </div>
+      <div class="flex items-center gap-2" [class]="small() ? 'mt-3' : 'mt-4'">
+        @if (steps().length > 1) {
+          <span class="text-xs text-[var(--color-muted-foreground)] tabular-nums"
+            >{{ index() + 1 }} de {{ steps().length }}</span
+          >
+        }
+        <span class="flex-1"></span>
+        @if (index() > 0) {
+          <ui-button size="sm" variant="outline" (click)="back()">{{ backLabel() }}</ui-button>
+        }
+        <ui-button size="sm" (click)="next()">{{ last() ? doneLabel() : nextLabel() }}</ui-button>
+      </div>
+    </div>
+  </div>
+}

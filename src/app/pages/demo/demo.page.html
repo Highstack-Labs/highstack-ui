@@ -15,14 +15,19 @@
           >Aprende a usarlos</a
         >
       </p>
-      <div class="flex items-center gap-3" role="group" aria-label="Tamaño de los componentes">
-        <span class="text-xs text-[var(--color-muted-foreground)]">Tamaño</span>
-        <ui-segmented
-          size="sm"
-          [options]="sizes"
-          [value]="size()"
-          (valueChange)="size.set($any($event))"
-        />
+      <div class="flex flex-wrap items-center gap-3">
+        <ui-button size="sm" variant="outline" (click)="touring.set(true)"
+          >Hacer el recorrido</ui-button
+        >
+        <div class="flex items-center gap-3" role="group" aria-label="Tamaño de los componentes">
+          <span class="text-xs text-[var(--color-muted-foreground)]">Tamaño</span>
+          <ui-segmented
+            size="sm"
+            [options]="sizes"
+            [value]="size()"
+            (valueChange)="size.set($any($event))"
+          />
+        </div>
       </div>
     </div>
 
@@ -57,6 +62,7 @@
           class="max-[22.5rem]:hidden"
           size="icon"
           variant="ghost"
+          data-tour="buscar"
           uiTooltip="Buscar"
           aria-label="Buscar en la app"
           (click)="searching.set(true)"
@@ -79,7 +85,7 @@
           </button>
           <ui-dropdown-label>Sara Gil</ui-dropdown-label>
           <ui-dropdown-item (select)="openSettings()">Ajustes</ui-dropdown-item>
-          <ui-dropdown-item (select)="say('Aquí iría tu página de ayuda.')">Ayuda</ui-dropdown-item>
+          <ui-dropdown-item (select)="touring.set(true)">Ayuda</ui-dropdown-item>
           <ui-dropdown-separator />
           <ui-dropdown-item destructive (select)="say('Es una demo, no hay sesión que cerrar.')">
             Cerrar sesión
@@ -90,7 +96,10 @@
       <div class="flex">
         <!-- Se queda a la vista mientras el contenido pasa; 3.5rem es la barra del sitio. En el móvil
              no: ahí el menú es un panel, y un contenedor fijo lo dejaría debajo del contenido. -->
-        <div class="flex self-start md:sticky md:top-14 md:h-[min(44rem,calc(100dvh-5rem))]">
+        <div
+          data-tour="menu"
+          class="flex self-start md:sticky md:top-14 md:h-[min(44rem,calc(100dvh-5rem))]"
+        >
           <ui-sidebar
             variant="floating"
             ariaLabel="Secciones de la app"
@@ -167,7 +176,7 @@
               >
                 <ui-icon [icon]="icons.refresh" />
               </ui-button>
-              <ui-button-group ariaLabel="Crear">
+              <ui-button-group data-tour="crear" ariaLabel="Crear">
                 <ui-button [size]="size()" (click)="newCustomer()"
                   ><ui-icon [icon]="icons.plus" size="15" />Nuevo cliente</ui-button
                 >
@@ -240,3 +249,10 @@
     <ui-icon [icon]="iconFor(item.id)" />
   </ng-template>
 </ui-command>
+
+<ui-tour
+  [size]="size()"
+  [steps]="tour"
+  [(open)]="touring"
+  (finished)="say('Ya conoces lo básico.')"
+/>

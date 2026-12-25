@@ -1056,6 +1056,26 @@ Ventana para ir a cualquier parte o hacer algo escribiendo. Se abre con ⌘K o C
 | `tooltipDelay`     | `number` (ms)                              | `300`   |
 | `tooltipDisabled`  | `boolean`                                  | `false` |
 
+### `<ui-tour>`
+
+- Oscurece la pantalla, resalta una parte y la explica paso a paso. Lleva la página hasta cada parte y la sigue si se mueve. `steps` (**requerido**, `TourStep[]`), `open` (model), `step` (model, desde 0; al cerrarse vuelve a 0), `size` (`'sm'|'md'`), `nextLabel`, `backLabel`, `doneLabel`, `closeLabel`, outputs `(finished)` y `(skipped)` (número del paso en que salió).
+- `TourStep`: `{ title, text?, target?, side?, before? }`. `target` es un **selector CSS** (marca lo resaltado con `data-tour="…"`); sin él, el paso sale en el centro. `side` es el lado preferido (`'bottom'|'top'|'right'|'left'`).
+- `before` prepara la pantalla (cambiar de pestaña o de ruta; puede ser asíncrono) y el paso espera a que aparezca lo resaltado, hasta 2 s. **No abras ahí un modal ni un drawer**: quedaría debajo del velo.
+- **No recuerda quién lo vio**: guárdalo tú en `(finished)` y `(skipped)`. Usa pocos pasos, de tres a cinco.
+
+```html
+<ui-button data-tour="crear">Nuevo cliente</ui-button>
+<ui-tour [steps]="pasos" [(open)]="recorrido" (finished)="visto()" (skipped)="visto()" />
+```
+```ts
+recorrido = signal(!localStorage.getItem('recorrido-visto'));
+pasos: TourStep[] = [
+  { title: 'Te damos la bienvenida', text: 'Son tres pasos.' },
+  { target: '[data-tour="crear"]', title: 'Crea tu primer cliente' },
+  { target: '[data-tour="avisos"]', title: 'Tus avisos', before: () => this.pestana.set('avisos') },
+];
+```
+
 ### `<ui-alert>`
 
 ```html
@@ -1350,6 +1370,7 @@ Outputs: `(sortChange)` → `{ field, direction }`, `(selectionChange)` → `T[]
 
 `TableColumn`: `{ field?: string; header: string; sortable?: boolean; align?: 'left' | 'center' | 'right'; width?: string }`. El `tableCell="X"` debe coincidir exactamente con el `field` (o con el `header` si la columna no tiene `field`).
 
+**Selección**: `[(selectedKeys)]` guarda el `rowKey` de cada fila marcada, también las de otras páginas, y se vacía con `ids.set([])`. `(selectionChange)` solo trae las filas que están en `data`.
 **Filtros por columna**: `filter: 'text' | 'select' | 'number'` en la columna, y `filterOptions` (`{ value, label }[]`) si las opciones de `select` no salen de los datos. Estado en `[(filters)]` (`TableFilters`, por `field`).
 **Detalle por fila**: `<ng-template tableDetail let-row>` (importa `TableDetailDirective`). `expandable` (`(row) => boolean`) y `singleExpand`.
 **Cabecera fija**: `maxHeight="24rem"`; las filas se desplazan dentro.
@@ -1372,6 +1393,18 @@ Outputs: `(sortChange)` → `{ field, direction }`, `(selectionChange)` → `T[]
 </ui-filter-bar>
 ```
 
+### `<ui-selection-bar>`
+
+- Aparece al seleccionar y agrupa las acciones para todos a la vez; **no guarda la selección**. `count` (**requerido**; con 0 no se ve), `total` (si es mayor que `count`, ofrece elegirlos todos), `sticky` (default `true`: visible abajo mientras se recorre la lista), `size` (`'sm'|'md'`), `formatCount`, `selectAllLabel`, `clearLabel`, `ariaLabel`, outputs `(clear)` y `(selectAll)`. Los botones van como contenido, con `size="sm"`.
+- Va **después** de la lista y en su mismo contenedor, que no debe tener `overflow`.
+
+```html
+<ui-table selectable rowKey="id" [data]="clientes()" [columns]="cols" [(selectedKeys)]="ids" />
+<ui-selection-bar [count]="ids().length" [total]="total()" (selectAll)="elegirTodos()" (clear)="ids.set([])">
+  <ui-button size="sm" variant="outline-destructive" (click)="eliminar(ids())">Eliminar</ui-button>
+</ui-selection-bar>
+```
+
 ### `<ui-tree>`
 
 - `nodes` (**requerido**, `TreeNode[]`: `{ id, label, icon?, children?, disabled? }`; `icon` es una constante del set), `ariaLabel` (**requerido**), `selected` (model, id), `expanded` (model, ids), output `(select)`.
@@ -1380,6 +1413,18 @@ Outputs: `(sortChange)` → `{ field, direction }`, `(selectionChange)` → `T[]
 ```html
 <ui-tree ariaLabel="Carpetas" [nodes]="carpetas" [(selected)]="actual" [(expanded)]="abiertas" />
 <ui-tree ariaLabel="Permisos" checkable [nodes]="permisos" [(checked)]="concedidos" />
+```
+
+### `<ui-sortable>`
+
+- Lista que se ordena arrastrando por su agarre, con ratón, dedo o teclado. `items` (model **requerido**: objetos o textos sin repetir), `ariaLabel` (**requerido**), `itemKey` (default `'id'`), `itemLabel` (default `'label'`: el campo con el nombre, que se anuncia al moverlo), `size` (`'sm'|'md'`), `readonly`, `emptyMessage`, output `(moved)` (`SortableMove`: `{ item, from, to }`).
+- El contenido va en `<ng-template let-item let-i="index">`; dentro caben botones, campos y enlaces. Sin plantilla se ve el nombre.
+- Para mover entre varias listas, usa `ui-kanban`. No añadas otra librería de arrastre.
+
+```html
+<ui-sortable ariaLabel="Prioridades" itemLabel="nombre" [(items)]="tareas" (moved)="guardar($event)">
+  <ng-template let-item let-i="index">{{ i + 1 }}. {{ item.nombre }}</ng-template>
+</ui-sortable>
 ```
 
 ### `<ui-kanban>`
@@ -1446,6 +1491,24 @@ Outputs: `(sortChange)` → `{ field, direction }`, `(selectionChange)` → `T[]
 async guardar(recorte: ImageCropperComponent) {
   const foto = await recorte.crop({ width: 400 });
   await this.api.subir(new File([foto], 'perfil.png', { type: foto.type }));
+}
+```
+
+### `<ui-signature>`
+
+- Para firmar con el dedo, el lápiz o el ratón. `value` (model) es **la firma como imagen**: `'data:image/png;base64,…'` recortada a la tinta y con fondo transparente, o `''` sin firmar. También acepta la URL de una ya guardada: se muestra, y hay que borrarla para volver a firmar.
+- `ink` (color; sin él sale oscura), `placeholder` y los comunes de un campo. Métodos `undo()` y `clear()`; los botones ya vienen dentro.
+- Para subirla como archivo, `toBlob({ width?, type?, background? })` devuelve `Promise<Blob | null>` (`null` si no hay nada **dibujado**, también con una guardada). En JPEG el fondo es blanco.
+- Ofrece otra forma de aceptar (una casilla, escribir el nombre) a quien no pueda dibujar.
+
+```html
+<ui-signature #campo label="Firma del cliente" required [(value)]="firma" />
+<ui-button [disabled]="!firma()" (click)="enviar(campo)">Enviar</ui-button>
+```
+```ts
+async enviar(campo: SignatureComponent) {
+  const archivo = await campo.toBlob({ width: 800 });
+  if (archivo) await this.api.subir(new File([archivo], 'firma.png', { type: archivo.type }));
 }
 ```
 
@@ -1549,7 +1612,7 @@ ButtonComponent, ButtonGroupComponent, ChatComponent, ChatMessage (tipo), InputC
 RadioGroupComponent, RadioComponent, SegmentedComponent, SelectComponent, OptionComponent, ComboboxComponent, ComboboxOption (tipo),
 IconComponent, IconData (tipo), IconLook (tipo), icon* (constantes: iconPlus, iconSearch…),
 CalendarComponent, DatepickerComponent, DateRangePickerComponent, DateRange (tipo), DateRangePreset (tipo), commonDateRanges, MonthPickerComponent, DateTimePickerComponent, TimepickerComponent, TimezoneSelectComponent, getLocalTimezone,
-WeeklyHoursComponent, WeeklyHours (tipo), weeklyHoursErrors, ImageCropperComponent, CropOptions (tipo),
+WeeklyHoursComponent, WeeklyHours (tipo), weeklyHoursErrors, ImageCropperComponent, CropOptions (tipo), SignatureComponent, SignatureImageOptions (tipo),
 BadgeComponent, AvatarComponent, AvatarGroupComponent,
 CardComponent, CardHeaderComponent, CardTitleComponent, CardDescriptionComponent, CardContentComponent, CardFooterComponent, StatComponent, BarChartComponent, LineChartComponent, DonutChartComponent, ChartSeries (tipo), DonutSegment (tipo),
 ModalComponent, ModalHeaderComponent, ModalTitleComponent, ModalDescriptionComponent, ModalContentComponent, ModalFooterComponent,
@@ -1557,12 +1620,12 @@ DrawerComponent, DrawerHeaderComponent, DrawerTitleComponent, DrawerDescriptionC
 PopoverComponent, PopoverTriggerDirective, SeparatorComponent,
 DialogService, DialogRef, DIALOG_DATA, DialogOutletComponent,
 StepperComponent, StepComponent, TimelineComponent, TimelineItemComponent,
-AlertComponent, TooltipDirective,
+AlertComponent, TooltipDirective, TourComponent, TourStep (tipo),
 DropdownComponent, DropdownTriggerDirective, DropdownItemComponent, DropdownLabelComponent, DropdownSeparatorComponent,
 DropdownSubComponent, DropdownCheckboxItemComponent, DropdownRadioGroupComponent, DropdownRadioItemComponent, DropdownContextTriggerDirective,
 SidebarComponent, SidebarGroupComponent, SidebarItemComponent, DataListComponent, DataItemComponent,
 MaskInputComponent, INPUT_MASKS, TagInputComponent, RatingComponent, ColorPickerComponent, RichTextComponent, RichTextViewComponent, RichTextTool (tipo), CopyButtonComponent,
-NavbarComponent, NavbarItemComponent, NotificationCenterComponent, NotificationItem (tipo), FilterBarComponent, ActiveFilter (tipo),
+NavbarComponent, NavbarItemComponent, NotificationCenterComponent, NotificationItem (tipo), FilterBarComponent, ActiveFilter (tipo), SelectionBarComponent, SortableComponent, SortableMove (tipo),
 TreeComponent, TreeNode (tipo), KanbanComponent, KanbanColumn (tipo), KanbanCard (tipo), KanbanMove (tipo), SchedulerComponent, SchedulerEvent (tipo), GalleryComponent, GalleryImage (tipo),
 TableDetailDirective, TableFilters (tipo),
 CommandComponent, CommandItem (tipo),

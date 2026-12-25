@@ -50,6 +50,10 @@ const NEW = [
   'Chat',
   'Image Cropper',
   'Weekly Hours',
+  'Selection Bar',
+  'Sortable',
+  'Signature',
+  'Tour',
 ];
 
 const atom = (label: string): NavItem => ({
@@ -96,6 +100,7 @@ export const NAV: NavGroup[] = [
       'OTP Input',
       'File Upload',
       'Image Cropper',
+      'Signature',
       'Calendar',
       'Datepicker',
       'Date Range Picker',
@@ -106,7 +111,10 @@ export const NAV: NavGroup[] = [
       'Weekly Hours',
     ].map(atom),
   },
-  { label: 'Superposición', items: ['Modal', 'Dialog', 'Drawer', 'Popover', 'Tooltip'].map(atom) },
+  {
+    label: 'Superposición',
+    items: ['Modal', 'Dialog', 'Drawer', 'Popover', 'Tooltip', 'Tour'].map(atom),
+  },
   {
     label: 'Navegación',
     items: ['Navbar', 'Sidebar', 'Tabs', 'Accordion', 'Breadcrumb', 'Pagination', 'Stepper'].map(
@@ -121,7 +129,9 @@ export const NAV: NavGroup[] = [
       'Data List',
       'Table',
       'Filter Bar',
+      'Selection Bar',
       'Tree',
+      'Sortable',
       'Kanban',
       'Scheduler',
       'Chat',

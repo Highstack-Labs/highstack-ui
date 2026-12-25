@@ -1,11 +1,17 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { AvatarComponent } from '../../../components/atoms/avatar/avatar.component';
 import { BadgeColor, BadgeComponent } from '../../../components/atoms/badge/badge.component';
+import { ButtonComponent } from '../../../components/atoms/button/button.component';
 import {
   KanbanColumn,
   KanbanComponent,
   KanbanMove,
 } from '../../../components/atoms/kanban/kanban.component';
+import {
+  PopoverComponent,
+  PopoverTriggerDirective,
+} from '../../../components/atoms/popover/popover.component';
+import { SortableComponent } from '../../../components/atoms/sortable/sortable.component';
 import { ToastService } from '../../../components/atoms/toast/toast.service';
 import { DemoSize } from './demo-data';
 
@@ -21,12 +27,32 @@ interface Deal {
 /** Ventas en curso: un tablero que se ordena arrastrando, con el total de cada etapa. */
 @Component({
   selector: 'app-demo-sales',
-  imports: [AvatarComponent, BadgeComponent, KanbanComponent],
+  imports: [
+    AvatarComponent,
+    BadgeComponent,
+    ButtonComponent,
+    KanbanComponent,
+    PopoverComponent,
+    PopoverTriggerDirective,
+    SortableComponent,
+  ],
   template: `
-    <p class="mb-4 text-sm text-[var(--color-muted-foreground)]" aria-live="polite">
-      {{ '$' + open() }} en curso y {{ '$' + won() }} ganados. Arrastra una tarjeta para cambiarla
-      de etapa.
-    </p>
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+      <p class="text-sm text-[var(--color-muted-foreground)]" aria-live="polite">
+        {{ '$' + open() }} en curso y {{ '$' + won() }} ganados. Arrastra una tarjeta para cambiarla
+        de etapa.
+      </p>
+      <ui-popover data-tour="etapas" class="ml-auto" align="end">
+        <ui-button uiPopoverTrigger size="sm" variant="outline">Ordenar etapas</ui-button>
+        <ui-sortable
+          class="min-w-52"
+          size="sm"
+          ariaLabel="Etapas de venta"
+          itemLabel="title"
+          [(items)]="stages"
+        />
+      </ui-popover>
+    </div>
     <ui-kanban
       [size]="size()"
       ariaLabel="Ventas por etapa"

@@ -107,6 +107,10 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/atoms/avatar/avatar.page').then((m) => m.AvatarPage),
       },
       {
+        path: 'atoms/tour',
+        loadComponent: () => import('./pages/atoms/tour/tour.page').then((m) => m.TourPage),
+      },
+      {
         path: 'atoms/tooltip',
         loadComponent: () => import('./pages/atoms/tooltip/tooltip.page').then((m) => m.TooltipPage),
       },
@@ -249,6 +253,14 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/atoms/filter-bar/filter-bar.page').then((m) => m.FilterBarPage),
       },
       {
+        path: 'atoms/selection-bar',
+        loadComponent: () => import('./pages/atoms/selection-bar/selection-bar.page').then((m) => m.SelectionBarPage),
+      },
+      {
+        path: 'atoms/sortable',
+        loadComponent: () => import('./pages/atoms/sortable/sortable.page').then((m) => m.SortablePage),
+      },
+      {
         path: 'atoms/navbar',
         loadComponent: () => import('./pages/atoms/navbar/navbar.page').then((m) => m.NavbarPage),
       },
@@ -291,6 +303,10 @@ export const routes: Routes = [
       {
         path: 'atoms/image-cropper',
         loadComponent: () => import('./pages/atoms/image-cropper/image-cropper.page').then((m) => m.ImageCropperPage),
+      },
+      {
+        path: 'atoms/signature',
+        loadComponent: () => import('./pages/atoms/signature/signature.page').then((m) => m.SignaturePage),
       },
       {
         path: 'atoms/weekly-hours',

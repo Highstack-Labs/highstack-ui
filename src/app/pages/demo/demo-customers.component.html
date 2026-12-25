@@ -38,11 +38,6 @@
       [value]="amounts()"
       (valueChange)="filterAmounts($event)"
     />
-    @if (selected()) {
-      <p slot="actions" class="text-xs text-[var(--color-muted-foreground)]" aria-live="polite">
-        {{ selected() }} seleccionados
-      </p>
-    }
     <ui-dropdown slot="actions" align="end">
       <ui-button uiDropdownTrigger variant="outline" [size]="size()">
         <ui-icon [icon]="icons.columns" size="15" />Columnas
@@ -67,7 +62,7 @@
         selectable
         [columns]="columns()"
         [data]="$any(rows())"
-        (selectionChange)="selected.set($event.length)"
+        [(selectedKeys)]="selected"
       >
         <ng-template tableCell="name" let-row="row">
           <div class="flex items-center gap-3">
@@ -139,6 +134,24 @@
         </ng-template>
       </ui-table>
     </div>
+
+    <ui-selection-bar
+      [size]="size()"
+      [count]="selected().length"
+      [total]="filtered().length"
+      (selectAll)="selectAll()"
+      (clear)="selected.set([])"
+    >
+      <ui-dropdown>
+        <ui-button uiDropdownTrigger size="sm" variant="ghost">Cambiar estado</ui-button>
+        @for (s of statuses; track s.value) {
+          <ui-dropdown-item (select)="setSelectedStatus(s.value)">{{ s.label }}</ui-dropdown-item>
+        }
+      </ui-dropdown>
+      <ui-button size="sm" variant="outline-destructive" (click)="removeSelected()"
+        >Eliminar</ui-button
+      >
+    </ui-selection-bar>
 
     <ui-pagination
       size="sm"
