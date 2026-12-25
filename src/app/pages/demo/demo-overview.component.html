@@ -52,6 +52,25 @@
     </div>
   </ui-loading-overlay>
 
+  <ui-card>
+    <ui-card-header>
+      <ui-card-title>Ventas por producto</ui-card-title>
+      <ui-card-description>Los últimos seis meses, en dólares.</ui-card-description>
+    </ui-card-header>
+    <ui-card-content>
+      <ui-bar-chart
+        ariaLabel="Ventas por producto en los últimos seis meses"
+        stacked
+        showValues
+        [height]="220"
+        [loading]="refreshing()"
+        [categories]="months"
+        [series]="sales"
+        [formatValue]="money"
+      />
+    </ui-card-content>
+  </ui-card>
+
   <div class="grid items-start gap-4 lg:grid-cols-2">
     <ui-card>
       <ui-card-header>

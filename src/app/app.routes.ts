@@ -194,6 +194,10 @@ export const routes: Routes = [
         path: 'atoms/otp-input',
         loadComponent: () => import('./pages/atoms/otp-input/otp-input.page').then((m) => m.OtpInputPage),
       },
+      {
+        path: 'atoms/bar-chart',
+        loadComponent: () => import('./pages/atoms/bar-chart/bar-chart.page').then((m) => m.BarChartPage),
+      },
     ],
   },
 ];

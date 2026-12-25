@@ -761,6 +761,21 @@ this.toast.show({ type: 'info', message: 'Eliminado', action: { label: 'Deshacer
 </ui-stepper>
 ```
 
+### Bar Chart (barras)
+`BarChartComponent` · `<ui-bar-chart>`
+- Compara cantidades entre categorías. **No trae tarjeta ni título visible**: ponla dentro de `ui-card-content`.
+- `ariaLabel` (**requerido**), `categories` (**requerido**, `string[]`), `series` (**requerido**, `ChartSeries[]`: `{ name, data, color? }`, con un valor por categoría o `null` si falta), `stacked`, `horizontal` (para nombres largos o rankings), `showValues`, `height` (px, def. `240`), `formatValue` (`(v: number) => string`), `loading`, `emptyMessage`, `locale` (def. `'es-MX'`).
+- **Hasta 6 series.** Más se confunden: agrupa el resto en «Otros».
+- Colores: una serie usa el del tema; varias usan `--chart-1` a `--chart-6`, validados para distinguirse con daltonismo. Se asignan **por posición**: si filtras series, fija `color` en cada una para que no cambien. No uses verde y rojo salvo que signifiquen bueno y malo.
+- `loading` con datos los deja atenuados; sin datos, enseña el hueco.
+- Para una sola cifra usa `ui-stat`, no una barra sola.
+
+```html
+<!-- ventas = [{ name: 'Ventas', data: [1240, 1580, 1430] }] -->
+<ui-bar-chart ariaLabel="Ventas por mes" [categories]="['Ene', 'Feb', 'Mar']" [series]="ventas" [formatValue]="dinero" />
+<ui-bar-chart ariaLabel="Ventas por producto" stacked showValues [categories]="meses" [series]="productos" />
+```
+
 ### Timeline
 `TimelineComponent` + `TimelineItemComponent` · `<ui-timeline>` + `<ui-timeline-item>`
 - La historia de algo, suceso a suceso. Para un proceso con pasos fijos y uno activo usa `ui-stepper`.
@@ -843,7 +858,7 @@ ButtonComponent, InputComponent, NumberInputComponent, TextareaComponent, PhoneI
 RadioGroupComponent, RadioComponent, SegmentedComponent, SelectComponent, OptionComponent, ComboboxComponent, ComboboxOption (tipo),
 CalendarComponent, DatepickerComponent, DateRangePickerComponent, DateRange (tipo), DateRangePreset (tipo), commonDateRanges, TimepickerComponent, TimezoneSelectComponent,
 BadgeComponent, AvatarComponent, AvatarGroupComponent,
-CardComponent, CardHeaderComponent, CardTitleComponent, CardDescriptionComponent, CardContentComponent, CardFooterComponent, StatComponent,
+CardComponent, CardHeaderComponent, CardTitleComponent, CardDescriptionComponent, CardContentComponent, CardFooterComponent, StatComponent, BarChartComponent, ChartSeries (tipo),
 ModalComponent, ModalHeaderComponent, ModalTitleComponent, ModalDescriptionComponent, ModalContentComponent, ModalFooterComponent,
 DrawerComponent, DrawerHeaderComponent, DrawerTitleComponent, DrawerDescriptionComponent, DrawerContentComponent, DrawerFooterComponent,
 PopoverComponent, PopoverTriggerDirective, SeparatorComponent,

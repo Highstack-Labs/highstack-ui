@@ -25,6 +25,7 @@ const NEW = [
   'Stat',
   'Timeline',
   'OTP Input',
+  'Bar Chart',
 ];
 
 const atom = (label: string): NavItem => ({
@@ -77,6 +78,7 @@ export const NAV: NavGroup[] = [
     label: 'Datos',
     items: ['Card', 'Stat', 'Table', 'Badge', 'Avatar', 'Timeline', 'Separator'].map(atom),
   },
+  { label: 'Gráficas', items: ['Bar Chart'].map(atom) },
   { label: 'Estado', items: ['Alert', 'Toast', 'Loading', 'Empty State'].map(atom) },
 ];
 

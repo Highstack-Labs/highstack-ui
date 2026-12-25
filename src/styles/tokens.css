@@ -28,6 +28,18 @@
   --hairline: 1px;
 
   /*
+   * Colores de las series de las gráficas. Salen de los tonos de los temas, con la claridad ajustada
+   * para distinguirse también con daltonismo. Forman un anillo: cada uno se separa del siguiente, y
+   * el último del primero. No cambies uno suelto ni el orden sin volver a validarlos.
+   */
+  --chart-violet: oklch(0.54 0.18 285);
+  --chart-cyan: oklch(0.65 0.12 235);
+  --chart-orange: oklch(0.65 0.15 48);
+  --chart-teal: oklch(0.65 0.108 178);
+  --chart-gold: oklch(0.65 0.135 80);
+  --chart-rose: oklch(0.54 0.18 8);
+
+  /*
    * Capas de apilamiento. Tres bandas separadas, no valores sueltos por
    * componente, para que el orden entre familias de overlays sea explícito:
    *
@@ -82,6 +94,60 @@
   --color-border: oklch(0.30 0.006 286);
   --color-input: oklch(0.33 0.006 286);
   --color-ring: oklch(0.55 0.013 286);
+
+  --chart-violet: oklch(0.6 0.18 285);
+  --chart-cyan: oklch(0.695 0.12 235);
+  --chart-orange: oklch(0.64 0.15 48);
+  --chart-teal: oklch(0.695 0.108 178);
+  --chart-gold: oklch(0.695 0.135 80);
+  --chart-rose: oklch(0.6 0.18 8);
+}
+
+/* El orden de las series, empezando por el color más cercano al tema. Se repite en cada selector
+   porque una variable se resuelve donde se declara: solo en :root, .dark no la cambiaría. */
+:root,
+.dark,
+.theme-indigo,
+.theme-violet,
+.theme-lavender {
+  --chart-1: var(--chart-violet);
+  --chart-2: var(--chart-cyan);
+  --chart-3: var(--chart-orange);
+  --chart-4: var(--chart-teal);
+  --chart-5: var(--chart-gold);
+  --chart-6: var(--chart-rose);
+}
+.theme-cyan {
+  --chart-1: var(--chart-cyan);
+  --chart-2: var(--chart-orange);
+  --chart-3: var(--chart-teal);
+  --chart-4: var(--chart-gold);
+  --chart-5: var(--chart-rose);
+  --chart-6: var(--chart-violet);
+}
+.theme-orange {
+  --chart-1: var(--chart-orange);
+  --chart-2: var(--chart-teal);
+  --chart-3: var(--chart-gold);
+  --chart-4: var(--chart-rose);
+  --chart-5: var(--chart-violet);
+  --chart-6: var(--chart-cyan);
+}
+.theme-teal {
+  --chart-1: var(--chart-teal);
+  --chart-2: var(--chart-gold);
+  --chart-3: var(--chart-rose);
+  --chart-4: var(--chart-violet);
+  --chart-5: var(--chart-cyan);
+  --chart-6: var(--chart-orange);
+}
+.theme-rose {
+  --chart-1: var(--chart-rose);
+  --chart-2: var(--chart-violet);
+  --chart-3: var(--chart-cyan);
+  --chart-4: var(--chart-orange);
+  --chart-5: var(--chart-teal);
+  --chart-6: var(--chart-gold);
 }
 
 /* Paletas balanceadas: chroma reducido para no verse tan vivos ni apagados.

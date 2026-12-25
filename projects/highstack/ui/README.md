@@ -903,6 +903,32 @@ API **híbrida**: los pasos se declaran por array `[steps]` o por componentes `<
 | `linear`      | `boolean` (solo navega a pasos ya completados) | `false` |
 | `clickable`   | `boolean`                         | `true`         |
 
+### `<ui-bar-chart>`
+
+Compara cantidades entre categorías. No trae tarjeta ni título visible.
+
+```html
+<!-- ventas = [{ name: 'Ventas', data: [1240, 1580, 1430] }] -->
+<ui-bar-chart ariaLabel="Ventas por mes" [categories]="['Ene', 'Feb', 'Mar']" [series]="ventas" />
+<ui-bar-chart ariaLabel="Ventas por producto" stacked showValues [categories]="meses" [series]="productos" />
+```
+
+| Prop          | Tipo                               | Default   |
+| ------------- | ---------------------------------- | --------- |
+| `ariaLabel`   | `string` (**requerido**)           | —         |
+| `categories`  | `string[]` (**requerido**)         | —         |
+| `series`      | `ChartSeries[]` (**requerido**), hasta 6 | —   |
+| `stacked`     | `boolean`                          | `false`   |
+| `horizontal`  | `boolean`                          | `false`   |
+| `showValues`  | `boolean`                          | `false`   |
+| `height`      | `number` (px)                      | `240`     |
+| `formatValue` | `(value: number) => string`        | —         |
+| `loading`     | `boolean`                          | `false`   |
+| `emptyMessage` | `string`                          | `'Aún no hay datos'` |
+| `locale`      | `string`                           | `'es-MX'` |
+
+`ChartSeries`: `{ name, data, color? }`, con un valor por categoría o `null` si falta. Una serie usa el color del tema; varias, `--chart-1` a `--chart-6`, que puedes redefinir en tu CSS.
+
 ### `<ui-timeline>` + `<ui-timeline-item>`
 
 La historia de un cliente, un pedido o un documento, suceso a suceso.
@@ -1038,7 +1064,7 @@ ButtonComponent, InputComponent, NumberInputComponent, OtpInputComponent, Textar
 RadioGroupComponent, RadioComponent, SegmentedComponent, SelectComponent, OptionComponent, ComboboxComponent, ComboboxOption (tipo),
 CalendarComponent, DatepickerComponent, DateRangePickerComponent, DateRange (tipo), DateRangePreset (tipo), commonDateRanges,
 BadgeComponent, AvatarComponent, AvatarGroupComponent,
-CardComponent, CardHeaderComponent, CardTitleComponent, CardDescriptionComponent, CardContentComponent, CardFooterComponent, StatComponent,
+CardComponent, CardHeaderComponent, CardTitleComponent, CardDescriptionComponent, CardContentComponent, CardFooterComponent, StatComponent, BarChartComponent, ChartSeries (tipo),
 ModalComponent, ModalHeaderComponent, ModalTitleComponent, ModalDescriptionComponent, ModalContentComponent, ModalFooterComponent,
 DrawerComponent, DrawerHeaderComponent, DrawerTitleComponent, DrawerDescriptionComponent, DrawerContentComponent, DrawerFooterComponent,
 PopoverComponent, PopoverTriggerDirective, SeparatorComponent,

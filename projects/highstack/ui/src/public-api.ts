@@ -6,6 +6,7 @@ export * from './lib/atoms/accordion/accordion.component';
 export * from './lib/atoms/alert/alert.component';
 export * from './lib/atoms/avatar/avatar.component';
 export * from './lib/atoms/badge/badge.component';
+export * from './lib/atoms/bar-chart/bar-chart.component';
 export * from './lib/atoms/breadcrumb/breadcrumb.component';
 export * from './lib/atoms/button/button.component';
 export * from './lib/atoms/calendar/calendar.component';
@@ -73,5 +74,6 @@ export * from './lib/atoms/toast/toast.types';
 export * from './lib/atoms/toast/toast.service';
 export * from './lib/atoms/tooltip/tooltip.directive';
 export * from './lib/atoms/switch/switch.component';
+export type { ChartSeries } from './lib/shared/chart';
 export * from './lib/providers';
 

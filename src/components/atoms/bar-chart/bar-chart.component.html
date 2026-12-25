@@ -1,0 +1,211 @@
+@if (legend().length > 1) {
+  <ul aria-hidden="true" class="mb-4 flex flex-wrap gap-x-4 gap-y-1.5 text-xs">
+    @for (item of legend(); track item.name) {
+      <li class="flex items-center gap-1.5 text-[var(--color-muted-foreground)]">
+        <span class="size-2.5 rounded-[3px]" [style.background]="item.color"></span>{{ item.name }}
+      </li>
+    }
+  </ul>
+}
+
+@if (empty() && loading()) {
+  <span role="status" class="sr-only">Cargando</span>
+  <ui-skeleton class="rounded-xl!" [height]="height() + 'px'" />
+} @else if (empty()) {
+  <p
+    class="flex items-center justify-center text-sm text-[var(--color-muted-foreground)]"
+    [style.height.px]="height()"
+  >
+    {{ emptyMessage() }}
+  </p>
+} @else {
+  <div
+    class="flex text-xs text-[var(--color-muted-foreground)] tabular-nums transition-opacity"
+    [class.opacity-50]="loading()"
+    [attr.aria-busy]="loading() || null"
+  >
+    @if (horizontal()) {
+      <div aria-hidden="true" class="max-w-[40%] shrink-0 pr-3">
+        @for (label of categoryLabels(); track $index) {
+          <div class="flex items-center justify-end" [style.height.px]="rowHeight()">
+            <span class="truncate">{{ label }}</span>
+          </div>
+        }
+      </div>
+    } @else {
+      <!-- La columna toma el ancho de la marca más larga; las visibles van encima, en su altura. -->
+      <div aria-hidden="true" class="relative shrink-0 pr-3" [class.mt-5]="headroom()">
+        @for (tick of ticks(); track tick.value) {
+          <span class="invisible block h-0">{{ tick.label }}</span>
+        }
+        <div class="absolute inset-y-0 right-3" [style.height.px]="height()">
+          @for (tick of ticks(); track tick.value) {
+            <span
+              class="absolute right-0 translate-y-1/2 leading-none"
+              [style.bottom.%]="tick.at"
+              >{{ tick.label }}</span
+            >
+          }
+        </div>
+      </div>
+    }
+
+    <div
+      class="min-w-0 flex-1"
+      [class]="headroom() ? (horizontal() ? 'pr-12' : 'pt-5') : horizontal() ? 'pr-4' : ''"
+    >
+      <div
+        #plot
+        role="img"
+        tabindex="0"
+        [attr.aria-label]="ariaLabel() + '. Muévete con las flechas para oír cada valor.'"
+        [class]="'relative ' + plotClasses"
+        [style.height.px]="horizontal() ? categories().length * rowHeight() : height()"
+        (keydown)="onKeydown($event)"
+        (blur)="active.set(null)"
+        (pointerleave)="active.set(null)"
+      >
+        @for (tick of ticks(); track tick.value) {
+          @if (horizontal()) {
+            <span
+              [class]="
+                (tick.value ? gridClasses : baselineClasses) +
+                ' inset-y-0 border-l-[length:var(--hairline,1px)]'
+              "
+              [style.left.%]="tick.at"
+            ></span>
+          } @else {
+            <span
+              [class]="
+                (tick.value ? gridClasses : baselineClasses) +
+                ' inset-x-0 border-t-[length:var(--hairline,1px)]'
+              "
+              [style.bottom.%]="tick.at"
+            ></span>
+          }
+        }
+
+        <div class="flex h-full" [class.flex-col]="horizontal()">
+          @for (group of groups(); track $index; let c = $index) {
+            <!-- Toda la franja responde, no solo la barra: así es fácil acertarle con el dedo. -->
+            <div
+              data-category
+              class="flex min-h-0 min-w-0 flex-1 justify-center gap-[2px] transition-opacity duration-150 motion-reduce:transition-none"
+              [class]="horizontal() ? 'flex-col' : 'px-1'"
+              [class.opacity-40]="active() !== null && active() !== c"
+              (pointerenter)="active.set(c)"
+              (pointerdown)="active.set(c)"
+            >
+              @for (column of group; track $index) {
+                <div
+                  class="relative"
+                  [class]="horizontal() ? 'h-4 w-full shrink-0' : 'h-full max-w-6 min-w-0 flex-1'"
+                >
+                  @for (bar of column.bars; track bar.series) {
+                    <span data-bar [class]="barClasses(bar)" [style]="barStyle(bar)"></span>
+                  }
+                  @if (column.value !== null) {
+                    @if (horizontal()) {
+                      <span
+                        data-value
+                        class="absolute inset-y-0 flex items-center px-1.5 whitespace-nowrap text-[var(--color-foreground)]"
+                        [class.-translate-x-full]="column.negative"
+                        [style.left.%]="column.end"
+                        >{{ column.value }}</span
+                      >
+                    } @else {
+                      <span
+                        data-value
+                        class="absolute left-1/2 -translate-x-1/2 py-1 leading-none whitespace-nowrap text-[var(--color-foreground)]"
+                        [class.translate-y-full]="column.negative"
+                        [style.bottom.%]="column.end"
+                        >{{ column.value }}</span
+                      >
+                    }
+                  }
+                </div>
+              }
+            </div>
+          }
+        </div>
+
+        @if (tooltip(); as tip) {
+          <div
+            data-tooltip
+            aria-hidden="true"
+            [class]="tooltipClasses"
+            [style.left.%]="!horizontal() && tip.after ? tip.to : null"
+            [style.right.%]="horizontal() ? 0 : tip.after ? null : 100 - tip.from"
+            [style.top]="horizontal() ? (tip.after ? tip.to + '%' : null) : '0'"
+            [style.bottom.%]="horizontal() && !tip.after ? 100 - tip.from : null"
+          >
+            <p class="font-medium text-[var(--color-foreground)]">{{ tip.title }}</p>
+            @for (row of tip.rows; track row.name) {
+              <p class="flex items-center gap-2">
+                <span class="h-0.5 w-3 rounded-full" [style.background]="row.color"></span>
+                <span>{{ row.name }}</span>
+                <span class="ml-auto pl-3 font-semibold text-[var(--color-foreground)]">{{
+                  row.text
+                }}</span>
+              </p>
+            }
+            @if (tip.total) {
+              <p class="flex items-center justify-between gap-3 pt-0.5">
+                <span>Total</span>
+                <span class="font-semibold text-[var(--color-foreground)]">{{ tip.total }}</span>
+              </p>
+            }
+          </div>
+        }
+      </div>
+
+      @if (horizontal()) {
+        <div aria-hidden="true" class="relative mt-2 h-4">
+          @for (tick of ticks(); track tick.value) {
+            <span
+              class="absolute -translate-x-1/2 leading-4 whitespace-nowrap"
+              [style.left.%]="tick.at"
+              >{{ tick.label }}</span
+            >
+          }
+        </div>
+      } @else {
+        <div aria-hidden="true" class="mt-2 flex h-4">
+          @for (label of categoryLabels(); track $index) {
+            <span class="flex min-w-0 flex-1 justify-center leading-4 whitespace-nowrap">{{
+              label
+            }}</span>
+          }
+        </div>
+      }
+    </div>
+  </div>
+  <span role="status" class="sr-only">{{ status() }}</span>
+
+  <!-- Los mismos datos en una tabla, para quien no puede ver la gráfica. -->
+  <table class="sr-only">
+    <caption>
+      {{
+        ariaLabel()
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <td></td>
+        @for (item of legend(); track item.name) {
+          <th scope="col">{{ item.name }}</th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of table(); track $index; let c = $index) {
+        <tr>
+          <th scope="row">{{ categories()[c] }}</th>
+          @for (cell of row; track $index) {
+            <td>{{ cell }}</td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+}

@@ -1,0 +1,181 @@
+<div class="doc">
+  <app-page-header
+    section="Bar Chart"
+    subtitle="Compara cantidades entre categorías. Pasa el mouse, toca o usa las flechas para ver cada valor."
+  />
+
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
+        <!-- Instalación -->
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">
+              No trae tarjeta ni título: ponla dentro de una y dale el nombre que quieras.
+            </p>
+          </div>
+          <app-code-block [code]="importExample" lang="typescript" />
+        </section>
+
+        <!-- Básico -->
+        <app-demo-block
+          tray
+          id="basic"
+          title="Básico"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <ui-card class="w-full max-w-xl">
+            <ui-card-header>
+              <ui-card-title>Ventas por mes</ui-card-title>
+            </ui-card-header>
+            <ui-card-content>
+              <ui-bar-chart
+                ariaLabel="Ventas por mes"
+                [categories]="months"
+                [series]="sales"
+                [formatValue]="money"
+              />
+            </ui-card-content>
+          </ui-card>
+        </app-demo-block>
+
+        <!-- Varias series -->
+        <app-demo-block
+          tray
+          id="series"
+          title="Varias series"
+          [code]="seriesCode"
+          class="block scroll-mt-20"
+        >
+          <ui-card class="w-full max-w-xl">
+            <ui-card-content>
+              <ui-bar-chart
+                ariaLabel="Ventas y gastos"
+                [categories]="months"
+                [series]="twoSeries"
+              />
+            </ui-card-content>
+          </ui-card>
+        </app-demo-block>
+
+        <!-- Apiladas -->
+        <app-demo-block
+          tray
+          id="stacked"
+          title="Apiladas"
+          [code]="stackedCode"
+          class="block scroll-mt-20"
+        >
+          <ui-card class="w-full max-w-xl">
+            <ui-card-content>
+              <ui-bar-chart
+                ariaLabel="Ventas por producto"
+                stacked
+                showValues
+                [categories]="months"
+                [series]="products"
+              />
+            </ui-card-content>
+          </ui-card>
+        </app-demo-block>
+
+        <!-- Horizontales -->
+        <app-demo-block
+          tray
+          id="horizontal"
+          title="Horizontales, para un ranking"
+          [code]="horizontalCode"
+          class="block scroll-mt-20"
+        >
+          <ui-card class="w-full max-w-xl">
+            <ui-card-content>
+              <ui-bar-chart
+                ariaLabel="Clientes que más compran"
+                horizontal
+                showValues
+                [categories]="customers"
+                [series]="ranking"
+                [formatValue]="money"
+              />
+            </ui-card-content>
+          </ui-card>
+        </app-demo-block>
+
+        <app-demo-block
+          id="fondo-blanco"
+          title="Sobre fondo blanco, con negativos"
+          [code]="negativeCode"
+          class="block scroll-mt-20"
+        >
+          <ui-bar-chart
+            class="w-full max-w-xl"
+            ariaLabel="Saldo por mes"
+            [height]="200"
+            [categories]="months"
+            [series]="balance"
+          />
+        </app-demo-block>
+
+        <!-- Colores -->
+        <app-demo-block
+          tray
+          id="colors"
+          title="Seis series"
+          [code]="colorsCode"
+          class="block scroll-mt-20"
+        >
+          <ui-card class="w-full max-w-xl">
+            <ui-card-content>
+              <ui-bar-chart
+                ariaLabel="Tickets por área"
+                stacked
+                [categories]="['Lun', 'Mar', 'Mié', 'Jue', 'Vie']"
+                [series]="sixSeries"
+              />
+            </ui-card-content>
+          </ui-card>
+        </app-demo-block>
+
+        <!-- Vacía y cargando -->
+        <app-demo-block
+          tray
+          id="states"
+          title="Vacía y cargando"
+          [code]="statesCode"
+          class="block scroll-mt-20"
+        >
+          <div class="grid w-full gap-4 sm:grid-cols-2">
+            <ui-card>
+              <ui-card-content>
+                <ui-bar-chart ariaLabel="Ventas" [height]="140" [categories]="[]" [series]="[]" />
+              </ui-card-content>
+            </ui-card>
+            <ui-card>
+              <ui-card-content>
+                <ui-bar-chart
+                  ariaLabel="Ventas"
+                  loading
+                  [height]="140"
+                  [categories]="[]"
+                  [series]="[]"
+                />
+              </ui-card-content>
+            </ui-card>
+          </div>
+        </app-demo-block>
+
+        <!-- API -->
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" />
+          <p class="text-xs text-[var(--color-muted-foreground)]">
+            Cada serie es un <code class="font-mono">ChartSeries</code>: name, data (un valor por
+            categoría, o null si falta) y color (opcional).
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
