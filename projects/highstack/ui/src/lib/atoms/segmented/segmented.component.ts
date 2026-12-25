@@ -26,7 +26,10 @@ export type SegmentedSize = 'xs' | 'sm' | 'md' | 'lg';
 export interface SegmentedOption {
   value: string;
   label: string;
-  /** Icono opcional a la izquierda del label: uno del set (`iconList`) o un SVG inline. */
+  /**
+   * Icono opcional a la izquierda del label: uno del set (`iconList`) o un SVG inline. El SVG se
+   * inserta tal cual, sin limpiar: escríbelo tú, nunca lo tomes de lo que escriba un usuario.
+   */
   icon?: IconData | string;
   disabled?: boolean;
 }
@@ -98,7 +101,7 @@ export class SegmentedComponent implements ControlValueAccessor {
     return typeof icon === 'object' ? icon : null;
   }
 
-  /** Cache de SVGs saneados para no rehacer el trabajo en cada CD. */
+  /** Cache de los SVG ya marcados como de confianza, para no rehacer el trabajo en cada CD. */
   private readonly safeIcons = new Map<string, SafeHtml>();
   protected safeIcon(icon: SegmentedOption['icon']): SafeHtml | null {
     if (typeof icon !== 'string') return null;

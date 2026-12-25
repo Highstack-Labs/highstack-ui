@@ -328,7 +328,7 @@ marcar(archivo: File, estado: FileUploadState) {
 `SegmentedComponent` · `<ui-segmented>`
 - Selección única con apariencia de botones conectados (segmented control). Data-driven.
 - `value` (model), `options` (`SegmentedOption[]`), `size` (`'xs'|'sm'|'md'|'lg'`, mismas alturas que `ui-button`), `fullWidth`, `disabled`, `name`, `id`, `hint`, `error`, `required`, `invalid`, `touched`, `errors`.
-- `SegmentedOption`: `{ value, label, icon?, disabled? }` (`icon`: opcional, uno del set como `iconList`, o un SVG inline).
+- `SegmentedOption`: `{ value, label, icon?, disabled? }` (`icon`: opcional, uno del set como `iconList`, o un SVG inline; el SVG se inserta **sin limpiar**, así que nunca lo tomes de datos de un usuario).
 - Forms: `[(value)]`, `[formField]`, `formControlName`, `ngModel`.
 
 ```html
