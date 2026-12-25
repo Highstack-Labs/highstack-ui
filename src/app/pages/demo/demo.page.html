@@ -1,0 +1,143 @@
+<!-- `is-wide`: una app necesita más ancho que un artículo, sin importar la preferencia del sitio. -->
+<div class="doc is-wide">
+  <app-page-header
+    section="Demo"
+    subtitle="Una app de ejemplo hecha solo con esta librería. Todo funciona: busca, crea, borra y agenda. Los datos son inventados."
+  />
+
+  <div class="px-5 py-6 sm:px-10">
+    <div class="hs-stage hs-tray overflow-hidden!">
+      <!-- Barra de la app -->
+      <!-- `dark`: la barra es grafito en los dos modos, como piden los logos de producto. -->
+      <div
+        class="dark flex h-14 items-center gap-2 bg-[#1c1c24] px-3 text-[var(--color-foreground)] sm:px-5"
+      >
+        <ui-dropdown>
+          <ui-button uiDropdownTrigger variant="ghost">
+            <app-brand-lockup class="text-xl" [product]="product()" />
+            <app-icon class="rotate-90" name="chevron" [size]="12" />
+          </ui-button>
+          <ui-dropdown-label>Tus productos</ui-dropdown-label>
+          @for (p of products; track p.name) {
+            <ui-dropdown-item (select)="product.set(p.name)">
+              <app-product-mark slot="icon" class="size-6!" [product]="p.name" />
+              Highstack {{ p.name }}
+            </ui-dropdown-item>
+          }
+        </ui-dropdown>
+
+        <div class="ml-auto flex items-center gap-1.5">
+          <ui-popover align="end">
+            <ui-button uiPopoverTrigger size="icon" variant="ghost">
+              <span class="relative inline-flex">
+                <app-icon name="message" [size]="17" />
+                @if (unread()) {
+                  <span
+                    class="absolute -top-1 -right-1 size-2 rounded-full bg-[var(--color-destructive)]"
+                  ></span>
+                }
+              </span>
+              <span class="sr-only">Notificaciones</span>
+            </ui-button>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-3">
+                <p class="text-sm font-semibold">Notificaciones</p>
+                @if (unread()) {
+                  <ui-badge size="sm" color="destructive">3 nuevas</ui-badge>
+                }
+              </div>
+              @for (n of notifications; track n.title) {
+                <div class="flex items-center gap-3">
+                  <app-product-mark class="size-7!" [product]="n.product" />
+                  <div>
+                    <p class="text-sm">{{ n.title }}</p>
+                    <p class="text-xs text-[var(--color-muted-foreground)]">{{ n.when }}</p>
+                  </div>
+                </div>
+              }
+              <ui-button
+                size="sm"
+                variant="outline"
+                [full]="true"
+                [disabled]="!unread()"
+                (click)="unread.set(false)"
+              >
+                Marcar como leídas
+              </ui-button>
+            </div>
+          </ui-popover>
+
+          <ui-dropdown align="end">
+            <button
+              uiDropdownTrigger
+              type="button"
+              class="hs-focus cursor-pointer rounded-full"
+              aria-label="Tu cuenta"
+            >
+              <ui-avatar size="sm" name="Sara Gil" status="online" />
+            </button>
+            <ui-dropdown-label>Sara Gil</ui-dropdown-label>
+            <ui-dropdown-item (select)="tab.set('ajustes')">Ajustes</ui-dropdown-item>
+            <ui-dropdown-item (select)="say('Aquí iría tu página de ayuda.')"
+              >Ayuda</ui-dropdown-item
+            >
+            <ui-dropdown-separator />
+            <ui-dropdown-item destructive (select)="say('Es una demo, no hay sesión que cerrar.')">
+              Cerrar sesión
+            </ui-dropdown-item>
+          </ui-dropdown>
+        </div>
+      </div>
+
+      <!-- Contenido -->
+      <div class="space-y-5 p-4 sm:p-6">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="space-y-1.5">
+            <ui-breadcrumb>
+              <ui-breadcrumb-item link="/demo">Highstack {{ product() }}</ui-breadcrumb-item>
+              <ui-breadcrumb-item>Panel</ui-breadcrumb-item>
+            </ui-breadcrumb>
+            <h2 class="text-xl font-semibold tracking-tight">Buenos días, Sara</h2>
+          </div>
+          <div class="flex gap-2">
+            <ui-button size="icon" variant="outline" uiTooltip="Actualizar" (click)="refresh()">
+              <app-icon name="refresh" [size]="16" /><span class="sr-only">Actualizar</span>
+            </ui-button>
+            <ui-button (click)="newCustomer()"
+              ><app-icon name="plus" [size]="15" />Nuevo cliente</ui-button
+            >
+          </div>
+        </div>
+
+        <ui-tabs [(value)]="tab">
+          <ui-tab value="resumen" label="Resumen">
+            <app-icon slot="icon" name="chart" [size]="15" />
+            <app-demo-overview [refreshing]="refreshing()" />
+          </ui-tab>
+          <ui-tab value="clientes" label="Clientes" [badge]="customers.count()">
+            <app-icon slot="icon" name="team" [size]="15" />
+            <app-demo-customers #customers [(creating)]="creating" />
+          </ui-tab>
+          <ui-tab value="agenda" label="Agenda">
+            <app-icon slot="icon" name="calendar" [size]="15" />
+            <app-demo-agenda />
+          </ui-tab>
+          <ui-tab value="ajustes" label="Ajustes">
+            <app-icon slot="icon" name="shield" [size]="15" />
+            <app-demo-settings />
+          </ui-tab>
+        </ui-tabs>
+      </div>
+
+      <!-- Firma de autoría -->
+      <div
+        class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 bg-[#1c1c24] px-4 py-3.5 sm:px-6"
+      >
+        <p class="flex items-center gap-2 text-xs text-[#b8b8c7]">
+          Built by <app-brand-lockup class="text-base" />
+        </p>
+        <p class="text-xs text-[#b8b8c7]">Datos de ejemplo</p>
+      </div>
+    </div>
+  </div>
+</div>

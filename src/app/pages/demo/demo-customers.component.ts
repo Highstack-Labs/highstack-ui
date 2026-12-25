@@ -1,0 +1,176 @@
+import { Component, computed, inject, model, signal } from '@angular/core';
+import { AvatarComponent } from '../../../components/atoms/avatar/avatar.component';
+import { BadgeColor, BadgeComponent } from '../../../components/atoms/badge/badge.component';
+import { ButtonComponent } from '../../../components/atoms/button/button.component';
+import { CheckboxComponent } from '../../../components/atoms/checkbox/checkbox.component';
+import { DatepickerComponent } from '../../../components/atoms/datepicker/datepicker.component';
+import { DialogService } from '../../../components/atoms/dialog/dialog.service';
+import {
+  DrawerComponent,
+  DrawerContentComponent,
+  DrawerDescriptionComponent,
+  DrawerFooterComponent,
+  DrawerHeaderComponent,
+  DrawerTitleComponent,
+} from '../../../components/atoms/drawer/drawer.component';
+import {
+  DropdownComponent,
+  DropdownItemComponent,
+  DropdownSeparatorComponent,
+  DropdownTriggerDirective,
+} from '../../../components/atoms/dropdown/dropdown.component';
+import { InputComponent } from '../../../components/atoms/input/input.component';
+import { PaginationComponent } from '../../../components/atoms/pagination/pagination.component';
+import { PhoneInputComponent } from '../../../components/atoms/phone-input/phone-input.component';
+import {
+  OptionComponent,
+  SelectComponent,
+} from '../../../components/atoms/select/select.component';
+import {
+  TableCellDirective,
+  TableComponent,
+} from '../../../components/atoms/table/table.component';
+import { TableColumn } from '../../../components/atoms/table/table.types';
+import { TextareaComponent } from '../../../components/atoms/textarea/textarea.component';
+import { ToastService } from '../../../components/atoms/toast/toast.service';
+import { IconComponent } from '../../shared/icon/icon.component';
+import { CUSTOMERS, Customer, PRODUCTS, Status } from './demo-data';
+import { Product, ProductMarkComponent } from '../../shared/brand/product-mark.component';
+
+/** Clientes: filtros, tabla con selección, alta en un panel lateral y borrado con confirmación. */
+@Component({
+  selector: 'app-demo-customers',
+  imports: [
+    AvatarComponent,
+    BadgeComponent,
+    ButtonComponent,
+    CheckboxComponent,
+    DatepickerComponent,
+    DrawerComponent,
+    DrawerContentComponent,
+    DrawerDescriptionComponent,
+    DrawerFooterComponent,
+    DrawerHeaderComponent,
+    DrawerTitleComponent,
+    DropdownComponent,
+    DropdownItemComponent,
+    DropdownSeparatorComponent,
+    DropdownTriggerDirective,
+    IconComponent,
+    InputComponent,
+    OptionComponent,
+    PaginationComponent,
+    PhoneInputComponent,
+    ProductMarkComponent,
+    SelectComponent,
+    TableCellDirective,
+    TableComponent,
+    TextareaComponent,
+  ],
+  templateUrl: './demo-customers.component.html',
+})
+export class DemoCustomersComponent {
+  private readonly dialog = inject(DialogService);
+  private readonly toast = inject(ToastService);
+
+  /** Abre el alta; la página también la abre desde su botón principal. */
+  readonly creating = model(false);
+
+  protected readonly products = PRODUCTS;
+  protected readonly columns: TableColumn[] = [
+    { field: 'name', header: 'Cliente', sortable: true },
+    { field: 'product', header: 'Producto' },
+    { field: 'status', header: 'Estado' },
+    { field: 'amount', header: 'Al mes', sortable: true, align: 'right' },
+    { field: 'id', header: '', align: 'right', width: '56px' },
+  ];
+  protected statusColor(status: Status): BadgeColor {
+    return ({ activo: 'success', prueba: 'info', pausado: 'secondary' } as const)[status];
+  }
+
+  private readonly customers = signal<readonly Customer[]>(CUSTOMERS);
+  /** Total de clientes; la página lo muestra en la pestaña. */
+  readonly count = computed(() => this.customers().length);
+  protected readonly query = signal('');
+  protected readonly status = signal('todos');
+  protected readonly page = signal(1);
+  protected readonly pageSize = signal(5);
+  protected readonly selected = signal(0);
+
+  protected readonly filtered = computed(() => {
+    const q = this.query().trim().toLowerCase();
+    const status = this.status();
+    return this.customers().filter(
+      (c) =>
+        (status === 'todos' || c.status === status) &&
+        `${c.name} ${c.company}`.toLowerCase().includes(q),
+    );
+  });
+  protected readonly totalPages = computed(() =>
+    Math.max(1, Math.ceil(this.filtered().length / this.pageSize())),
+  );
+  protected readonly rows = computed(() => {
+    const page = Math.min(this.page(), this.totalPages());
+    return this.filtered().slice((page - 1) * this.pageSize(), page * this.pageSize());
+  });
+
+  // --- Alta ---
+  protected readonly name = signal('');
+  protected readonly company = signal('');
+  protected readonly product = signal<string>('CRM');
+  protected readonly nameError = signal('');
+  protected readonly saving = signal(false);
+
+  protected filter(kind: 'query' | 'status', value: string) {
+    this[kind].set(value);
+    this.page.set(1);
+  }
+
+  protected save() {
+    if (!this.name().trim()) {
+      this.nameError.set('Escribe un nombre');
+      return;
+    }
+    this.nameError.set('');
+    this.saving.set(true);
+    // La demo no tiene servidor: simula lo que tardaría en guardar.
+    setTimeout(() => {
+      const customer: Customer = {
+        id: Date.now(),
+        name: this.name().trim(),
+        company: this.company().trim() || 'Sin empresa',
+        product: this.product() as Product,
+        status: 'prueba',
+        amount: 0,
+      };
+      this.customers.update((list) => [customer, ...list]);
+      this.saving.set(false);
+      this.creating.set(false);
+      this.page.set(1);
+      this.name.set('');
+      this.company.set('');
+      this.toast.success(`${customer.name} ya está en tu lista.`, { title: 'Cliente creado' });
+    }, 900);
+  }
+
+  protected async remove(customer: Customer) {
+    const ok = await this.dialog.confirm({
+      title: `¿Eliminar a ${customer.name}?`,
+      message: 'Se borrarán sus notas y su historial.',
+      confirmText: 'Eliminar',
+      confirmVariant: 'destructive',
+    });
+    if (!ok) return;
+
+    const before = this.customers();
+    this.customers.set(before.filter((c) => c.id !== customer.id));
+    this.toast.info(`${customer.name} salió de tu lista.`, {
+      title: 'Cliente eliminado',
+      action: { label: 'Deshacer', handler: () => this.customers.set(before) },
+    });
+  }
+
+  protected notify(message: string) {
+    this.toast.info(message, { variant: 'plain' });
+  }
+}

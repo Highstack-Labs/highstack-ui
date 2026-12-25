@@ -1,0 +1,132 @@
+<div class="space-y-5">
+  @if (showNotice()) {
+    <ui-alert
+      variant="plain"
+      type="warning"
+      title="Tu prueba termina en 5 días"
+      closable
+      (close)="showNotice.set(false)"
+    >
+      Elige un plan en Ajustes para no perder tus datos.
+    </ui-alert>
+  }
+
+  <ui-loading-overlay
+    class="rounded-[18px]"
+    [active]="refreshing()"
+    label="Actualizando…"
+    variant="bars"
+  >
+    <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      @for (s of stats; track s.label) {
+        <ui-card>
+          <ui-card-content class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-xs text-[var(--color-muted-foreground)]">{{ s.label }}</p>
+              <ui-badge size="sm" [color]="s.up ? 'success' : 'warning'">{{ s.trend }}</ui-badge>
+            </div>
+            <p class="text-2xl font-semibold tracking-tight tabular-nums">{{ s.value }}</p>
+            <ui-progress size="sm" [value]="s.progress" />
+          </ui-card-content>
+        </ui-card>
+      }
+      <ui-card>
+        <ui-card-content class="flex h-full items-center gap-4">
+          <ui-progress-ring [value]="72" />
+          <div>
+            <p class="text-sm font-semibold">Meta del mes</p>
+            <p class="text-xs text-[var(--color-muted-foreground)]">Faltan $540</p>
+          </div>
+        </ui-card-content>
+      </ui-card>
+    </div>
+  </ui-loading-overlay>
+
+  <div class="grid items-start gap-4 lg:grid-cols-2">
+    <ui-card>
+      <ui-card-header>
+        <ui-card-title>Puesta en marcha</ui-card-title>
+        <ui-card-description>Te falta poco para tener todo listo.</ui-card-description>
+      </ui-card-header>
+      <ui-card-content class="space-y-6">
+        <ui-stepper variant="progress" [steps]="steps" [(active)]="step" />
+        <div class="flex justify-end gap-2">
+          <ui-button
+            size="sm"
+            variant="outline"
+            [disabled]="step() === 0"
+            (click)="step.set(step() - 1)"
+          >
+            Atrás
+          </ui-button>
+          <ui-button size="sm" [disabled]="step() === 3" (click)="step.set(step() + 1)"
+            >Continuar</ui-button
+          >
+        </div>
+      </ui-card-content>
+    </ui-card>
+
+    <ui-card>
+      <ui-card-header>
+        <ui-card-title>Tus productos</ui-card-title>
+        <ui-card-description>Enciende los que quieras usar.</ui-card-description>
+      </ui-card-header>
+      <ui-card-content class="space-y-3">
+        <div class="grid gap-3 sm:grid-cols-2">
+          @for (p of products; track p.name) {
+            <div
+              class="overflow-hidden rounded-xl border border-[var(--color-border)] sm:last:col-span-2"
+            >
+              <div class="flex h-14 items-center bg-[#1c1c24] px-4">
+                <app-brand-lockup class="text-base" [product]="p.name" />
+              </div>
+              <div class="flex items-center justify-between gap-2 px-3 py-2">
+                <p class="text-xs text-[var(--color-muted-foreground)]">{{ p.description }}</p>
+                <ui-switch size="sm" [checked]="p.name !== 'Studio'" />
+              </div>
+            </div>
+          }
+        </div>
+      </ui-card-content>
+    </ui-card>
+
+    <ui-card>
+      <ui-card-content class="space-y-3">
+        <div class="flex items-center justify-between gap-3">
+          <ui-card-title>Actividad</ui-card-title>
+          <ui-avatar-group size="sm" [max]="3">
+            <ui-avatar size="sm" name="Sara Gil" />
+            <ui-avatar size="sm" name="Iván Peña" />
+            <ui-avatar size="sm" name="Ana Ruiz" />
+            <ui-avatar size="sm" name="Luis Mora" />
+          </ui-avatar-group>
+        </div>
+        @for (a of activity; track a.who; let last = $last) {
+          <div class="flex items-center gap-3">
+            <ui-avatar size="sm" [name]="a.who" />
+            <p class="min-w-0 flex-1 text-sm">
+              <span class="font-medium">{{ a.who }}</span>
+              <span class="text-[var(--color-muted-foreground)]"> {{ a.what }}</span>
+            </p>
+            <span class="shrink-0 text-xs text-[var(--color-muted-foreground)]">{{ a.when }}</span>
+          </div>
+          @if (!last) {
+            <ui-separator />
+          }
+        }
+      </ui-card-content>
+    </ui-card>
+
+    <ui-accordion>
+      <ui-accordion-item title="¿Cómo invito a mi equipo?">
+        En Ajustes, agrega su correo y elige qué puede ver.
+      </ui-accordion-item>
+      <ui-accordion-item title="¿Puedo cambiar de plan?">
+        Sí, cuando quieras. El cambio se aplica al instante.
+      </ui-accordion-item>
+      <ui-accordion-item title="¿Dónde veo mis recibos?">
+        Te llegan por correo el primer día de cada mes.
+      </ui-accordion-item>
+    </ui-accordion>
+  </div>
+</div>

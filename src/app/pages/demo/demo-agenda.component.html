@@ -1,0 +1,52 @@
+<div
+  class="grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-[auto_1fr] xl:grid-cols-[auto_1fr_1fr]"
+>
+  <!-- En pantallas muy angostas el calendario se desplaza dentro de su caja. -->
+  <div class="max-w-full overflow-x-auto rounded-2xl max-lg:mx-auto">
+    <ui-calendar [value]="day()" (valueChange)="selectDay($event)" />
+  </div>
+
+  <ui-card>
+    <ui-card-header>
+      <ui-card-title class="first-letter:uppercase">{{ dayLabel() }}</ui-card-title>
+    </ui-card-header>
+    <ui-card-content class="space-y-2.5">
+      @if (loading()) {
+        @for (n of [1, 2, 3]; track n) {
+          <ui-skeleton effect="shimmer" height="3.25rem" />
+        }
+      } @else {
+        @for (a of today(); track a.time + a.title) {
+          <div
+            class="flex items-center gap-3 rounded-xl border border-[var(--color-border)] px-3 py-2.5"
+          >
+            <span class="font-mono text-xs text-[var(--color-muted-foreground)]">{{ a.time }}</span>
+            <p class="min-w-0 flex-1 truncate text-sm font-medium">{{ a.title }}</p>
+            <ui-badge size="sm" variant="plain" dot [color]="kindColor[a.kind]">{{
+              a.kind
+            }}</ui-badge>
+          </div>
+        } @empty {
+          <p class="py-6 text-center text-sm text-[var(--color-muted-foreground)]">
+            Día libre, sin citas.
+          </p>
+        }
+      }
+    </ui-card-content>
+  </ui-card>
+
+  <ui-card class="lg:col-span-2 xl:col-span-1">
+    <ui-card-header>
+      <ui-card-title>Nueva cita</ui-card-title>
+    </ui-card-header>
+    <ui-card-content class="space-y-4">
+      <ui-input label="Título" placeholder="Demo con un cliente" [(value)]="title" />
+      <div class="grid gap-3 sm:grid-cols-2">
+        <ui-datepicker label="Fecha" [(value)]="date" />
+        <ui-timepicker label="Hora" [(value)]="time" />
+      </div>
+      <ui-segmented size="sm" fullWidth [options]="kinds" [(value)]="kind" />
+      <ui-button [full]="true" (click)="add()">Agendar</ui-button>
+    </ui-card-content>
+  </ui-card>
+</div>

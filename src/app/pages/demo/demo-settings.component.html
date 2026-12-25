@@ -1,0 +1,75 @@
+<div class="grid items-start gap-4 lg:grid-cols-2">
+  <ui-loading-overlay class="rounded-[18px]" [active]="saving()" label="Guardando…" variant="dots">
+    <ui-card>
+      <ui-card-header>
+        <ui-card-title>Perfil</ui-card-title>
+        <ui-card-description>Así te ve tu equipo.</ui-card-description>
+      </ui-card-header>
+      <ui-card-content class="space-y-4">
+        <div class="flex items-center gap-3">
+          <ui-avatar size="lg" shape="square" src="/hs-avatar.svg" alt="Logo de Highstack Labs" />
+          <div>
+            <p class="text-sm font-medium">Highstack Labs</p>
+            <p class="text-xs text-[var(--color-muted-foreground)]">Tu empresa</p>
+          </div>
+        </div>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <ui-input label="Nombre" value="Sara Gil" />
+          <ui-input label="Correo" type="email" value="sara@example.com" />
+        </div>
+        <ui-timezone-select label="Zona horaria" />
+        <ui-textarea
+          label="Presentación"
+          placeholder="Cuéntale a tu equipo qué haces"
+          hint="Máximo 200 caracteres."
+        />
+      </ui-card-content>
+      <ui-card-footer class="justify-end">
+        <ui-button size="sm" (click)="save()">Guardar cambios</ui-button>
+      </ui-card-footer>
+    </ui-card>
+  </ui-loading-overlay>
+
+  <div class="space-y-4">
+    <ui-card>
+      <ui-card-header>
+        <ui-card-title>Avisos</ui-card-title>
+      </ui-card-header>
+      <ui-card-content class="space-y-4">
+        <ui-switch label="Resumen diario" description="Cada mañana a las 8:00." [checked]="true" />
+        <ui-separator />
+        <ui-switch label="Avisos en el navegador" description="Cuando te mencionen." />
+        <ui-separator />
+        <ui-checkbox label="Recibir novedades de producto" [checked]="true" />
+      </ui-card-content>
+    </ui-card>
+
+    <ui-card>
+      <ui-card-content class="flex items-center justify-between gap-4">
+        <div>
+          <ui-label>Plan actual</ui-label>
+          <p class="text-lg font-semibold">{{ plan() }}</p>
+        </div>
+        <ui-button variant="outline" (click)="openPlan()">Cambiar plan</ui-button>
+      </ui-card-content>
+    </ui-card>
+  </div>
+</div>
+
+<ui-modal [(open)]="planOpen">
+  <ui-modal-header>
+    <ui-modal-title>Elige tu plan</ui-modal-title>
+    <ui-modal-description>Puedes cambiarlo cuando quieras.</ui-modal-description>
+  </ui-modal-header>
+  <ui-modal-content>
+    <ui-radio-group appearance="card" [(value)]="draft">
+      <ui-radio value="Inicial" label="Inicial" description="Gratis, hasta 2 personas" />
+      <ui-radio value="Pro" label="Pro" description="$29 al mes, hasta 10 personas" />
+      <ui-radio value="Empresa" label="Empresa" description="$99 al mes, sin límite" />
+    </ui-radio-group>
+  </ui-modal-content>
+  <ui-modal-footer>
+    <ui-button variant="outline-destructive" (click)="planOpen.set(false)">Cancelar</ui-button>
+    <ui-button (click)="applyPlan()">Aplicar</ui-button>
+  </ui-modal-footer>
+</ui-modal>

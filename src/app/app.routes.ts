@@ -44,6 +44,11 @@ export const routes: Routes = [
     children: [
       { path: '',             redirectTo: 'installation', pathMatch: 'full' },
       { path: 'installation', component: InstallationPage },
+      // Aparte: usa casi toda la librería y no hace falta cargarla para leer la documentación.
+      {
+        path: 'demo',
+        loadComponent: () => import('./pages/demo/demo.page').then((m) => m.DemoPage),
+      },
       { path: 'themes',       component: ThemesPage },
       { path: 'ai-guide',     component: AiGuidePage },
       { path: 'atoms/button', component: ButtonPage },

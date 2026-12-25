@@ -22,6 +22,7 @@ export const NAV: NavGroup[] = [
     label: 'Primeros pasos',
     items: [
       { label: 'Instalación', route: '/installation', icon: 'download' },
+      { label: 'Demo', route: '/demo', icon: 'chart' },
       { label: 'Temas', route: '/themes', icon: 'layers' },
       { label: 'Guía para IA', route: '/ai-guide', icon: 'agent' },
     ],
