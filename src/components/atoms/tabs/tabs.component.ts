@@ -21,6 +21,7 @@ import {
   CONTROL_FOCUS,
   CONTROL_PIECE,
   SEGMENT_EDGE,
+  SEGMENT_IDLE_TEXT,
   SEGMENT_KEY,
   SEGMENT_TRACK,
 } from '../../shared/field-styles';
@@ -152,7 +153,9 @@ export class TabsComponent {
       ? this.variant() === 'solid'
         ? 'text-[var(--color-primary-foreground)]'
         : 'text-[var(--color-foreground)]'
-      : 'text-[var(--color-muted-foreground)] hover:text-[var(--color-foreground)]';
+      : this.variant() === 'underline'
+        ? 'text-[var(--color-muted-foreground)] hover:text-[var(--color-foreground)]'
+        : SEGMENT_IDLE_TEXT;
     // En `underline` la pestaña deja aire hasta la línea.
     const gap = this.variant() === 'underline' ? 'mb-1.5' : '';
     return [base, size, gap, this.fullWidth() ? 'flex-1' : '', color].join(' ');
