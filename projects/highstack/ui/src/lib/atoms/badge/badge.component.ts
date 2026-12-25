@@ -19,7 +19,7 @@ const FINISH: Record<BadgeVariant, string> = {
   outline: `${TONE_TEXT} border-[length:var(--hairline,1px)] border-[color-mix(in_oklab,var(--tone)_55%,transparent)]`,
   // Texto blanco en todos: siempre va sobre una imagen o un fondo con color.
   glass:
-    'border-[length:var(--hairline,1px)] border-white/35 bg-[color-mix(in_oklab,var(--glass,var(--tone))_42%,rgb(255_255_255/0.16))] text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_1px_3px_rgb(0_0_0/0.12)] backdrop-blur-md',
+    'border-[length:var(--hairline,1px)] border-white/35 bg-[color-mix(in_oklab,var(--glass,var(--tone))_42%,rgb(255_255_255/0.16))] text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_1px_2px_rgb(0_0_0/0.07)] backdrop-blur-md',
 };
 
 /**

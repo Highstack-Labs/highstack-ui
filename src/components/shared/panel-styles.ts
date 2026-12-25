@@ -17,15 +17,15 @@ export const PANEL_SURFACE =
 
 /** Paneles pequeños anclados a un disparador. */
 export const PANEL_FLOAT =
-  '[--panel-lift:10%] rounded-2xl shadow-[0_1px_2px_rgb(16_16_30/0.048),0_16px_32px_-14px_rgb(16_16_30/0.24)]';
+  '[--panel-lift:10%] rounded-2xl shadow-[0_1px_2px_rgb(16_16_30/0.035),0_10px_22px_-12px_rgb(16_16_30/0.15)]';
 
 /** Modal y drawer: más redondos y con una sombra más amplia. */
 export const PANEL_SHEET =
-  '[--panel-lift:8%] rounded-[22px] shadow-[0_2px_6px_rgb(16_16_30/0.048),0_32px_64px_-24px_rgb(16_16_30/0.36)]';
+  '[--panel-lift:8%] rounded-[22px] shadow-[0_2px_4px_rgb(16_16_30/0.035),0_20px_44px_-22px_rgb(16_16_30/0.22)]';
 
 /** Superficies apoyadas en la página: card, table y accordion. */
 export const PANEL_REST =
-  'shadow-[0_1px_2px_rgb(16_16_30/0.04),0_10px_22px_-16px_rgb(16_16_30/0.176)]';
+  'shadow-[0_1px_2px_rgb(16_16_30/0.03),0_5px_12px_-9px_rgb(16_16_30/0.1)]';
 
 /** Línea divisoria dentro de una superficie. */
 export const PANEL_DIVIDER = 'border-[color-mix(in_oklab,var(--color-foreground)_10%,transparent)]';
@@ -42,4 +42,4 @@ export const PANEL_ITEM_HOVER =
 
 /** Botón redondo pequeño (cerrar, mes anterior y siguiente). El tamaño lo pone cada uno. */
 export const PANEL_ROUND_KEY =
-  'flex shrink-0 cursor-pointer items-center justify-center rounded-full border-[length:var(--hairline,1px)] border-[color-mix(in_oklab,var(--color-foreground)_12%,transparent)] bg-linear-to-b from-[color-mix(in_oklab,var(--color-background),white_18%)] to-[color-mix(in_oklab,color-mix(in_oklab,var(--color-background),white_10%),black_3%)] text-[var(--color-muted-foreground)] shadow-[0_1px_1.5px_rgb(0_0_0/0.08),0_3px_6px_-2px_rgb(0_0_0/0.112)] transition-colors hover:text-[var(--color-foreground)] active:shadow-[inset_0_1px_2px_rgb(0_0_0/0.112)]';
+  'flex shrink-0 cursor-pointer items-center justify-center rounded-full border-[length:var(--hairline,1px)] border-[color-mix(in_oklab,var(--color-foreground)_12%,transparent)] bg-linear-to-b from-[color-mix(in_oklab,var(--color-background),white_18%)] to-[color-mix(in_oklab,color-mix(in_oklab,var(--color-background),white_10%),black_3%)] text-[var(--color-muted-foreground)] shadow-[0_1px_1.5px_rgb(0_0_0/0.055),0_2px_4px_-2px_rgb(0_0_0/0.065)] transition-colors hover:text-[var(--color-foreground)] active:shadow-[inset_0_1px_2px_rgb(0_0_0/0.07)]';

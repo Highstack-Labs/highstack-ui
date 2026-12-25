@@ -196,7 +196,7 @@ export class FileUploadComponent implements ControlValueAccessor {
       lg: 'flex-col gap-2.5 px-6 py-10 text-center text-base rounded-[18px]',
     };
     // Con foco se eleva como los demás campos, y la línea se vuelve continua.
-    const base = `flex w-full items-center border-dashed transition-[color,background-color,border-color,box-shadow,opacity] ${FIELD_WELL} peer-focus-visible:border-solid peer-focus-visible:shadow-[0_1px_2px_rgb(0_0_0/0.048),0_5px_12px_-4px_rgb(0_0_0/0.128)]`;
+    const base = `flex w-full items-center border-dashed transition-[color,background-color,border-color,box-shadow,opacity] ${FIELD_WELL} peer-focus-visible:border-solid peer-focus-visible:shadow-[0_1px_2px_rgb(0_0_0/0.035),0_3px_8px_-3px_rgb(0_0_0/0.07)]`;
     const active =
       'border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_45%)] bg-[color-mix(in_oklab,var(--color-accent),oklch(0.55_0.07_286)_2%)]!';
     const idle = `${FIELD_EDGE} peer-focus-visible:border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_32%)] ${this.editable() ? 'hover:border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_32%)]' : ''}`;

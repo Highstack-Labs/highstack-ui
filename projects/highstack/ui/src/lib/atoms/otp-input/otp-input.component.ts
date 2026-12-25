@@ -214,7 +214,7 @@ export class OtpInputComponent implements ControlValueAccessor {
       lg: 'h-13 w-12 text-xl rounded-[14px]',
     };
     const lift = active
-      ? '-translate-y-0.5 shadow-[0_1px_2px_rgb(0_0_0/0.048),0_5px_12px_-4px_rgb(0_0_0/0.128)]!'
+      ? '-translate-y-0.5 shadow-[0_1px_2px_rgb(0_0_0/0.035),0_3px_8px_-3px_rgb(0_0_0/0.07)]!'
       : '';
     const edge = this.hasError()
       ? 'border-[var(--color-destructive)]'

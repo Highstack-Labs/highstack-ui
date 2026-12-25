@@ -328,7 +328,7 @@ export class KanbanComponent {
   );
   protected readonly ghostClasses = computed(
     () =>
-      `pointer-events-none fixed top-0 left-0 rotate-2 cursor-grabbing ${this.cardSize()} [--panel-lift:10%] ${PANEL_SURFACE} shadow-[0_18px_36px_-12px_rgb(16_16_30/0.4)]`,
+      `pointer-events-none fixed top-0 left-0 rotate-2 cursor-grabbing ${this.cardSize()} [--panel-lift:10%] ${PANEL_SURFACE} shadow-[0_12px_26px_-12px_rgb(16_16_30/0.25)]`,
   );
   protected isOver({ cards, limit }: KanbanColumn): boolean {
     return limit !== undefined && cards.length > limit;

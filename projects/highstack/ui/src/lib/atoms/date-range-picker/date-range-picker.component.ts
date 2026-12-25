@@ -313,7 +313,7 @@ export class DateRangePickerComponent implements ControlValueAccessor {
       lg: 'h-10 gap-2 pr-3.5 text-base rounded-[14px]',
     };
     const lift =
-      'has-[[data-trigger]:focus-visible]:shadow-[0_1px_2px_rgb(0_0_0/0.048),0_5px_12px_-4px_rgb(0_0_0/0.128)] has-aria-expanded:shadow-[0_1px_2px_rgb(0_0_0/0.048),0_5px_12px_-4px_rgb(0_0_0/0.128)]';
+      'has-[[data-trigger]:focus-visible]:shadow-[0_1px_2px_rgb(0_0_0/0.035),0_3px_8px_-3px_rgb(0_0_0/0.07)] has-aria-expanded:shadow-[0_1px_2px_rgb(0_0_0/0.035),0_3px_8px_-3px_rgb(0_0_0/0.07)]';
     const state = this.hasError()
       ? 'border-[var(--color-destructive)]'
       : `${FIELD_EDGE} has-[[data-trigger]:focus-visible]:border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_32%)] has-aria-expanded:border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_32%)]`;

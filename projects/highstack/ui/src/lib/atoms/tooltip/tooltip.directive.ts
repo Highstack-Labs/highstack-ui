@@ -26,9 +26,9 @@ const BASE =
 
 /** Cada estilo define los colores de la superficie; la flecha los reutiliza. */
 const VARIANT: Record<TooltipVariant, string> = {
-  dark: '[--tip-top:color-mix(in_oklab,var(--color-foreground),white_20%)] [--tip-bottom:color-mix(in_oklab,var(--color-foreground),black_6%)] [--tip-line:color-mix(in_oklab,var(--color-foreground),var(--color-background)_12%)] text-[var(--color-background)] shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_2px_4px_rgb(16_16_30/0.096),0_10px_20px_-8px_rgb(16_16_30/0.32)]',
+  dark: '[--tip-top:color-mix(in_oklab,var(--color-foreground),white_20%)] [--tip-bottom:color-mix(in_oklab,var(--color-foreground),black_6%)] [--tip-line:color-mix(in_oklab,var(--color-foreground),var(--color-background)_12%)] text-[var(--color-background)] shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_1px_3px_rgb(16_16_30/0.06),0_6px_14px_-8px_rgb(16_16_30/0.2)]',
   light:
-    '[--tip-top:color-mix(in_oklab,var(--color-background),white_12%)] [--tip-bottom:color-mix(in_oklab,color-mix(in_oklab,var(--color-background),white_7%),oklch(0.55_0.07_286)_4%)] [--tip-line:color-mix(in_oklab,var(--color-input),var(--color-foreground)_10%)] text-[var(--color-foreground)] shadow-[0_1px_2px_rgb(16_16_30/0.048),0_10px_22px_-8px_rgb(16_16_30/0.224)]',
+    '[--tip-top:color-mix(in_oklab,var(--color-background),white_12%)] [--tip-bottom:color-mix(in_oklab,color-mix(in_oklab,var(--color-background),white_7%),oklch(0.55_0.07_286)_4%)] [--tip-line:color-mix(in_oklab,var(--color-input),var(--color-foreground)_10%)] text-[var(--color-foreground)] shadow-[0_1px_2px_rgb(16_16_30/0.035),0_6px_14px_-8px_rgb(16_16_30/0.14)]',
 };
 
 /** Hacia dónde queda el trigger: de ahí nace la animación. */

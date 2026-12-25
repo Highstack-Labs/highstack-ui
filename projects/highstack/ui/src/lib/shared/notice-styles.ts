@@ -26,14 +26,14 @@ export const NOTICE_PLAIN =
 
 /** Sombras: `FLOAT` para lo que flota (toast) y `REST` para lo que va apoyado en la página. */
 export const NOTICE_SOFT_FLOAT =
-  'shadow-[inset_0_1px_0_color-mix(in_oklab,var(--color-background)_60%,transparent),0_1px_2px_rgb(16_16_30/0.04),0_14px_24px_-12px_color-mix(in_oklab,var(--tone)_36%,transparent)]';
+  'shadow-[inset_0_1px_0_color-mix(in_oklab,var(--color-background)_60%,transparent),0_1px_2px_rgb(16_16_30/0.03),0_8px_16px_-10px_color-mix(in_oklab,var(--tone)_20%,transparent)]';
 export const NOTICE_SOFT_REST =
-  'shadow-[inset_0_1px_0_color-mix(in_oklab,var(--color-background)_60%,transparent),0_1px_2px_rgb(16_16_30/0.04),0_8px_16px_-12px_color-mix(in_oklab,var(--tone)_28%,transparent)]';
+  'shadow-[inset_0_1px_0_color-mix(in_oklab,var(--color-background)_60%,transparent),0_1px_2px_rgb(16_16_30/0.03),0_4px_10px_-8px_color-mix(in_oklab,var(--tone)_15%,transparent)]';
 export const NOTICE_PLAIN_FLOAT =
-  'shadow-[inset_0_1px_0_color-mix(in_oklab,var(--color-background),white_30%),0_1px_2px_rgb(16_16_30/0.048),0_14px_24px_-12px_rgb(16_16_30/0.208)]';
+  'shadow-[inset_0_1px_0_color-mix(in_oklab,var(--color-background),white_30%),0_1px_2px_rgb(16_16_30/0.035),0_8px_16px_-10px_rgb(16_16_30/0.13)]';
 export const NOTICE_PLAIN_REST =
-  'shadow-[inset_0_1px_0_color-mix(in_oklab,var(--color-background),white_30%),0_1px_2px_rgb(16_16_30/0.048),0_8px_16px_-12px_rgb(16_16_30/0.144)]';
+  'shadow-[inset_0_1px_0_color-mix(in_oklab,var(--color-background),white_30%),0_1px_2px_rgb(16_16_30/0.035),0_4px_10px_-8px_rgb(16_16_30/0.08)]';
 
 /** Botón de acción dentro de un aviso teñido. */
 export const NOTICE_SOFT_KEY =
-  'border-[length:var(--hairline,1px)] border-[color-mix(in_oklab,var(--tone)_40%,transparent)] bg-[color-mix(in_oklab,var(--color-background)_65%,transparent)] shadow-[0_1px_2px_rgb(0_0_0/0.064)] transition-colors hover:bg-[var(--color-background)]';
+  'border-[length:var(--hairline,1px)] border-[color-mix(in_oklab,var(--tone)_40%,transparent)] bg-[color-mix(in_oklab,var(--color-background)_65%,transparent)] shadow-[0_1px_2px_rgb(0_0_0/0.04)] transition-colors hover:bg-[var(--color-background)]';

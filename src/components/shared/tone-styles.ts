@@ -33,16 +33,16 @@ export const TONE_TEXT =
 
 /** Teñido para piezas pequeñas: claro arriba, más color hacia la esquina de abajo. */
 export const TONE_SOFT =
-  'border-[length:var(--hairline,1px)] border-[color-mix(in_oklab,var(--edge,var(--tone))_30%,var(--color-background))] bg-[image:linear-gradient(155deg,color-mix(in_oklab,var(--color-background),var(--wash,var(--tone))_4%)_15%,color-mix(in_oklab,var(--color-background),var(--wash,var(--tone))_var(--tint,34%)))] shadow-[0_1px_2px_color-mix(in_oklab,var(--tone)_13%,transparent)]';
+  'border-[length:var(--hairline,1px)] border-[color-mix(in_oklab,var(--edge,var(--tone))_30%,var(--color-background))] bg-[image:linear-gradient(155deg,color-mix(in_oklab,var(--color-background),var(--wash,var(--tone))_4%)_15%,color-mix(in_oklab,var(--color-background),var(--wash,var(--tone))_var(--tint,34%)))] shadow-[0_1px_2px_color-mix(in_oklab,var(--tone)_8%,transparent)]';
 
 /** Claro y neutro, como una tecla pequeña: el color queda para el punto o el ícono. */
 export const TONE_PLAIN =
-  'border-[length:var(--hairline,1px)] border-[color-mix(in_oklab,var(--color-foreground)_12%,transparent)] bg-linear-to-b from-[color-mix(in_oklab,var(--color-background),white_14%)] to-[color-mix(in_oklab,color-mix(in_oklab,var(--color-background),white_8%),oklch(0.55_0.07_286)_6%)] text-[var(--color-foreground)] shadow-[0_1px_2px_rgb(16_16_30/0.08)]';
+  'border-[length:var(--hairline,1px)] border-[color-mix(in_oklab,var(--color-foreground)_12%,transparent)] bg-linear-to-b from-[color-mix(in_oklab,var(--color-background),white_14%)] to-[color-mix(in_oklab,color-mix(in_oklab,var(--color-background),white_8%),oklch(0.55_0.07_286)_6%)] text-[var(--color-foreground)] shadow-[0_1px_2px_rgb(16_16_30/0.05)]';
 
 /** Relleno pleno con un filo de luz, a juego con ui-button. */
 export const TONE_SOLID =
-  'bg-linear-to-b from-[color-mix(in_oklab,var(--tone),white_14%)] to-[var(--tone)] text-[var(--tone-fg)] shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_1px_2px_rgb(0_0_0/0.096)]';
+  'bg-linear-to-b from-[color-mix(in_oklab,var(--tone),white_14%)] to-[var(--tone)] text-[var(--tone-fg)] shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_1px_2px_rgb(0_0_0/0.06)]';
 
 /** Relleno brillante para piezas pequeñas: el material de ui-button, con un reflejo arriba. */
 export const TONE_GLOSS =
-  'bg-[image:radial-gradient(70%_70%_at_35%_0%,rgb(255_255_255/0.38),transparent),linear-gradient(color-mix(in_oklab,var(--tone),white_16%),var(--tone)_65%,color-mix(in_oklab,var(--tone),black_8%))] text-[var(--tone-fg)] shadow-[inset_0_0.5px_0_rgb(255_255_255/0.4),0_1px_2px_rgb(16_16_30/0.16)]';
+  'bg-[image:radial-gradient(70%_70%_at_35%_0%,rgb(255_255_255/0.38),transparent),linear-gradient(color-mix(in_oklab,var(--tone),white_16%),var(--tone)_65%,color-mix(in_oklab,var(--tone),black_8%))] text-[var(--tone-fg)] shadow-[inset_0_0.5px_0_rgb(255_255_255/0.4),0_1px_2px_rgb(16_16_30/0.1)]';

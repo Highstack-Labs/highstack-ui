@@ -208,7 +208,7 @@ export class ChatComponent {
 
   protected readonly composerClasses = computed(
     () =>
-      `mt-3 flex items-end gap-1 transition-[border-color,box-shadow] ${this.small() ? 'rounded-[14px] p-1' : 'rounded-[18px] p-1.5'} ${FIELD_WELL} ${FIELD_EDGE} focus-within:border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_32%)] focus-within:shadow-[0_1px_2px_rgb(0_0_0/0.048),0_5px_12px_-4px_rgb(0_0_0/0.128)] ${this.disabled() ? 'opacity-50' : ''}`,
+      `mt-3 flex items-end gap-1 transition-[border-color,box-shadow] ${this.small() ? 'rounded-[14px] p-1' : 'rounded-[18px] p-1.5'} ${FIELD_WELL} ${FIELD_EDGE} focus-within:border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_32%)] focus-within:shadow-[0_1px_2px_rgb(0_0_0/0.035),0_3px_8px_-3px_rgb(0_0_0/0.07)] ${this.disabled() ? 'opacity-50' : ''}`,
   );
   protected readonly boxClasses = computed(
     () =>
