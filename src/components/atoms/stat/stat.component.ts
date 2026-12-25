@@ -1,5 +1,7 @@
 import { Component, booleanAttribute, computed, input, signal } from '@angular/core';
 import { BadgeColor, BadgeComponent } from '../badge/badge.component';
+import { IconComponent } from '../icon/icon.component';
+import { iconArrowDownRight, iconArrowUpRight, iconMinus } from '../icon/icons';
 import { SkeletonComponent } from '../loading/loading.component';
 import { smoothPath } from '../../shared/chart';
 import { PANEL_FLOAT, PANEL_REST, PANEL_SURFACE } from '../../shared/panel-styles';
@@ -24,7 +26,7 @@ let nextId = 0;
 @Component({
   selector: 'ui-stat',
   templateUrl: './stat.component.html',
-  imports: [BadgeComponent, SkeletonComponent],
+  imports: [BadgeComponent, IconComponent, SkeletonComponent],
   host: { role: 'group', '[attr.aria-label]': 'label()', class: HOST },
 })
 export class StatComponent {
@@ -67,8 +69,7 @@ export class StatComponent {
     return {
       color,
       text: `${sign}${amount} %`,
-      icon:
-        direction > 0 ? 'M7 17 17 7M8 7h9v9' : direction < 0 ? 'M7 7l10 10M17 8v9H8' : 'M5 12h14',
+      icon: direction > 0 ? iconArrowUpRight : direction < 0 ? iconArrowDownRight : iconMinus,
     };
   });
 

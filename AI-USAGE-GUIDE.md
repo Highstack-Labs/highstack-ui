@@ -128,7 +128,7 @@ Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Selec
 ```html
 <ui-button variant="gradient" size="lg">Empezar</ui-button>
 <ui-button variant="outline" [loading]="cargando">Guardar</ui-button>
-<ui-button size="icon" variant="ghost"><svg>…</svg></ui-button>
+<ui-button size="icon" variant="ghost" aria-label="Agregar"><ui-icon [icon]="iconPlus" /></ui-button>
 ```
 
 ### Input
@@ -141,7 +141,7 @@ Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Selec
 
 ```html
 <ui-input label="Email" type="email" placeholder="tu@correo.com" [(value)]="email" hint="No lo compartiremos." />
-<ui-input placeholder="Buscar…"><svg slot="prefix">…</svg></ui-input>
+<ui-input placeholder="Buscar…"><ui-icon slot="prefix" [icon]="iconSearch" /></ui-input>
 <ui-input label="Contraseña" type="password" />  <!-- trae ojito; [passwordToggle]="false" para quitarlo -->
 ```
 
@@ -294,7 +294,7 @@ marcar(archivo: File, estado: FileUploadState) {
 `SegmentedComponent` · `<ui-segmented>`
 - Selección única con apariencia de botones conectados (segmented control). Data-driven.
 - `value` (model), `options` (`SegmentedOption[]`), `size` (`'xs'|'sm'|'md'|'lg'`, mismas alturas que `ui-button`), `fullWidth`, `disabled`, `name`, `id`, `hint`, `error`, `required`, `invalid`, `touched`, `errors`.
-- `SegmentedOption`: `{ value, label, icon?, disabled? }` (`icon` es SVG inline opcional).
+- `SegmentedOption`: `{ value, label, icon?, disabled? }` (`icon`: opcional, uno del set como `iconList`, o un SVG inline).
 - Forms: `[(value)]`, `[formField]`, `formControlName`, `ngModel`.
 
 ```html
@@ -451,6 +451,31 @@ marcar(archivo: File, estado: FileUploadState) {
 // Arrancar en la zona del propio dispositivo:
 import { getLocalTimezone } from '@highstacklabs2026/ui';
 zona = signal(getLocalTimezone());
+```
+
+### Icon
+`IconComponent` · `<ui-icon>`
+- `icon` (**requerido**, `IconData`): una constante del set, no un nombre en texto. Hay que importarla **y** exponerla en la clase.
+- `look`: `'line' | 'soft'` (def. `'line'`). **`line`** para controles (botones, campos, menús); **`soft`**, con relleno tenue del color del tema, desde 20 px (Stat, tarjetas, piezas grandes).
+- `size`: `number` en px (def. `16`) · `inherit`: boolean, el `soft` usa el color del texto (sobre rellenos de color, como el círculo de Empty State) · `label`: string, solo si el icono va solo y nada más dice qué significa.
+- El trazo se ajusta solo al tamaño. En un botón de solo icono, el nombre va en el `aria-label` del botón.
+- Sirve en todos los `[slot=icon]`, `[slot=prefix]` y `[slot=suffix]`. Si falta un icono, esos espacios aceptan cualquier `<svg>`.
+- Iconos (69): `iconHome`, `iconSearch`, `iconMenu`, `iconMore`, `iconChevronDown`, `iconChevronUp`, `iconChevronLeft`, `iconChevronRight`, `iconArrowLeft`, `iconArrowRight`, `iconArrowUpRight`, `iconArrowDownRight`, `iconExternal`, `iconSidebar`, `iconList`, `iconGrid`, `iconPlus`, `iconMinus`, `iconCheck`, `iconClose`, `iconCopy`, `iconEdit`, `iconTrash`, `iconDownload`, `iconUpload`, `iconSave`, `iconShare`, `iconSend`, `iconRefresh`, `iconFilter`, `iconLink`, `iconLogOut`, `iconEye`, `iconEyeOff`, `iconUser`, `iconTeam`, `iconMessage`, `iconMail`, `iconPhone`, `iconBell`, `iconAgent`, `iconCalendar`, `iconCalendarClock`, `iconClock`, `iconDocument`, `iconFolder`, `iconImage`, `iconInbox`, `iconTag`, `iconStar`, `iconChart`, `iconCreditCard`, `iconMapPin`, `iconSettings`, `iconShield`, `iconLock`, `iconCloud`, `iconGlobe`, `iconLayers`, `iconCode`, `iconFlow`, `iconDesktop`, `iconMobile`, `iconBolt`, `iconSun`, `iconMoon`, `iconInfo`, `iconAlert`, `iconWarning`.
+
+```ts
+import { ButtonComponent, IconComponent, iconPlus, iconTeam } from '@highstacklabs2026/ui';
+
+@Component({
+  imports: [ButtonComponent, IconComponent],
+  template: `
+    <ui-button><ui-icon [icon]="iconPlus" /> Nuevo</ui-button>
+    <ui-icon [icon]="iconTeam" look="soft" size="24" />
+  `,
+})
+export class Demo {
+  protected readonly iconPlus = iconPlus;
+  protected readonly iconTeam = iconTeam;
+}
 ```
 
 ### Badge
@@ -732,8 +757,8 @@ this.toast.show({ type: 'info', message: 'Eliminado', action: { label: 'Deshacer
   <ui-sidebar [(open)]="menu" [(collapsed)]="contraido">
     <strong slot="header">Mi app</strong>
     <ui-sidebar-group label="Ventas">
-      <ui-sidebar-item label="Clientes" link="/clientes" [badge]="12"><svg slot="icon">…</svg></ui-sidebar-item>
-      <ui-sidebar-item label="Reportes"><svg slot="icon">…</svg>
+      <ui-sidebar-item label="Clientes" link="/clientes" [badge]="12"><ui-icon slot="icon" [icon]="iconTeam" /></ui-sidebar-item>
+      <ui-sidebar-item label="Reportes"><ui-icon slot="icon" [icon]="iconChart" />
         <ui-sidebar-item label="Por mes" link="/reportes/mes" />
       </ui-sidebar-item>
     </ui-sidebar-group>
@@ -903,7 +928,7 @@ this.toast.show({ type: 'info', message: 'Eliminado', action: { label: 'Deshacer
 `TimelineComponent` + `TimelineItemComponent` · `<ui-timeline>` + `<ui-timeline-item>`
 - La historia de algo, suceso a suceso. Para un proceso con pasos fijos y uno activo usa `ui-stepper`.
 - Línea: `size` (`'sm'|'md'`).
-- Suceso: `title` (**requerido**), `time` (string ya escrito: «Hace 5 min»), `color` (`'primary'|'secondary'|'info'|'success'|'warning'|'destructive'`, def. `'secondary'`), `pending` (todavía no ocurre: punto hueco y línea punteada). El contenido es el detalle. Slot `[slot=icon]` (**un `<svg>`**) cambia el punto por una pieza con ícono.
+- Suceso: `title` (**requerido**), `time` (string ya escrito: «Hace 5 min»), `color` (`'primary'|'secondary'|'info'|'success'|'warning'|'destructive'`, def. `'secondary'`), `pending` (todavía no ocurre: punto hueco y línea punteada). El contenido es el detalle. Slot `[slot=icon]` (un `<ui-icon>` o un `<svg>`) cambia el punto por una pieza con ícono.
 
 ```html
 <ui-timeline>
@@ -979,6 +1004,7 @@ cols: TableColumn[] = [
 ```
 ButtonComponent, InputComponent, NumberInputComponent, TextareaComponent, PhoneInputComponent, OtpInputComponent, FileUploadComponent, FileUploadState (tipo), FileRejection (tipo), LabelComponent, CheckboxComponent, SwitchComponent, SliderComponent,
 RadioGroupComponent, RadioComponent, SegmentedComponent, SelectComponent, OptionComponent, ComboboxComponent, ComboboxOption (tipo),
+IconComponent, IconData (tipo), IconLook (tipo), icon* (constantes: iconPlus, iconSearch…),
 CalendarComponent, DatepickerComponent, DateRangePickerComponent, DateRange (tipo), DateRangePreset (tipo), commonDateRanges, MonthPickerComponent, DateTimePickerComponent, TimepickerComponent, TimezoneSelectComponent,
 BadgeComponent, AvatarComponent, AvatarGroupComponent,
 CardComponent, CardHeaderComponent, CardTitleComponent, CardDescriptionComponent, CardContentComponent, CardFooterComponent, StatComponent, BarChartComponent, LineChartComponent, DonutChartComponent, ChartSeries (tipo), DonutSegment (tipo),

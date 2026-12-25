@@ -2,6 +2,8 @@ import { Component, computed, input } from '@angular/core';
 import { CONTROL_PIECE } from '../../shared/field-styles';
 import { PANEL_SURFACE } from '../../shared/panel-styles';
 import { TONE } from '../../shared/tone-styles';
+import { IconComponent } from '../icon/icon.component';
+import { iconInbox } from '../icon/icons';
 
 export type EmptyStateSize = 'sm' | 'md' | 'lg';
 
@@ -23,11 +25,14 @@ const SIDE_CARD = `${CARD} top-[1em] h-[4.8em] w-[4.6em]`;
  */
 @Component({
   selector: 'ui-empty-state',
+  imports: [IconComponent],
   templateUrl: './empty-state.component.html',
   // Sin `title` en el elemento: el navegador lo mostraría como globo al pasar el mouse.
   host: { '[class]': 'hostClasses()', '[attr.title]': 'null' },
 })
 export class EmptyStateComponent {
+  protected readonly iconInbox = iconInbox;
+
   readonly title = input.required<string>();
   readonly description = input<string>('');
   readonly size = input<EmptyStateSize>('md');

@@ -14,6 +14,8 @@ import {
   PROGRESS_FILL,
   PROGRESS_TRACK,
 } from '../../shared/field-styles';
+import { IconComponent } from '../icon/icon.component';
+import { iconCheck } from '../icon/icons';
 
 export type StepperOrientation = 'horizontal' | 'vertical';
 /** `circles` = círculos numerados conectados; `progress` = barra de progreso. */
@@ -59,6 +61,7 @@ export interface StepState {
  */
 @Component({
   selector: 'ui-stepper',
+  imports: [IconComponent],
   templateUrl: './stepper.component.html',
   // --step es el diámetro del círculo; conectores y barra se calculan a partir de él.
   host: {
@@ -68,6 +71,8 @@ export interface StepState {
   },
 })
 export class StepperComponent {
+  protected readonly iconCheck = iconCheck;
+
   /** Índice del paso activo (0-based). Two-way: `[(active)]`. */
   readonly active = model<number>(0);
 

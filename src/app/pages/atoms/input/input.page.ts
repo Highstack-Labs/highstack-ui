@@ -8,10 +8,13 @@ import { DemoBlockComponent } from '../../../shared/demo-block/demo-block.compon
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { PageNavService, PageSection } from '../../../shared/page-nav.service';
 import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.component';
+import { IconComponent } from '../../../../components/atoms/icon/icon.component';
+import { iconCheck, iconSearch } from '../../../../components/atoms/icon/icons';
 
 @Component({
   selector: 'app-input-page',
   imports: [
+    IconComponent,
     ApiTableComponent,
     PageHeaderComponent,
     InputComponent,
@@ -23,6 +26,9 @@ import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.c
   templateUrl: './input.page.html',
 })
 export class InputPage implements AfterViewInit {
+  protected readonly iconCheck = iconCheck;
+  protected readonly iconSearch = iconSearch;
+
   private readonly destroyRef = inject(DestroyRef);
   private readonly pageNav = inject(PageNavService);
 
@@ -85,11 +91,11 @@ export class InputPage implements AfterViewInit {
 />`;
 
   readonly iconsCode = `<ui-input placeholder="Buscar...">
-  <svg slot="prefix"><!-- ícono lupa --></svg>
+  <ui-icon slot="prefix" [icon]="iconSearch" />
 </ui-input>
 
 <ui-input type="email" placeholder="tu@correo.com">
-  <svg slot="suffix"><!-- ícono check --></svg>
+  <ui-icon slot="suffix" [icon]="iconCheck" />
 </ui-input>`;
 
   readonly sizesCode = `<ui-input size="sm" placeholder="Small" />

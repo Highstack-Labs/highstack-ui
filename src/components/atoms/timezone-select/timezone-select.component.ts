@@ -28,6 +28,8 @@ import {
   toTimezoneOption,
 } from './timezone-utils';
 import { PANEL_ITEM, PANEL_ITEM_ACTIVE, PANEL_ITEM_HOVER } from '../../shared/panel-styles';
+import { IconComponent } from '../icon/icon.component';
+import { iconCheck, iconClock } from '../icon/icons';
 
 export type TimezoneSelectSize = 'sm' | 'md' | 'lg';
 
@@ -72,6 +74,7 @@ let nextId = 0;
   selector: 'ui-timezone-select',
   templateUrl: './timezone-select.component.html',
   imports: [
+    IconComponent,
     LabelComponent,
     ModalComponent,
     ModalHeaderComponent,
@@ -88,6 +91,9 @@ let nextId = 0;
   ],
 })
 export class TimezoneSelectComponent implements ControlValueAccessor {
+  protected readonly iconCheck = iconCheck;
+  protected readonly iconClock = iconClock;
+
   protected readonly itemClasses = PANEL_ITEM;
   protected readonly itemActiveClasses = PANEL_ITEM_ACTIVE;
   protected readonly itemHoverClasses = PANEL_ITEM_HOVER;

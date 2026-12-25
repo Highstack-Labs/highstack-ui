@@ -10,6 +10,8 @@ import {
 } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { IconComponent } from '../icon/icon.component';
+import { IconData } from '../icon/icons';
 import {
   CONTROL_FOCUS,
   SEGMENT_EDGE,
@@ -24,8 +26,8 @@ export type SegmentedSize = 'xs' | 'sm' | 'md' | 'lg';
 export interface SegmentedOption {
   value: string;
   label: string;
-  /** SVG inline opcional mostrado a la izquierda del label. */
-  icon?: string;
+  /** Icono opcional a la izquierda del label: uno del set (`iconList`) o un SVG inline. */
+  icon?: IconData | string;
   disabled?: boolean;
 }
 
@@ -43,6 +45,7 @@ let nextId = 0;
  */
 @Component({
   selector: 'ui-segmented',
+  imports: [IconComponent],
   templateUrl: './segmented.component.html',
   host: { class: 'block' },
   providers: [
@@ -91,9 +94,14 @@ export class SegmentedComponent implements ControlValueAccessor {
     this.errorMessage() || this.hint() ? `${this.id()}-desc` : null,
   );
 
+  protected iconData(icon: SegmentedOption['icon']): IconData | null {
+    return typeof icon === 'object' ? icon : null;
+  }
+
   /** Cache de SVGs saneados para no rehacer el trabajo en cada CD. */
   private readonly safeIcons = new Map<string, SafeHtml>();
-  protected safeIcon(icon: string): SafeHtml {
+  protected safeIcon(icon: SegmentedOption['icon']): SafeHtml | null {
+    if (typeof icon !== 'string') return null;
     let safe = this.safeIcons.get(icon);
     if (!safe) {
       safe = this.sanitizer.bypassSecurityTrustHtml(icon);

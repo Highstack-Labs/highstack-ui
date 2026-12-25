@@ -160,7 +160,7 @@ El mensaje se renderiza debajo del control (en Radio, debajo del grupo). Con Rea
 ```html
 <ui-input label="Email" type="email" placeholder="tu@correo.com" [(value)]="email" hint="No lo compartiremos." />
 <ui-input label="Contraseña" type="password" />
-<ui-input placeholder="Buscar…"><svg slot="prefix">…</svg></ui-input>
+<ui-input placeholder="Buscar…"><ui-icon slot="prefix" [icon]="iconSearch" /></ui-input>
 ```
 
 | Prop             | Tipo                                                                    | Default  |
@@ -378,7 +378,7 @@ Selección única con apariencia de botones conectados. Data-driven.
 | `size`      | `'xs' \| 'sm' \| 'md' \| 'lg'`| `'md'`  |
 | `fullWidth` | `boolean`              | `false` |
 
-`SegmentedOption`: `{ value, label, icon?, disabled? }` (`icon` es SVG inline). Más `name`, `id`, `hint`, `error`, `required` y el contrato de validación.
+`SegmentedOption`: `{ value, label, icon?, disabled? }` (`icon`: uno del set, como `iconList`, o un SVG inline). Más `name`, `id`, `hint`, `error`, `required` y el contrato de validación.
 
 ### `<ui-select>` + `<ui-option>`
 
@@ -489,6 +489,22 @@ Selector de un periodo, con dos meses a la vista y atajos opcionales.
 
 Más `placeholder`, `label`, `hint`, `error`, `weekStartsOn`, `disabled`, `readonly`, `required` y el contrato de validación. Los dos días están incluidos, y el valor solo cambia cuando el rango está completo.
 
+### `<ui-icon>`
+
+```html
+<ui-button><ui-icon [icon]="iconPlus" /> Nuevo</ui-button>
+<ui-icon [icon]="iconTeam" look="soft" size="24" />
+```
+
+| Prop      | Tipo                  | Default  |
+| --------- | --------------------- | -------- |
+| `icon`    | `IconData` (requerido) | —        |
+| `look`    | `'line' \| 'soft'`    | `'line'` |
+| `size`    | `number` (px)         | `16`     |
+| `inherit` | `boolean`             | `false`  |
+| `label`   | `string`              | `''`     |
+
+Cada icono es una constante (`iconPlus`, `iconSearch`…): tu app solo carga los que importes. `line` es para controles; `soft`, con un relleno tenue del color del tema, luce desde 20 px. `inherit` hace que el suave use el color del texto, para ponerlo sobre un relleno de color. El set completo está en la página Icon del sitio.
 ### `<ui-month-picker>`
 
 Mes y año: el periodo de un reporte, una nómina o un vencimiento. El valor es un string `'YYYY-MM'`.
@@ -898,8 +914,8 @@ Navegación lateral. Se contrae a solo iconos y, por debajo de 768 px, se abre c
   <ui-sidebar [(open)]="menu" [(collapsed)]="contraido">
     <strong slot="header">Mi app</strong>
     <ui-sidebar-group label="Ventas">
-      <ui-sidebar-item label="Clientes" link="/clientes" [badge]="12"><svg slot="icon">…</svg></ui-sidebar-item>
-      <ui-sidebar-item label="Reportes"><svg slot="icon">…</svg>
+      <ui-sidebar-item label="Clientes" link="/clientes" [badge]="12"><ui-icon slot="icon" [icon]="iconTeam" /></ui-sidebar-item>
+      <ui-sidebar-item label="Reportes"><ui-icon slot="icon" [icon]="iconChart" />
         <ui-sidebar-item label="Por mes" link="/reportes/mes" />
       </ui-sidebar-item>
     </ui-sidebar-group>
@@ -1070,7 +1086,7 @@ La historia de un cliente, un pedido o un documento, suceso a suceso.
 </ui-timeline>
 ```
 
-`<ui-timeline>`: `size` (`'sm' | 'md'`). `<ui-timeline-item>`: `title` (**requerido**), `time`, `color` (`'primary' | 'secondary' | 'info' | 'success' | 'warning' | 'destructive'`), `pending`, y el slot `[slot=icon]` con un `<svg>`.
+`<ui-timeline>`: `size` (`'sm' | 'md'`). `<ui-timeline-item>`: `title` (**requerido**), `time`, `color` (`'primary' | 'secondary' | 'info' | 'success' | 'warning' | 'destructive'`), `pending`, y el slot `[slot=icon]` con un `<ui-icon>` o un `<svg>`.
 
 ### `<ui-table>`
 
@@ -1192,6 +1208,7 @@ Pon `decorative="false"` si el separador divide grupos con significado semántic
 ```
 ButtonComponent, InputComponent, NumberInputComponent, OtpInputComponent, TextareaComponent, FileUploadComponent, FileUploadState (tipo), FileRejection (tipo), LabelComponent, CheckboxComponent, SwitchComponent, SliderComponent,
 RadioGroupComponent, RadioComponent, SegmentedComponent, SelectComponent, OptionComponent, ComboboxComponent, ComboboxOption (tipo),
+IconComponent, IconData (tipo), IconLook (tipo), icon* (constantes: iconPlus, iconSearch…),
 CalendarComponent, DatepickerComponent, DateRangePickerComponent, DateRange (tipo), DateRangePreset (tipo), commonDateRanges, MonthPickerComponent, DateTimePickerComponent,
 BadgeComponent, AvatarComponent, AvatarGroupComponent,
 CardComponent, CardHeaderComponent, CardTitleComponent, CardDescriptionComponent, CardContentComponent, CardFooterComponent, StatComponent, BarChartComponent, LineChartComponent, DonutChartComponent, ChartSeries (tipo), DonutSegment (tipo),

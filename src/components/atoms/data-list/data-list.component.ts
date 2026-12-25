@@ -11,6 +11,8 @@ import {
 } from '@angular/core';
 import { CONTROL_FOCUS } from '../../shared/field-styles';
 import { PANEL_DIVIDER } from '../../shared/panel-styles';
+import { IconComponent } from '../icon/icon.component';
+import { iconCheck, iconCopy } from '../icon/icons';
 
 export type DataListLayout = 'row' | 'stacked';
 export type DataListSize = 'sm' | 'md';
@@ -64,10 +66,14 @@ export class DataListComponent {
 /** Un dato de la lista. El valor va en `value`, o como contenido si es algo más que texto. */
 @Component({
   selector: 'ui-data-item',
+  imports: [IconComponent],
   templateUrl: './data-item.component.html',
   host: { role: 'listitem', '[class]': 'hostClasses()' },
 })
 export class DataItemComponent {
+  protected readonly iconCheck = iconCheck;
+  protected readonly iconCopy = iconCopy;
+
   readonly label = input.required<string>();
   /** Texto del valor. Sin él y sin contenido se muestra «—». */
   readonly value = input<string | number | null | undefined>('');

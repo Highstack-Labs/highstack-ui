@@ -80,15 +80,15 @@
         <!-- Con ícono -->
         <app-demo-block tray id="icon" title="Con ícono" [code]="iconCode" class="block scroll-mt-20">
           <ui-badge color="success" variant="soft">
-            <svg slot="icon" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+            <ui-icon slot="icon" [icon]="iconCheck" size="12" />
             Verificado
           </ui-badge>
           <ui-badge color="primary" variant="soft">
-            <svg slot="icon" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" /></svg>
+            <ui-icon slot="icon" [icon]="iconStar" size="12" />
             Destacado
           </ui-badge>
           <ui-badge color="warning" variant="soft">
-            <svg slot="icon" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
+            <ui-icon slot="icon" [icon]="iconClock" size="12" />
             Pendiente
           </ui-badge>
         </app-demo-block>

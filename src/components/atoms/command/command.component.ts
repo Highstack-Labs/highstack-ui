@@ -19,6 +19,8 @@ import {
 import { ModalComponent } from '../modal/modal.component';
 import { PANEL_DIVIDER, PANEL_ITEM, PANEL_ITEM_ACTIVE } from '../../shared/panel-styles';
 import { textMatcher } from '../../shared/text-search';
+import { IconComponent } from '../icon/icon.component';
+import { iconSearch } from '../icon/icons';
 
 export interface CommandItem {
   id: string;
@@ -61,10 +63,12 @@ let nextId = 0;
 @Component({
   selector: 'ui-command',
   templateUrl: './command.component.html',
-  imports: [ModalComponent, NgTemplateOutlet],
+  imports: [IconComponent, ModalComponent, NgTemplateOutlet],
   host: { '(document:keydown)': 'onHotkey($event)' },
 })
 export class CommandComponent {
+  protected readonly iconSearch = iconSearch;
+
   readonly open = model(false);
   readonly items = input<readonly CommandItem[]>([]);
   readonly placeholder = input<string>('Busca o escribe un comando…');

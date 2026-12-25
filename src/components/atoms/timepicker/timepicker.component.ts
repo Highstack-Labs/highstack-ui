@@ -34,6 +34,8 @@ import {
 } from './time-utils';
 import { CONTROL_FOCUS, CONTROL_PIECE } from '../../shared/field-styles';
 import { PANEL_FLOAT, PANEL_SURFACE } from '../../shared/panel-styles';
+import { IconComponent } from '../icon/icon.component';
+import { iconClock } from '../icon/icons';
 
 export type TimepickerSize = 'sm' | 'md' | 'lg';
 
@@ -69,13 +71,15 @@ let nextId = 0;
 @Component({
   selector: 'ui-timepicker',
   templateUrl: './timepicker.component.html',
-  imports: [InputComponent, OverlayPortalDirective, TimeColumnsComponent],
+  imports: [IconComponent, InputComponent, OverlayPortalDirective, TimeColumnsComponent],
   host: { class: 'block' },
   providers: [
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => TimepickerComponent), multi: true },
   ],
 })
 export class TimepickerComponent implements ControlValueAccessor {
+  protected readonly iconClock = iconClock;
+
   protected readonly panelClasses = `fixed outline-none ${PANEL_SURFACE} ${PANEL_FLOAT}`;
   protected readonly doneClasses = `cursor-pointer rounded-lg px-3 py-1 text-xs font-medium ${CONTROL_PIECE} ${CONTROL_FOCUS}`;
 

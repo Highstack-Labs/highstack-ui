@@ -5,10 +5,13 @@ import { CodeBlockComponent } from '../../../shared/code-block/code-block.compon
 import { PageNavService, PageSection } from '../../../shared/page-nav.service';
 import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
 import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.component';
+import { IconComponent } from '../../../../components/atoms/icon/icon.component';
+import { iconSettings, iconUser } from '../../../../components/atoms/icon/icons';
 
 @Component({
   selector: 'app-tabs-page',
   imports: [
+    IconComponent,
     ApiTableComponent,
     PageHeaderComponent,
     TabsComponent,
@@ -19,6 +22,9 @@ import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.c
   templateUrl: './tabs.page.html',
 })
 export class TabsPage implements AfterViewInit {
+  protected readonly iconSettings = iconSettings;
+  protected readonly iconUser = iconUser;
+
   private readonly destroyRef = inject(DestroyRef);
   private readonly pageNav = inject(PageNavService);
 
@@ -66,7 +72,7 @@ export class TabsPage implements AfterViewInit {
   readonly fullCode = `<ui-tabs variant="pills" fullWidth> … </ui-tabs>`;
 
   readonly iconsCode = `<ui-tab value="cuenta" label="Cuenta">
-  <svg slot="icon"><!-- ícono --></svg>
+  <ui-icon slot="icon" [icon]="iconUser" />
   Contenido…
 </ui-tab>`;
 

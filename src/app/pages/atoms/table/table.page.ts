@@ -15,6 +15,8 @@ import {
   CardComponent,
   CardContentComponent,
 } from '../../../../components/atoms/card/card.component';
+import { IconComponent } from '../../../../components/atoms/icon/icon.component';
+import { iconCalendar } from '../../../../components/atoms/icon/icons';
 
 interface User {
   id: number;
@@ -29,6 +31,7 @@ interface User {
 @Component({
   selector: 'app-table-page',
   imports: [
+    IconComponent,
     CardComponent,
     CardContentComponent,
     ApiTableComponent,
@@ -43,6 +46,8 @@ interface User {
   templateUrl: './table.page.html',
 })
 export class TablePage implements AfterViewInit {
+  protected readonly iconCalendar = iconCalendar;
+
   private readonly destroyRef = inject(DestroyRef);
   private readonly pageNav = inject(PageNavService);
 

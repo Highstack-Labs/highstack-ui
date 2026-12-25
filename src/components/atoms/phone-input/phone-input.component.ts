@@ -44,6 +44,8 @@ import {
   PANEL_ITEM_HOVER,
   PANEL_SURFACE,
 } from '../../shared/panel-styles';
+import { IconComponent } from '../icon/icon.component';
+import { iconChevronDown } from '../icon/icons';
 
 export type PhoneInputSize = 'sm' | 'md' | 'lg';
 
@@ -84,13 +86,15 @@ let nextId = 0;
 @Component({
   selector: 'ui-phone-input',
   templateUrl: './phone-input.component.html',
-  imports: [InputComponent, OverlayPortalDirective],
+  imports: [IconComponent, InputComponent, OverlayPortalDirective],
   host: { class: 'block' },
   providers: [
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => PhoneInputComponent), multi: true },
   ],
 })
 export class PhoneInputComponent implements ControlValueAccessor {
+  protected readonly iconChevronDown = iconChevronDown;
+
   protected readonly panelClasses = `fixed w-72 max-w-[calc(100vw-2rem)] outline-none ${PANEL_SURFACE} ${PANEL_FLOAT}`;
   protected readonly searchClasses = `${FIELD_WELL} ${FIELD_EDGE}`;
   protected readonly itemClasses = PANEL_ITEM;

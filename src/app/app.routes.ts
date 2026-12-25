@@ -39,6 +39,10 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/atoms/label/label.page').then((m) => m.LabelPage),
       },
       {
+        path: 'atoms/icon',
+        loadComponent: () => import('./pages/atoms/icon/icon.page').then((m) => m.IconPage),
+      },
+      {
         path: 'atoms/badge',
         loadComponent: () => import('./pages/atoms/badge/badge.page').then((m) => m.BadgePage),
       },

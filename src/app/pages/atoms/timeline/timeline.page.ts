@@ -76,11 +76,11 @@ export class TimelinePage implements AfterViewInit {
 
   readonly iconsCode = `<ui-timeline>
   <ui-timeline-item title="Pago recibido" time="10:24" color="success">
-    <svg slot="icon" …>…</svg>
+    <ui-icon slot="icon" [icon]="iconCheck" />
     $240 con tarjeta.
   </ui-timeline-item>
   <ui-timeline-item title="Entrega" time="Mañana" pending>
-    <svg slot="icon" …>…</svg>
+    <ui-icon slot="icon" [icon]="iconArrowRight" />
     Entre 9:00 y 14:00.
   </ui-timeline-item>
 </ui-timeline>`;

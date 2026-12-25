@@ -13,21 +13,7 @@
   @if (trend(); as trend) {
     <div class="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
       <ui-badge data-change size="sm" [color]="trend.color">
-        <svg
-          slot="icon"
-          aria-hidden="true"
-          xmlns="http://www.w3.org/2000/svg"
-          width="10"
-          height="10"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="3"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path [attr.d]="trend.icon" />
-        </svg>
+        <ui-icon slot="icon" [icon]="trend.icon" size="10" />
         {{ trend.text }}
       </ui-badge>
       @if (changeLabel()) {

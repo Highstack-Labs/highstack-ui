@@ -1,10 +1,11 @@
 import { AfterViewInit, Component, DestroyRef, inject } from '@angular/core';
 
+import { IconComponent } from '../../../../components/atoms/icon/icon.component';
+import { iconMessage, iconTeam } from '../../../../components/atoms/icon/icons';
 import { StatComponent } from '../../../../components/atoms/stat/stat.component';
 import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.component';
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { DemoBlockComponent } from '../../../shared/demo-block/demo-block.component';
-import { IconComponent } from '../../../shared/icon/icon.component';
 import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
 import { PageNavService, PageSection } from '../../../shared/page-nav.service';
 
@@ -23,6 +24,9 @@ import { PageNavService, PageSection } from '../../../shared/page-nav.service';
 export class StatPage implements AfterViewInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly pageNav = inject(PageNavService);
+
+  protected readonly iconMessage = iconMessage;
+  protected readonly iconTeam = iconTeam;
 
   protected readonly days = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
   protected readonly sales = [980, 1120, 1040, 1290, 1210, 1340, 1440];
@@ -66,7 +70,7 @@ export class StatPage implements AfterViewInit {
 <ui-stat label="Tiempo de respuesta" value="2.4 h" [change]="8" lowerIsBetter />`;
 
   readonly iconCode = `<ui-stat label="Equipo" [value]="8" [change]="14" changeLabel="este trimestre">
-  <svg slot="icon" …>…</svg>
+  <ui-icon slot="icon" [icon]="iconTeam" look="soft" size="20" />
 </ui-stat>
 <ui-stat label="Mensajes" value="" loading />`;
 

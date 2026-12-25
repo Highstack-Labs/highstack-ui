@@ -24,6 +24,8 @@ import { CONTROL_FOCUS, CONTROL_PIECE } from '../../shared/field-styles';
 import { OverlayPortalDirective } from '../../shared/overlay-portal.directive';
 import { PANEL_DIVIDER } from '../../shared/panel-styles';
 import { PickerBase } from '../../shared/picker-base';
+import { IconComponent } from '../icon/icon.component';
+import { iconCalendarClock, iconClose } from '../icon/icons';
 
 let nextId = 0;
 
@@ -44,7 +46,13 @@ let nextId = 0;
 @Component({
   selector: 'ui-date-time-picker',
   templateUrl: './date-time-picker.component.html',
-  imports: [CalendarComponent, InputComponent, OverlayPortalDirective, TimeColumnsComponent],
+  imports: [
+    IconComponent,
+    CalendarComponent,
+    InputComponent,
+    OverlayPortalDirective,
+    TimeColumnsComponent,
+  ],
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
@@ -54,6 +62,9 @@ let nextId = 0;
   ],
 })
 export class DateTimePickerComponent extends PickerBase {
+  protected readonly iconCalendarClock = iconCalendarClock;
+  protected readonly iconClose = iconClose;
+
   readonly placeholder = input<string>('Elige fecha y hora');
   readonly id = input<string>(`ui-date-time-picker-${nextId++}`);
 

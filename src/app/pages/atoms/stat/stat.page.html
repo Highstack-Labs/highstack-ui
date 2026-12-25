@@ -123,10 +123,10 @@
         >
           <div class="grid w-full gap-4 sm:grid-cols-2">
             <ui-stat label="Equipo" [value]="8" [change]="14" changeLabel="este trimestre">
-              <app-icon slot="icon" name="team" [size]="16" />
+              <ui-icon slot="icon" [icon]="iconTeam" look="soft" size="20" />
             </ui-stat>
             <ui-stat label="Mensajes" value="" loading>
-              <app-icon slot="icon" name="message" [size]="16" />
+              <ui-icon slot="icon" [icon]="iconMessage" look="soft" size="20" />
             </ui-stat>
           </div>
         </app-demo-block>

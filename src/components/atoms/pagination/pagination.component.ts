@@ -2,6 +2,8 @@ import { Component, booleanAttribute, computed, input, model, numberAttribute } 
 import { SelectComponent, OptionComponent } from '../select/select.component';
 import { CONTROL_FOCUS, CONTROL_PIECE, SEGMENT_KEY } from '../../shared/field-styles';
 import { PANEL_ITEM_HOVER } from '../../shared/panel-styles';
+import { IconComponent } from '../icon/icon.component';
+import { iconChevronLeft, iconChevronRight } from '../icon/icons';
 
 export type PaginationVariant = 'numbers' | 'compact';
 export type PaginationSize = 'sm' | 'md' | 'lg';
@@ -16,10 +18,13 @@ const GAP = '…' as const;
 @Component({
   selector: 'ui-pagination',
   templateUrl: './pagination.component.html',
-  imports: [SelectComponent, OptionComponent],
+  imports: [IconComponent, SelectComponent, OptionComponent],
   host: { role: 'navigation', 'aria-label': 'Paginación', class: 'flex items-center gap-3 flex-wrap' },
 })
 export class PaginationComponent {
+  protected readonly iconChevronLeft = iconChevronLeft;
+  protected readonly iconChevronRight = iconChevronRight;
+
   readonly page = model<number>(1);
   readonly totalPages = input(1, { transform: numberAttribute });
   readonly variant = input<PaginationVariant>('numbers');

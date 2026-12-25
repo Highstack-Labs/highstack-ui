@@ -25,22 +25,7 @@
       {{ placeholder() }}
     }
   </span>
-  <svg
-    aria-hidden="true"
-    xmlns="http://www.w3.org/2000/svg"
-    width="16"
-    height="16"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    class="shrink-0 text-[var(--color-muted-foreground)]"
-  >
-    <circle cx="12" cy="12" r="10" />
-    <polyline points="12 6 12 12 16 14" />
-  </svg>
+  <ui-icon [icon]="iconClock" class="shrink-0 text-[var(--color-muted-foreground)]" />
 </button>
 
 @if (errorMessage()) {
@@ -117,21 +102,7 @@
             </span>
             <span class="flex-1 truncate">{{ item.zone.city }}</span>
             @if (item.zone.id === value()) {
-              <svg
-                aria-hidden="true"
-                xmlns="http://www.w3.org/2000/svg"
-                width="15"
-                height="15"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="shrink-0 text-[color-mix(in_oklab,var(--color-primary),var(--color-foreground)_var(--primary-ink,0%))]"
-              >
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
+              <ui-icon [icon]="iconCheck" size="15" class="shrink-0 text-[color-mix(in_oklab,var(--color-primary),var(--color-foreground)_var(--primary-ink,0%))]" />
             }
           </div>
         }

@@ -6,6 +6,8 @@ import {
   input,
   signal,
 } from '@angular/core';
+import { IconComponent } from '../icon/icon.component';
+import { iconUser } from '../icon/icons';
 
 export type AvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 export type AvatarShape = 'circle' | 'square';
@@ -35,10 +37,13 @@ const STATUS_COLOR: Record<AvatarStatus, string> = {
 /** Avatar: imagen con fallback a iniciales, tamaños, forma e indicador de estado. */
 @Component({
   selector: 'ui-avatar',
+  imports: [IconComponent],
   templateUrl: './avatar.component.html',
   host: { '[class]': 'hostClasses()' },
 })
 export class AvatarComponent {
+  protected readonly iconUser = iconUser;
+
   readonly src = input<string>('');
   readonly name = input<string>('');
   readonly alt = input<string>('');

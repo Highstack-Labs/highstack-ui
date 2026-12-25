@@ -51,38 +51,10 @@
         <app-demo-block tray id="icons" title="Con íconos" [code]="iconsCode" class="block scroll-mt-20">
           <div class="w-full max-w-sm space-y-4">
             <ui-input placeholder="Buscar...">
-              <svg
-                slot="prefix"
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <circle cx="11" cy="11" r="8" />
-                <path d="m21 21-4.3-4.3" />
-              </svg>
+              <ui-icon slot="prefix" [icon]="iconSearch" />
             </ui-input>
             <ui-input type="email" placeholder="tu@correo.com" value="hola@correo.com">
-              <svg
-                slot="suffix"
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="text-emerald-500"
-              >
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
+              <ui-icon slot="suffix" [icon]="iconCheck" class="text-emerald-500" />
             </ui-input>
           </div>
         </app-demo-block>

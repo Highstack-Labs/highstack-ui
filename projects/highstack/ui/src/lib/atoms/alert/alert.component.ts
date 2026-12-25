@@ -9,6 +9,8 @@ import {
   NOTICE_TONE,
 } from '../../shared/notice-styles';
 import { TONE_SOLID } from '../../shared/tone-styles';
+import { IconComponent } from '../icon/icon.component';
+import { iconClose } from '../icon/icons';
 
 export type AlertType = 'info' | 'success' | 'warning' | 'error';
 /**
@@ -29,11 +31,13 @@ const FINISH: Record<AlertVariant, string> = {
  */
 @Component({
   selector: 'ui-alert',
-  imports: [NoticeIconComponent],
+  imports: [IconComponent, NoticeIconComponent],
   templateUrl: './alert.component.html',
   host: { role: 'alert', '[class]': 'hostClasses()' },
 })
 export class AlertComponent {
+  protected readonly iconClose = iconClose;
+
   readonly type = input<AlertType>('info');
   readonly variant = input<AlertVariant>('soft');
   readonly title = input<string>('');

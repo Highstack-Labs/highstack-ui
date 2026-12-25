@@ -25,7 +25,7 @@
         [class]="iconClasses"
         (click)="clear(); $event.stopPropagation()"
       >
-        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+        <ui-icon [icon]="iconClose" size="14" />
       </button>
     }
     <button
@@ -38,7 +38,7 @@
       [class]="iconClasses"
       (click)="toggle(); $event.stopPropagation()"
     >
-      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18M8 15h8" /></svg>
+      <ui-icon [icon]="iconCalendar" />
     </button>
   </span>
 </ui-input>
@@ -62,7 +62,7 @@
           [attr.aria-label]="view() === 'months' ? 'Año anterior' : 'Años anteriores'"
           (click)="shift(-1)"
         >
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+          <ui-icon [icon]="iconChevronLeft" size="14" />
         </button>
         <button
           type="button"
@@ -71,7 +71,7 @@
         >
           <span aria-live="polite">{{ heading() }}</span>
           <span class="sr-only">{{ view() === 'months' ? 'Elegir año' : 'Volver a los meses' }}</span>
-          <svg [class.rotate-180]="view() === 'years'" class="transition-transform motion-reduce:transition-none" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          <ui-icon [icon]="iconChevronDown" size="12" [class.rotate-180]="view() === 'years'" class="transition-transform motion-reduce:transition-none" />
         </button>
         <button
           type="button"
@@ -79,7 +79,7 @@
           [attr.aria-label]="view() === 'months' ? 'Año siguiente' : 'Años siguientes'"
           (click)="shift(1)"
         >
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+          <ui-icon [icon]="iconChevronRight" size="14" />
         </button>
       </div>
 

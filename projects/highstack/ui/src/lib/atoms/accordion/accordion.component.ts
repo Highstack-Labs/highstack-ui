@@ -8,6 +8,8 @@ import {
 } from '@angular/core';
 import { CONTROL_FOCUS } from '../../shared/field-styles';
 import { PANEL_DIVIDER, PANEL_REST, PANEL_ROUND_KEY, PANEL_SURFACE } from '../../shared/panel-styles';
+import { IconComponent } from '../icon/icon.component';
+import { iconChevronDown } from '../icon/icons';
 
 let nextId = 0;
 
@@ -43,12 +45,15 @@ export class AccordionComponent {
 /** Un panel del acordeón. */
 @Component({
   selector: 'ui-accordion-item',
+  imports: [IconComponent],
   templateUrl: './accordion-item.component.html',
   host: {
     class: `block not-first:border-t-[length:var(--hairline,1px)] ${PANEL_DIVIDER}`,
   },
 })
 export class AccordionItemComponent {
+  protected readonly iconChevronDown = iconChevronDown;
+
   readonly title = input<string>('');
   readonly disabled = input(false, { transform: booleanAttribute });
 

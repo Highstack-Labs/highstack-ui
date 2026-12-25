@@ -19,6 +19,8 @@ import {
   PANEL_SURFACE,
 } from '../../shared/panel-styles';
 import { lockScroll } from '../../shared/scroll-lock';
+import { IconComponent } from '../icon/icon.component';
+import { iconClose } from '../icon/icons';
 
 export type DrawerSide = 'right' | 'left' | 'top' | 'bottom';
 export type DrawerSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
@@ -54,9 +56,12 @@ export type DrawerSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
  */
 @Component({
   selector: 'ui-drawer',
+  imports: [IconComponent],
   templateUrl: './drawer.component.html',
 })
 export class DrawerComponent {
+  protected readonly iconClose = iconClose;
+
   /** Estado abierto/cerrado. Two-way: `[(open)]="miSignal"`. */
   readonly open = model(false);
 

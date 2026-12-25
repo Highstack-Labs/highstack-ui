@@ -28,6 +28,8 @@ export * from './lib/atoms/dropdown/dropdown-choice.component';
 export * from './lib/atoms/dropdown/dropdown-sub.component';
 export * from './lib/atoms/empty-state/empty-state.component';
 export * from './lib/atoms/file-upload/file-upload.component';
+export * from './lib/atoms/icon/icon.component';
+export * from './lib/atoms/icon/icons';
 export * from './lib/atoms/input/input.component';
 export * from './lib/atoms/label/label.component';
 export * from './lib/atoms/popover/popover.component';

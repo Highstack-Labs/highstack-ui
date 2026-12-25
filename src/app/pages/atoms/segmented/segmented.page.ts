@@ -10,6 +10,7 @@ import { DemoBlockComponent } from '../../../shared/demo-block/demo-block.compon
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { PageNavService, PageSection } from '../../../shared/page-nav.service';
 import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.component';
+import { iconGrid, iconList } from '../../../../components/atoms/icon/icons';
 
 @Component({
   selector: 'app-segmented-page',
@@ -38,12 +39,12 @@ export class SegmentedPage implements AfterViewInit {
     {
       value: 'list',
       label: 'Lista',
-      icon: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg>',
+      icon: iconList,
     },
     {
       value: 'grid',
       label: 'Cuadrícula',
-      icon: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>',
+      icon: iconGrid,
     },
   ];
 
@@ -102,8 +103,8 @@ export class SegmentedPage implements AfterViewInit {
 <ui-segmented [options]="models" [(value)]="modelo" />`;
 
   readonly iconsCode = `vistas = [
-  { value: 'list', label: 'Lista', icon: '<svg>...</svg>' },
-  { value: 'grid', label: 'Cuadrícula', icon: '<svg>...</svg>' },
+  { value: 'list', label: 'Lista', icon: iconList },
+  { value: 'grid', label: 'Cuadrícula', icon: iconGrid },
 ];
 
 <ui-segmented [options]="vistas" [(value)]="vista" />`;

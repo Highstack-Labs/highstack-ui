@@ -14,6 +14,8 @@ import { LabelComponent } from '../label/label.component';
 import { FIELD_EDGE, FIELD_WELL } from '../../shared/field-styles';
 import { clamp, decimalsOf, roundTo } from '../../shared/number-step';
 import { decimalSeparator, parseNumber } from './number-input-utils';
+import { IconComponent } from '../icon/icon.component';
+import { iconMinus, iconPlus } from '../icon/icons';
 
 export type NumberInputSize = 'sm' | 'md' | 'lg';
 
@@ -46,7 +48,7 @@ let nextId = 0;
 @Component({
   selector: 'ui-number-input',
   templateUrl: './number-input.component.html',
-  imports: [LabelComponent],
+  imports: [IconComponent, LabelComponent],
   host: { class: 'block' },
   providers: [
     {
@@ -57,6 +59,9 @@ let nextId = 0;
   ],
 })
 export class NumberInputComponent implements ControlValueAccessor {
+  protected readonly iconMinus = iconMinus;
+  protected readonly iconPlus = iconPlus;
+
   readonly value = model<number | null>(null);
 
   // Signal Forms escribe `undefined` cuando el campo no tiene validadores min() o max().
@@ -174,7 +179,7 @@ export class NumberInputComponent implements ControlValueAccessor {
 
   protected readonly buttonClasses = computed(() => {
     const sizeMap: Record<NumberInputSize, string> = { sm: 'w-7', md: 'w-8', lg: 'w-9' };
-    return `flex h-full shrink-0 cursor-pointer touch-manipulation items-center justify-center border-l-[length:var(--hairline,1px)] ${FIELD_EDGE} text-[var(--color-muted-foreground)] transition-colors select-none hover:bg-[color-mix(in_oklab,var(--color-accent),oklch(0.55_0.07_286)_2%)] hover:text-[var(--color-foreground)] disabled:pointer-events-none [&:disabled>svg]:opacity-40 ${sizeMap[this.size()]}`;
+    return `flex h-full shrink-0 cursor-pointer touch-manipulation items-center justify-center border-l-[length:var(--hairline,1px)] ${FIELD_EDGE} text-[var(--color-muted-foreground)] transition-colors select-none hover:bg-[color-mix(in_oklab,var(--color-accent),oklch(0.55_0.07_286)_2%)] hover:text-[var(--color-foreground)] disabled:pointer-events-none [&:disabled>ui-icon]:opacity-40 ${sizeMap[this.size()]}`;
   });
 
   // --- Escribir ---

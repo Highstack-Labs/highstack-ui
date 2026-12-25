@@ -1,6 +1,8 @@
 import { Component, booleanAttribute, computed, input, output } from '@angular/core';
 import { CONTROL_FOCUS } from '../../shared/field-styles';
 import { TONE, TONE_GLOSS, TONE_PLAIN, TONE_SOFT, TONE_TEXT, Tone } from '../../shared/tone-styles';
+import { IconComponent } from '../icon/icon.component';
+import { iconClose } from '../icon/icons';
 
 /**
  * `soft`: teñido del color. `plain`: claro, solo el punto o el ícono lleva color.
@@ -26,10 +28,13 @@ const FINISH: Record<BadgeVariant, string> = {
  */
 @Component({
   selector: 'ui-badge',
+  imports: [IconComponent],
   templateUrl: './badge.component.html',
   host: { class: 'inline-flex' },
 })
 export class BadgeComponent {
+  protected readonly iconClose = iconClose;
+
   readonly variant = input<BadgeVariant>('soft');
   readonly color = input<BadgeColor>('primary');
   readonly size = input<BadgeSize>('md');

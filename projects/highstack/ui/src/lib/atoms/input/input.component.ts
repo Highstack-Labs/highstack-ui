@@ -2,6 +2,8 @@ import { Component, booleanAttribute, computed, forwardRef, input, model, signal
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { LabelComponent } from '../label/label.component';
 import { FIELD_EDGE, FIELD_WELL } from '../../shared/field-styles';
+import { IconComponent } from '../icon/icon.component';
+import { iconEye, iconEyeOff } from '../icon/icons';
 
 export type InputSize = 'sm' | 'md' | 'lg';
 export type InputType = 'text' | 'email' | 'password' | 'number' | 'search' | 'tel' | 'url';
@@ -24,13 +26,16 @@ let nextId = 0;
 @Component({
   selector: 'ui-input',
   templateUrl: './input.component.html',
-  imports: [LabelComponent],
+  imports: [IconComponent, LabelComponent],
   host: { class: 'block' },
   providers: [
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => InputComponent), multi: true },
   ],
 })
 export class InputComponent implements ControlValueAccessor {
+  protected readonly iconEye = iconEye;
+  protected readonly iconEyeOff = iconEyeOff;
+
   /** Fuente única de verdad del valor (Signal Forms + two-way). */
   readonly value = model<string>('');
 

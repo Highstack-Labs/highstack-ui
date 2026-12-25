@@ -31,6 +31,8 @@ import {
 } from '../../shared/panel-styles';
 import { textMatcher } from '../../shared/text-search';
 import { TONE, TONE_SOFT, TONE_TEXT } from '../../shared/tone-styles';
+import { IconComponent } from '../icon/icon.component';
+import { iconCheck, iconChevronDown, iconClose } from '../icon/icons';
 
 export type ComboboxSize = 'sm' | 'md' | 'lg';
 
@@ -77,7 +79,7 @@ let nextId = 0;
 @Component({
   selector: 'ui-combobox',
   templateUrl: './combobox.component.html',
-  imports: [LabelComponent, SpinnerComponent, OverlayPortalDirective],
+  imports: [IconComponent, LabelComponent, SpinnerComponent, OverlayPortalDirective],
   host: { class: 'block', '(focusout)': 'onFocusOut($event)' },
   providers: [
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => ComboboxComponent), multi: true },
@@ -86,6 +88,10 @@ let nextId = 0;
 export class ComboboxComponent<
   T extends string | readonly string[] = string,
 > implements ControlValueAccessor {
+  protected readonly iconCheck = iconCheck;
+  protected readonly iconChevronDown = iconChevronDown;
+  protected readonly iconClose = iconClose;
+
   /** Valor elegido: `string`, o `string[]` con `multiple`. */
   readonly value = model<T>('' as T);
   readonly options = input<readonly ComboboxOption[]>([]);

@@ -15,7 +15,9 @@
       [disabled]="isOptionDisabled(option)"
       (click)="select(option)"
     >
-      @if (option.icon) {
+      @if (iconData(option.icon); as icon) {
+        <ui-icon [icon]="icon" size="14" />
+      } @else if (option.icon) {
         <span class="shrink-0 inline-flex items-center" [innerHTML]="safeIcon(option.icon)"></span>
       }
       {{ option.label }}

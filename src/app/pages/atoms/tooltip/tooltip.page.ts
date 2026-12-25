@@ -6,10 +6,13 @@ import { CodeBlockComponent } from '../../../shared/code-block/code-block.compon
 import { PageNavService, PageSection } from '../../../shared/page-nav.service';
 import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
 import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.component';
+import { IconComponent } from '../../../../components/atoms/icon/icon.component';
+import { iconInfo, iconSettings, iconTrash } from '../../../../components/atoms/icon/icons';
 
 @Component({
   selector: 'app-tooltip-page',
   imports: [
+    IconComponent,
     ApiTableComponent,
     PageHeaderComponent,
     TooltipDirective,
@@ -20,6 +23,10 @@ import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.c
   templateUrl: './tooltip.page.html',
 })
 export class TooltipPage implements AfterViewInit {
+  protected readonly iconInfo = iconInfo;
+  protected readonly iconSettings = iconSettings;
+  protected readonly iconTrash = iconTrash;
+
   private readonly destroyRef = inject(DestroyRef);
   private readonly pageNav = inject(PageNavService);
 
@@ -56,7 +63,7 @@ export class TooltipPage implements AfterViewInit {
 <ui-button uiTooltip="Medio segundo" [tooltipDelay]="500">500ms</ui-button>`;
 
   readonly iconsCode = `<ui-button size="icon" variant="outline" uiTooltip="Más información" tooltipPlacement="right">
-  <svg><!-- ícono info --></svg>
+  <ui-icon [icon]="iconInfo" />
 </ui-button>`;
 
   readonly disabledCode = `<ui-button uiTooltip="No se muestra" [tooltipDisabled]="true">Sin tooltip</ui-button>`;

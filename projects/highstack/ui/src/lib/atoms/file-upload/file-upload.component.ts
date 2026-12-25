@@ -17,6 +17,8 @@ import { ProgressComponent } from '../loading/loading.component';
 import { CONTROL_FOCUS, FIELD_EDGE, FIELD_WELL } from '../../shared/field-styles';
 import { PANEL_SURFACE } from '../../shared/panel-styles';
 import { describeAccept, formatBytes, matchesAccept } from './file-upload-utils';
+import { IconComponent } from '../icon/icon.component';
+import { iconAlert, iconCheck, iconClose, iconDocument, iconUpload } from '../icon/icons';
 
 export type FileUploadSize = 'sm' | 'md' | 'lg';
 
@@ -66,13 +68,19 @@ let nextId = 0;
 @Component({
   selector: 'ui-file-upload',
   templateUrl: './file-upload.component.html',
-  imports: [LabelComponent, ProgressComponent],
+  imports: [IconComponent, LabelComponent, ProgressComponent],
   host: { class: 'block' },
   providers: [
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => FileUploadComponent), multi: true },
   ],
 })
 export class FileUploadComponent implements ControlValueAccessor {
+  protected readonly iconAlert = iconAlert;
+  protected readonly iconCheck = iconCheck;
+  protected readonly iconClose = iconClose;
+  protected readonly iconDocument = iconDocument;
+  protected readonly iconUpload = iconUpload;
+
   /** Archivos elegidos. */
   readonly value = model<File[]>([]);
   /** Avance o error de cada archivo, con el propio `File` como clave. */
@@ -207,11 +215,6 @@ export class FileUploadComponent implements ControlValueAccessor {
 
   protected readonly rowClasses = `flex items-center gap-2.5 rounded-xl py-2 pr-2 pl-3 text-sm ${PANEL_SURFACE}`;
   protected readonly removeClasses = `flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-lg text-[var(--color-muted-foreground)] transition-colors hover:text-[var(--color-foreground)] disabled:cursor-not-allowed disabled:opacity-50 ${CONTROL_FOCUS}`;
-
-  protected readonly icons = {
-    file: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5',
-    alert: 'M21 12a9 9 0 1 1-18 0a9 9 0 0 1 18 0M12 8v4.5M12 16v.01',
-  };
 
   // --- Elegir y soltar ---
 

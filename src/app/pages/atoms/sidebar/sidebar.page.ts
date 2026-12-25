@@ -66,13 +66,13 @@ export class SidebarPage implements AfterViewInit {
     <strong slot="header">Café Nube</strong>
 
     <ui-sidebar-group>
-      <ui-sidebar-item label="Resumen" link="/" exact><svg slot="icon" …>…</svg></ui-sidebar-item>
-      <ui-sidebar-item label="Clientes" link="/clientes" badge="12"><svg slot="icon" …>…</svg></ui-sidebar-item>
+      <ui-sidebar-item label="Resumen" link="/" exact><ui-icon slot="icon" [icon]="iconHome" /></ui-sidebar-item>
+      <ui-sidebar-item label="Clientes" link="/clientes" badge="12"><ui-icon slot="icon" [icon]="iconTeam" /></ui-sidebar-item>
     </ui-sidebar-group>
 
     <ui-sidebar-group label="Administración">
       <ui-sidebar-item label="Reportes">
-        <svg slot="icon" …>…</svg>
+        <ui-icon slot="icon" [icon]="iconChart" />
         <ui-sidebar-item label="Por mes" link="/reportes/mes" />
         <ui-sidebar-item label="Por equipo" link="/reportes/equipo" />
       </ui-sidebar-item>

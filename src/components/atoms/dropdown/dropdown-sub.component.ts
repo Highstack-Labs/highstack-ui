@@ -16,6 +16,8 @@ import { positionBeside } from '../../shared/overlay-position';
 import { trackOverlay } from '../../shared/overlay-track';
 import { PANEL_FLOAT, PANEL_SURFACE } from '../../shared/panel-styles';
 import { MenuLevel, menuItemClasses } from './menu-level';
+import { IconComponent } from '../icon/icon.component';
+import { iconChevronRight } from '../icon/icons';
 
 /**
  * Opción que abre otro menú a su lado: al pasar el ratón, con un clic o con la flecha derecha. Dentro
@@ -24,11 +26,13 @@ import { MenuLevel, menuItemClasses } from './menu-level';
 @Component({
   selector: 'ui-dropdown-sub',
   templateUrl: './dropdown-sub.component.html',
-  imports: [OverlayPortalDirective],
+  imports: [IconComponent, OverlayPortalDirective],
   host: { class: 'block' },
   providers: [{ provide: MenuLevel, useExisting: forwardRef(() => DropdownSubComponent) }],
 })
 export class DropdownSubComponent extends MenuLevel {
+  protected readonly iconChevronRight = iconChevronRight;
+
   readonly label = input.required<string>();
   readonly disabled = input(false, { transform: booleanAttribute });
 

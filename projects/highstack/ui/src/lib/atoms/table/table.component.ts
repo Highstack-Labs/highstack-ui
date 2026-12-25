@@ -22,6 +22,8 @@ import {
   getByPath,
 } from './table.types';
 import { PANEL_DIVIDER, PANEL_REST, PANEL_SURFACE } from '../../shared/panel-styles';
+import { IconComponent } from '../icon/icon.component';
+import { iconChevronDown, iconChevronUp } from '../icon/icons';
 
 type Row = Record<string, unknown>;
 
@@ -50,9 +52,12 @@ function textOn(color: string, strength: number): string | null {
 @Component({
   selector: 'ui-table',
   templateUrl: './table.component.html',
-  imports: [NgTemplateOutlet, CheckboxComponent, SkeletonComponent],
+  imports: [IconComponent, NgTemplateOutlet, CheckboxComponent, SkeletonComponent],
 })
 export class TableComponent {
+  protected readonly iconChevronDown = iconChevronDown;
+  protected readonly iconChevronUp = iconChevronUp;
+
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   readonly data = input<any[]>([]);
   readonly columns = input<TableColumn[]>([]);

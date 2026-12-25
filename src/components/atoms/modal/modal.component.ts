@@ -19,6 +19,8 @@ import {
   PANEL_SURFACE,
 } from '../../shared/panel-styles';
 import { lockScroll } from '../../shared/scroll-lock';
+import { IconComponent } from '../icon/icon.component';
+import { iconClose } from '../icon/icons';
 
 export type ModalSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
 
@@ -58,9 +60,12 @@ export type ModalSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
  */
 @Component({
   selector: 'ui-modal',
+  imports: [IconComponent],
   templateUrl: './modal.component.html',
 })
 export class ModalComponent {
+  protected readonly iconClose = iconClose;
+
   /** Estado abierto/cerrado. Two-way: `[(open)]="miSignal"`. */
   readonly open = model(false);
 

@@ -25,6 +25,8 @@ import {
 } from './date-utils';
 import { CONTROL_FOCUS, CONTROL_PIECE } from '../../shared/field-styles';
 import { PANEL_ITEM_HOVER, PANEL_ROUND_KEY, PANEL_SURFACE } from '../../shared/panel-styles';
+import { IconComponent } from '../icon/icon.component';
+import { iconChevronLeft, iconChevronRight } from '../icon/icons';
 
 /** Una celda del grid, ya resuelta para el template. */
 export interface CalendarDay {
@@ -42,10 +44,14 @@ export interface CalendarDay {
  */
 @Component({
   selector: 'ui-calendar',
+  imports: [IconComponent],
   templateUrl: './calendar.component.html',
   host: { class: 'block' },
 })
 export class CalendarComponent {
+  protected readonly iconChevronLeft = iconChevronLeft;
+  protected readonly iconChevronRight = iconChevronRight;
+
   protected readonly panelClasses = `inline-block rounded-2xl p-3.5 ${PANEL_SURFACE}`;
   protected readonly navClasses = `size-8 ${PANEL_ROUND_KEY}`;
 

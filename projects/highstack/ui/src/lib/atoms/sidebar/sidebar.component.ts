@@ -25,6 +25,8 @@ import {
   PANEL_SURFACE,
 } from '../../shared/panel-styles';
 import { TONE, TONE_SOFT, TONE_TEXT } from '../../shared/tone-styles';
+import { IconComponent } from '../icon/icon.component';
+import { iconChevronRight, iconSidebar } from '../icon/icons';
 
 export type SidebarVariant = 'flat' | 'floating';
 
@@ -45,8 +47,8 @@ let nextId = 0;
  *   <ui-sidebar [(open)]="menu" [(collapsed)]="collapsed">
  *     <span slot="header">Mi app</span>
  *     <ui-sidebar-group label="Ventas">
- *       <ui-sidebar-item label="Clientes" link="/clientes" badge="12"><svg slot="icon" … /></ui-sidebar-item>
- *       <ui-sidebar-item label="Reportes"><svg slot="icon" … />
+ *       <ui-sidebar-item label="Clientes" link="/clientes" badge="12"><ui-icon slot="icon" [icon]="iconTeam" /></ui-sidebar-item>
+ *       <ui-sidebar-item label="Reportes"><ui-icon slot="icon" [icon]="iconChart" />
  *         <ui-sidebar-item label="Por mes" link="/reportes/mes" />
  *       </ui-sidebar-item>
  *     </ui-sidebar-group>
@@ -58,10 +60,12 @@ let nextId = 0;
 @Component({
   selector: 'ui-sidebar',
   templateUrl: './sidebar.component.html',
-  imports: [DrawerComponent, NgTemplateOutlet],
+  imports: [IconComponent, DrawerComponent, NgTemplateOutlet],
   host: { class: 'contents' },
 })
 export class SidebarComponent {
+  protected readonly iconSidebar = iconSidebar;
+
   /** Abierto en el móvil. En pantallas anchas no tiene efecto. */
   readonly open = model(false);
   /** Contraído a solo iconos. En el móvil no tiene efecto. */
@@ -132,10 +136,12 @@ export class SidebarGroupComponent {
 @Component({
   selector: 'ui-sidebar-item',
   templateUrl: './sidebar-item.component.html',
-  imports: [NgTemplateOutlet, RouterLink, TooltipDirective],
+  imports: [IconComponent, NgTemplateOutlet, RouterLink, TooltipDirective],
   host: { role: 'listitem', class: 'block' },
 })
 export class SidebarItemComponent {
+  protected readonly iconChevronRight = iconChevronRight;
+
   readonly label = input.required<string>();
   /** Destino de routerLink. */
   readonly link = input<string>('');

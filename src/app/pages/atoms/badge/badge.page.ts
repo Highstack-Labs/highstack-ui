@@ -6,10 +6,13 @@ import { PageNavService, PageSection } from '../../../shared/page-nav.service';
 import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
 import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.component';
 import { ButtonComponent } from '../../../../components/atoms/button/button.component';
+import { IconComponent } from '../../../../components/atoms/icon/icon.component';
+import { iconCheck, iconClock, iconStar } from '../../../../components/atoms/icon/icons';
 
 @Component({
   selector: 'app-badge-page',
   imports: [
+    IconComponent,
     ButtonComponent,
     ApiTableComponent,
     PageHeaderComponent,
@@ -20,6 +23,10 @@ import { ButtonComponent } from '../../../../components/atoms/button/button.comp
   templateUrl: './badge.page.html',
 })
 export class BadgePage implements AfterViewInit {
+  protected readonly iconCheck = iconCheck;
+  protected readonly iconClock = iconClock;
+  protected readonly iconStar = iconStar;
+
   private readonly destroyRef = inject(DestroyRef);
   private readonly pageNav = inject(PageNavService);
 
@@ -72,7 +79,7 @@ export class BadgePage implements AfterViewInit {
 <ui-badge color="destructive" [dot]="true">Offline</ui-badge>`;
 
   readonly iconCode = `<ui-badge color="success" variant="soft">
-  <svg slot="icon"><!-- ícono check --></svg>
+  <ui-icon slot="icon" [icon]="iconCheck" size="12" />
   Verificado
 </ui-badge>`;
 

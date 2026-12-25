@@ -7,7 +7,7 @@
     (click)="prev()"
     aria-label="Página anterior"
   >
-    <svg xmlns="http://www.w3.org/2000/svg" [attr.width]="iconPx()" [attr.height]="iconPx()" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></svg>
+    <ui-icon [icon]="iconChevronLeft" [size]="iconPx()" />
   </button>
 
   @if (variant() === 'compact') {
@@ -39,7 +39,7 @@
     (click)="next()"
     aria-label="Página siguiente"
   >
-    <svg xmlns="http://www.w3.org/2000/svg" [attr.width]="iconPx()" [attr.height]="iconPx()" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg>
+    <ui-icon [icon]="iconChevronRight" [size]="iconPx()" />
   </button>
 </div>
 

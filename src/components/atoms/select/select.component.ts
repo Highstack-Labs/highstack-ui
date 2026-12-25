@@ -26,6 +26,8 @@ import {
   PANEL_ITEM_HOVER,
   PANEL_SURFACE,
 } from '../../shared/panel-styles';
+import { IconComponent } from '../icon/icon.component';
+import { iconCheck, iconChevronDown } from '../icon/icons';
 
 export type SelectSize = 'sm' | 'md' | 'lg';
 
@@ -47,13 +49,15 @@ let nextId = 0;
 @Component({
   selector: 'ui-select',
   templateUrl: './select.component.html',
-  imports: [LabelComponent, OverlayPortalDirective],
+  imports: [IconComponent, LabelComponent, OverlayPortalDirective],
   host: { class: 'block' },
   providers: [
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => SelectComponent), multi: true },
   ],
 })
 export class SelectComponent implements ControlValueAccessor {
+  protected readonly iconChevronDown = iconChevronDown;
+
   readonly value = model<string>('');
 
   readonly placeholder = input<string>('Selecciona…');
@@ -303,10 +307,11 @@ export class SelectComponent implements ControlValueAccessor {
 /** Opción dentro de ui-select. */
 @Component({
   selector: 'ui-option',
+  imports: [IconComponent],
   template: `
     <span class="flex-1"><ng-content /></span>
     @if (selected()) {
-      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-[color-mix(in_oklab,var(--color-primary),var(--color-foreground)_var(--primary-ink,0%))]"><polyline points="20 6 9 17 4 12" /></svg>
+      <ui-icon [icon]="iconCheck" size="15" class="text-[color-mix(in_oklab,var(--color-primary),var(--color-foreground)_var(--primary-ink,0%))]" />
     }
   `,
   host: {
@@ -319,6 +324,8 @@ export class SelectComponent implements ControlValueAccessor {
   },
 })
 export class OptionComponent {
+  protected readonly iconCheck = iconCheck;
+
   readonly value = input.required<string>();
   readonly disabled = input(false, { transform: booleanAttribute });
 

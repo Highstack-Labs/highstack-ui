@@ -20,10 +20,20 @@ import { CodeBlockComponent } from '../../../shared/code-block/code-block.compon
 import { PageNavService, PageSection } from '../../../shared/page-nav.service';
 import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
 import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.component';
+import { IconComponent } from '../../../../components/atoms/icon/icon.component';
+import {
+  iconCopy,
+  iconCreditCard,
+  iconEdit,
+  iconLogOut,
+  iconTrash,
+  iconUser,
+} from '../../../../components/atoms/icon/icons';
 
 @Component({
   selector: 'app-dropdown-page',
   imports: [
+    IconComponent,
     DropdownCheckboxItemComponent,
     DropdownContextTriggerDirective,
     DropdownRadioGroupComponent,
@@ -44,6 +54,13 @@ import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.c
   templateUrl: './dropdown.page.html',
 })
 export class DropdownPage implements AfterViewInit {
+  protected readonly iconCopy = iconCopy;
+  protected readonly iconCreditCard = iconCreditCard;
+  protected readonly iconEdit = iconEdit;
+  protected readonly iconLogOut = iconLogOut;
+  protected readonly iconTrash = iconTrash;
+  protected readonly iconUser = iconUser;
+
   private readonly destroyRef = inject(DestroyRef);
   private readonly pageNav = inject(PageNavService);
 
@@ -84,7 +101,7 @@ export class DropdownPage implements AfterViewInit {
 </ui-dropdown>`;
 
   readonly iconsCode = `<ui-dropdown-item (select)="...">
-  <svg slot="icon"><!-- ícono --></svg>
+  <ui-icon slot="icon" [icon]="iconEdit" size="15" />
   Editar
   <span slot="shortcut">⌘E</span>
 </ui-dropdown-item>`;

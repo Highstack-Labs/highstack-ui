@@ -1,0 +1,30 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  [attr.width]="size()"
+  [attr.height]="size()"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  [attr.stroke-width]="strokeWidth()"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  @if (filled()) {
+    <defs>
+      <linearGradient [attr.id]="gradientId" x1="0" y1="0" x2="0.35" y2="1">
+        <stop offset="0" [attr.stop-color]="wash()" stop-opacity="0.08" />
+        <stop offset="1" [attr.stop-color]="wash()" stop-opacity="0.42" />
+      </linearGradient>
+    </defs>
+  }
+  @if (icon().body; as body) {
+    <path
+      [attr.d]="body"
+      [attr.fill]="filled() ? 'url(#' + gradientId + ')' : 'none'"
+      [attr.stroke]="outline()"
+    />
+  }
+  @if (icon().detail; as detail) {
+    <path [attr.d]="detail" />
+  }
+</svg>

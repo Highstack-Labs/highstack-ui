@@ -45,6 +45,8 @@ import {
   PANEL_SURFACE,
 } from '../../shared/panel-styles';
 import { TONE } from '../../shared/tone-styles';
+import { IconComponent } from '../icon/icon.component';
+import { iconCalendar, iconChevronLeft, iconChevronRight, iconClose } from '../icon/icons';
 
 export type DateRangePickerSize = 'sm' | 'md' | 'lg';
 
@@ -118,7 +120,7 @@ let nextId = 0;
 @Component({
   selector: 'ui-date-range-picker',
   templateUrl: './date-range-picker.component.html',
-  imports: [LabelComponent, OverlayPortalDirective],
+  imports: [IconComponent, LabelComponent, OverlayPortalDirective],
   host: { class: 'block', '(focusout)': 'onFocusOut($event)' },
   providers: [
     {
@@ -129,6 +131,11 @@ let nextId = 0;
   ],
 })
 export class DateRangePickerComponent implements ControlValueAccessor {
+  protected readonly iconCalendar = iconCalendar;
+  protected readonly iconChevronLeft = iconChevronLeft;
+  protected readonly iconChevronRight = iconChevronRight;
+  protected readonly iconClose = iconClose;
+
   readonly value = model<DateRange>(EMPTY);
 
   readonly presets = input<readonly DateRangePreset[]>([]);

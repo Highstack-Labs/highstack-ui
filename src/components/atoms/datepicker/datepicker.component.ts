@@ -23,6 +23,8 @@ import { positionOverlay } from '../../shared/overlay-position';
 import { containsTarget } from '../../shared/overlay-container';
 import { OverlayPortalDirective } from '../../shared/overlay-portal.directive';
 import { PANEL_FLOAT } from '../../shared/panel-styles';
+import { IconComponent } from '../icon/icon.component';
+import { iconCalendar } from '../icon/icons';
 
 export type DatepickerSize = 'sm' | 'md' | 'lg';
 
@@ -45,13 +47,15 @@ let nextId = 0;
 @Component({
   selector: 'ui-datepicker',
   templateUrl: './datepicker.component.html',
-  imports: [InputComponent, CalendarComponent, OverlayPortalDirective],
+  imports: [IconComponent, InputComponent, CalendarComponent, OverlayPortalDirective],
   host: { class: 'block' },
   providers: [
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => DatepickerComponent), multi: true },
   ],
 })
 export class DatepickerComponent implements ControlValueAccessor {
+  protected readonly iconCalendar = iconCalendar;
+
   protected readonly panelClasses = `fixed outline-none ${PANEL_FLOAT}`;
 
   /** Fecha en ISO 'YYYY-MM-DD', o '' si no hay. */

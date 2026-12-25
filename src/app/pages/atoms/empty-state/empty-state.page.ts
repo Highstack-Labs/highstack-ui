@@ -65,7 +65,7 @@ export class EmptyStatePage implements AfterViewInit {
 </ui-empty-state>`;
 
   readonly iconCode = `<ui-empty-state title="Sin resultados" description="Prueba con otra palabra.">
-  <svg slot="icon" viewBox="0 0 24 24" …>…</svg>
+  <ui-icon slot="icon" [icon]="iconSearch" />
   <ui-button size="sm" variant="outline">Limpiar búsqueda</ui-button>
 </ui-empty-state>`;
 

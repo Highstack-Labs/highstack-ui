@@ -1,0 +1,138 @@
+<div class="doc">
+  <app-page-header
+    section="Icon"
+    subtitle="Los iconos del kit, dibujados para sus componentes. En línea para los controles y en suave para las piezas grandes."
+  />
+
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
+        <!-- Instalación -->
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">
+              Cada icono es una constante: tu app solo carga los que importes.
+            </p>
+          </div>
+          <app-code-block [code]="importExample" lang="typescript" />
+        </section>
+
+        <!-- Galería -->
+        <section id="set" class="space-y-3 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">El set</h2>
+            <p class="doc-p mt-1">Presiona un icono para copiar su nombre.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <ui-input
+              class="min-w-48 flex-1"
+              size="sm"
+              type="search"
+              placeholder="Buscar en {{ icons.length }} iconos"
+              [(value)]="query"
+            >
+              <ui-icon slot="prefix" [icon]="set.iconSearch" size="14" />
+            </ui-input>
+            <div role="group" aria-label="Estilo de los iconos">
+              <ui-segmented size="sm" [options]="looks" [(value)]="look" />
+            </div>
+          </div>
+          <div class="hs-stage p-3">
+            <ul class="grid grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))] gap-1">
+              @for (item of found(); track item.name) {
+                <li>
+                  <button
+                    type="button"
+                    class="hs-focus flex w-full cursor-pointer flex-col items-center gap-2.5 rounded-xl px-1 py-4 transition-colors hover:bg-[var(--hs-well)]"
+                    [attr.aria-label]="'Copiar ' + item.name"
+                    (click)="copy(item.name)"
+                  >
+                    <ui-icon [icon]="item.icon" [look]="galleryLook()" size="24" />
+                    <span
+                      class="max-w-full truncate text-[11px] text-[var(--color-muted-foreground)]"
+                      >{{ copied() === item.name ? 'Copiado' : item.name }}</span
+                    >
+                  </button>
+                </li>
+              }
+            </ul>
+            @if (!found().length) {
+              <ui-empty-state
+                size="sm"
+                title="Sin resultados"
+                description="Prueba con otra palabra."
+              >
+                <ui-icon slot="icon" [icon]="set.iconSearch" />
+              </ui-empty-state>
+            }
+          </div>
+          <span class="sr-only" role="status">{{ copied() ? copied() + ' copiado' : '' }}</span>
+        </section>
+
+        <!-- Línea -->
+        <app-demo-block tray id="line" title="Línea" [code]="lineCode" class="block scroll-mt-20">
+          <ui-button><ui-icon [icon]="set.iconPlus" /> Nuevo cliente</ui-button>
+          <ui-button variant="outline"><ui-icon [icon]="set.iconDownload" /> Exportar</ui-button>
+          <ui-button variant="outline" size="icon" aria-label="Avisos">
+            <ui-icon [icon]="set.iconBell" />
+          </ui-button>
+          <ui-input class="w-56" placeholder="Buscar clientes">
+            <ui-icon slot="prefix" [icon]="set.iconSearch" />
+          </ui-input>
+        </app-demo-block>
+
+        <!-- Suave -->
+        <app-demo-block tray id="soft" title="Suave" [code]="softCode" class="block scroll-mt-20">
+          <div class="grid w-full max-w-md gap-4 sm:grid-cols-2">
+            <ui-stat label="Clientes" [value]="248" [change]="12">
+              <ui-icon slot="icon" [icon]="set.iconTeam" look="soft" size="20" />
+            </ui-stat>
+            <ui-stat label="Ventas" value="$1,930" [change]="4">
+              <ui-icon slot="icon" [icon]="set.iconChart" look="soft" size="20" />
+            </ui-stat>
+          </div>
+        </app-demo-block>
+
+        <!-- Sobre color -->
+        <app-demo-block
+          tray
+          id="inherit"
+          title="Suave sobre un relleno de color"
+          [code]="inheritCode"
+          class="block scroll-mt-20"
+        >
+          <ui-empty-state title="Sin documentos" description="Sube el primero para compartirlo.">
+            <ui-icon slot="icon" [icon]="set.iconDocument" look="soft" inherit />
+          </ui-empty-state>
+        </app-demo-block>
+
+        <!-- Tamaños -->
+        <app-demo-block id="sizes" title="Tamaños" [code]="sizesCode" class="block scroll-mt-20">
+          <div class="space-y-5">
+            @for (option of looks; track option.value) {
+              <div class="flex items-end gap-6">
+                @for (size of sizes; track size) {
+                  <span class="flex flex-col items-center gap-2">
+                    <ui-icon
+                      [icon]="set.iconCalendar"
+                      [look]="option.value === 'soft' ? 'soft' : 'line'"
+                      [size]="size"
+                    />
+                    <span class="text-[11px] text-[var(--color-muted-foreground)]">{{ size }}</span>
+                  </span>
+                }
+              </div>
+            }
+          </div>
+        </app-demo-block>
+
+        <!-- API -->
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" />
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

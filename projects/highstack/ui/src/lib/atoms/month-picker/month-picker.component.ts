@@ -6,6 +6,14 @@ import { CONTROL_FOCUS, CONTROL_PIECE } from '../../shared/field-styles';
 import { OverlayPortalDirective } from '../../shared/overlay-portal.directive';
 import { PANEL_ITEM_HOVER, PANEL_ROUND_KEY } from '../../shared/panel-styles';
 import { PickerBase } from '../../shared/picker-base';
+import { IconComponent } from '../icon/icon.component';
+import {
+  iconCalendar,
+  iconChevronDown,
+  iconChevronLeft,
+  iconChevronRight,
+  iconClose,
+} from '../icon/icons';
 
 /** Una celda del panel: un mes, o un año en la vista de años. */
 interface PeriodCell {
@@ -40,7 +48,7 @@ let nextId = 0;
 @Component({
   selector: 'ui-month-picker',
   templateUrl: './month-picker.component.html',
-  imports: [InputComponent, OverlayPortalDirective],
+  imports: [IconComponent, InputComponent, OverlayPortalDirective],
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
@@ -50,6 +58,12 @@ let nextId = 0;
   ],
 })
 export class MonthPickerComponent extends PickerBase {
+  protected readonly iconCalendar = iconCalendar;
+  protected readonly iconChevronDown = iconChevronDown;
+  protected readonly iconChevronLeft = iconChevronLeft;
+  protected readonly iconChevronRight = iconChevronRight;
+  protected readonly iconClose = iconClose;
+
   readonly placeholder = input<string>('Elige un mes');
   readonly id = input<string>(`ui-month-picker-${nextId++}`);
   /** Meses que no se pueden elegir, además de los que quedan fuera de `min` y `max`. */

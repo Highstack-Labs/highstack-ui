@@ -10,14 +10,18 @@ import {
   NOTICE_SOFT_KEY,
   NOTICE_TONE,
 } from '../../shared/notice-styles';
+import { IconComponent } from '../icon/icon.component';
+import { iconClose } from '../icon/icons';
 
 /** Tarjeta individual de toast. La entrada y la salida las anima ToasterComponent. */
 @Component({
   selector: 'ui-toast',
-  imports: [NoticeIconComponent],
+  imports: [IconComponent, NoticeIconComponent],
   templateUrl: './toast.component.html',
 })
 export class ToastComponent {
+  protected readonly iconClose = iconClose;
+
   readonly toast = input.required<Toast>();
   readonly close = output<void>();
 

@@ -1,26 +1,16 @@
 import { Component, booleanAttribute, computed, inject, input, model } from '@angular/core';
 import { MenuLevel, menuItemClasses } from './menu-level';
+import { IconComponent } from '../icon/icon.component';
+import { iconCheck } from '../icon/icons';
 
 /** Opción que se marca y se desmarca. El menú sigue abierto, para poder marcar varias. */
 @Component({
   selector: 'ui-dropdown-checkbox-item',
+  imports: [IconComponent],
   template: `
     <span class="flex size-4 shrink-0 items-center justify-center" aria-hidden="true">
       <!-- Se oculta en vez de quitarse: si fuera justo lo que se pulsó, el menú creería que el clic fue afuera. -->
-      <svg
-        [class.invisible]="!checked()"
-        xmlns="http://www.w3.org/2000/svg"
-        width="14"
-        height="14"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path d="M20 6 9 17l-5-5" />
-      </svg>
+      <ui-icon [icon]="iconCheck" size="14" [class.invisible]="!checked()" />
     </span>
     <span class="flex-1 text-left"><ng-content /></span>
     <span class="shrink-0 text-xs text-[var(--color-muted-foreground)] [&:empty]:hidden"
@@ -37,6 +27,8 @@ import { MenuLevel, menuItemClasses } from './menu-level';
   },
 })
 export class DropdownCheckboxItemComponent {
+  protected readonly iconCheck = iconCheck;
+
   readonly checked = model(false);
   readonly disabled = input(false, { transform: booleanAttribute });
 
