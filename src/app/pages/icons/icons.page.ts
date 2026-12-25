@@ -3,6 +3,7 @@ import { AfterViewInit, Component, DestroyRef, computed, inject, signal } from '
 import { ButtonComponent } from '../../../components/atoms/button/button.component';
 import { EmptyStateComponent } from '../../../components/atoms/empty-state/empty-state.component';
 import { IconComponent, IconLook } from '../../../components/atoms/icon/icon.component';
+import * as highstack from '../../../components/atoms/icon/highstack-icons';
 import * as set from '../../../components/atoms/icon/icons';
 import { InputComponent } from '../../../components/atoms/input/input.component';
 import {
@@ -15,7 +16,9 @@ import { CodeBlockComponent } from '../../shared/code-block/code-block.component
 import { DemoBlockComponent } from '../../shared/demo-block/demo-block.component';
 import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
 import { PageNavService, PageSection } from '../../shared/page-nav.service';
-import { ICON_WORDS } from './icon-words';
+import { ICON_GROUPS } from './icon-groups';
+
+const all: Record<string, set.IconData> = { ...set, ...highstack };
 
 /** Minúsculas y sin acentos, para que «grafica» encuentre «gráfica». */
 const normalize = (text: string) =>
@@ -46,6 +49,7 @@ export class IconsPage implements AfterViewInit {
   private readonly pageNav = inject(PageNavService);
 
   protected readonly set = set;
+  protected readonly highstack = highstack;
   protected readonly sizes = [14, 16, 20, 24, 32];
   protected readonly looks: SegmentedOption[] = [
     { value: 'line', label: 'Línea' },
@@ -57,14 +61,23 @@ export class IconsPage implements AfterViewInit {
   protected readonly look = signal<string>('line');
   protected readonly galleryLook = computed(() => this.look() as IconLook);
   protected readonly query = signal('');
-  protected readonly icons = Object.entries(set).map(([name, icon]) => ({
-    name,
-    icon,
-    text: normalize(`${name} ${ICON_WORDS[name] ?? ''}`),
+  private readonly groups = ICON_GROUPS.map(({ label, icons }) => ({
+    label,
+    icons: Object.entries(icons).map(([name, words]) => ({
+      name,
+      icon: all[name],
+      text: normalize(`${name} ${words} ${label}`),
+    })),
   }));
+  protected readonly total = Object.keys(all).length;
   protected readonly found = computed(() => {
     const words = normalize(this.query()).split(/\s+/);
-    return this.icons.filter((icon) => words.every((word) => icon.text.includes(word)));
+    return this.groups
+      .map((group) => ({
+        ...group,
+        icons: group.icons.filter((icon) => words.every((word) => icon.text.includes(word))),
+      }))
+      .filter((group) => group.icons.length);
   });
 
   protected readonly copied = signal('');
@@ -78,6 +91,7 @@ export class IconsPage implements AfterViewInit {
   private readonly sections: PageSection[] = [
     { id: 'instalacion', label: 'Instalación' },
     { id: 'set', label: 'El set' },
+    { id: 'highstack', label: 'Highstack Labs' },
     { id: 'line', label: 'Línea' },
     { id: 'soft', label: 'Suave' },
     { id: 'inherit', label: 'Sobre color' },
@@ -100,6 +114,21 @@ export class IconsPage implements AfterViewInit {
 export class Ejemplo {
   protected readonly iconPlus = iconPlus;
 }`;
+
+  /** Acentos de la guía de marca 4.3 (13-Productos/Nombres.md). */
+  protected readonly products = [
+    { name: 'Highstack Labs', icon: highstack.iconHighstack, color: '#a59bff' },
+    { name: 'CRM', icon: highstack.iconHsCrm, color: '#80beff' },
+    { name: 'AI', icon: highstack.iconHsAi, color: '#57dfef' },
+    { name: 'Cloud', icon: highstack.iconHsCloud, color: '#78e8bf' },
+    { name: 'Studio', icon: highstack.iconHsStudio, color: '#ffab71' },
+    { name: 'UI Kit', icon: highstack.iconHsUiKit, color: '#ff94c2' },
+  ];
+
+  readonly highstackCode = `<!-- El color sale del texto: usa el acento de cada producto -->
+<ui-icon [icon]="iconHighstack" size="28" style="color: #a59bff" />
+<ui-icon [icon]="iconHsCrm" size="28" style="color: #80beff" />
+<ui-icon [icon]="iconHsAi" size="28" style="color: #57dfef" />`;
 
   readonly lineCode = `<ui-button><ui-icon [icon]="iconPlus" /> Nuevo cliente</ui-button>
 <ui-button variant="outline"><ui-icon [icon]="iconDownload" /> Exportar</ui-button>

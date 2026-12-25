@@ -30,6 +30,7 @@ export * from './lib/atoms/empty-state/empty-state.component';
 export * from './lib/atoms/file-upload/file-upload.component';
 export * from './lib/atoms/icon/icon.component';
 export * from './lib/atoms/icon/icons';
+export * from './lib/atoms/icon/highstack-icons';
 export * from './lib/atoms/input/input.component';
 export * from './lib/atoms/label/label.component';
 export * from './lib/atoms/popover/popover.component';

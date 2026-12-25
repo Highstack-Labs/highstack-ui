@@ -506,6 +506,8 @@ Más `placeholder`, `label`, `hint`, `error`, `weekStartsOn`, `disabled`, `reado
 
 Cada icono es una constante (`iconPlus`, `iconSearch`…): tu app solo carga los que importes. `line` es para controles; `soft`, con un relleno tenue del color del tema, luce desde 20 px. `inherit` hace que el suave use el color del texto, para ponerlo sobre un relleno de color. El set completo está en la página Iconos del sitio.
 
+`iconHighstack` y los `iconHs…` (`iconHsCrm`, `iconHsCloud`…) llevan el símbolo de Highstack Labs. Son para productos de la empresa, desde 20 px y sin deformarlos.
+
 ### `<ui-month-picker>`
 
 Mes y año: el periodo de un reporte, una nómina o un vencimiento. El valor es un string `'YYYY-MM'`.

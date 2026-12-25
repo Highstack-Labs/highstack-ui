@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { IconComponent } from './icon.component';
+import * as highstack from './highstack-icons';
 import * as set from './icons';
 
 describe('IconComponent', () => {
@@ -58,5 +59,16 @@ describe('IconComponent', () => {
 
   it('todos los iconos tienen dibujo', () => {
     for (const icon of Object.values(set)) expect(icon.body ?? icon.detail).toMatch(/^[Mm]/);
+  });
+
+  it('los de Highstack llevan el símbolo en relleno pleno, en los dos estilos', () => {
+    for (const icon of Object.values(highstack)) expect(icon.solid).toMatch(/^M/);
+    for (const look of ['line', 'soft']) {
+      const { svg } = render({ icon: highstack.iconHighstack, look });
+      const [symbol, ...rest] = svg.querySelectorAll('path');
+      expect(rest.length).toBe(0);
+      expect(symbol.getAttribute('fill')).toBe('currentColor');
+      expect(symbol.getAttribute('stroke')).toBe('none');
+    }
   });
 });

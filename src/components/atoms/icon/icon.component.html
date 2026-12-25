@@ -15,4 +15,7 @@
   @if (icon().detail; as detail) {
     <path [attr.d]="detail" />
   }
+  @if (icon().solid; as solid) {
+    <path [attr.d]="solid" fill="currentColor" stroke="none" />
+  }
 </svg>

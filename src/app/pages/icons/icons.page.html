@@ -29,7 +29,7 @@
               class="min-w-48 flex-1"
               size="sm"
               type="search"
-              placeholder="Buscar en {{ icons.length }} iconos"
+              placeholder="Buscar en {{ total }} iconos"
               [(value)]="query"
             >
               <ui-icon slot="prefix" [icon]="set.iconSearch" size="14" />
@@ -38,26 +38,35 @@
               <ui-segmented size="sm" [options]="looks" [(value)]="look" />
             </div>
           </div>
-          <div class="hs-stage p-3">
-            <ul class="grid grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))] gap-1">
-              @for (item of found(); track item.name) {
-                <li>
-                  <button
-                    type="button"
-                    class="hs-focus flex w-full cursor-pointer flex-col items-center gap-2.5 rounded-xl px-1 py-4 transition-colors hover:bg-[var(--hs-well)]"
-                    [attr.aria-label]="'Copiar ' + item.name"
-                    (click)="copy(item.name)"
-                  >
-                    <ui-icon [icon]="item.icon" [look]="galleryLook()" size="24" />
-                    <span
-                      class="max-w-full truncate text-[11px] text-[var(--color-muted-foreground)]"
-                      >{{ copied() === item.name ? 'Copiado' : item.name }}</span
+          @for (group of found(); track group.label) {
+            <section class="hs-stage p-3" [attr.aria-label]="group.label">
+              <h3 class="px-2 pt-1 pb-2 text-sm font-medium">
+                {{ group.label }}
+                <span class="ml-1 text-xs font-normal text-[var(--color-muted-foreground)]">{{
+                  group.icons.length
+                }}</span>
+              </h3>
+              <ul class="grid grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))] gap-1">
+                @for (item of group.icons; track item.name) {
+                  <li>
+                    <button
+                      type="button"
+                      class="hs-focus flex w-full cursor-pointer flex-col items-center gap-2.5 rounded-xl px-1 py-4 transition-colors hover:bg-[var(--hs-well)]"
+                      [attr.aria-label]="'Copiar ' + item.name"
+                      (click)="copy(item.name)"
                     >
-                  </button>
-                </li>
-              }
-            </ul>
-            @if (!found().length) {
+                      <ui-icon [icon]="item.icon" [look]="galleryLook()" size="24" />
+                      <span
+                        class="max-w-full truncate text-[11px] text-[var(--color-muted-foreground)]"
+                        >{{ copied() === item.name ? 'Copiado' : item.name }}</span
+                      >
+                    </button>
+                  </li>
+                }
+              </ul>
+            </section>
+          } @empty {
+            <div class="hs-stage p-3">
               <ui-empty-state
                 size="sm"
                 title="Sin resultados"
@@ -65,10 +74,33 @@
               >
                 <ui-icon slot="icon" [icon]="set.iconSearch" />
               </ui-empty-state>
-            }
-          </div>
+            </div>
+          }
           <span class="sr-only" role="status">{{ copied() ? copied() + ' copiado' : '' }}</span>
         </section>
+
+        <!-- Highstack Labs -->
+        <app-demo-block
+          id="highstack"
+          title="Iconos de Highstack Labs"
+          [code]="highstackCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-xl space-y-4">
+            <div class="grid grid-cols-3 gap-y-6 rounded-2xl bg-[#1c1c24] px-3 py-7 sm:grid-cols-6">
+              @for (product of products; track product.name) {
+                <span class="flex flex-col items-center gap-2.5" [style.color]="product.color">
+                  <ui-icon [icon]="product.icon" size="28" />
+                  <span class="text-[11px]">{{ product.name }}</span>
+                </span>
+              }
+            </div>
+            <p class="doc-p text-pretty">
+              Llevan el símbolo de la marca, sin alterar sus barras. Úsalos desde 20 px, con el
+              acento del producto sobre grafito o con el color del texto sobre claro.
+            </p>
+          </div>
+        </app-demo-block>
 
         <!-- Línea -->
         <app-demo-block tray id="line" title="Línea" [code]="lineCode" class="block scroll-mt-20">
