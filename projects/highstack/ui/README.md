@@ -907,7 +907,7 @@ Mensaje para listas vacías o búsquedas sin resultados. El contenido son los bo
 | `description` | `string`                  | `''`    |
 | `size`        | `'sm' \| 'md' \| 'lg'`    | `'md'`  |
 
-Slot `[slot=icon]` para usar tu propio ícono.
+Slot `[slot=icon]` para usar tu propio ícono, que va al frente de la ilustración y toma el color del tema.
 
 ### `<ui-separator>`
 

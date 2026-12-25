@@ -664,6 +664,7 @@ this.toast.show({ type: 'info', message: 'Eliminado', action: { label: 'Deshacer
 `EmptyStateComponent` · `<ui-empty-state>`
 - Mensaje para listas vacías o búsquedas sin resultados.
 - `title` (**requerido**), `description`, `size` (`'sm'|'md'|'lg'`). El contenido son los botones; `[slot=icon]` cambia el ícono (def. una bandeja).
+- El ícono va al frente de una ilustración de tarjetas con el color del tema, que se despliega al aparecer (sin animación si la persona pidió reducir movimiento).
 - No trae fondo ni borde: ponlo dentro de una tarjeta o donde iría la lista.
 
 ```html

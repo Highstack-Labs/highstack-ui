@@ -1,19 +1,34 @@
-<div aria-hidden="true" [class]="iconClasses()">
-  <ng-content select="[slot=icon]">
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.5"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    >
-      <path
-        d="M3 13h5l1.5 3h5L16 13h5M3 13v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5M3 13l3-7.8A2 2 0 0 1 7.9 4h8.2A2 2 0 0 1 18 5.2L21 13"
-      />
-    </svg>
-  </ng-content>
+<!-- Medidas en `em`: la ilustración entera crece con el tamaño de letra de su contenedor. -->
+<div aria-hidden="true" [class]="artClasses()">
+  <div [class]="haloClasses"></div>
+  @for (side of ['left', 'right']; track side) {
+    <div [class]="side === 'left' ? leftCardClasses : rightCardClasses">
+      <span [class]="lineClasses + ' w-3/5'"></span>
+      <span [class]="lineClasses + ' w-full'"></span>
+      <span [class]="lineClasses + ' w-4/5'"></span>
+    </div>
+  }
+  <div [class]="frontCardClasses">
+    <span [class]="lineClasses + ' w-1/2'"></span>
+    <span [class]="lineClasses + ' w-full'"></span>
+  </div>
+  <div [class]="iconClasses">
+    <ng-content select="[slot=icon]">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path
+          d="M3 13h5l1.5 3h5L16 13h5M3 13v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5M3 13l3-7.8A2 2 0 0 1 7.9 4h8.2A2 2 0 0 1 18 5.2L21 13"
+        />
+      </svg>
+    </ng-content>
+  </div>
 </div>
 <p [class]="titleClasses()">{{ title() }}</p>
 @if (description()) {
