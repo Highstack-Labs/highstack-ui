@@ -31,6 +31,7 @@ Rediseño completo de la librería, 31 componentes nuevos y modo oscuro revisado
 
 ### Correcciones
 
+- **`ui-button`:** deshabilitado o cargando ya no emite `(click)`. Antes, un doble clic podía enviar un formulario dos veces.
 - Una hora o un «p. m.» permitidos ya no quedan bloqueados en el reloj de 12 horas.
 - Las flechas mueven el foco de verdad en el calendario, y un clic en la etiqueta abre el selector.
 - Escape cierra una sola capa, y el foco no se sale de los diálogos.

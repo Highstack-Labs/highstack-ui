@@ -1,4 +1,4 @@
-import { Component, booleanAttribute, computed, input } from '@angular/core';
+import { Component, ElementRef, booleanAttribute, computed, inject, input } from '@angular/core';
 
 export type ButtonVariant =
   | 'default'
@@ -48,6 +48,20 @@ export class ButtonComponent {
   readonly ariaLabel = input<string>('', { alias: 'aria-label' });
 
   protected readonly isDisabled = computed(() => this.disabled() || this.loading());
+
+  constructor() {
+    // El navegador deja pasar el clic del <button> deshabilitado a <ui-button>, donde escucha el
+    // `(click)` de quien lo usa. En captura, se detiene antes de llegar a él.
+    inject<ElementRef<HTMLElement>>(ElementRef).nativeElement.addEventListener(
+      'click',
+      (event) => {
+        if (!this.isDisabled()) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      },
+      { capture: true },
+    );
+  }
 
   protected readonly hostClasses = computed(() => {
     // Layout y tipografía en Tailwind; relleno, relieve y estados en button.component.css.
