@@ -7,10 +7,19 @@ import {
   input,
   model,
 } from '@angular/core';
+import {
+  CONTROL_PIECE,
+  CONTROL_SOCKET,
+  FIELD_EDGE,
+  PROGRESS_FILL,
+  PROGRESS_TRACK,
+} from '../../shared/field-styles';
 
 export type StepperOrientation = 'horizontal' | 'vertical';
 /** `circles` = círculos numerados conectados; `progress` = barra de progreso. */
 export type StepperVariant = 'circles' | 'progress';
+
+export type StepperSize = 'sm' | 'md' | 'lg';
 
 /** Un paso en modo data-driven (`[steps]`). */
 export interface StepItem {
@@ -51,7 +60,12 @@ export interface StepState {
 @Component({
   selector: 'ui-stepper',
   templateUrl: './stepper.component.html',
-  host: { class: 'block' },
+  // --step es el diámetro del círculo; conectores y barra se calculan a partir de él.
+  host: {
+    class: 'block',
+    '[style.--step]': 'dimensions().step',
+    '[style.--bar]': 'dimensions().bar',
+  },
 })
 export class StepperComponent {
   /** Índice del paso activo (0-based). Two-way: `[(active)]`. */
@@ -59,6 +73,7 @@ export class StepperComponent {
 
   readonly orientation = input<StepperOrientation>('horizontal');
   readonly variant = input<StepperVariant>('circles');
+  readonly size = input<StepperSize>('md');
 
   /** Pasos completados muestran ✓ en vez del número. */
   readonly showCheck = input(true, { transform: booleanAttribute });
@@ -113,29 +128,43 @@ export class StepperComponent {
     this.active.set(index);
   }
 
+  protected readonly dimensions = computed(
+    () =>
+      ({
+        sm: { step: '1.375rem', bar: '0.375rem' },
+        md: { step: '1.75rem', bar: '0.5rem' },
+        lg: { step: '2.25rem', bar: '0.625rem' },
+      })[this.size()],
+  );
+  protected readonly checkSize = computed(() => ({ sm: 11, md: 13, lg: 17 })[this.size()]);
+  protected readonly descriptionSize = computed(
+    () => ({ sm: 'text-[11px]', md: 'text-xs', lg: 'text-sm' })[this.size()],
+  );
+
+  protected readonly trackClasses = PROGRESS_TRACK;
+  protected readonly fillClasses = PROGRESS_FILL;
+
   /** Clases del círculo indicador según el estado del paso. */
   circleClasses(state: StepState): string {
-    const base =
-      'flex size-7 shrink-0 items-center justify-center rounded-full border text-xs font-semibold transition-colors';
+    const text = { sm: 'text-[11px]', md: 'text-xs', lg: 'text-sm' }[this.size()];
+    const base = `flex size-[var(--step)] shrink-0 items-center justify-center rounded-full ${text} font-semibold transition-colors`;
     const interactive = this.canSelect(state.index) ? 'cursor-pointer' : 'cursor-default';
     if (state.current) {
       return [
         base,
         interactive,
-        'bg-[var(--color-primary)] text-[var(--color-primary-foreground)] border-[var(--color-primary)] ring-2 ring-[var(--color-ring)]/40 ring-offset-1 ring-offset-[var(--color-background)]',
+        CONTROL_PIECE,
+        // El paso actual lleva un aro fino separado; sin halo.
+        'outline-1 outline-offset-2 outline-[var(--color-primary)]',
       ].join(' ');
     }
     if (state.completed) {
-      return [
-        base,
-        interactive,
-        'bg-[var(--color-primary)] text-[var(--color-primary-foreground)] border-[var(--color-primary)]',
-      ].join(' ');
+      return [base, interactive, CONTROL_PIECE].join(' ');
     }
     return [
       base,
       interactive,
-      'bg-[var(--color-background)] text-[var(--color-muted-foreground)] border-[var(--color-border)]',
+      `${CONTROL_SOCKET} ${FIELD_EDGE} text-[var(--color-muted-foreground)]`,
     ].join(' ');
   }
 
@@ -145,7 +174,8 @@ export class StepperComponent {
       state.completed || state.current
         ? 'text-[var(--color-foreground)]'
         : 'text-[var(--color-muted-foreground)]';
-    return ['text-xs font-medium leading-tight', color].join(' ');
+    const text = { sm: 'text-[11px]', md: 'text-xs', lg: 'text-sm' }[this.size()];
+    return [`${text} font-medium leading-tight`, color].join(' ');
   }
 }
 

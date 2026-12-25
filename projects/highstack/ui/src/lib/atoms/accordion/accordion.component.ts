@@ -6,6 +6,8 @@ import {
   input,
   signal,
 } from '@angular/core';
+import { CONTROL_FOCUS } from '../../shared/field-styles';
+import { PANEL_DIVIDER, PANEL_REST, PANEL_ROUND_KEY, PANEL_SURFACE } from '../../shared/panel-styles';
 
 let nextId = 0;
 
@@ -16,7 +18,7 @@ let nextId = 0;
 @Component({
   selector: 'ui-accordion',
   template: `<ng-content />`,
-  host: { class: 'block divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]' },
+  host: { class: `block rounded-[18px] ${PANEL_SURFACE} ${PANEL_REST}` },
 })
 export class AccordionComponent {
   readonly multiple = input(false, { transform: booleanAttribute });
@@ -42,12 +44,18 @@ export class AccordionComponent {
 @Component({
   selector: 'ui-accordion-item',
   templateUrl: './accordion-item.component.html',
+  host: {
+    class: `block not-first:border-t-[length:var(--hairline,1px)] ${PANEL_DIVIDER}`,
+  },
 })
 export class AccordionItemComponent {
   readonly title = input<string>('');
   readonly disabled = input(false, { transform: booleanAttribute });
 
   private readonly accordion = inject(AccordionComponent);
+  protected readonly buttonClasses = `flex w-full cursor-pointer items-center justify-between gap-3 rounded-[18px] px-5 py-3.5 text-left text-sm font-medium text-[var(--color-foreground)] disabled:cursor-not-allowed disabled:opacity-50 ${CONTROL_FOCUS}`;
+  protected readonly chevronClasses = `size-7 ${PANEL_ROUND_KEY}`;
+
   protected readonly id = nextId++;
   protected readonly contentId = `ui-accordion-panel-${this.id}`;
 

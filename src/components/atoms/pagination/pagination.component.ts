@@ -1,5 +1,7 @@
 import { Component, booleanAttribute, computed, input, model, numberAttribute } from '@angular/core';
 import { SelectComponent, OptionComponent } from '../select/select.component';
+import { CONTROL_FOCUS, CONTROL_PIECE, SEGMENT_KEY } from '../../shared/field-styles';
+import { PANEL_ITEM_HOVER } from '../../shared/panel-styles';
 
 export type PaginationVariant = 'numbers' | 'compact';
 export type PaginationSize = 'sm' | 'md' | 'lg';
@@ -28,6 +30,13 @@ export class PaginationComponent {
   readonly pageSizeOptions = input<number[]>([]);
 
   readonly disabled = input(false, { transform: booleanAttribute });
+
+  protected readonly arrowClasses = `inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[10px] disabled:pointer-events-none disabled:opacity-40 ${SEGMENT_KEY} ${CONTROL_FOCUS}`;
+
+  protected pageClasses(p: number): string {
+    const base = `inline-flex cursor-pointer items-center justify-center rounded-[10px] font-medium tabular-nums transition-colors ${CONTROL_FOCUS}`;
+    return p === this.page() ? `${base} ${CONTROL_PIECE}` : `${base} ${PANEL_ITEM_HOVER}`;
+  }
 
   protected readonly gap = GAP;
 

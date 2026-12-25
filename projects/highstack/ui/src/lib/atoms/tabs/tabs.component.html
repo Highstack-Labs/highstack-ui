@@ -1,17 +1,36 @@
-<div role="tablist" [class]="listClasses()">
-  @for (tab of tabs(); track tab.value()) {
-    <button
-      type="button"
-      role="tab"
-      [attr.aria-selected]="value() === tab.value()"
-      [disabled]="tab.disabled()"
-      (click)="select(tab.value())"
-      [class]="tabClasses(tab)"
-    >
-      <ng-container [ngTemplateOutlet]="tab.iconTpl() ?? null" />
-      {{ tab.label() }}
-    </button>
-  }
+<!-- Si no caben, la barra se desplaza. El margen negativo evita recortar sombras y foco. -->
+<div class="-m-1.5 overflow-x-auto p-1.5 [scrollbar-width:none]">
+  <div role="tablist" [class]="listClasses()">
+    @if (indicator(); as at) {
+      <span
+        aria-hidden="true"
+        [class]="indicatorClasses()"
+        [style.left.px]="at.left"
+        [style.width.px]="at.width"
+      ></span>
+    }
+    @for (tab of tabs(); track tab.value()) {
+      <button
+        #tabButton
+        type="button"
+        role="tab"
+        [id]="tab.tabId()"
+        [attr.aria-selected]="tab.isActive()"
+        [attr.aria-controls]="tab.panelId()"
+        [tabindex]="tab.isActive() ? 0 : -1"
+        [disabled]="tab.disabled()"
+        (click)="select(tab.value())"
+        (keydown)="onKeydown($event, $index)"
+        [class]="tabClasses(tab)"
+      >
+        <ng-container [ngTemplateOutlet]="tab.iconTpl() ?? null" />
+        {{ tab.label() }}
+        @if (tab.badge() !== null) {
+          <span [class]="badgeClasses(tab)">{{ tab.badge() }}</span>
+        }
+      </button>
+    }
+  </div>
 </div>
 
 <div class="mt-4">

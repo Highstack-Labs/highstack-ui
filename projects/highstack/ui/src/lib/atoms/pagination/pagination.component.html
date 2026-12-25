@@ -1,11 +1,8 @@
-@let baseBtn =
-  'inline-flex items-center justify-center rounded-lg border border-[var(--color-border)] text-[var(--color-foreground)] transition-colors disabled:opacity-40 disabled:pointer-events-none cursor-pointer hover:bg-[var(--color-accent)]';
-
 <div class="flex items-center gap-1">
   <!-- Prev -->
   <button
     type="button"
-    [class]="baseBtn + ' ' + btnSize()"
+    [class]="arrowClasses + ' ' + btnSize()"
     [disabled]="!canPrev()"
     (click)="prev()"
     aria-label="Página anterior"
@@ -26,14 +23,7 @@
           type="button"
           (click)="go(p)"
           [attr.aria-current]="p === page() ? 'page' : null"
-          [class]="btnSize()"
-          class="inline-flex items-center justify-center rounded-lg border transition-colors cursor-pointer font-medium"
-          [class.bg-[var(--color-primary)]]="p === page()"
-          [class.text-[var(--color-primary-foreground)]]="p === page()"
-          [class.border-[var(--color-primary)]]="p === page()"
-          [class.border-[var(--color-border)]]="p !== page()"
-          [class.text-[var(--color-foreground)]]="p !== page()"
-          [class.hover:bg-[var(--color-accent)]]="p !== page()"
+          [class]="pageClasses(p) + ' ' + btnSize()"
         >
           {{ p }}
         </button>
@@ -44,7 +34,7 @@
   <!-- Next -->
   <button
     type="button"
-    [class]="baseBtn + ' ' + btnSize()"
+    [class]="arrowClasses + ' ' + btnSize()"
     [disabled]="!canNext()"
     (click)="next()"
     aria-label="Página siguiente"
