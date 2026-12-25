@@ -1,7 +1,15 @@
 import { inject, APP_INITIALIZER, Provider } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 
-export type HighstackTheme = 'indigo' | 'teal' | 'violet' | 'rose' | 'orange' | 'cyan' | 'default';
+export type HighstackTheme =
+  | 'indigo'
+  | 'teal'
+  | 'violet'
+  | 'rose'
+  | 'orange'
+  | 'cyan'
+  | 'lavender'
+  | 'default';
 
 export interface HighstackConfig {
   theme?: HighstackTheme;

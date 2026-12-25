@@ -24,6 +24,9 @@
 
   --radius: 0.75rem; /* Redondez suavizada de 12px para estilo premium */
 
+  /* Grosor de las líneas finas: un píxel físico (ver la regla 2dppx de abajo). */
+  --hairline: 1px;
+
   /*
    * Capas de apilamiento. Tres bandas separadas, no valores sueltos por
    * componente, para que el orden entre familias de overlays sea explícito:
@@ -43,6 +46,13 @@
   --z-modal: 1000;
   --z-overlay: 1100;
   --z-toast: 1200;
+}
+
+/* En pantallas retina, 1px son dos píxeles físicos. */
+@media (min-resolution: 2dppx) {
+  :root {
+    --hairline: 0.5px;
+  }
 }
 
 /* Modo oscuro: mismos tokens, paleta invertida. Se activa con la clase .dark
@@ -123,6 +133,24 @@
   --color-primary-gradient: oklch(0.74 0.13 205); /* → cyan de marca */
   --color-primary-foreground: var(--color-white);
   --color-ring: oklch(0.72 0.11 218);
+}
+
+/* Lavanda de marca (Highstack Labs 4.3). El #a59bff del logo no deja leer texto
+   blanco ni sirve como color de link sobre fondo claro, así que en claro el primario
+   es un violeta más profundo y el gradiente sube hacia la lavanda. En oscuro sí se
+   usa la lavanda original, con texto carbón encima. */
+.theme-lavender {
+  --color-primary: oklch(0.565 0.216 282.4);
+  --color-primary-gradient: oklch(0.683 0.175 285.3); /* → lavanda de marca */
+  --color-primary-foreground: var(--color-white);
+  --color-ring: oklch(0.70 0.14 286);
+}
+
+.dark.theme-lavender,
+.dark .theme-lavender {
+  --color-primary: oklch(0.739 0.142 287);
+  --color-primary-gradient: oklch(0.84 0.085 289);
+  --color-primary-foreground: oklch(0.175 0.008 285);
 }
 
 /* Barra de progreso indeterminada */
