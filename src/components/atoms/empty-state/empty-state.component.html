@@ -1,0 +1,22 @@
+<div aria-hidden="true" [class]="iconClasses()">
+  <ng-content select="[slot=icon]">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path
+        d="M3 13h5l1.5 3h5L16 13h5M3 13v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5M3 13l3-7.8A2 2 0 0 1 7.9 4h8.2A2 2 0 0 1 18 5.2L21 13"
+      />
+    </svg>
+  </ng-content>
+</div>
+<p [class]="titleClasses()">{{ title() }}</p>
+@if (description()) {
+  <p [class]="descriptionClasses()">{{ description() }}</p>
+}
+<div data-actions [class]="actionsClasses()"><ng-content /></div>

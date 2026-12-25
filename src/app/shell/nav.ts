@@ -14,7 +14,7 @@ export interface NavGroup {
 }
 
 /** Componentes recién agregados. Al dejar de ser novedad, basta con quitarlos de aquí. */
-const NEW = ['Combobox', 'File Upload'];
+const NEW = ['Combobox', 'File Upload', 'Empty State'];
 
 const atom = (label: string): NavItem => ({
   label,
@@ -59,7 +59,7 @@ export const NAV: NavGroup[] = [
     items: ['Tabs', 'Accordion', 'Breadcrumb', 'Pagination', 'Stepper'].map(atom),
   },
   { label: 'Datos', items: ['Card', 'Table', 'Badge', 'Avatar', 'Separator'].map(atom) },
-  { label: 'Estado', items: ['Alert', 'Toast', 'Loading'].map(atom) },
+  { label: 'Estado', items: ['Alert', 'Toast', 'Loading', 'Empty State'].map(atom) },
 ];
 
 /** Minúsculas y sin acentos, para que "guia" encuentre "Guía". */

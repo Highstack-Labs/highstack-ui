@@ -20,6 +20,7 @@ import {
   DropdownSeparatorComponent,
   DropdownTriggerDirective,
 } from '../../../components/atoms/dropdown/dropdown.component';
+import { EmptyStateComponent } from '../../../components/atoms/empty-state/empty-state.component';
 import { InputComponent } from '../../../components/atoms/input/input.component';
 import { PaginationComponent } from '../../../components/atoms/pagination/pagination.component';
 import { PhoneInputComponent } from '../../../components/atoms/phone-input/phone-input.component';
@@ -58,6 +59,7 @@ import { Product, ProductMarkComponent } from '../../shared/brand/product-mark.c
     DropdownItemComponent,
     DropdownSeparatorComponent,
     DropdownTriggerDirective,
+    EmptyStateComponent,
     IconComponent,
     InputComponent,
     OptionComponent,
@@ -135,6 +137,13 @@ export class DemoCustomersComponent {
   protected filter(kind: 'query' | 'status', value: string) {
     this[kind].set(value);
     this.page.set(1);
+    // Sin resultados la tabla desaparece, y con ella lo que estaba marcado.
+    if (!this.filtered().length) this.selected.set(0);
+  }
+
+  protected clearFilters() {
+    this.filter('query', '');
+    this.filter('status', 'todos');
   }
 
   protected save() {

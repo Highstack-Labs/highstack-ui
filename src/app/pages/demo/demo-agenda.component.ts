@@ -10,11 +10,13 @@ import {
 } from '../../../components/atoms/card/card.component';
 import { ComboboxComponent } from '../../../components/atoms/combobox/combobox.component';
 import { DatepickerComponent } from '../../../components/atoms/datepicker/datepicker.component';
+import { EmptyStateComponent } from '../../../components/atoms/empty-state/empty-state.component';
 import { InputComponent } from '../../../components/atoms/input/input.component';
 import { SkeletonComponent } from '../../../components/atoms/loading/loading.component';
 import { SegmentedComponent } from '../../../components/atoms/segmented/segmented.component';
 import { TimepickerComponent } from '../../../components/atoms/timepicker/timepicker.component';
 import { ToastService } from '../../../components/atoms/toast/toast.service';
+import { IconComponent } from '../../shared/icon/icon.component';
 import { CUSTOMERS, isoDay } from './demo-data';
 
 interface Appointment {
@@ -37,6 +39,8 @@ interface Appointment {
     CardTitleComponent,
     ComboboxComponent,
     DatepickerComponent,
+    EmptyStateComponent,
+    IconComponent,
     InputComponent,
     SegmentedComponent,
     SkeletonComponent,

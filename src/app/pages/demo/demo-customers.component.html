@@ -19,62 +19,71 @@
     </p>
   </div>
 
-  <div class="overflow-x-auto">
-    <ui-table
-      class="block min-w-[38rem]"
-      rowKey="id"
-      selectable
-      emptyMessage="Ningún cliente coincide"
-      [columns]="columns"
-      [data]="$any(rows())"
-      (selectionChange)="selected.set($event.length)"
-    >
-      <ng-template tableCell="name" let-row="row">
-        <div class="flex items-center gap-3">
-          <ui-avatar size="sm" [name]="row.name" />
-          <div>
-            <p class="font-medium">{{ row.name }}</p>
-            <p class="text-xs text-[var(--color-muted-foreground)]">{{ row.company }}</p>
+  @if (filtered().length) {
+    <div class="overflow-x-auto">
+      <ui-table
+        class="block min-w-[38rem]"
+        rowKey="id"
+        selectable
+        [columns]="columns"
+        [data]="$any(rows())"
+        (selectionChange)="selected.set($event.length)"
+      >
+        <ng-template tableCell="name" let-row="row">
+          <div class="flex items-center gap-3">
+            <ui-avatar size="sm" [name]="row.name" />
+            <div>
+              <p class="font-medium">{{ row.name }}</p>
+              <p class="text-xs text-[var(--color-muted-foreground)]">{{ row.company }}</p>
+            </div>
           </div>
-        </div>
-      </ng-template>
-      <ng-template tableCell="product" let-value>
-        <span class="flex items-center gap-2">
-          <app-product-mark class="size-5!" [product]="value" />{{ value }}
-        </span>
-      </ng-template>
-      <ng-template tableCell="status" let-value>
-        <ui-badge dot [color]="statusColor(value)">{{ value }}</ui-badge>
-      </ng-template>
-      <ng-template tableCell="amount" let-value>
-        <span class="tabular-nums">{{ '$' + value }}</span>
-      </ng-template>
-      <ng-template tableCell="id" let-row="row">
-        <ui-dropdown align="end">
-          <ui-button uiDropdownTrigger size="icon" variant="ghost">
-            <app-icon name="more" [size]="16" />
-            <span class="sr-only">Acciones de {{ row.name }}</span>
-          </ui-button>
-          <ui-dropdown-item (select)="notify('Abriendo la ficha de ' + row.name)"
-            >Ver ficha</ui-dropdown-item
-          >
-          <ui-dropdown-item (select)="notify('Correo listo para ' + row.name)">
-            Enviar correo<span slot="shortcut">⌘E</span>
-          </ui-dropdown-item>
-          <ui-dropdown-separator />
-          <ui-dropdown-item destructive (select)="remove(row)">Eliminar</ui-dropdown-item>
-        </ui-dropdown>
-      </ng-template>
-    </ui-table>
-  </div>
+        </ng-template>
+        <ng-template tableCell="product" let-value>
+          <span class="flex items-center gap-2">
+            <app-product-mark class="size-5!" [product]="value" />{{ value }}
+          </span>
+        </ng-template>
+        <ng-template tableCell="status" let-value>
+          <ui-badge dot [color]="statusColor(value)">{{ value }}</ui-badge>
+        </ng-template>
+        <ng-template tableCell="amount" let-value>
+          <span class="tabular-nums">{{ '$' + value }}</span>
+        </ng-template>
+        <ng-template tableCell="id" let-row="row">
+          <ui-dropdown align="end">
+            <ui-button uiDropdownTrigger size="icon" variant="ghost">
+              <app-icon name="more" [size]="16" />
+              <span class="sr-only">Acciones de {{ row.name }}</span>
+            </ui-button>
+            <ui-dropdown-item (select)="notify('Abriendo la ficha de ' + row.name)"
+              >Ver ficha</ui-dropdown-item
+            >
+            <ui-dropdown-item (select)="notify('Correo listo para ' + row.name)">
+              Enviar correo<span slot="shortcut">⌘E</span>
+            </ui-dropdown-item>
+            <ui-dropdown-separator />
+            <ui-dropdown-item destructive (select)="remove(row)">Eliminar</ui-dropdown-item>
+          </ui-dropdown>
+        </ng-template>
+      </ui-table>
+    </div>
 
-  <ui-pagination
-    size="sm"
-    [(page)]="page"
-    [(pageSize)]="pageSize"
-    [pageSizeOptions]="[5, 10]"
-    [totalPages]="totalPages()"
-  />
+    <ui-pagination
+      size="sm"
+      [(page)]="page"
+      [(pageSize)]="pageSize"
+      [pageSizeOptions]="[5, 10]"
+      [totalPages]="totalPages()"
+    />
+  } @else {
+    <ui-empty-state
+      title="Ningún cliente coincide"
+      description="Prueba con otra búsqueda o estado."
+    >
+      <app-icon slot="icon" name="search" />
+      <ui-button size="sm" variant="outline" (click)="clearFilters()">Quitar filtros</ui-button>
+    </ui-empty-state>
+  }
 </div>
 
 <ui-drawer [(open)]="creating">

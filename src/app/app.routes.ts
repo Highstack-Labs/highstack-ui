@@ -127,6 +127,10 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/atoms/loading/loading.page').then((m) => m.LoadingPage),
       },
       {
+        path: 'atoms/empty-state',
+        loadComponent: () => import('./pages/atoms/empty-state/empty-state.page').then((m) => m.EmptyStatePage),
+      },
+      {
         path: 'atoms/textarea',
         loadComponent: () => import('./pages/atoms/textarea/textarea.page').then((m) => m.TextareaPage),
       },

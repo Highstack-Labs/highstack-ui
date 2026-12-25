@@ -844,6 +844,24 @@ Outputs: `(sortChange)` → `{ field, direction }`, `(selectionChange)` → `T[]
 - **ProgressRing**: `value` (0-100), `size`, `showValue`. Su contenido reemplaza al porcentaje.
 - **LoadingOverlay**: cubre su contenido con un velo mientras `active`; `label`, `variant`.
 
+### `<ui-empty-state>`
+
+Mensaje para listas vacías o búsquedas sin resultados. El contenido son los botones.
+
+```html
+<ui-empty-state title="Aún no tienes clientes" description="Agrega el primero para empezar.">
+  <ui-button (click)="crear()">Nuevo cliente</ui-button>
+</ui-empty-state>
+```
+
+| Prop          | Tipo                      | Default |
+| ------------- | ------------------------- | ------- |
+| `title`       | `string` (**requerido**)  | —       |
+| `description` | `string`                  | `''`    |
+| `size`        | `'sm' \| 'md' \| 'lg'`    | `'md'`  |
+
+Slot `[slot=icon]` para usar tu propio ícono.
+
 ### `<ui-separator>`
 
 ```html
@@ -880,7 +898,7 @@ AlertComponent, TooltipDirective,
 DropdownComponent, DropdownTriggerDirective, DropdownItemComponent, DropdownLabelComponent, DropdownSeparatorComponent,
 ToastService, TabsComponent, TabComponent,
 AccordionComponent, AccordionItemComponent, BreadcrumbComponent, BreadcrumbItemComponent,
-SpinnerComponent, SkeletonComponent, ProgressComponent, ProgressRingComponent, LoadingOverlayComponent,
+SpinnerComponent, SkeletonComponent, ProgressComponent, ProgressRingComponent, LoadingOverlayComponent, EmptyStateComponent,
 TableComponent, TableCellDirective, TableColumn (tipo),
 PaginationComponent,
 provideHighstack, HighstackTheme (tipo), HighstackConfig (tipo)

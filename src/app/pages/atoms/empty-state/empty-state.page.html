@@ -1,0 +1,114 @@
+<div class="doc">
+  <app-page-header
+    section="Empty State"
+    subtitle="Un mensaje claro para cuando no hay nada que mostrar, con lo que se puede hacer después."
+  />
+
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
+        <!-- Instalación -->
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">Importa el componente en tu archivo TypeScript:</p>
+          </div>
+          <app-code-block [code]="importExample" lang="typescript" />
+        </section>
+
+        <!-- Básico -->
+        <app-demo-block
+          tray
+          id="basic"
+          title="Básico"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <ui-empty-state
+            title="Aún no tienes clientes"
+            description="Agrega el primero y empieza a darle seguimiento."
+          >
+            <ui-button>Nuevo cliente</ui-button>
+            <ui-button variant="outline">Importar lista</ui-button>
+          </ui-empty-state>
+        </app-demo-block>
+
+        <app-demo-block
+          id="fondo-blanco"
+          title="Sobre fondo blanco"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <ui-empty-state
+            title="Aún no tienes clientes"
+            description="Agrega el primero y empieza a darle seguimiento."
+          >
+            <ui-button>Nuevo cliente</ui-button>
+            <ui-button variant="outline">Importar lista</ui-button>
+          </ui-empty-state>
+        </app-demo-block>
+
+        <!-- Ícono -->
+        <app-demo-block
+          tray
+          id="icon"
+          title="Con tu propio ícono"
+          [code]="iconCode"
+          class="block scroll-mt-20"
+        >
+          <ui-empty-state title="Sin resultados" description="Prueba con otra palabra.">
+            <app-icon slot="icon" name="search" />
+            <ui-button size="sm" variant="outline">Limpiar búsqueda</ui-button>
+          </ui-empty-state>
+        </app-demo-block>
+
+        <!-- En una tarjeta -->
+        <app-demo-block
+          tray
+          id="card"
+          title="Dentro de una tarjeta"
+          [code]="cardCode"
+          class="block scroll-mt-20"
+        >
+          <ui-card class="w-full max-w-sm">
+            <ui-card-header>
+              <ui-card-title>Mensajes</ui-card-title>
+            </ui-card-header>
+            <ui-card-content>
+              <ui-empty-state
+                size="sm"
+                title="Estás al día"
+                description="Aquí verás los mensajes de tu equipo."
+              >
+                <app-icon slot="icon" name="message" />
+              </ui-empty-state>
+            </ui-card-content>
+          </ui-card>
+        </app-demo-block>
+
+        <!-- Tamaños -->
+        <app-demo-block
+          tray
+          id="sizes"
+          title="Tamaños"
+          [code]="sizesCode"
+          class="block scroll-mt-20"
+        >
+          <div class="grid w-full items-center gap-4 md:grid-cols-3">
+            @for (size of sizes; track size) {
+              <ui-empty-state [size]="size" title="Sin archivos" description="Sube el primero.">
+                <ui-button size="sm" variant="outline">Subir</ui-button>
+              </ui-empty-state>
+            }
+          </div>
+        </app-demo-block>
+
+        <!-- API -->
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" />
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

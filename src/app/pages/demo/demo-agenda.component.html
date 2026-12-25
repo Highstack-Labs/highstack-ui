@@ -27,9 +27,9 @@
             }}</ui-badge>
           </div>
         } @empty {
-          <p class="py-6 text-center text-sm text-[var(--color-muted-foreground)]">
-            Día libre, sin citas.
-          </p>
+          <ui-empty-state size="sm" title="Día libre" description="No tienes citas este día.">
+            <app-icon slot="icon" name="calendar" />
+          </ui-empty-state>
         }
       }
     </ui-card-content>

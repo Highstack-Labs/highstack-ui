@@ -627,6 +627,18 @@ this.toast.show({ type: 'info', message: 'Eliminado', action: { label: 'Deshacer
 <ui-loading-overlay [active]="guardando()" label="Guardando…">…</ui-loading-overlay>
 ```
 
+### Empty State
+`EmptyStateComponent` · `<ui-empty-state>`
+- Mensaje para listas vacías o búsquedas sin resultados.
+- `title` (**requerido**), `description`, `size` (`'sm'|'md'|'lg'`). El contenido son los botones; `[slot=icon]` cambia el ícono (def. una bandeja).
+- No trae fondo ni borde: ponlo dentro de una tarjeta o donde iría la lista.
+
+```html
+<ui-empty-state title="Aún no tienes clientes" description="Agrega el primero para empezar.">
+  <ui-button (click)="crear()">Nuevo cliente</ui-button>
+</ui-empty-state>
+```
+
 ### Pagination
 `PaginationComponent` · `<ui-pagination>`
 - `page` (model, **1-based**), `totalPages` (number), `variant` (`'numbers'|'compact'`), `size` (`'sm'|'md'|'lg'`, def. `'md'` — `sm` compacta botones, fuente e íconos).
@@ -738,7 +750,7 @@ AlertComponent, TooltipDirective,
 DropdownComponent, DropdownTriggerDirective, DropdownItemComponent, DropdownLabelComponent, DropdownSeparatorComponent,
 ToastService, TabsComponent, TabComponent,
 AccordionComponent, AccordionItemComponent, BreadcrumbComponent, BreadcrumbItemComponent,
-SpinnerComponent, SkeletonComponent, ProgressComponent, ProgressRingComponent, LoadingOverlayComponent,
+SpinnerComponent, SkeletonComponent, ProgressComponent, ProgressRingComponent, LoadingOverlayComponent, EmptyStateComponent,
 TableComponent, TableCellDirective, TableColumn (tipo),
 PaginationComponent,
 checkE164 (función), PhoneProblem (tipo),
