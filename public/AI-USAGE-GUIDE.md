@@ -1,6 +1,6 @@
-# highstack-ui — Guía para agentes de IA
+# Highstack UI Kit — Guía para agentes de IA
 
-> Referencia completa de `@highstacklabs2026/ui`, una librería de componentes para **Angular 22** (standalone + signals + Tailwind v4). Está escrita para que un agente de IA (Claude u otro) pueda implementar componentes correctamente y a la primera, o diagnosticar errores. Copia los ejemplos tal cual.
+> Referencia completa de Highstack UI Kit (`@highstacklabs2026/ui`), una librería de componentes para **Angular 22** (standalone + signals + Tailwind v4). Está escrita para que un agente de IA (Claude u otro) pueda implementar componentes correctamente y a la primera, o diagnosticar errores. Copia los ejemplos tal cual.
 
 ---
 
@@ -48,7 +48,7 @@ export class Demo {}
 
 ## 2. Temas y modo oscuro
 
-7 paletas (`default`/zinc, `indigo`, `teal`, `violet`, `rose`, `orange`, `cyan`) + modo oscuro. Se activan con **clases en el `<body>`** o con el provider.
+8 paletas (`default`/zinc, `indigo`, `teal`, `violet`, `rose`, `orange`, `cyan`, `lavender`) + modo oscuro. Se activan con **clases en el `<body>`** o con el provider.
 
 ```ts
 // app.config.ts
@@ -67,9 +67,9 @@ O manual:
 <body class="theme-indigo dark">  <!-- tema indigo + oscuro -->
 ```
 
-- Clases de tema: `theme-indigo | theme-teal | theme-violet | theme-rose | theme-orange | theme-cyan` (sin clase = default/zinc).
+- Clases de tema: `theme-indigo | theme-teal | theme-violet | theme-rose | theme-orange | theme-cyan | theme-lavender` (sin clase = default/zinc).
 - Modo oscuro: clase `dark`. Combinable con cualquier tema.
-- Tokens principales (redefinibles): `--color-background`, `--color-foreground`, `--color-primary`, `--color-primary-foreground`, `--color-secondary`, `--color-accent`, `--color-muted`, `--color-muted-foreground`, `--color-border`, `--color-input`, `--color-ring`, `--color-destructive`, `--radius`.
+- Tokens principales (redefinibles): `--color-background`, `--color-foreground`, `--color-primary`, `--color-primary-foreground`, `--color-secondary`, `--color-accent`, `--color-muted`, `--color-muted-foreground`, `--color-border`, `--color-input`, `--color-ring`, `--color-destructive`, `--radius`, `--hairline` (grosor de las líneas finas).
 
 ---
 
@@ -113,10 +113,11 @@ Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Selec
 
 ### Button
 `ButtonComponent` · `<ui-button>`
-- `variant`: `'default' | 'secondary' | 'destructive' | 'outline' | 'ghost' | 'link' | 'gradient' | 'glass' | 'success' | 'warning'` (def. `'default'`)
+- `variant`: `'default' | 'secondary' | 'destructive' | 'outline' | 'outline-destructive' | 'ghost' | 'link' | 'gradient' | 'glass' | 'success' | 'warning'` (def. `'default'`)
 - `size`: `'xs' | 'sm' | 'md' | 'lg' | 'icon'` (def. `'md'`)
 - `disabled`, `loading`, `pill`, `full`: boolean · `type`: `'button'|'submit'|'reset'`
 - Contenido proyectado (texto, íconos SVG).
+- `outline-destructive`: solo contorno con texto rojo. Es el botón de cancelar de modales y drawers.
 
 ```html
 <ui-button variant="gradient" size="lg">Empezar</ui-button>
@@ -217,7 +218,7 @@ protected readonly puedeEnviar = computed(() => checkE164(this.telefono()) === '
 ### Segmented
 `SegmentedComponent` · `<ui-segmented>`
 - Selección única con apariencia de botones conectados (segmented control). Data-driven.
-- `value` (model), `options` (`SegmentedOption[]`), `size` (`'sm'|'md'`), `fullWidth`, `disabled`, `name`, `id`, `hint`, `error`, `required`, `invalid`, `touched`, `errors`.
+- `value` (model), `options` (`SegmentedOption[]`), `size` (`'xs'|'sm'|'md'|'lg'`, mismas alturas que `ui-button`), `fullWidth`, `disabled`, `name`, `id`, `hint`, `error`, `required`, `invalid`, `touched`, `errors`.
 - `SegmentedOption`: `{ value, label, icon?, disabled? }` (`icon` es SVG inline opcional).
 - Forms: `[(value)]`, `[formField]`, `formControlName`, `ngModel`.
 
@@ -317,8 +318,8 @@ zona = signal(getLocalTimezone());
 
 ### Badge
 `BadgeComponent` · `<ui-badge>`
-- `variant`: `'solid' | 'soft' | 'outline' | 'glass'` (def. `'soft'`)
-- `color`: `'primary' | 'secondary' | 'success' | 'warning' | 'destructive'` (def. `'primary'`)
+- `variant`: `'soft'` (def., teñido) | `'plain'` (claro; solo el punto o el ícono lleva color) | `'solid'` | `'outline'` | `'glass'` (sobre imágenes)
+- `color`: `'primary' | 'secondary' | 'info' | 'success' | 'warning' | 'destructive'` (def. `'primary'`)
 - `size`: `'sm' | 'md'` · `dot`, `removable`: boolean · output `(remove)` · slot `[slot=icon]`.
 
 ```html
@@ -370,7 +371,7 @@ zona = signal(getLocalTimezone());
   </ui-modal-header>
   <ui-modal-content>Se borrarán todos los archivos de forma permanente.</ui-modal-content>
   <ui-modal-footer>
-    <ui-button variant="ghost" (click)="open.set(false)">Cancelar</ui-button>
+    <ui-button variant="outline-destructive" (click)="open.set(false)">Cancelar</ui-button>
     <ui-button variant="destructive" (click)="open.set(false)">Eliminar</ui-button>
   </ui-modal-footer>
 </ui-modal>
@@ -396,7 +397,7 @@ open = signal(false); // en el componente
   </ui-drawer-header>
   <ui-drawer-content>…</ui-drawer-content>
   <ui-drawer-footer>
-    <ui-button variant="ghost" (click)="open.set(false)">Cancelar</ui-button>
+    <ui-button variant="outline-destructive" (click)="open.set(false)">Cancelar</ui-button>
     <ui-button (click)="open.set(false)">Aplicar</ui-button>
   </ui-drawer-footer>
 </ui-drawer>
@@ -477,7 +478,7 @@ export class EditarUsuarioComponent {
 ### Alert
 `AlertComponent` · `<ui-alert>`
 - `type`: `'info' | 'success' | 'warning' | 'error'` (def. `'info'`)
-- `variant`: `'soft' | 'solid'` · `title`: string · `closable`: boolean · output `(close)` · cuerpo proyectado.
+- `variant`: `'soft'` (def., teñida del color del tipo) | `'plain'` (clara; solo el ícono lleva color) | `'solid'` (relleno pleno) · `title`: string · `closable`: boolean · output `(close)` · cuerpo proyectado.
 
 ```html
 <ui-alert type="success" title="Guardado" [closable]="true" (close)="ocultar()">
@@ -487,7 +488,7 @@ export class EditarUsuarioComponent {
 
 ### Tooltip (directiva)
 `TooltipDirective` · `[uiTooltip]`
-- `uiTooltip` (texto), `tooltipPlacement` (`'top'|'bottom'|'left'|'right'`, def. `'top'`), `tooltipDelay` (ms, def. 300), `tooltipDisabled`.
+- `uiTooltip` (texto), `tooltipPlacement` (`'top'|'bottom'|'left'|'right'`, def. `'top'`), `tooltipVariant` (`'dark'|'light'`, def. `'dark'`), `tooltipDelay` (ms, def. 300), `tooltipDisabled`.
 
 ```html
 <ui-button uiTooltip="Guardar cambios">Guardar</ui-button>
@@ -514,7 +515,8 @@ export class EditarUsuarioComponent {
 ### Toast (servicio, sin setup)
 `ToastService` (inyectable, `providedIn: 'root'`). El contenedor se auto-monta.
 - `success/error/warning/info(message, opts?)` · `show(opts)` · `dismiss(id)` · `setPosition(pos)`.
-- `opts`: `{ type?, title?, message, duration? (ms, 0 = no auto-cierra), action?: { label, handler } }`.
+- `opts`: `{ type?, variant?, title?, message, duration? (ms, 0 = no auto-cierra), action?: { label, handler } }`.
+- `variant`: `'soft'` (def., tarjeta teñida del color del tipo) o `'plain'` (tarjeta clara; solo el ícono lleva color).
 - Posiciones: `'top-left'|'top-center'|'top-right'|'bottom-left'|'bottom-center'|'bottom-right'` (def. `'bottom-right'`). `setPosition()` se llama normalmente una vez al inicio; si lo cambias en caliente, descarta los toasts visibles (no los reubica).
 
 ```ts
@@ -528,8 +530,8 @@ this.toast.show({ type: 'info', message: 'Eliminado', action: { label: 'Deshacer
 
 ### Tabs
 `TabsComponent` + `TabComponent` · `<ui-tabs>` + `<ui-tab>`
-- Tabs: `value` (model), `variant` (`'underline'|'pills'`), `size` (`'sm'|'md'`).
-- Tab: `value` (**requerido**), `label`, `disabled`, slot `[slot=icon]`. Su contenido proyectado es el panel.
+- Tabs: `value` (model), `variant` (`'underline'|'pills'|'solid'`), `size` (`'sm'|'md'`), `fullWidth` (boolean). Teclado: flechas, Inicio y Fin.
+- Tab: `value` (**requerido**), `label`, `badge` (contador), `disabled`, slot `[slot=icon]`. Su contenido proyectado es el panel.
 
 ```html
 <ui-tabs [(value)]="activa" variant="pills">
@@ -562,16 +564,20 @@ this.toast.show({ type: 'info', message: 'Eliminado', action: { label: 'Deshacer
 </ui-breadcrumb>
 ```
 
-### Loading: Spinner / Skeleton / Progress
-`SpinnerComponent`, `SkeletonComponent`, `ProgressComponent` · `<ui-spinner>`, `<ui-skeleton>`, `<ui-progress>`
-- Spinner: `size` (`'sm'|'md'|'lg'`). Hereda color (`currentColor`).
-- Skeleton: `width`, `height` (CSS), `circle` (boolean).
+### Loading: Spinner / Skeleton / Progress / ProgressRing / LoadingOverlay
+`SpinnerComponent`, `SkeletonComponent`, `ProgressComponent`, `ProgressRingComponent`, `LoadingOverlayComponent` · `<ui-spinner>`, `<ui-skeleton>`, `<ui-progress>`, `<ui-progress-ring>`, `<ui-loading-overlay>`
+- Spinner: `size` (`'sm'|'md'|'lg'`), `variant` (`'ring'|'dots'|'bars'|'pulse'|'blocks'`, def. `'ring'`). Hereda color (`currentColor`).
+- Skeleton: `width`, `height` (CSS), `circle` (boolean), `effect` (`'pulse'|'shimmer'`, def. `'pulse'`).
 - Progress: `value` (0-100), `size` (`'sm'|'md'|'lg'`), `indeterminate`.
+- ProgressRing: `value` (0-100), `size`, `showValue` (def. `true`); su contenido proyectado reemplaza al porcentaje.
+- LoadingOverlay: envuelve contenido y lo cubre con un velo mientras `active`; `label`, `variant` (igual que Spinner).
 
 ```html
 <ui-spinner size="md" />
 <ui-skeleton width="60%" /> <ui-skeleton width="2.5rem" height="2.5rem" [circle]="true" />
 <ui-progress [value]="60" /> <ui-progress [indeterminate]="true" />
+<ui-progress-ring [value]="60" />
+<ui-loading-overlay [active]="guardando()" label="Guardando…">…</ui-loading-overlay>
 ```
 
 ### Pagination
@@ -588,7 +594,7 @@ this.toast.show({ type: 'info', message: 'Eliminado', action: { label: 'Deshacer
 
 ### Stepper (pasos / wizard)
 `StepperComponent` (+ `StepComponent`) · `<ui-stepper>` (+ `<ui-step>`). API **híbrida**: pasos por array `[steps]` **o** por componentes `<ui-step>` hijos.
-- `<ui-stepper>`: `active` (model, **0-based**), `orientation` (`'horizontal'|'vertical'`, def. `'horizontal'`), `variant` (`'circles'|'progress'`, def. `'circles'`), `showCheck` (def. `true`; pasos completados muestran ✓), `linear` (def. `false`; si `true` solo navega a pasos ya completados), `clickable` (def. `true`).
+- `<ui-stepper>`: `active` (model, **0-based**), `orientation` (`'horizontal'|'vertical'`, def. `'horizontal'`), `variant` (`'circles'|'progress'`, def. `'circles'`), `size` (`'sm'|'md'|'lg'`, def. `'md'`), `showCheck` (def. `true`; pasos completados muestran ✓), `linear` (def. `false`; si `true` solo navega a pasos ya completados), `clickable` (def. `true`).
 - `[steps]`: `StepItem[]` = `{ label: string; description?: string }`.
 - `<ui-step>`: `label`, `description`; su contenido proyectado se muestra cuando el paso está activo (modo composicional).
 - La navegación se controla con `active` (two-way) y/o tus propios botones Anterior/Siguiente.
@@ -611,7 +617,7 @@ this.toast.show({ type: 'info', message: 'Eliminado', action: { label: 'Deshacer
 
 **Estrategia:** es **data-driven**. Pasas `[data]` (array) y `[columns]` (array) y pinta TODO solo, incluido **acceso anidado** por path (`'direccion.ciudad'`). Para celdas que necesitan render custom (una fecha con formato, un badge, botones de acción), declaras un `<ng-template tableCell="FIELD">` y SOLO esa columna lo usa. **No se escriben filas ni celdas a mano.**
 
-- `<ui-table>` inputs: `data` (T[]), `columns` (`TableColumn[]`), `loading` (bool → filas skeleton), `rowKey` (string, id para track/selección), `selectable` (bool), `emptyMessage` (string), `size` (`'sm'|'md'|'lg'`, default `'md'` — controla fuente y padding: `sm` compacta, `lg` espaciosa), `headerColor` (string CSS, default `'var(--color-muted)'` plomo suave, adapta a dark mode), `contentColor` (string CSS, default `'var(--color-background)'` blanco/oscuro según tema).
+- `<ui-table>` inputs: `data` (T[]), `columns` (`TableColumn[]`), `loading` (bool → filas skeleton), `rowKey` (string, id para track/selección), `selectable` (bool), `emptyMessage` (string), `size` (`'sm'|'md'|'lg'`, default `'md'` — controla fuente y padding: `sm` compacta, `lg` espaciosa), `headerColor` (string CSS, default casi blanco con tono frío, se adapta a dark mode), `contentColor` (string CSS, default `'var(--color-background)'` blanco/oscuro según tema).
 - Outputs: `(sortChange)` → `{ field, direction }`, `(selectionChange)` → `T[]`.
 - `TableColumn`: `{ field?: string; header: string; sortable?: boolean; align?: 'left'|'center'|'right'; width?: string }`. `field` omitido = columna solo-template (p. ej. acciones).
 - `<ng-template tableCell="field">` recibe contexto: `let-value` (valor de la celda, ya resuelto), `let-row="row"` (fila completa), `let-i="index"`.
@@ -685,7 +691,7 @@ AlertComponent, TooltipDirective,
 DropdownComponent, DropdownTriggerDirective, DropdownItemComponent, DropdownLabelComponent, DropdownSeparatorComponent,
 ToastService, TabsComponent, TabComponent,
 AccordionComponent, AccordionItemComponent, BreadcrumbComponent, BreadcrumbItemComponent,
-SpinnerComponent, SkeletonComponent, ProgressComponent,
+SpinnerComponent, SkeletonComponent, ProgressComponent, ProgressRingComponent, LoadingOverlayComponent,
 TableComponent, TableCellDirective, TableColumn (tipo),
 PaginationComponent,
 checkE164 (función), PhoneProblem (tipo),

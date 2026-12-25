@@ -1,6 +1,6 @@
-# @highstacklabs2026/ui
+# Highstack UI Kit
 
-Colección de componentes de UI premium para **Angular 22**, diseñados para funcionar de forma nativa con **Tailwind CSS v4**. Todos los componentes son standalone y usan **Angular Signals** para el estado reactivo.
+`@highstacklabs2026/ui` · Colección de componentes de UI premium para **Angular 22**, diseñados para funcionar de forma nativa con **Tailwind CSS v4**. Todos los componentes son standalone y usan **Angular Signals** para el estado reactivo.
 
 ## Instalación
 
@@ -31,7 +31,7 @@ No necesitas Tailwind en tu app, ni añadir `@source` apuntando a `node_modules`
 
 ## Temas y modo oscuro
 
-Hay **7 paletas** (`default`/zinc, `indigo`, `teal`, `violet`, `rose`, `orange`, `cyan`) y **modo oscuro**, combinables entre sí. Se activan con el provider:
+Hay **8 paletas** (`default`/zinc, `indigo`, `teal`, `violet`, `rose`, `orange`, `cyan`, `lavender`) y **modo oscuro**, combinables entre sí. Se activan con el provider:
 
 ```ts
 // app.config.ts
@@ -50,7 +50,7 @@ O directamente con clases en el `<body>`:
 </body>
 ```
 
-- Clases de tema: `theme-indigo | theme-teal | theme-violet | theme-rose | theme-orange | theme-cyan`. Sin clase = paleta por defecto (zinc).
+- Clases de tema: `theme-indigo | theme-teal | theme-violet | theme-rose | theme-orange | theme-cyan | theme-lavender`. Sin clase = paleta por defecto (zinc).
 - Modo oscuro: clase `dark`.
 - `provideHighstack(config)` acepta `{ theme?: HighstackTheme; dark?: boolean }` y aplica las clases al `<body>` al arrancar.
 
@@ -68,7 +68,7 @@ Si ninguna paleta te sirve, redefine los tokens CSS **después** del import:
 }
 ```
 
-Tokens disponibles: `--color-background`, `--color-foreground`, `--color-primary(-foreground)`, `--color-destructive(-foreground)`, `--color-secondary(-foreground)`, `--color-accent(-foreground)`, `--color-muted(-foreground)`, `--color-border`, `--color-input`, `--color-ring`, `--radius`.
+Tokens disponibles: `--color-background`, `--color-foreground`, `--color-primary(-foreground)`, `--color-destructive(-foreground)`, `--color-secondary(-foreground)`, `--color-accent(-foreground)`, `--color-muted(-foreground)`, `--color-border`, `--color-input`, `--color-ring`, `--radius`, `--hairline`.
 
 Los componentes nunca hardcodean colores: todo sale de estos tokens.
 
@@ -132,7 +132,7 @@ El mensaje se renderiza debajo del control (en Radio, debajo del grupo). Con Rea
 
 | Prop       | Tipo                                                                                                              | Default     |
 | ---------- | ----------------------------------------------------------------------------------------------------------------- | ----------- |
-| `variant`  | `'default' \| 'secondary' \| 'destructive' \| 'outline' \| 'ghost' \| 'link' \| 'gradient' \| 'glass' \| 'success' \| 'warning'` | `'default'` |
+| `variant`  | `'default' \| 'secondary' \| 'destructive' \| 'outline' \| 'outline-destructive' \| 'ghost' \| 'link' \| 'gradient' \| 'glass' \| 'success' \| 'warning'` | `'default'` |
 | `size`     | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'icon'`                                                                          | `'md'`      |
 | `disabled` | `boolean`                                                                                                           | `false`     |
 | `loading`  | `boolean` (deshabilita y muestra spinner)                                                                           | `false`     |
@@ -250,7 +250,7 @@ Selección única con apariencia de botones conectados. Data-driven.
 | ----------- | -------------------- | ------- |
 | `value`     | `string` (model)       | `''`    |
 | `options`   | `SegmentedOption[]`    | `[]`    |
-| `size`      | `'sm' \| 'md'`       | `'md'`  |
+| `size`      | `'xs' \| 'sm' \| 'md' \| 'lg'`| `'md'`  |
 | `fullWidth` | `boolean`              | `false` |
 
 `SegmentedOption`: `{ value, label, icon?, disabled? }` (`icon` es SVG inline). Más `name`, `id`, `hint`, `error`, `required` y el contrato de validación.
@@ -319,8 +319,8 @@ Los errores de formato aparecen solo al salir del campo, nunca mientras se escri
 
 | Prop        | Tipo                                                                | Default     |
 | ----------- | ------------------------------------------------------------------- | ----------- |
-| `variant`   | `'solid' \| 'soft' \| 'outline' \| 'glass'`                         | `'soft'`    |
-| `color`     | `'primary' \| 'secondary' \| 'success' \| 'warning' \| 'destructive'` | `'primary'` |
+| `variant`   | `'soft' \| 'plain' \| 'solid' \| 'outline' \| 'glass'`              | `'soft'`    |
+| `color`     | `'primary' \| 'secondary' \| 'info' \| 'success' \| 'warning' \| 'destructive'` | `'primary'` |
 | `size`      | `'sm' \| 'md'`                                                      | `'md'`      |
 | `dot`, `removable` | `boolean`                                                    | `false`     |
 
@@ -406,7 +406,7 @@ import {
       <ui-modal-content> Se borrarán todos los archivos asociados de forma permanente. </ui-modal-content>
 
       <ui-modal-footer>
-        <ui-button variant="ghost" (click)="open.set(false)">Cancelar</ui-button>
+        <ui-button variant="outline-destructive" (click)="open.set(false)">Cancelar</ui-button>
         <ui-button variant="destructive" (click)="open.set(false)">Eliminar</ui-button>
       </ui-modal-footer>
     </ui-modal>
@@ -449,7 +449,7 @@ Panel deslizante anclado a un borde. Mismo control y subcomponentes que el modal
   </ui-drawer-header>
   <ui-drawer-content>…</ui-drawer-content>
   <ui-drawer-footer>
-    <ui-button variant="ghost" (click)="open.set(false)">Cancelar</ui-button>
+    <ui-button variant="outline-destructive" (click)="open.set(false)">Cancelar</ui-button>
     <ui-button (click)="open.set(false)">Aplicar</ui-button>
   </ui-drawer-footer>
 </ui-drawer>
@@ -565,6 +565,7 @@ Menú de acciones anclado a un botón, con auto-flip igual que el popover.
 | ------------------ | ---------------------------------------- | ------- |
 | `uiTooltip`        | `string` (texto)                           | —       |
 | `tooltipPlacement` | `'top' \| 'bottom' \| 'left' \| 'right'` | `'top'` |
+| `tooltipVariant`   | `'dark' \| 'light'`                       | `'dark'` |
 | `tooltipDelay`     | `number` (ms)                              | `300`   |
 | `tooltipDisabled`  | `boolean`                                  | `false` |
 
@@ -579,11 +580,11 @@ Menú de acciones anclado a un botón, con auto-flip igual que el popover.
 | Prop       | Tipo                                            | Default  |
 | ---------- | ----------------------------------------------- | -------- |
 | `type`     | `'info' \| 'success' \| 'warning' \| 'error'`   | `'info'` |
-| `variant`  | `'soft' \| 'solid'`                             | `'soft'` |
+| `variant`  | `'soft' \| 'plain' \| 'solid'`                  | `'soft'` |
 | `title`    | `string`                                          | `''`     |
 | `closable` | `boolean`                                         | `false`  |
 
-Output `(close)`. El cuerpo va proyectado.
+Output `(close)`. El cuerpo va proyectado. `soft` tiñe la tarjeta del color del tipo, `plain` la deja clara con solo el ícono a color y `solid` la rellena. El color de `info` es azul fijo: no sigue al tema.
 
 ### `ToastService`
 
@@ -605,7 +606,8 @@ this.toast.show({
 ```
 
 - `success` / `error` / `warning` / `info(message, opts?)`, `show(opts)`, `dismiss(id)`, `setPosition(pos)`.
-- `opts`: `{ type?, title?, message, duration? (ms, 0 = no auto-cierra), action?: { label, handler } }`.
+- `opts`: `{ type?, variant?, title?, message, duration? (ms, 0 = no auto-cierra), action?: { label, handler } }`.
+- `variant`: `'soft'` (def., tarjeta teñida del color del tipo) o `'plain'` (tarjeta clara; solo el ícono lleva color).
 - Posiciones: `'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right'` (def. `'bottom-right'`). Llama a `setPosition()` una vez al inicio; cambiarla en caliente descarta los toasts visibles.
 
 ### `<ui-tabs>` + `<ui-tab>`
@@ -620,10 +622,11 @@ this.toast.show({
 | Prop      | Tipo                        | Default       |
 | --------- | --------------------------- | ------------- |
 | `value`   | `string` (model)              | `''`          |
-| `variant` | `'underline' \| 'pills'`    | `'underline'` |
+| `variant` | `'underline' \| 'pills' \| 'solid'` | `'underline'` |
 | `size`    | `'sm' \| 'md'`              | `'md'`        |
+| `fullWidth` | `boolean`                 | `false`       |
 
-`<ui-tab>`: `value` (**requerido**), `label`, `disabled`, slot `[slot=icon]`. Su contenido proyectado es el panel.
+`<ui-tab>`: `value` (**requerido**), `label`, `badge` (contador), `disabled`, slot `[slot=icon]`. Su contenido proyectado es el panel.
 
 ### `<ui-accordion>` + `<ui-accordion-item>`
 
@@ -673,6 +676,7 @@ API **híbrida**: los pasos se declaran por array `[steps]` o por componentes `<
 | `steps`       | `StepItem[]` = `{ label, description? }` | `[]`  |
 | `orientation` | `'horizontal' \| 'vertical'`    | `'horizontal'` |
 | `variant`     | `'circles' \| 'progress'`       | `'circles'`    |
+| `size`        | `'sm' \| 'md' \| 'lg'`          | `'md'`         |
 | `showCheck`   | `boolean` (✓ en completados)      | `true`         |
 | `linear`      | `boolean` (solo navega a pasos ya completados) | `false` |
 | `clickable`   | `boolean`                         | `true`         |
@@ -713,7 +717,7 @@ cols: TableColumn[] = [
 | `selectable`   | `boolean`                  | `false`                        |
 | `emptyMessage` | `string`                   | `'No hay resultados'`          |
 | `size`         | `'sm' \| 'md' \| 'lg'`   | `'md'`                         |
-| `headerColor`  | `string` (CSS)             | `'var(--color-muted)'`         |
+| `headerColor`  | `string` (CSS)             | casi blanco, con tono frío     |
 | `contentColor` | `string` (CSS)             | `'var(--color-background)'`    |
 
 Outputs: `(sortChange)` → `{ field, direction }`, `(selectionChange)` → `T[]`.
@@ -737,7 +741,7 @@ Outputs: `(sortChange)` → `{ field, direction }`, `(selectionChange)` → `T[]
 | `pageSize`        | `number` (model, opcional)   | —           |
 | `pageSizeOptions` | `number[]`                   | `[]`        |
 
-### Loading: `<ui-spinner>`, `<ui-skeleton>`, `<ui-progress>`
+### Loading: `<ui-spinner>`, `<ui-skeleton>`, `<ui-progress>`, `<ui-progress-ring>`, `<ui-loading-overlay>`
 
 ```html
 <ui-spinner size="md" />
@@ -745,11 +749,15 @@ Outputs: `(sortChange)` → `{ field, direction }`, `(selectionChange)` → `T[]
 <ui-skeleton width="2.5rem" height="2.5rem" [circle]="true" />
 <ui-progress [value]="60" />
 <ui-progress [indeterminate]="true" />
+<ui-progress-ring [value]="60" />
+<ui-loading-overlay [active]="guardando()" label="Guardando…">…</ui-loading-overlay>
 ```
 
-- **Spinner**: `size` (`'sm' | 'md' | 'lg'`). Hereda el color con `currentColor`.
-- **Skeleton**: `width`, `height` (valores CSS), `circle` (boolean).
+- **Spinner**: `size` (`'sm' | 'md' | 'lg'`), `variant` (`'ring' | 'dots' | 'bars' | 'pulse' | 'blocks'`). Hereda el color con `currentColor`.
+- **Skeleton**: `width`, `height` (valores CSS), `circle` (boolean), `effect` (`'pulse' | 'shimmer'`).
 - **Progress**: `value` (0-100), `size` (`'sm' | 'md' | 'lg'`), `indeterminate`.
+- **ProgressRing**: `value` (0-100), `size`, `showValue`. Su contenido reemplaza al porcentaje.
+- **LoadingOverlay**: cubre su contenido con un velo mientras `active`; `label`, `variant`.
 
 ### `<ui-separator>`
 
@@ -787,7 +795,7 @@ AlertComponent, TooltipDirective,
 DropdownComponent, DropdownTriggerDirective, DropdownItemComponent, DropdownLabelComponent, DropdownSeparatorComponent,
 ToastService, TabsComponent, TabComponent,
 AccordionComponent, AccordionItemComponent, BreadcrumbComponent, BreadcrumbItemComponent,
-SpinnerComponent, SkeletonComponent, ProgressComponent,
+SpinnerComponent, SkeletonComponent, ProgressComponent, ProgressRingComponent, LoadingOverlayComponent,
 TableComponent, TableCellDirective, TableColumn (tipo),
 PaginationComponent,
 provideHighstack, HighstackTheme (tipo), HighstackConfig (tipo)

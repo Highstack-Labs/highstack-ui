@@ -1,6 +1,6 @@
-# HighStack UI
+# Highstack UI Kit
 
-Monorepo de **HighStack UI**: una librería de componentes premium para **Angular 21/22** + una app de showcase/documentación.
+Monorepo de **Highstack UI Kit**: una librería de componentes premium para **Angular 21/22** + una app de showcase/documentación.
 
 - **Librería** — [`@highstacklabs2026/ui`](./projects/highstack/ui/README.md) (`projects/highstack/ui`). Componentes standalone con **Angular Signals**, diseñados para **Tailwind CSS v4**. Publicada en npm.
 - **App de showcase** — la aplicación raíz (`src/`) que documenta y muestra los componentes en vivo (incluye la página de instalación).
