@@ -1,0 +1,107 @@
+@if (label()) {
+  <p [id]="id() + '-label'" class="mb-1.5 text-sm font-medium text-[var(--color-foreground)]">
+    {{ label() }}
+    @if (required()) {
+      <span class="text-[var(--color-destructive)]">*</span>
+    }
+  </p>
+}
+
+<div
+  role="group"
+  [id]="id()"
+  [class]="listClasses()"
+  [attr.aria-labelledby]="label() ? id() + '-label' : null"
+  [attr.aria-label]="label() ? null : 'Horario semanal'"
+  [attr.aria-describedby]="describedById()"
+>
+  @for (row of days(); track row.day) {
+    <div role="group" [attr.aria-label]="row.name" [class]="rowClasses()">
+      <ui-switch
+        class="flex h-8 w-32 items-center"
+        size="sm"
+        [label]="row.name"
+        [checked]="row.ranges.length > 0"
+        [disabled]="!editable()"
+        (checkedChange)="toggle(row.day, $event)"
+      />
+
+      <div class="min-w-0 flex-1 basis-full space-y-2 @max-lg:order-last @lg:basis-64">
+        @for (range of row.ranges; track $index) {
+          <div class="flex items-center gap-1.5">
+            <ui-timepicker
+              [class]="timeClasses()"
+              [size]="fieldSize()"
+              [aria-label]="row.name + ', desde'"
+              [value]="range.start"
+              [minuteStep]="minuteStep()"
+              [hourFormat]="hourFormat()"
+              [locale]="locale()"
+              [readonly]="readonly()"
+              [disabled]="isDisabled()"
+              (valueChange)="edit(row.day, $index, { start: $event })"
+            />
+            <span aria-hidden="true" class="text-[var(--color-muted-foreground)]">–</span>
+            <ui-timepicker
+              [class]="timeClasses()"
+              [size]="fieldSize()"
+              [aria-label]="row.name + ', hasta'"
+              [value]="range.end"
+              [minuteStep]="minuteStep()"
+              [hourFormat]="hourFormat()"
+              [locale]="locale()"
+              [readonly]="readonly()"
+              [disabled]="isDisabled()"
+              (valueChange)="edit(row.day, $index, { end: $event })"
+            />
+            @if (row.ranges.length > 1 && editable()) {
+              <ui-button
+                variant="ghost"
+                size="icon-sm"
+                [aria-label]="'Quitar tramo ' + ($index + 1) + ' del ' + row.name"
+                (click)="remove(row.day, $index)"
+              >
+                <ui-icon [icon]="iconClose" size="13" />
+              </ui-button>
+            }
+          </div>
+        } @empty {
+          <p class="text-sm leading-8 text-[var(--color-muted-foreground)]">Cerrado</p>
+        }
+        @if (row.error) {
+          <p role="alert" class="text-xs text-[var(--color-destructive)]">{{ row.error }}</p>
+        }
+      </div>
+
+      @if (row.ranges.length && editable()) {
+        <div class="ml-auto flex">
+          <ui-button
+            variant="ghost"
+            size="icon-sm"
+            [aria-label]="'Agregar tramo al ' + row.name"
+            [disabled]="!row.next"
+            (click)="add(row.day, row.next!)"
+          >
+            <ui-icon [icon]="iconPlus" size="14" />
+          </ui-button>
+          <ui-dropdown align="end">
+            <ui-button
+              uiDropdownTrigger
+              variant="ghost"
+              size="icon-sm"
+              [aria-label]="'Copiar el horario del ' + row.name"
+            >
+              <ui-icon [icon]="iconCopy" size="14" />
+            </ui-button>
+            <ui-dropdown-label>Copiar este horario</ui-dropdown-label>
+            <ui-dropdown-item (select)="copy(row.day, 'workdays')"
+              >De lunes a viernes</ui-dropdown-item
+            >
+            <ui-dropdown-item (select)="copy(row.day, 'all')">A toda la semana</ui-dropdown-item>
+          </ui-dropdown>
+        </div>
+      }
+    </div>
+  }
+</div>
+<ui-field-message [for]="id()" [error]="errorMessage()" [hint]="hint()" />

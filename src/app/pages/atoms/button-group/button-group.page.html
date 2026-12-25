@@ -1,0 +1,113 @@
+<div class="doc">
+  <app-page-header
+    section="Button Group"
+    subtitle="Varios botones unidos en una sola pieza. Con un menú al final, una acción principal y sus alternativas."
+  />
+
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">Importa el grupo y las piezas que lleve dentro:</p>
+          </div>
+          <app-code-block [code]="importExample" lang="typescript" />
+        </section>
+
+        <app-demo-block
+          tray
+          id="menu"
+          title="Botón con menú"
+          [code]="menuCode"
+          class="block scroll-mt-20"
+        >
+          <ui-button-group ariaLabel="Guardar">
+            <ui-button (click)="last.set('Guardar')">Guardar</ui-button>
+            <ui-dropdown align="end">
+              <ui-button uiDropdownTrigger size="icon" aria-label="Más opciones">
+                <ui-icon [icon]="iconChevronDown" size="14" />
+              </ui-button>
+              <ui-dropdown-item (select)="last.set('Guardar y crear otro')"
+                >Guardar y crear otro</ui-dropdown-item
+              >
+              <ui-dropdown-item (select)="last.set('Guardar como borrador')"
+                >Guardar como borrador</ui-dropdown-item
+              >
+              <ui-dropdown-separator />
+              <ui-dropdown-item destructive (select)="last.set('Descartar')"
+                >Descartar</ui-dropdown-item
+              >
+            </ui-dropdown>
+          </ui-button-group>
+          <p
+            class="w-full text-center text-xs text-[var(--color-muted-foreground)]"
+            aria-live="polite"
+          >
+            {{ last() }}
+          </p>
+        </app-demo-block>
+
+        <app-demo-block
+          tray
+          id="basic"
+          title="Acciones juntas"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <ui-button-group ariaLabel="Zoom">
+            <ui-button variant="outline" size="icon" aria-label="Alejar" uiTooltip="Alejar"
+              ><ui-icon [icon]="iconMinus" size="14"
+            /></ui-button>
+            <ui-button variant="outline">100 %</ui-button>
+            <ui-button variant="outline" size="icon" aria-label="Acercar" uiTooltip="Acercar"
+              ><ui-icon [icon]="iconPlus" size="14"
+            /></ui-button>
+          </ui-button-group>
+          <ui-button-group ariaLabel="Mensaje">
+            <ui-button variant="secondary">Responder</ui-button>
+            <ui-button variant="secondary">Reenviar</ui-button>
+            <ui-button variant="secondary">Archivar</ui-button>
+          </ui-button-group>
+        </app-demo-block>
+
+        <app-demo-block
+          id="vertical"
+          title="Vertical y pequeño"
+          [code]="verticalCode"
+          class="block scroll-mt-20"
+        >
+          <ui-button-group ariaLabel="Mapa" orientation="vertical">
+            <ui-button variant="outline" size="icon" aria-label="Acercar"
+              ><ui-icon [icon]="iconPlus" size="14"
+            /></ui-button>
+            <ui-button variant="outline" size="icon" aria-label="Alejar"
+              ><ui-icon [icon]="iconMinus" size="14"
+            /></ui-button>
+          </ui-button-group>
+          <ui-button-group ariaLabel="Publicar">
+            <ui-button size="sm" variant="outline">Publicar</ui-button>
+            <ui-dropdown align="end">
+              <ui-button
+                uiDropdownTrigger
+                size="icon-sm"
+                variant="outline"
+                aria-label="Más opciones"
+                ><ui-icon [icon]="iconChevronDown" size="12"
+              /></ui-button>
+              <ui-dropdown-item>Programar</ui-dropdown-item>
+            </ui-dropdown>
+          </ui-button-group>
+        </app-demo-block>
+
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" />
+          <p class="text-xs text-[var(--color-muted-foreground)]">
+            Son acciones sueltas. Para elegir una opción entre varias, usa ui-segmented.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

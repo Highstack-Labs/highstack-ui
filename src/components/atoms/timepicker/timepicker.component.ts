@@ -72,7 +72,7 @@ let nextId = 0;
   selector: 'ui-timepicker',
   templateUrl: './timepicker.component.html',
   imports: [IconComponent, InputComponent, OverlayPortalDirective, TimeColumnsComponent],
-  host: { class: 'block' },
+  host: { class: 'block', '[attr.aria-label]': 'null' },
   providers: [
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => TimepickerComponent), multi: true },
   ],
@@ -87,6 +87,8 @@ export class TimepickerComponent implements ControlValueAccessor {
   readonly value = model<string>('');
 
   readonly label = input<string>('');
+  /** Nombre para el lector de pantalla, cuando no hay `label` a la vista. */
+  readonly ariaLabel = input<string>('', { alias: 'aria-label' });
   readonly hint = input<string>('');
   readonly placeholder = input<string>('');
   readonly name = input<string>('');

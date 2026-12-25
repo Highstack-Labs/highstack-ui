@@ -1,0 +1,151 @@
+<div class="relative min-h-0 flex-1">
+  <!-- Enfocable, para poder subir y bajar con el teclado. -->
+  <div
+    #list
+    role="log"
+    tabindex="0"
+    aria-relevant="additions"
+    [attr.aria-label]="ariaLabel()"
+    [class]="listClasses"
+    (scroll)="onScroll()"
+  >
+    <div #content class="flex min-h-full flex-col justify-end p-1">
+      <ng-content select="[slot=top]" />
+      @for (row of rows(); track row.message.id) {
+        @let message = row.message;
+        @let mine = !!message.mine;
+        @if (row.day) {
+          <p
+            class="mt-4 mb-1 text-center text-xs text-[var(--color-muted-foreground)] first-letter:uppercase first:mt-0"
+          >
+            {{ row.day }}
+          </p>
+        }
+        <div
+          class="flex items-end gap-2"
+          [class.flex-row-reverse]="mine"
+          [class]="row.first ? 'mt-3' : 'mt-1'"
+        >
+          @if (!mine) {
+            <div class="shrink-0" [class]="small() ? 'w-6' : 'w-8'" aria-hidden="true">
+              @if (row.last) {
+                <ui-avatar
+                  [size]="small() ? 'xs' : 'sm'"
+                  [name]="message.author ?? ''"
+                  [src]="message.avatar ?? ''"
+                />
+              }
+            </div>
+          }
+          <div class="flex max-w-[80%] min-w-0 flex-col" [class.items-end]="mine">
+            @if (row.first && !mine && message.author) {
+              <p class="mb-1 px-1 text-xs text-[var(--color-muted-foreground)]">
+                {{ message.author }}
+              </p>
+            } @else {
+              <span class="sr-only">{{ mine ? 'Tú' : message.author }}:</span>
+            }
+            <div [class]="bubbleClasses(mine, row.first, row.last)">
+              <ng-container
+                [ngTemplateOutlet]="messageTemplate() ?? plain"
+                [ngTemplateOutletContext]="{ $implicit: message }"
+              />
+            </div>
+          </div>
+        </div>
+        @if (row.last || message.status === 'error') {
+          <p
+            class="mt-1 px-1 text-xs text-[var(--color-muted-foreground)]"
+            [class.text-right]="mine"
+            [class]="mine ? '' : small() ? 'ml-8' : 'ml-10'"
+          >
+            @if (mine && message.status === 'error') {
+              <span class="text-[var(--color-destructive)]">{{ status.error }}.</span>
+              <button type="button" [class]="retryClasses" (click)="retry.emit(message)">
+                Reintentar
+              </button>
+            } @else {
+              {{ row.time }}
+              @if (message.id === lastMine() && message.status) {
+                · {{ status[message.status] }}
+              }
+            }
+          </p>
+        }
+      } @empty {
+        <p class="m-auto py-8 text-center text-sm text-[var(--color-muted-foreground)]">
+          {{ emptyMessage() }}
+        </p>
+      }
+
+      @if (typing(); as who) {
+        <div class="mt-3 flex items-end gap-2">
+          <div class="shrink-0" [class]="small() ? 'w-6' : 'w-8'" aria-hidden="true">
+            <ui-avatar [size]="small() ? 'xs' : 'sm'" [name]="who" />
+          </div>
+          <div [class]="bubbleClasses(false, true, true)">
+            <span class="sr-only">{{ who }} está escribiendo…</span>
+            <span
+              aria-hidden="true"
+              class="flex items-center gap-1"
+              [class]="small() ? 'h-4' : 'h-5'"
+            >
+              @for (delay of ['0ms', '160ms', '320ms']; track delay) {
+                <span
+                  class="size-1.5 animate-pulse rounded-full bg-[var(--color-muted-foreground)] motion-reduce:animate-none"
+                  [style.animation-delay]="delay"
+                ></span>
+              }
+            </span>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  @if (unseen()) {
+    <button type="button" [class]="jumpClasses" (click)="toEnd()">
+      <ui-icon [icon]="iconArrowDown" size="13" />{{ unseenLabel() }}
+    </button>
+  }
+</div>
+
+@if (!readonly()) {
+  <div [class]="composerClasses()">
+    <div class="flex shrink-0 items-center empty:hidden">
+      <ng-content select="[slot=actions]" />
+    </div>
+    <textarea
+      #box
+      rows="1"
+      [class]="boxClasses()"
+      [attr.aria-label]="placeholder()"
+      [placeholder]="placeholder()"
+      [disabled]="disabled()"
+      [value]="draft()"
+      (input)="draft.set(box.value)"
+      (keydown)="onKeydown($event)"
+    ></textarea>
+    @if (busy()) {
+      <ui-button
+        [size]="small() ? 'icon-sm' : 'icon'"
+        variant="outline"
+        aria-label="Detener"
+        (click)="stop.emit()"
+      >
+        <ui-icon [icon]="iconStop" />
+      </ui-button>
+    } @else {
+      <ui-button
+        [size]="small() ? 'icon-sm' : 'icon'"
+        aria-label="Enviar"
+        [disabled]="!canSend()"
+        (click)="submit()"
+      >
+        <ui-icon [icon]="iconSend" />
+      </ui-button>
+    }
+  </div>
+}
+
+<ng-template #plain let-message>{{ message.text }}</ng-template>

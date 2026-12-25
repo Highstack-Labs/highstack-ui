@@ -12,7 +12,7 @@ export type ButtonVariant =
   | 'glass'
   | 'success'
   | 'warning';
-export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg' | 'icon';
+export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg' | 'icon' | 'icon-sm';
 
 /**
  * Botón con variantes de estilo, tamaños, estado de carga y modos pill/full.
@@ -96,6 +96,7 @@ export class ButtonComponent {
       md: `h-9 px-4.5 gap-2 text-sm ${pill ? '' : 'rounded-xl'}`,
       lg: `h-10 px-5.5 gap-2 text-sm ${pill ? '' : 'rounded-[14px]'}`,
       icon: `size-9 ${pill ? '' : 'rounded-xl'}`,
+      'icon-sm': `size-8 ${pill ? '' : 'rounded-[10px]'}`,
     };
 
     return [base, variantMap[this.variant()], sizeMap[this.size()]].join(' ');

@@ -281,6 +281,22 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/atoms/kanban/kanban.page').then((m) => m.KanbanPage),
       },
       {
+        path: 'atoms/button-group',
+        loadComponent: () => import('./pages/atoms/button-group/button-group.page').then((m) => m.ButtonGroupPage),
+      },
+      {
+        path: 'atoms/chat',
+        loadComponent: () => import('./pages/atoms/chat/chat.page').then((m) => m.ChatPage),
+      },
+      {
+        path: 'atoms/image-cropper',
+        loadComponent: () => import('./pages/atoms/image-cropper/image-cropper.page').then((m) => m.ImageCropperPage),
+      },
+      {
+        path: 'atoms/weekly-hours',
+        loadComponent: () => import('./pages/atoms/weekly-hours/weekly-hours.page').then((m) => m.WeeklyHoursPage),
+      },
+      {
         path: 'atoms/scroll',
         loadComponent: () => import('./pages/atoms/scroll/scroll.page').then((m) => m.ScrollPage),
       },

@@ -1,0 +1,59 @@
+<div
+  #stage
+  role="group"
+  tabindex="0"
+  aria-description="Mueve la imagen con las flechas, y acércala o aléjala con + y −."
+  [attr.aria-label]="ariaLabel()"
+  [class]="stageClasses()"
+  (pointerdown)="onPointerDown($event)"
+  (pointermove)="onPointerMove($event)"
+  (pointerup)="onPointerUp($event)"
+  (pointercancel)="onPointerUp($event)"
+  (wheel)="onWheel($event)"
+  (keydown)="onKeydown($event)"
+>
+  <div
+    #frame
+    class="relative"
+    [style.width]="frameWidth()"
+    [style.aspect-ratio]="aspect()"
+    [class.invisible]="!ready()"
+  >
+    @if (url(); as address) {
+      <!-- `crossorigin`: sin él, una imagen de otro sitio se vería pero no se podría recortar. -->
+      <img
+        #image
+        alt=""
+        crossorigin="anonymous"
+        draggable="false"
+        class="absolute h-auto max-w-none"
+        [src]="address"
+        [style.width]="place()?.width"
+        [style.left]="place()?.left"
+        [style.top]="place()?.top"
+        (load)="onLoad(image)"
+        (error)="onError()"
+      />
+    }
+    <div [class]="maskClasses()"></div>
+  </div>
+  @if (failed()) {
+    <p role="alert" class="absolute inset-x-5 text-center text-sm text-[#b8b8c7]">
+      No se pudo abrir la imagen.
+    </p>
+  }
+</div>
+
+<ui-slider
+  class="mt-3"
+  size="sm"
+  label="Acercar"
+  showValue
+  [min]="1"
+  [max]="maxZoom()"
+  [step]="0.01"
+  [formatValue]="percent"
+  [disabled]="!ready()"
+  [value]="zoom()"
+  (valueChange)="zoomTo($event)"
+/>

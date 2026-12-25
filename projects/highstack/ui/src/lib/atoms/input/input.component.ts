@@ -27,7 +27,8 @@ let nextId = 0;
   selector: 'ui-input',
   templateUrl: './input.component.html',
   imports: [IconComponent, LabelComponent],
-  host: { class: 'block' },
+  // El nombre va en el <input> de dentro: en el host, el lector de pantalla no lo leería.
+  host: { class: 'block', '[attr.aria-label]': 'null' },
   providers: [
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => InputComponent), multi: true },
   ],
@@ -42,6 +43,8 @@ export class InputComponent implements ControlValueAccessor {
   readonly type = input<InputType>('text');
   readonly size = input<InputSize>('md');
   readonly label = input<string>('');
+  /** Nombre para el lector de pantalla, cuando no hay `label` a la vista. */
+  readonly ariaLabel = input<string>('', { alias: 'aria-label' });
   readonly hint = input<string>('');
   readonly placeholder = input<string>('');
   readonly name = input<string>('');

@@ -176,7 +176,7 @@ export class ButtonPage implements AfterViewInit {
       "'default' | 'secondary' | 'destructive' | 'outline' | 'outline-destructive' | 'ghost' | 'link' | 'gradient' | 'glass' | 'success' | 'warning'",
       "'default'",
     ],
-    ['size', "'xs' | 'sm' | 'md' | 'lg' | 'icon'", "'md'"],
+    ['size', "'xs' | 'sm' | 'md' | 'lg' | 'icon' | 'icon-sm'", "'md'"],
     ['disabled', 'boolean', 'false'],
     ['loading', 'boolean', 'false'],
     ['type', "'button' | 'submit' | 'reset'", "'button'"],

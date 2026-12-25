@@ -20,6 +20,7 @@
     [value]="value()"
     (input)="onInput($event)"
     (blur)="onBlur()"
+    [attr.aria-label]="ariaLabel() || null"
     [attr.aria-invalid]="hasError() || null"
     [attr.aria-describedby]="describedById()"
     class="w-full min-w-0 bg-transparent border-0 p-0 outline-none text-[var(--color-foreground)] placeholder:text-[var(--color-muted-foreground)] disabled:cursor-not-allowed"

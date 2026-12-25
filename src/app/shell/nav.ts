@@ -46,6 +46,10 @@ const NEW = [
   'Kanban',
   'Rich Text',
   'Scroll',
+  'Button Group',
+  'Chat',
+  'Image Cropper',
+  'Weekly Hours',
 ];
 
 const atom = (label: string): NavItem => ({
@@ -68,7 +72,7 @@ export const NAV: NavGroup[] = [
   },
   {
     label: 'Acciones',
-    items: ['Button', 'Copy Button', 'Dropdown', 'Command', 'Segmented'].map(atom),
+    items: ['Button', 'Button Group', 'Copy Button', 'Dropdown', 'Command', 'Segmented'].map(atom),
   },
   {
     label: 'Formularios',
@@ -91,6 +95,7 @@ export const NAV: NavGroup[] = [
       'Phone Input',
       'OTP Input',
       'File Upload',
+      'Image Cropper',
       'Calendar',
       'Datepicker',
       'Date Range Picker',
@@ -98,6 +103,7 @@ export const NAV: NavGroup[] = [
       'Timepicker',
       'Date Time Picker',
       'Timezone Select',
+      'Weekly Hours',
     ].map(atom),
   },
   { label: 'Superposición', items: ['Modal', 'Dialog', 'Drawer', 'Popover', 'Tooltip'].map(atom) },
@@ -118,6 +124,7 @@ export const NAV: NavGroup[] = [
       'Tree',
       'Kanban',
       'Scheduler',
+      'Chat',
       'Timeline',
       'Gallery',
       'Badge',

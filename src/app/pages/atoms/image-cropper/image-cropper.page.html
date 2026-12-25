@@ -1,0 +1,86 @@
+<div class="doc">
+  <app-page-header
+    section="Image Cropper"
+    subtitle="Encuadra una foto antes de subirla: se arrastra detrás del marco y se acerca con el control, la rueda o dos dedos."
+  />
+
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">Importa el recorte:</p>
+          </div>
+          <app-code-block [code]="importExample" lang="typescript" />
+        </section>
+
+        <app-demo-block
+          tray
+          id="basic"
+          title="Foto de perfil"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <div class="flex w-full max-w-xl flex-wrap items-center justify-center gap-8">
+            <div class="w-full max-w-xs">
+              <ui-image-cropper
+                #photo
+                shape="round"
+                ariaLabel="Encuadre de tu foto"
+                [src]="source()"
+                (loadError)="result.set('')"
+              />
+              <div class="mt-4 flex flex-wrap gap-2">
+                <ui-button size="sm" [disabled]="!photo.ready()" (click)="save(photo)"
+                  >Recortar</ui-button
+                >
+                <ui-button size="sm" variant="outline" (click)="file.click()"
+                  >Elegir otra</ui-button
+                >
+                <input #file type="file" accept="image/*" class="hidden" (change)="choose(file)" />
+              </div>
+            </div>
+            <div
+              class="flex flex-col items-center gap-2 text-xs text-[var(--color-muted-foreground)]"
+            >
+              @if (result()) {
+                <img class="size-28 rounded-full" alt="Resultado del recorte" [src]="result()" />
+              } @else {
+                <div
+                  class="size-28 rounded-full border border-dashed border-[var(--color-ring)]"
+                ></div>
+              }
+              Resultado
+            </div>
+          </div>
+        </app-demo-block>
+
+        <app-demo-block
+          id="aspect"
+          title="Otras proporciones"
+          [code]="aspectCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-md">
+            <ui-image-cropper
+              [aspect]="16 / 9"
+              ariaLabel="Encuadre de la portada"
+              [src]="landscape"
+            />
+          </div>
+        </app-demo-block>
+
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" />
+          <p class="text-xs text-[var(--color-muted-foreground)]">
+            Con el teclado: las flechas mueven la imagen, y + y − la acercan. Una imagen de otro
+            sitio solo se puede recortar si ese sitio lo permite (CORS); un archivo elegido por la
+            persona funciona siempre.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
