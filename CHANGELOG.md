@@ -1,0 +1,36 @@
+# Cambios
+
+## 2.0.0
+
+Rediseño completo de la librería, 31 componentes nuevos y modo oscuro revisado.
+
+### Antes de actualizar
+
+- **Angular 22.3.4 o superior.** Las versiones anteriores tienen vulnerabilidades conocidas. En tu proyecto: `npx ng update @angular/core@22 @angular/cli@22`.
+- **Nuevas dependencias que tu app debe tener:** `@angular/forms`, `@angular/platform-browser` y `@angular/router`, además de `common` y `core`. Un proyecto normal de Angular ya las trae.
+- **Todo cambia de aspecto.** La API de la 1.8 sigue funcionando, pero revisa tus pantallas: botones, campos, paneles y tarjetas tienen otro material, y los temas Teal, Rose, Orange y Cyan son más oscuros para que el texto blanco se lea.
+- **`ui-table`:** el fondo por defecto es el de una card. Si pasas un color fijo en `headerColor` o `contentColor`, el texto se vuelve claro u oscuro según ese color.
+- **`ui-dropdown`:** al elegir una opción, el foco vuelve al disparador antes de emitir `(select)`.
+- **`ui-button`:** el `aria-label` pasa al botón de dentro. Si lo buscas en tus pruebas, ya no está en `<ui-button>`.
+- **Modo oscuro:** la clase `dark` activa también `color-scheme: dark`, que oscurece las barras de scroll y los controles nativos de lo que tenga dentro.
+
+### Componentes nuevos
+
+- **Formularios:** Combobox, File Upload, Slider, Number Input, Mask Input, Tag Input, OTP Input, Date Range Picker, Month Picker, Date Time Picker, Color Picker, Rating y Rich Text.
+- **Datos:** Data List, Stat, Timeline, Tree, Kanban, Scheduler, Gallery, Filter Bar, y las gráficas de barras, líneas y dona.
+- **Navegación:** Navbar, Sidebar y Command.
+- **Otros:** Copy Button, Empty State, Notification Center e Icon, con más de 260 iconos.
+
+### Mejoras
+
+- **Tabla:** filtros por columna, detalle por fila, cabecera fija y modo `manual` para datos del servidor.
+- **Dropdown:** submenús, opciones marcables, clic derecho, y teclado completo.
+- **Tema Lavanda**, y nuevas variantes en Alert, Toast, Badge, Tabs, Tooltip, Stepper y Loading.
+- **`ui-input`:** `inputMode` y `autocomplete`.
+
+### Correcciones
+
+- Una hora o un «p. m.» permitidos ya no quedan bloqueados en el reloj de 12 horas.
+- Las flechas mueven el foco de verdad en el calendario, y un clic en la etiqueta abre el selector.
+- Escape cierra una sola capa, y el foco no se sale de los diálogos.
+- Modal y Drawer toman su nombre accesible de su título.

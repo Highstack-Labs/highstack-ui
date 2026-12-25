@@ -6,7 +6,7 @@
   --color-primary-gradient: oklch(0.35 0.01 285.82);
   --color-primary-foreground: oklch(0.985 0 0);
 
-  --color-destructive: oklch(0.577 0.245 27.33);
+  --color-destructive: oklch(0.55 0.222 27.33);
   --color-destructive-foreground: oklch(0.985 0 0);
 
   --color-secondary: oklch(0.965 0.003 285.82);

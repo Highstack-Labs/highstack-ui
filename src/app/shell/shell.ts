@@ -74,7 +74,7 @@ export class Shell {
   private readonly search = viewChild.required('search', { read: ElementRef<HTMLElement> });
   private readonly content = viewChild.required<ElementRef<HTMLElement>>('content');
 
-  protected readonly version = '1.8.0';
+  protected readonly version = '2.0.0';
   /** Comparador con el sitio original: solo en desarrollo. */
   protected readonly canCompare = isDevMode();
 
