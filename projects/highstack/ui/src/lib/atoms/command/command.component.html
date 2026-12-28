@@ -29,7 +29,7 @@
         [value]="query()"
         (input)="onInput($event)"
         (keydown)="onKeydown($event)"
-        class="h-13 min-w-0 flex-1 border-0 bg-transparent p-0 text-base text-[var(--color-foreground)] outline-none placeholder:text-[var(--color-muted-foreground)]"
+        class="ui-reset h-13 min-w-0 flex-1 border-0 bg-transparent p-0 text-base text-[var(--color-foreground)] outline-none placeholder:text-[var(--color-muted-foreground)]"
       />
     </div>
 
@@ -45,7 +45,7 @@
             @if (group.name) {
               <p
                 aria-hidden="true"
-                class="px-2.5 py-1.5 text-xs font-medium text-[var(--color-muted-foreground)]"
+                class="ui-reset px-2.5 py-1.5 text-xs font-medium text-[var(--color-muted-foreground)]"
               >
                 {{ group.name }}
               </p>
@@ -81,7 +81,7 @@
                   }
                 </span>
                 @if (row.item.shortcut) {
-                  <kbd [class]="keyClasses">{{ row.item.shortcut }}</kbd>
+                  <kbd class="ui-reset" [class]="keyClasses">{{ row.item.shortcut }}</kbd>
                 }
               </div>
             }
@@ -89,7 +89,7 @@
         }
       </div>
       @if (!groups().length) {
-        <p class="py-12 text-center text-sm text-[var(--color-muted-foreground)]">
+        <p class="ui-reset py-12 text-center text-sm text-[var(--color-muted-foreground)]">
           {{ emptyText() }}
         </p>
       }
@@ -99,11 +99,11 @@
     <!-- En pantallas táctiles no hay teclas que explicar. -->
     <div aria-hidden="true" [class]="footerClasses + ' pointer-coarse:hidden'">
       <span class="flex items-center gap-1.5">
-        <kbd [class]="keyClasses">↑</kbd><kbd [class]="keyClasses">↓</kbd> moverse
+        <kbd class="ui-reset" [class]="keyClasses">↑</kbd><kbd class="ui-reset" [class]="keyClasses">↓</kbd> moverse
       </span>
-      <span class="flex items-center gap-1.5"><kbd [class]="keyClasses">↵</kbd> elegir</span>
+      <span class="flex items-center gap-1.5"><kbd class="ui-reset" [class]="keyClasses">↵</kbd> elegir</span>
       <span class="ml-auto flex items-center gap-1.5"
-        ><kbd [class]="keyClasses">Esc</kbd> cerrar</span
+        ><kbd class="ui-reset" [class]="keyClasses">Esc</kbd> cerrar</span
       >
     </div>
   </div>

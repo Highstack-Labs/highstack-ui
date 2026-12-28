@@ -26,7 +26,7 @@
   }
   <span slot="suffix" class="flex items-center gap-2">
     @if (canClear()) {
-      <button
+      <button class="ui-reset"
         type="button"
         aria-label="Borrar"
         [class]="iconClasses"
@@ -35,7 +35,7 @@
         <ui-icon [icon]="iconClose" size="14" />
       </button>
     }
-    <button
+    <button class="ui-reset"
       type="button"
       tabindex="-1"
       aria-haspopup="dialog"
@@ -89,7 +89,7 @@
         ></span>
       </div>
 
-      <input
+      <input class="ui-reset"
         #hueInput
         type="range"
         min="0"
@@ -103,7 +103,7 @@
       @if (swatches().length) {
         <div role="group" aria-label="Colores sugeridos" class="flex flex-wrap gap-2">
           @for (swatch of swatches(); track swatch.hex) {
-            <button
+            <button class="ui-reset"
               type="button"
               [class]="swatchClasses"
               [style.background-color]="swatch.hex"

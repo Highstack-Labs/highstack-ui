@@ -26,7 +26,7 @@
         alt=""
         crossorigin="anonymous"
         draggable="false"
-        class="absolute h-auto max-w-none"
+        class="ui-reset absolute h-auto max-w-none"
         [src]="address"
         [style.width]="place()?.width"
         [style.left]="place()?.left"
@@ -38,7 +38,7 @@
     <div [class]="maskClasses()"></div>
   </div>
   @if (failed()) {
-    <p role="alert" class="absolute inset-x-5 text-center text-sm text-[#b8b8c7]">
+    <p role="alert" class="ui-reset absolute inset-x-5 text-center text-sm text-[#b8b8c7]">
       No se pudo abrir la imagen.
     </p>
   }

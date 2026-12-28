@@ -6,7 +6,7 @@
     <span aria-hidden="true">—</span><span class="sr-only">Sin dato</span>
   </span>
   @if (copyable()) {
-    <button
+    <button class="ui-reset"
       type="button"
       [class]="'peer-empty:hidden ' + copyClasses"
       [attr.aria-label]="'Copiar ' + label()"

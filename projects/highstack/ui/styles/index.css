@@ -24,6 +24,9 @@
 /* Default theme tokens — override these in your app to re-theme. */
 @import './tokens.css';
 
+/* Estilos de partida de los componentes, en lugar del preflight. */
+@import './reset.css';
+
 /* Barra de scroll: la clase `ui-scroll`. */
 @import './scroll.css';
 

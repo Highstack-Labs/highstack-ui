@@ -24,7 +24,7 @@
     [attr.aria-invalid]="hasError() || null"
     [attr.aria-describedby]="describedById()"
     [class]="noZoom"
-    class="w-full min-w-0 bg-transparent border-0 p-0 outline-none text-[var(--color-foreground)] placeholder:text-[var(--color-muted-foreground)] disabled:cursor-not-allowed"
+    class="ui-reset w-full min-w-0 bg-transparent border-0 p-0 outline-none text-[var(--color-foreground)] placeholder:text-[var(--color-muted-foreground)] disabled:cursor-not-allowed"
   />
 
   <span
@@ -37,7 +37,7 @@
       [disabled]="isDisabled()"
       (click)="showPassword.set(!showPassword())"
       [attr.aria-label]="showPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
-      class="shrink-0 flex items-center text-[var(--color-muted-foreground)] hover:text-[var(--color-foreground)] transition-colors cursor-pointer disabled:cursor-not-allowed disabled:hover:text-[var(--color-muted-foreground)]"
+      class="ui-reset shrink-0 flex items-center text-[var(--color-muted-foreground)] hover:text-[var(--color-foreground)] transition-colors cursor-pointer disabled:cursor-not-allowed disabled:hover:text-[var(--color-muted-foreground)]"
     >
       @if (showPassword()) {
         <ui-icon [icon]="iconEyeOff" />
@@ -49,11 +49,11 @@
 </div>
 
 @if (errorMessage()) {
-  <p [id]="describedById()" class="mt-1.5 text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]">
+  <p [id]="describedById()" class="ui-reset mt-1.5 text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]">
     {{ errorMessage() }}
   </p>
 } @else if (hint()) {
-  <p [id]="describedById()" class="mt-1.5 text-xs text-[var(--color-muted-foreground)]">
+  <p [id]="describedById()" class="ui-reset mt-1.5 text-xs text-[var(--color-muted-foreground)]">
     {{ hint() }}
   </p>
 }

@@ -65,7 +65,7 @@ const HALF = {
         class="flex max-h-[var(--time-height,14rem)] flex-col gap-0.5 overflow-y-auto p-0.5 [scrollbar-width:none]"
       >
         @for (opt of col.options; track opt.value) {
-          <button
+          <button class="ui-reset"
             type="button"
             role="option"
             [attr.data-value]="opt.value"

@@ -41,6 +41,7 @@ The design rules live twice as well: the `/design-rules` page
 - **Routing**: `src/app/app.routes.ts` — add routes here; `<router-outlet>` is in the root `App` component
 - **Styles (showcase)**: `src/styles.css` imports Tailwind (`@import "tailwindcss"`); PostCSS is configured via `.postcssrc.json` using `@tailwindcss/postcss`
 - **Styles (library)**: `projects/highstack/ui/styles/index.css` is the source; `scripts/build-css.mjs` compiles it to `projects/highstack/ui/styles.css` (generated, gitignored) which the library build ships as an asset (`assets` in `angular.json`). Global CSS that consumers need — anything that can't be expressed as a utility class on the component — goes in **both** stylesheets.
+- **Native tags in components**: every `<button>`, `<p>`, `<ul>`, `<input>`… in a component template needs the class `ui-reset`, and every new `ui-*` selector goes in the list of `reset.css` (both copies). Consumers may not use Tailwind, so its preflight can't be assumed. `reset.spec.ts` checks it.
 - **Testing**: Vitest (not Karma/Jest) with Angular's `TestBed`; spec files live alongside their source files. `src/test-setup.ts` runs first (wired via `setupFiles` in `angular.json`) and stubs browser APIs jsdom lacks, e.g. `IntersectionObserver`.
 
 ### Key conventions

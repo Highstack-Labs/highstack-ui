@@ -12,7 +12,7 @@
 </ng-template>
 
 @if (link() && !disabled() && !expandable()) {
-  <a
+  <a class="ui-reset"
     [routerLink]="link()"
     [class]="rowClasses()"
     [attr.aria-current]="current() ? 'page' : null"
@@ -23,7 +23,7 @@
     <ng-container [ngTemplateOutlet]="content" />
   </a>
 } @else {
-  <button
+  <button class="ui-reset"
     type="button"
     [class]="rowClasses()"
     [disabled]="disabled()"

@@ -1,7 +1,7 @@
-<ul [class]="gridClasses()" [attr.aria-label]="ariaLabel()">
+<ul class="ui-reset" [class]="gridClasses()" [attr.aria-label]="ariaLabel()">
   @for (image of thumbs(); track image.src) {
-    <li>
-      <button
+    <li class="ui-reset">
+      <button class="ui-reset"
         type="button"
         data-thumb
         [class]="thumbClasses"
@@ -16,7 +16,7 @@
           alt=""
           loading="lazy"
           decoding="async"
-          class="size-full object-cover transition-transform duration-300 group-hover/thumb:scale-[1.03] motion-reduce:transition-none"
+          class="ui-reset size-full object-cover transition-transform duration-300 group-hover/thumb:scale-[1.03] motion-reduce:transition-none"
         />
         @if ($last && hidden()) {
           <span
@@ -44,17 +44,17 @@
     (pointerup)="onPointerUp($event)"
   >
     <div class="flex items-center justify-between gap-3 p-4">
-      <p class="text-sm tabular-nums" aria-live="polite">
+      <p class="ui-reset text-sm tabular-nums" aria-live="polite">
         {{ (index() ?? 0) + 1 }} de {{ images().length }}
       </p>
-      <button type="button" aria-label="Cerrar" [class]="keyClasses" (click)="close()">
+      <button class="ui-reset" type="button" aria-label="Cerrar" [class]="keyClasses" (click)="close()">
         <ui-icon [icon]="iconClose" />
       </button>
     </div>
 
     <div class="flex min-h-0 flex-1 items-center gap-3 px-4" (click)="close()">
       @if (images().length > 1) {
-        <button
+        <button class="ui-reset"
           type="button"
           aria-label="Anterior"
           [class]="keyClasses + ' max-sm:hidden'"
@@ -63,22 +63,22 @@
           <ui-icon [icon]="iconPrev" size="20" />
         </button>
       }
-      <figure class="flex h-full min-w-0 flex-1 flex-col items-center justify-center gap-3">
+      <figure class="ui-reset flex h-full min-w-0 flex-1 flex-col items-center justify-center gap-3">
         <img
           [src]="image.src"
           [alt]="image.alt"
           draggable="false"
-          class="min-h-0 max-w-full rounded-xl object-contain"
+          class="ui-reset min-h-0 max-w-full rounded-xl object-contain"
           (click)="$event.stopPropagation()"
         />
         @if (image.caption) {
-          <figcaption class="shrink-0 text-center text-sm text-white/80">
+          <figcaption class="ui-reset shrink-0 text-center text-sm text-white/80">
             {{ image.caption }}
           </figcaption>
         }
       </figure>
       @if (images().length > 1) {
-        <button
+        <button class="ui-reset"
           type="button"
           aria-label="Siguiente"
           [class]="keyClasses + ' max-sm:hidden'"
@@ -92,10 +92,10 @@
     <!-- En el teléfono las flechas van abajo, al alcance del pulgar. -->
     @if (images().length > 1) {
       <div class="flex justify-center gap-6 p-4 sm:hidden">
-        <button type="button" aria-label="Anterior" [class]="keyClasses" (click)="move(-1)">
+        <button class="ui-reset" type="button" aria-label="Anterior" [class]="keyClasses" (click)="move(-1)">
           <ui-icon [icon]="iconPrev" size="20" />
         </button>
-        <button type="button" aria-label="Siguiente" [class]="keyClasses" (click)="move(1)">
+        <button class="ui-reset" type="button" aria-label="Siguiente" [class]="keyClasses" (click)="move(1)">
           <ui-icon [icon]="iconNext" size="20" />
         </button>
       </div>

@@ -42,12 +42,12 @@ let nextId = 0;
     @if (errorMessage()) {
       <p
         [id]="describedById()"
-        class="mt-1.5 text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]"
+        class="ui-reset mt-1.5 text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]"
       >
         {{ errorMessage() }}
       </p>
     } @else if (hint()) {
-      <p [id]="describedById()" class="mt-1.5 text-xs text-[var(--color-muted-foreground)]">
+      <p [id]="describedById()" class="ui-reset mt-1.5 text-xs text-[var(--color-muted-foreground)]">
         {{ hint() }}
       </p>
     }

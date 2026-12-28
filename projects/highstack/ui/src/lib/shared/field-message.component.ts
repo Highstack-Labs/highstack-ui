@@ -7,7 +7,7 @@ import { Component, input } from '@angular/core';
     @if (error() || hint(); as text) {
       <p
         [id]="for() + '-desc'"
-        class="mt-1.5 text-xs"
+        class="ui-reset mt-1.5 text-xs"
         [class]="
           error()
             ? 'text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]'

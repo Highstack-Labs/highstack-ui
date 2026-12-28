@@ -14,7 +14,7 @@
 
   <div [class]="headerClasses">
     <div class="flex h-7 items-center justify-between gap-3">
-      <p class="text-sm font-semibold">{{ title() }}</p>
+      <p class="ui-reset text-sm font-semibold">{{ title() }}</p>
       @if (unread()) {
         <ui-button variant="ghost" size="xs" (click)="readAll()">Marcar como leídas</ui-button>
       }
@@ -22,10 +22,10 @@
     <ui-segmented class="mt-2.5 block" size="xs" fullWidth [options]="views" [(value)]="view" />
   </div>
 
-  <ul class="-mx-2.5 -mb-2 max-h-80 overflow-y-auto pt-2">
+  <ul class="ui-reset -mx-2.5 -mb-2 max-h-80 overflow-y-auto pt-2">
     @for (item of shown(); track item.id) {
-      <li [class]="rowClasses">
-        <button type="button" [class]="openClasses" (click)="open(item)">
+      <li class="ui-reset" [class]="rowClasses">
+        <button class="ui-reset" type="button" [class]="openClasses" (click)="open(item)">
           <span aria-hidden="true" [class]="dotClasses(item)"></span>
           <span class="min-w-0 flex-1">
             @if (!item.read) {
@@ -46,7 +46,7 @@
             }
           </span>
         </button>
-        <button
+        <button class="ui-reset"
           type="button"
           [class]="dismissClasses"
           [attr.aria-label]="'Quitar ' + item.title"
@@ -56,7 +56,7 @@
         </button>
       </li>
     } @empty {
-      <li class="px-2 pb-3">
+      <li class="ui-reset px-2 pb-3">
         <ui-empty-state size="sm" [title]="emptyTitle()" [description]="emptyDescription()">
           <ui-icon slot="icon" [icon]="iconBell" />
         </ui-empty-state>

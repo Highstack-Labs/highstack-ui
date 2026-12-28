@@ -19,7 +19,7 @@
 >
   <span slot="suffix" class="flex items-center gap-2">
     @if (canClear()) {
-      <button
+      <button class="ui-reset"
         type="button"
         aria-label="Borrar"
         [class]="iconClasses"
@@ -28,7 +28,7 @@
         <ui-icon [icon]="iconClose" size="14" />
       </button>
     }
-    <button
+    <button class="ui-reset"
       type="button"
       tabindex="-1"
       aria-haspopup="dialog"
@@ -83,10 +83,10 @@
 
       <!-- Elegir no cierra el panel (faltaría la otra mitad), así que hace falta una salida. -->
       <div [class]="footerClasses">
-        <p class="text-xs text-[var(--color-muted-foreground)]" aria-live="polite">
+        <p class="ui-reset text-xs text-[var(--color-muted-foreground)]" aria-live="polite">
           {{ text() || 'Elige el día y la hora.' }}
         </p>
-        <button type="button" data-action="done" [class]="doneClasses" (click)="close()">
+        <button class="ui-reset" type="button" data-action="done" [class]="doneClasses" (click)="close()">
           Listo
         </button>
       </div>

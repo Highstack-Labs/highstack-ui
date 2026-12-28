@@ -33,7 +33,7 @@
     (keydown)="onKeydown($event)"
     (blur)="onBlur()"
     [class]="noZoom"
-    class="h-full w-full min-w-0 border-0 bg-transparent p-0 text-[var(--color-foreground)] tabular-nums outline-none placeholder:text-[var(--color-muted-foreground)] disabled:cursor-not-allowed"
+    class="ui-reset h-full w-full min-w-0 border-0 bg-transparent p-0 text-[var(--color-foreground)] tabular-nums outline-none placeholder:text-[var(--color-muted-foreground)] disabled:cursor-not-allowed"
   />
 
   @if (suffix()) {
@@ -44,7 +44,7 @@
 
   <!-- Fuera del Tab: con el teclado, las flechas hacen lo mismo desde el campo. -->
   <div class="flex h-full shrink-0">
-    <button
+    <button class="ui-reset"
       type="button"
       tabindex="-1"
       aria-label="Disminuir"
@@ -59,7 +59,7 @@
     >
       <ui-icon [icon]="iconMinus" size="14" />
     </button>
-    <button
+    <button class="ui-reset"
       type="button"
       tabindex="-1"
       aria-label="Aumentar"
@@ -80,12 +80,12 @@
 @if (errorMessage()) {
   <p
     [id]="describedById()"
-    class="mt-1.5 text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]"
+    class="ui-reset mt-1.5 text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]"
   >
     {{ errorMessage() }}
   </p>
 } @else if (hint()) {
-  <p [id]="describedById()" class="mt-1.5 text-xs text-[var(--color-muted-foreground)]">
+  <p [id]="describedById()" class="ui-reset mt-1.5 text-xs text-[var(--color-muted-foreground)]">
     {{ hint() }}
   </p>
 }

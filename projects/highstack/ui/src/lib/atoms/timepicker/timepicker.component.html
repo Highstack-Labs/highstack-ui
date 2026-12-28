@@ -28,7 +28,7 @@
     [attr.aria-expanded]="open()"
     [attr.aria-label]="'Abrir selector de hora'"
     (click)="toggle(); $event.stopPropagation()"
-    class="shrink-0 inline-flex items-center text-[var(--color-muted-foreground)] transition-colors hover:text-[var(--color-foreground)] cursor-pointer disabled:cursor-not-allowed"
+    class="ui-reset shrink-0 inline-flex items-center text-[var(--color-muted-foreground)] transition-colors hover:text-[var(--color-foreground)] cursor-pointer disabled:cursor-not-allowed"
   >
     <ui-icon [icon]="iconClock" />
   </button>
@@ -77,11 +77,11 @@
         type="button"
         data-action="now"
         (click)="pickNow()"
-        class="rounded-lg px-2.5 py-1 text-xs font-medium text-[var(--color-muted-foreground)] transition-colors hover:text-[var(--color-foreground)] cursor-pointer"
+        class="ui-reset rounded-lg px-2.5 py-1 text-xs font-medium text-[var(--color-muted-foreground)] transition-colors hover:text-[var(--color-foreground)] cursor-pointer"
       >
         Ahora
       </button>
-      <button type="button" data-action="done" (click)="close()" [class]="doneClasses">
+      <button class="ui-reset" type="button" data-action="done" (click)="close()" [class]="doneClasses">
         Listo
       </button>
     </div>

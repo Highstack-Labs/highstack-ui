@@ -4,22 +4,22 @@
   [attr.tabindex]="maxHeight() ? 0 : null"
 >
   <table
-    class="w-full border-collapse text-left"
+    class="ui-reset w-full border-collapse text-left"
     [class]="textClass()"
     [attr.aria-label]="ariaLabel() || null"
   >
     <thead
-      class="text-[var(--color-muted-foreground)]"
+      class="ui-reset text-[var(--color-muted-foreground)]"
       [class]="maxHeight() ? 'sticky top-0 z-10' : ''"
       [style.background]="headerBackground()"
       [style.color]="headerText()"
     >
-      <tr>
+      <tr class="ui-reset">
         @if (detail()) {
-          <th class="w-10"><span class="sr-only">Detalle</span></th>
+          <th class="ui-reset w-10"><span class="sr-only">Detalle</span></th>
         }
         @if (selectable()) {
-          <th class="w-10" [class]="headerPad()">
+          <th class="ui-reset w-10" [class]="headerPad()">
             <ui-checkbox
               aria-label="Seleccionar todas"
               [checked]="allSelected()"
@@ -30,7 +30,7 @@
         }
         @for (col of columns(); track col.header) {
           <th
-            class="font-medium whitespace-nowrap"
+            class="ui-reset font-medium whitespace-nowrap"
             [class]="headerPad() + ' ' + align(col.align)"
             [style.width]="col.width"
             [attr.aria-sort]="ariaSort(col)"
@@ -40,7 +40,7 @@
                 <button
                   type="button"
                   (click)="toggleSort(col)"
-                  class="inline-flex items-center gap-1 transition-colors cursor-pointer"
+                  class="ui-reset inline-flex items-center gap-1 transition-colors cursor-pointer"
                   [class.hover:text-[var(--color-foreground)]]="!headerText()"
                 >
                   {{ col.header }}
@@ -56,7 +56,7 @@
               }
               @if (col.filter && col.field; as field) {
                 <ui-popover [align]="col.align === 'right' ? 'end' : 'start'">
-                  <button
+                  <button class="ui-reset"
                     uiPopoverTrigger
                     type="button"
                     [class]="toggleClasses + ' -my-1.5 relative'"
@@ -84,29 +84,29 @@
     </thead>
 
     <tbody
-      class="text-[var(--color-foreground)]"
+      class="ui-reset text-[var(--color-foreground)]"
       [style.background-color]="contentColor()"
       [style.color]="contentText()"
     >
       @if (loading()) {
         @for (s of skeletonRows; track s) {
-          <tr [class]="rowClasses">
+          <tr class="ui-reset" [class]="rowClasses">
             @if (detail()) {
-              <td></td>
+              <td class="ui-reset"></td>
             }
             @if (selectable()) {
-              <td [class]="bodyPad()"><ui-skeleton width="1rem" height="1rem" /></td>
+              <td class="ui-reset" [class]="bodyPad()"><ui-skeleton width="1rem" height="1rem" /></td>
             }
             @for (col of columns(); track col.header) {
-              <td [class]="bodyPad()"><ui-skeleton width="70%" /></td>
+              <td class="ui-reset" [class]="bodyPad()"><ui-skeleton width="70%" /></td>
             }
           </tr>
         }
       } @else if (rows().length === 0) {
-        <tr>
+        <tr class="ui-reset">
           <td
             [attr.colspan]="span()"
-            class="px-4 py-10 text-center text-[var(--color-muted-foreground)]"
+            class="ui-reset px-4 py-10 text-center text-[var(--color-muted-foreground)]"
           >
             {{ emptyMessage() }}
             @if (filtering()) {
@@ -121,12 +121,12 @@
           <tr
             [class]="rowClasses"
             [class.bg-[color-mix(in_oklab,var(--color-primary)_5%,transparent)]]="isSelected(row)"
-            class="hover:bg-[color-mix(in_oklab,oklch(0.55_0.07_286)_5%,transparent)]"
+            class="ui-reset hover:bg-[color-mix(in_oklab,oklch(0.55_0.07_286)_5%,transparent)]"
           >
             @if (detail()) {
-              <td class="w-10 pl-2.5">
+              <td class="ui-reset w-10 pl-2.5">
                 @if (canExpand(row)) {
-                  <button
+                  <button class="ui-reset"
                     type="button"
                     [class]="toggleClasses"
                     [attr.aria-label]="isExpanded(row) ? 'Ocultar detalle' : 'Ver detalle'"
@@ -145,7 +145,7 @@
               </td>
             }
             @if (selectable()) {
-              <td [class]="bodyPad()">
+              <td class="ui-reset" [class]="bodyPad()">
                 <ui-checkbox
                   aria-label="Seleccionar fila"
                   [checked]="isSelected(row)"
@@ -154,7 +154,7 @@
               </td>
             }
             @for (col of columns(); track col.header) {
-              <td class="align-middle" [class]="bodyPad() + ' ' + align(col.align)">
+              <td class="ui-reset align-middle" [class]="bodyPad() + ' ' + align(col.align)">
                 @if (templateFor(col.field); as tpl) {
                   <ng-container
                     [ngTemplateOutlet]="tpl"
@@ -172,8 +172,8 @@
           </tr>
           @if (detail(); as d) {
             @if (isExpanded(row) && canExpand(row)) {
-              <tr [id]="detailId($index)" [class]="detailRowClasses">
-                <td [attr.colspan]="span()" [class]="bodyPad()">
+              <tr class="ui-reset" [id]="detailId($index)" [class]="detailRowClasses">
+                <td class="ui-reset" [attr.colspan]="span()" [class]="bodyPad()">
                   <ng-container
                     [ngTemplateOutlet]="d.template"
                     [ngTemplateOutletContext]="{ $implicit: row, index: $index }"

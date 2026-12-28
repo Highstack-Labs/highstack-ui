@@ -104,7 +104,7 @@ const ITEM_HOVER = 'hover:bg-[color-mix(in_oklab,var(--color-foreground)_5%,tran
   selector: 'ui-sidebar-group',
   template: `
     @if (label()) {
-      <p [id]="id" [class]="labelClasses()">{{ label() }}</p>
+      <p class="ui-reset" [id]="id" [class]="labelClasses()">{{ label() }}</p>
     }
     <div role="list" class="flex flex-col gap-0.5" [attr.aria-labelledby]="label() ? id : null">
       <ng-content />
