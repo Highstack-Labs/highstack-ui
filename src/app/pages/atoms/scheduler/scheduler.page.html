@@ -28,6 +28,29 @@
 
         <app-demo-block
           tray
+          id="resources"
+          title="Columnas y huecos libres"
+          [code]="resourcesCode"
+          class="block scroll-mt-20"
+        >
+          <ui-scheduler
+            class="w-full"
+            view="day"
+            size="lg"
+            compact
+            freeSlots
+            [startHour]="9"
+            [endHour]="18"
+            [resources]="team"
+            [openHours]="openHours"
+            [blocks]="blocks"
+            [events]="visits()"
+            (slotPick)="book($event)"
+          />
+        </app-demo-block>
+
+        <app-demo-block
+          tray
           id="month"
           title="Vista de mes"
           [code]="monthCode"
@@ -50,8 +73,8 @@
           <h2 class="doc-h2">Referencia de API</h2>
           <app-api-table [rows]="apiRows" />
           <p class="text-xs text-[var(--color-muted-foreground)]">
-            Los huecos se eligen con el ratón o el dedo. Ofrece también un botón de «Nueva cita»,
-            para quien usa el teclado.
+            Los huecos se eligen con el ratón o el dedo. Con <code>freeSlots</code> también con el
+            teclado; sin él, ofrece un botón de «Nueva cita».
           </p>
         </section>
       </div>

@@ -1340,12 +1340,24 @@ this.toast.show({ type: 'info', message: 'Eliminado', action: { label: 'Deshacer
 
 ### Scheduler (agenda)
 `SchedulerComponent` · `<ui-scheduler>`
-- Mes, semana y día. `events` (`SchedulerEvent[]`: `{ id, title, start, end, color?, detail? }`), `date` (model), `view` (model: `'month'|'week'|'day'`), `size` (`'sm'|'md'`), `startHour`, `endHour`, `slotMinutes`, `hourFormat`, `weekStartsOn`, `locale`, outputs `(eventSelect)` y `(slotSelect)`.
+- Mes, semana y día. `events` (`SchedulerEvent[]`), `date` (model), `view` (model: `'month'|'week'|'day'`), `size` (`'sm'|'md'|'lg'`; `lg` para citas cortas), `startHour`, `endHour`, `slotMinutes`, `hourFormat`, `weekStartsOn`, `locale`, `timeZone` (IANA, de «hoy» y la hora actual), `compact` (las horas sin eventos miden la mitad), `hideToolbar`, outputs `(eventSelect)` y `(slotSelect)`.
+- `SchedulerEvent`: `{ id, title, start, end, color?, detail?, resourceId?, state?, busy?, buffer? }`. `color` es uno de la librería o cualquiera de CSS; `state` es `'muted'` o `'cancelled'` (tachado), y deja libre su hora; `busy: false` también la libera, sin cambiar el aspecto; `buffer` son los minutos de descanso.
 - **`start` y `end` son strings `'YYYY-MM-DDTHH:mm'`, hora de pared. NUNCA `Date` ni ISO con `Z`.** Es el mismo formato de `ui-date-time-picker`.
-- Pon también un botón de «Nueva cita»: los huecos no se alcanzan con el teclado.
+
+**Para reservar citas:**
+- `resources` (`SchedulerResource[]`: `{ id, label }`): en la vista de día, una columna por persona o sala. Un evento sin `resourceId` no sale en ninguna. En semana y mes se ven todos juntos: filtra tú los eventos si quieres los de uno.
+- `openHours`: el valor de `ui-weekly-hours`, o `(day, resourceId?) => HoursRange[]`. Lo demás se sombrea.
+- `blocks` (`SchedulerBlock[]`: `{ id, start, end, label?, resourceId?, hidden? }`): sin `resourceId` vale para todas las columnas.
+- `freeSlots`: ofrece solo los huecos donde cabe `slotMinutes` entero, como botones. `firstSlot` (`'YYYY-MM-DDTHH:mm'`) deja fuera lo anterior. **Si un filtro oculta eventos, pásalos como `blocks` con `hidden: true`**, o se ofrecerá su hora.
+- `(slotPick)` da `{ start, resourceId? }`. Es lo mismo que `(slotSelect)` con la columna: usa uno de los dos.
+- Los huecos son una ayuda: comprueba en el servidor que la hora siga libre.
+- Sin `freeSlots`, pon también un botón de «Nueva cita»: a los huecos no se llega con el teclado.
 
 ```html
 <ui-scheduler [events]="citas()" (eventSelect)="abrir($event)" (slotSelect)="nueva($event)" />
+
+<ui-scheduler view="day" size="lg" compact freeSlots [resources]="equipo()" [openHours]="horario()"
+  [blocks]="bloqueos()" [events]="citas()" (slotPick)="nueva($event.start, $event.resourceId)" />
 ```
 
 ### Chat
@@ -1489,7 +1501,7 @@ DropdownSubComponent, DropdownCheckboxItemComponent, DropdownRadioGroupComponent
 SidebarComponent, SidebarGroupComponent, SidebarItemComponent, DataListComponent, DataItemComponent,
 MaskInputComponent, INPUT_MASKS, TagInputComponent, RatingComponent, ColorPickerComponent, RichTextComponent, RichTextViewComponent, RichTextTool (tipo), CopyButtonComponent,
 NavbarComponent, NavbarItemComponent, NotificationCenterComponent, NotificationItem (tipo), FilterBarComponent, ActiveFilter (tipo), SelectionBarComponent, SortableComponent, SortableMove (tipo),
-TreeComponent, TreeNode (tipo), KanbanComponent, KanbanColumn (tipo), KanbanCard (tipo), KanbanMove (tipo), SchedulerComponent, SchedulerEvent (tipo), GalleryComponent, GalleryImage (tipo),
+TreeComponent, TreeNode (tipo), KanbanComponent, KanbanColumn (tipo), KanbanCard (tipo), KanbanMove (tipo), SchedulerComponent, SchedulerEvent (tipo), SchedulerResource (tipo), SchedulerBlock (tipo), SchedulerSlot (tipo), SchedulerOpenHours (tipo), GalleryComponent, GalleryImage (tipo),
 TableDetailDirective, TableFilters (tipo),
 CommandComponent, CommandItem (tipo),
 ToastService, TabsComponent, TabComponent,
