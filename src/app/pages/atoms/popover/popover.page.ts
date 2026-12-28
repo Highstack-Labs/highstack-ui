@@ -41,10 +41,7 @@ export class PopoverPage implements AfterViewInit {
     this.destroyRef.onDestroy(() => this.pageNav.stopSpy());
   }
 
-  readonly importExample = `import {
-  PopoverComponent,
-  PopoverTriggerDirective,
-} from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { PopoverComponent, PopoverTriggerDirective } from '@highstacklabs2026/ui/popover';`;
 
   readonly basicCode = `<ui-popover side="bottom" align="start">
   <ui-button uiPopoverTrigger variant="outline">Dimensiones</ui-button>

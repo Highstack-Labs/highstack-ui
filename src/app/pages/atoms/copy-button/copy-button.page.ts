@@ -40,7 +40,7 @@ export class CopyButtonPage implements AfterViewInit {
   ];
 
   // --- Snippets ---
-  readonly importExample = `import { CopyButtonComponent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { CopyButtonComponent } from '@highstacklabs2026/ui/copy-button';`;
 
   readonly basicCode = `<ui-copy-button [text]="enlace" label="Copiar enlace" />`;
 

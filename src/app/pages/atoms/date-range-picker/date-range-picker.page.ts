@@ -72,7 +72,7 @@ export class DateRangePickerPage implements AfterViewInit {
   }
 
   // --- Snippets ---
-  readonly importExample = `import { DateRange, DateRangePickerComponent } from '@highstacklabs2026/ui';
+  readonly importExample = `import { DateRange, DateRangePickerComponent } from '@highstacklabs2026/ui/date-range-picker';
 
 vacaciones = signal<DateRange>({ start: '2026-12-20', end: '2026-12-31' });`;
 

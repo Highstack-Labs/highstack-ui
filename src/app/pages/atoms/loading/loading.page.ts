@@ -84,7 +84,7 @@ export class LoadingPage implements AfterViewInit {
   ProgressComponent,
   ProgressRingComponent,
   LoadingOverlayComponent,
-} from '@highstacklabs2026/ui';`;
+} from '@highstacklabs2026/ui/loading';`;
 
   readonly spinnerCode = `<ui-spinner size="sm" />
 <ui-spinner size="md" />

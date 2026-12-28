@@ -83,7 +83,8 @@ export class LineChartPage implements AfterViewInit {
   }
 
   // --- Snippets ---
-  readonly importExample = `import { ChartSeries, LineChartComponent } from '@highstacklabs2026/ui';
+  readonly importExample = `import { LineChartComponent } from '@highstacklabs2026/ui/line-chart';
+import { ChartSeries } from '@highstacklabs2026/ui/types';
 
 meses = ['Ene', 'Feb', 'Mar'];
 ingresos: ChartSeries[] = [{ name: 'Ingresos', data: [1240, 1580, 1430] }];`;

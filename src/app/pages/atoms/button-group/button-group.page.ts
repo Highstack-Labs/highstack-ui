@@ -57,7 +57,9 @@ export class ButtonGroupPage implements AfterViewInit {
   ];
 
   // --- Snippets ---
-  readonly importExample = `import { ButtonComponent, ButtonGroupComponent, DropdownComponent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { ButtonComponent } from '@highstacklabs2026/ui/button';
+import { ButtonGroupComponent } from '@highstacklabs2026/ui/button-group';
+import { DropdownComponent } from '@highstacklabs2026/ui/dropdown';`;
 
   readonly menuCode = `<ui-button-group ariaLabel="Guardar">
   <ui-button (click)="guardar()">Guardar</ui-button>

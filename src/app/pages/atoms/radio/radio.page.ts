@@ -64,7 +64,7 @@ export class RadioPage implements AfterViewInit {
   }
 
   // --- Snippets ---
-  readonly importExample = `import { RadioGroupComponent, RadioComponent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { RadioGroupComponent, RadioComponent } from '@highstacklabs2026/ui/radio';`;
 
   readonly onWhiteCode = `<ui-radio-group value="pro" orientation="horizontal">
   <ui-radio value="free" label="Gratis" />

@@ -45,7 +45,7 @@ export class ThemesPage {
 
   // 2. Aplicar el tema con el provider de la librería
   readonly providerExample = `import { ApplicationConfig } from '@angular/core';
-import { provideHighstack } from '@highstacklabs2026/ui';
+import { provideHighstack } from '@highstacklabs2026/ui/providers';
 
 export const appConfig: ApplicationConfig = {
   providers: [

@@ -83,7 +83,7 @@ export class DrawerPage implements AfterViewInit {
   DrawerDescriptionComponent,
   DrawerContentComponent,
   DrawerFooterComponent,
-} from '@highstacklabs2026/ui';`;
+} from '@highstacklabs2026/ui/drawer';`;
 
   readonly basicCode = `<ui-button (click)="open.set(true)">Abrir panel</ui-button>
 

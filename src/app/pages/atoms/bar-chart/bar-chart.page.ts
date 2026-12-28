@@ -86,7 +86,8 @@ export class BarChartPage implements AfterViewInit {
   }
 
   // --- Snippets ---
-  readonly importExample = `import { BarChartComponent, ChartSeries } from '@highstacklabs2026/ui';
+  readonly importExample = `import { BarChartComponent } from '@highstacklabs2026/ui/bar-chart';
+import { ChartSeries } from '@highstacklabs2026/ui/types';
 
 meses = ['Ene', 'Feb', 'Mar'];
 ventas: ChartSeries[] = [{ name: 'Ventas', data: [1240, 1580, 1430] }];`;

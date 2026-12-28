@@ -73,7 +73,7 @@ export class SelectionBarPage implements AfterViewInit {
   ];
 
   // --- Snippets ---
-  readonly importExample = `import { SelectionBarComponent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { SelectionBarComponent } from '@highstacklabs2026/ui/selection-bar';`;
 
   readonly basicCode = `<ui-table selectable rowKey="id" [data]="facturas" [columns]="cols" [(selectedKeys)]="ids" />
 

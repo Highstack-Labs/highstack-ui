@@ -60,7 +60,7 @@ export class SelectPage implements AfterViewInit {
   }
 
   // --- Snippets ---
-  readonly importExample = `import { SelectComponent, OptionComponent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { SelectComponent, OptionComponent } from '@highstacklabs2026/ui/select';`;
 
   readonly basicCode = `<ui-select [(value)]="fruta" placeholder="Elige una fruta">
   <ui-option value="apple">Manzana</ui-option>

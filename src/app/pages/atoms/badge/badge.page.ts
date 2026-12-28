@@ -60,7 +60,7 @@ export class BadgePage implements AfterViewInit {
   }
 
   // --- Snippets ---
-  readonly importExample = `import { BadgeComponent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { BadgeComponent } from '@highstacklabs2026/ui/badge';`;
 
   readonly stylesCode = `<ui-badge variant="soft">Soft</ui-badge>
 <ui-badge variant="plain" [dot]="true">Plain</ui-badge>

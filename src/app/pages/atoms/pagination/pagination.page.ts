@@ -41,7 +41,7 @@ export class PaginationPage implements AfterViewInit {
     this.destroyRef.onDestroy(() => this.pageNav.stopSpy());
   }
 
-  readonly importExample = `import { PaginationComponent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { PaginationComponent } from '@highstacklabs2026/ui/pagination';`;
 
   readonly basicCode = `<ui-pagination [(page)]="page" [totalPages]="20" />`;
 

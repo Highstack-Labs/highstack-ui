@@ -51,7 +51,7 @@ export class NavbarPage implements AfterViewInit {
   ];
 
   // --- Snippets ---
-  readonly importExample = `import { NavbarComponent, NavbarItemComponent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { NavbarComponent, NavbarItemComponent } from '@highstacklabs2026/ui/navbar';`;
 
   readonly basicCode = `<ui-navbar sticky (menu)="menu.set(true)">
   <strong slot="brand">Café Nube</strong>

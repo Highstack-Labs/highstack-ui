@@ -74,7 +74,7 @@ export class CommandPage implements AfterViewInit {
   }
 
   // --- Snippets ---
-  readonly importExample = `import { CommandComponent, CommandItem } from '@highstacklabs2026/ui';
+  readonly importExample = `import { CommandComponent, CommandItem } from '@highstacklabs2026/ui/command';
 
 comandos: CommandItem[] = [
   { id: 'nuevo', label: 'Nuevo cliente', group: 'Acciones', shortcut: '⌘ N' },

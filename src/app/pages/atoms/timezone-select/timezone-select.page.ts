@@ -69,7 +69,7 @@ export class TimezoneSelectPage implements AfterViewInit {
   }
 
   // --- Snippets ---
-  readonly importExample = `import { TimezoneSelectComponent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { TimezoneSelectComponent } from '@highstacklabs2026/ui/timezone-select';`;
 
   readonly basicCode = `<ui-timezone-select
   label="Zona horaria"
@@ -80,7 +80,7 @@ export class TimezoneSelectPage implements AfterViewInit {
 // El valor es SIEMPRE el identificador IANA: 'America/Bogota'.
 zona = signal('');`;
 
-  readonly zonaLocalCode = `import { getLocalTimezone } from '@highstacklabs2026/ui';
+  readonly zonaLocalCode = `import { getLocalTimezone } from '@highstacklabs2026/ui/timezone-select';
 
 // Arranca en la zona del propio dispositivo.
 zona = signal(getLocalTimezone());`;

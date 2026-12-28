@@ -33,7 +33,7 @@ export class SeparatorPage implements AfterViewInit {
     this.destroyRef.onDestroy(() => this.pageNav.stopSpy());
   }
 
-  readonly importExample = `import { SeparatorComponent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { SeparatorComponent } from '@highstacklabs2026/ui/separator';`;
 
   readonly basicCode = `<p>Sección superior</p>
 <ui-separator />

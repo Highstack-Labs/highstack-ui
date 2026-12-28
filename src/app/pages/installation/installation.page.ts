@@ -55,7 +55,8 @@ export class InstallationPage {
   readonly ngUpdateCmd = 'npx ng update @angular/core@22 @angular/cli@22';
 
   readonly importExample = `import { Component } from '@angular/core';
-import { ButtonComponent, BadgeComponent } from '@highstacklabs2026/ui';
+import { BadgeComponent } from '@highstacklabs2026/ui/badge';
+import { ButtonComponent } from '@highstacklabs2026/ui/button';
 
 @Component({
   selector: 'app-mi-componente',

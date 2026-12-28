@@ -56,7 +56,7 @@ export class DataListPage implements AfterViewInit {
   ];
 
   // --- Snippets ---
-  readonly importExample = `import { DataListComponent, DataItemComponent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { DataListComponent, DataItemComponent } from '@highstacklabs2026/ui/data-list';`;
 
   readonly basicCode = `<ui-data-list divided>
   <ui-data-item label="Correo" value="ana@cafenube.mx" copyable />

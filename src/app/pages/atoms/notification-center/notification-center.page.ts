@@ -64,7 +64,10 @@ export class NotificationCenterPage implements AfterViewInit {
   ];
 
   // --- Snippets ---
-  readonly importExample = `import { NotificationCenterComponent, NotificationItem } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import {
+  NotificationCenterComponent,
+  NotificationItem,
+} from '@highstacklabs2026/ui/notification-center';`;
 
   readonly basicCode = `<ui-notification-center [(notifications)]="avisos" (select)="abrir($event)" />
 

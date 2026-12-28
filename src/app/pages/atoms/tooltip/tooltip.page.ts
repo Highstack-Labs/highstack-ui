@@ -47,7 +47,7 @@ export class TooltipPage implements AfterViewInit {
   }
 
   // --- Snippets ---
-  readonly importExample = `import { TooltipDirective } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { TooltipDirective } from '@highstacklabs2026/ui/tooltip';`;
 
   readonly basicCode = `<ui-button uiTooltip="Guardar cambios">Guardar</ui-button>`;
 

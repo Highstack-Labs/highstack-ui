@@ -87,7 +87,7 @@ export class KanbanPage implements AfterViewInit {
   ];
 
   // --- Snippets ---
-  readonly importExample = `import { KanbanComponent, KanbanColumn } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { KanbanComponent, KanbanColumn } from '@highstacklabs2026/ui/kanban';`;
 
   readonly basicCode = `<ui-kanban ariaLabel="Tareas" [(columns)]="columnas" (moved)="guardar($event)" />
 

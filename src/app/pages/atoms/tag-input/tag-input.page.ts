@@ -41,7 +41,7 @@ export class TagInputPage implements AfterViewInit {
   ];
 
   // --- Snippets ---
-  readonly importExample = `import { TagInputComponent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { TagInputComponent } from '@highstacklabs2026/ui/tag-input';`;
 
   readonly basicCode = `<ui-tag-input label="Etiquetas" [(value)]="etiquetas" />
 

@@ -39,7 +39,7 @@ export class LabelPage implements AfterViewInit {
   }
 
   // --- Snippets ---
-  readonly importExample = `import { LabelComponent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { LabelComponent } from '@highstacklabs2026/ui/label';`;
 
   readonly basicCode = `<ui-label for="nombre">Nombre</ui-label>`;
 

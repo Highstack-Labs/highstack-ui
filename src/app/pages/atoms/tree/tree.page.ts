@@ -88,7 +88,7 @@ export class TreePage implements AfterViewInit {
   ];
 
   // --- Snippets ---
-  readonly importExample = `import { TreeComponent, TreeNode } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { TreeComponent, TreeNode } from '@highstacklabs2026/ui/tree';`;
 
   readonly basicCode = `<ui-tree ariaLabel="Carpetas" [nodes]="carpetas" [(selected)]="actual" [(expanded)]="abiertas" />
 

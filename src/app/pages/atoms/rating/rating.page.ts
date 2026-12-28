@@ -38,7 +38,7 @@ export class RatingPage implements AfterViewInit {
   ];
 
   // --- Snippets ---
-  readonly importExample = `import { RatingComponent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { RatingComponent } from '@highstacklabs2026/ui/rating';`;
 
   readonly basicCode = `<ui-rating label="¿Cómo te atendimos?" [(value)]="nota" />
 

@@ -50,7 +50,8 @@ Funciona con Tailwind y sin él: no lo instales solo para usar la librería. Si 
 
 ```ts
 import { Component } from '@angular/core';
-import { ButtonComponent, BadgeComponent } from '@highstacklabs2026/ui';
+import { BadgeComponent } from '@highstacklabs2026/ui/badge';
+import { ButtonComponent } from '@highstacklabs2026/ui/button';
 
 @Component({
   selector: 'app-demo',
@@ -63,6 +64,19 @@ import { ButtonComponent, BadgeComponent } from '@highstacklabs2026/ui';
 export class Demo {}
 ```
 
+**Importa cada componente desde su entrada**, no desde la general: así cada pantalla carga solo lo que usa.
+
+```ts
+import { ButtonComponent } from '@highstacklabs2026/ui/button';
+import { SelectComponent, OptionComponent } from '@highstacklabs2026/ui/select';
+import { provideHighstack } from '@highstacklabs2026/ui/providers';
+```
+
+- La entrada se llama como el componente, sin `ui-`: `<ui-date-range-picker>` está en `/date-range-picker`.
+- Las piezas van con su componente: `CardHeaderComponent` en `/card`, `ModalFooterComponent` en `/modal`, `PopoverTriggerDirective` en `/popover`. También sus tipos y utilidades: `TableColumn` en `/table`, `checkE164` en `/phone-input`.
+- Las que no se llaman como su etiqueta: `SpinnerComponent`, `SkeletonComponent`, `ProgressComponent`, `ProgressRingComponent` y `LoadingOverlayComponent` en `/loading`; los iconos (`iconPlus`…) en `/icon`; `DialogService` en `/dialog`; `ToastService` en `/toast`; `TooltipDirective` en `/tooltip`; `provideHighstack` en `/providers`; `ChartSeries` y `FieldSize` en `/types`.
+- `@highstacklabs2026/ui` a secas sigue funcionando y publica lo mismo, pero puede llevar casi toda la librería a la carga inicial.
+
 ---
 
 ## 2. Temas y modo oscuro
@@ -71,7 +85,7 @@ export class Demo {}
 
 ```ts
 // app.config.ts
-import { provideHighstack } from '@highstacklabs2026/ui';
+import { provideHighstack } from '@highstacklabs2026/ui/providers';
 
 export const appConfig = {
   providers: [
@@ -403,7 +417,7 @@ Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Selec
 - **El campo muestra el error de longitud, pero no bloquea nada: cerrar el botón de envío es del formulario.** Para eso está `checkE164(value)`, que resuelve el país desde el prefijo y devuelve `PhoneProblem` (`'ok' | 'empty' | 'no-country' | 'too-short' | 'too-long'`) para los ~240 países. No te copies la tabla de longitudes.
 
 ```ts
-import { checkE164 } from '@highstacklabs2026/ui';
+import { checkE164 } from '@highstacklabs2026/ui/phone-input';
 
 readonly telefono = signal('');
 protected readonly puedeEnviar = computed(() => checkE164(this.telefono()) === 'ok');
@@ -727,7 +741,7 @@ async enviar(campo: SignatureComponent) {
 
 ```ts
 // Arrancar en la zona del propio dispositivo:
-import { getLocalTimezone } from '@highstacklabs2026/ui';
+import { getLocalTimezone } from '@highstacklabs2026/ui/timezone-select';
 zona = signal(getLocalTimezone());
 ```
 
@@ -769,7 +783,8 @@ zona = signal(getLocalTimezone());
 - Los `iconHs…` y `iconHighstack` llevan el símbolo de Highstack Labs: solo para productos y cosas de la empresa, desde 20 px, y sin deformarlos. El color sale del texto (acentos sobre grafito: Labs `#a59bff`, CRM `#80beff`, AI `#57dfef`, Cloud `#78e8bf`, Studio `#ffab71`, UI Kit `#ff94c2`).
 
 ```ts
-import { ButtonComponent, IconComponent, iconPlus, iconTeam } from '@highstacklabs2026/ui';
+import { ButtonComponent } from '@highstacklabs2026/ui/button';
+import { IconComponent, iconPlus, iconTeam } from '@highstacklabs2026/ui/icon';
 
 @Component({
   imports: [ButtonComponent, IconComponent],
@@ -1062,7 +1077,7 @@ pasos: TourStep[] = [
 - Posiciones: `'top-left'|'top-center'|'top-right'|'bottom-left'|'bottom-center'|'bottom-right'` (def. `'bottom-right'`). `setPosition()` se llama normalmente una vez al inicio; si lo cambias en caliente, descarta los toasts visibles (no los reubica).
 
 ```ts
-import { ToastService } from '@highstacklabs2026/ui';
+import { ToastService } from '@highstacklabs2026/ui/toast';
 private toast = inject(ToastService);
 
 this.toast.success('Guardado');
@@ -1451,7 +1466,9 @@ cols: TableColumn[] = [
 
 ---
 
-## 7. Lista rápida de imports (todos desde `@highstacklabs2026/ui`)
+## 7. Lista rápida de imports
+
+Todo lo que publica la librería. Impórtalo desde la entrada de cada componente (sección 1).
 
 ```
 ButtonComponent, ButtonGroupComponent, ChatComponent, ChatMessage (tipo), ImageCropperComponent, SignatureComponent, SignatureImageOptions (tipo), WeeklyHoursComponent, WeeklyHours (tipo), weeklyHoursErrors,
