@@ -38,7 +38,7 @@ export class GalleryPage implements AfterViewInit {
   ];
 
   // --- Snippets ---
-  readonly importExample = `import { GalleryComponent, GalleryImage } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { GalleryComponent, GalleryImage } from '@highstacklabs2026/ui/gallery';`;
 
   readonly basicCode = `<ui-gallery [images]="fotos" />
 

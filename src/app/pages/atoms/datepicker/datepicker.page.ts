@@ -59,7 +59,7 @@ export class DatepickerPage implements AfterViewInit {
   }
 
   // --- Snippets ---
-  readonly importExample = `import { DatepickerComponent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { DatepickerComponent } from '@highstacklabs2026/ui/datepicker';`;
 
   readonly basicCode = `<ui-datepicker
   label="Fecha de nacimiento"

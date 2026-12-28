@@ -85,7 +85,7 @@ export class SortablePage implements AfterViewInit {
   ];
 
   // --- Snippets ---
-  readonly importExample = `import { SortableComponent, SortableMove } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { SortableComponent, SortableMove } from '@highstacklabs2026/ui/sortable';`;
 
   readonly basicCode = `<ui-sortable ariaLabel="Pasos" [(items)]="pasos" />
 

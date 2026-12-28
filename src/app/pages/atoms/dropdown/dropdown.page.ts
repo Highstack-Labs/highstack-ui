@@ -91,7 +91,7 @@ export class DropdownPage implements AfterViewInit {
   DropdownItemComponent,
   DropdownLabelComponent,
   DropdownSeparatorComponent,
-} from '@highstacklabs2026/ui';`;
+} from '@highstacklabs2026/ui/dropdown';`;
 
   readonly basicCode = `<ui-dropdown>
   <ui-button uiDropdownTrigger variant="outline">Opciones</ui-button>

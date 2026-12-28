@@ -49,7 +49,7 @@ export class StatPage implements AfterViewInit {
   }
 
   // --- Snippets ---
-  readonly importExample = `import { StatComponent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { StatComponent } from '@highstacklabs2026/ui/stat';`;
 
   readonly basicCode = `<ui-stat label="Ingresos" value="$1,930" [change]="12" changeLabel="vs. mes pasado" />
 <ui-stat label="Clientes activos" [value]="1248" [change]="0" changeLabel="sin cambios" />

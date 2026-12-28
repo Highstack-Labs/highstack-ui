@@ -60,7 +60,7 @@ export class CardPage implements AfterViewInit {
   CardDescriptionComponent,
   CardContentComponent,
   CardFooterComponent,
-} from '@highstacklabs2026/ui';`;
+} from '@highstacklabs2026/ui/card';`;
 
   readonly basicCode = `<ui-card>
   <ui-card-header>

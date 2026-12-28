@@ -44,7 +44,7 @@ export class MaskInputPage implements AfterViewInit {
   ];
 
   // --- Snippets ---
-  readonly importExample = `import { MaskInputComponent, INPUT_MASKS } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { MaskInputComponent, INPUT_MASKS } from '@highstacklabs2026/ui/mask-input';`;
 
   readonly basicCode = `<ui-mask-input label="Cédula" [mask]="masks.cedulaDO" [(value)]="cedula" />
 

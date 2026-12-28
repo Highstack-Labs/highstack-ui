@@ -59,7 +59,11 @@ export class WeeklyHoursPage implements AfterViewInit {
   ];
 
   // --- Snippets ---
-  readonly importExample = `import { WeeklyHours, WeeklyHoursComponent, weeklyHoursErrors } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import {
+  WeeklyHours,
+  WeeklyHoursComponent,
+  weeklyHoursErrors,
+} from '@highstacklabs2026/ui/weekly-hours';`;
 
   readonly basicCode = `<ui-weekly-hours label="Horario de atención" [(value)]="horario" />
 

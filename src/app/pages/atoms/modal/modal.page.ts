@@ -87,7 +87,7 @@ export class ModalPage implements AfterViewInit {
   ModalDescriptionComponent,
   ModalContentComponent,
   ModalFooterComponent,
-} from '@highstacklabs2026/ui';`;
+} from '@highstacklabs2026/ui/modal';`;
 
   readonly basicCode = `<ui-button (click)="open.set(true)">Abrir modal</ui-button>
 

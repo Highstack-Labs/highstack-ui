@@ -118,7 +118,7 @@ export class ComboboxPage implements AfterViewInit {
   }
 
   // --- Snippets ---
-  readonly importExample = `import { ComboboxComponent, ComboboxOption } from '@highstacklabs2026/ui';
+  readonly importExample = `import { ComboboxComponent, ComboboxOption } from '@highstacklabs2026/ui/combobox';
 
 paises: ComboboxOption[] = [
   { value: 'mx', label: 'México' },

@@ -68,7 +68,7 @@ Hay **8 paletas** (`default`/zinc, `indigo`, `teal`, `violet`, `rose`, `orange`,
 
 ```ts
 // app.config.ts
-import { provideHighstack } from '@highstacklabs2026/ui';
+import { provideHighstack } from '@highstacklabs2026/ui/providers';
 
 export const appConfig: ApplicationConfig = {
   providers: [provideHighstack({ theme: 'indigo', dark: true })],
@@ -123,7 +123,7 @@ Los componentes son standalone, así que se importan directamente en el array `i
 
 ```ts
 import { Component } from '@angular/core';
-import { ButtonComponent } from '@highstacklabs2026/ui';
+import { ButtonComponent } from '@highstacklabs2026/ui/button';
 
 @Component({
   selector: 'app-mi-componente',
@@ -132,6 +132,19 @@ import { ButtonComponent } from '@highstacklabs2026/ui';
 })
 export class MiComponente {}
 ```
+
+**Importa cada componente desde su entrada**, no desde la general: así cada pantalla carga solo lo que usa.
+
+```ts
+import { ButtonComponent } from '@highstacklabs2026/ui/button';
+import { SelectComponent, OptionComponent } from '@highstacklabs2026/ui/select';
+import { provideHighstack } from '@highstacklabs2026/ui/providers';
+```
+
+- La entrada se llama como el componente, sin `ui-`: `<ui-date-range-picker>` está en `/date-range-picker`.
+- Las piezas van con su componente: `CardHeaderComponent` en `/card`, `ModalFooterComponent` en `/modal`, `PopoverTriggerDirective` en `/popover`. También sus tipos y utilidades: `TableColumn` en `/table`, `checkE164` en `/phone-input`.
+- Las que no se llaman como su etiqueta: `SpinnerComponent`, `SkeletonComponent`, `ProgressComponent`, `ProgressRingComponent` y `LoadingOverlayComponent` en `/loading`; los iconos (`iconPlus`…) en `/icon`; `DialogService` en `/dialog`; `ToastService` en `/toast`; `TooltipDirective` en `/tooltip`; `provideHighstack` en `/providers`; `ChartSeries` y `FieldSize` en `/types`.
+- `@highstacklabs2026/ui` a secas sigue funcionando y publica lo mismo, pero puede llevar casi toda la librería a la carga inicial.
 
 ## Formularios
 
@@ -295,7 +308,7 @@ Más `label`, `hint`, `error`, `placeholder`, `disabled`, `readonly`, `required`
 - **El campo muestra el error de longitud, pero no bloquea nada: cerrar el botón de envío es del formulario.** Para eso está `checkE164(value)`, que resuelve el país desde el prefijo y devuelve `PhoneProblem` (`'ok' | 'empty' | 'no-country' | 'too-short' | 'too-long'`) para los ~240 países. No te copies la tabla de longitudes.
 
 ```ts
-import { checkE164 } from '@highstacklabs2026/ui';
+import { checkE164 } from '@highstacklabs2026/ui/phone-input';
 
 readonly telefono = signal('');
 protected readonly puedeEnviar = computed(() => checkE164(this.telefono()) === 'ok');
@@ -579,7 +592,8 @@ Más `placeholder`, `label`, `hint`, `error`, `weekStartsOn`, `disabled`, `reado
 Importa el icono, ponlo en la clase y pásalo con corchetes:
 
 ```ts
-import { ButtonComponent, IconComponent, iconPlus, iconTeam } from '@highstacklabs2026/ui';
+import { ButtonComponent } from '@highstacklabs2026/ui/button';
+import { IconComponent, iconPlus, iconTeam } from '@highstacklabs2026/ui/icon';
 
 @Component({
   imports: [ButtonComponent, IconComponent],
@@ -705,7 +719,7 @@ Fecha y hora en un solo campo. El valor es un string `'YYYY-MM-DDTHH:mm'`, sin z
 
 ```ts
 // Arrancar en la zona del propio dispositivo:
-import { getLocalTimezone } from '@highstacklabs2026/ui';
+import { getLocalTimezone } from '@highstacklabs2026/ui/timezone-select';
 zona = signal(getLocalTimezone());
 ```
 
@@ -834,15 +848,8 @@ Ventana modal con overlay, animación de entrada/salida, bloqueo del scroll del 
 
 ```ts
 import { Component, signal } from '@angular/core';
-import {
-  ButtonComponent,
-  ModalComponent,
-  ModalHeaderComponent,
-  ModalTitleComponent,
-  ModalDescriptionComponent,
-  ModalContentComponent,
-  ModalFooterComponent,
-} from '@highstacklabs2026/ui';
+import { ButtonComponent } from '@highstacklabs2026/ui/button';
+import { ModalComponent, ModalHeaderComponent, ModalTitleComponent, ModalDescriptionComponent, ModalContentComponent, ModalFooterComponent } from '@highstacklabs2026/ui/modal';
 
 @Component({
   selector: 'app-demo',
@@ -930,7 +937,7 @@ Versión imperativa del modal: lo abres desde TypeScript, sin declarar `<ui-moda
 
 ```ts
 import { inject } from '@angular/core';
-import { DialogService, DialogRef, DIALOG_DATA } from '@highstacklabs2026/ui';
+import { DialogService, DialogRef, DIALOG_DATA } from '@highstacklabs2026/ui/dialog';
 
 private dialog = inject(DialogService);
 
@@ -1118,7 +1125,7 @@ Notificaciones flotantes. El contenedor se auto-monta: no hay que declarar nada 
 
 ```ts
 import { inject } from '@angular/core';
-import { ToastService } from '@highstacklabs2026/ui';
+import { ToastService } from '@highstacklabs2026/ui/toast';
 
 private toast = inject(ToastService);
 
@@ -1350,7 +1357,7 @@ La historia de un cliente, un pedido o un documento, suceso a suceso.
 Tabla **data-driven**: pasas `[data]` y `[columns]` y renderiza todo, incluido acceso anidado por path (`'direccion.ciudad'`). Para celdas con render custom, declaras un `<ng-template tableCell="FIELD">` y solo esa columna lo usa. No se escriben filas ni celdas a mano.
 
 ```ts
-import { TableColumn } from '@highstacklabs2026/ui';
+import { TableColumn } from '@highstacklabs2026/ui/table';
 
 cols: TableColumn[] = [
   { field: 'nombre', header: 'Nombre', sortable: true },

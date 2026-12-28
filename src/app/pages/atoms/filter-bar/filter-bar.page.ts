@@ -64,7 +64,7 @@ export class FilterBarPage implements AfterViewInit {
   ];
 
   // --- Snippets ---
-  readonly importExample = `import { FilterBarComponent, ActiveFilter } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { FilterBarComponent, ActiveFilter } from '@highstacklabs2026/ui/filter-bar';`;
 
   readonly basicCode = `<ui-filter-bar
   [filters]="activos()"

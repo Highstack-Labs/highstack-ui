@@ -121,7 +121,7 @@ export class IconsPage implements AfterViewInit {
   }
 
   // --- Snippets ---
-  readonly importExample = `import { IconComponent, iconPlus } from '@highstacklabs2026/ui';
+  readonly importExample = `import { IconComponent, iconPlus } from '@highstacklabs2026/ui/icon';
 
 @Component({
   imports: [IconComponent],
@@ -131,7 +131,7 @@ export class Ejemplo {
   protected readonly iconPlus = iconPlus;
 }`;
 
-  readonly groupExample = `import { IconComponent, iconPlus, iconSearch, iconTrash } from '@highstacklabs2026/ui';
+  readonly groupExample = `import { IconComponent, iconPlus, iconSearch, iconTrash } from '@highstacklabs2026/ui/icon';
 
 @Component({
   imports: [IconComponent],
@@ -180,7 +180,7 @@ vistas: SegmentedOption[] = [
 <!-- El suave usa el color del tema -->
 <ui-icon [icon]="iconTeam" look="soft" size="22" />`;
 
-  readonly dataExample = `import { IconData, iconCreditCard, iconFile, iconTruck } from '@highstacklabs2026/ui';
+  readonly dataExample = `import { IconData, iconCreditCard, iconFile, iconTruck } from '@highstacklabs2026/ui/icon';
 
 const ICONOS: Record<string, IconData> = { pago: iconCreditCard, envio: iconTruck };
 
@@ -205,7 +205,7 @@ protected iconoDe(tipo: string): IconData {
     body: 'M12 3.25 19.5 7.6v8.8L12 20.75 4.5 16.4V7.6Z',
     detail: 'M12 9v6M9 12h6',
   };
-  readonly ownCode = `import { IconData } from '@highstacklabs2026/ui';
+  readonly ownCode = `import { IconData } from '@highstacklabs2026/ui/icon';
 
 export const iconModulo: IconData = {
   body: 'M12 3.25 19.5 7.6v8.8L12 20.75 4.5 16.4V7.6Z',

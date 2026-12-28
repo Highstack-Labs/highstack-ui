@@ -37,7 +37,7 @@ export class AccordionPage implements AfterViewInit {
     this.destroyRef.onDestroy(() => this.pageNav.stopSpy());
   }
 
-  readonly importExample = `import { AccordionComponent, AccordionItemComponent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { AccordionComponent, AccordionItemComponent } from '@highstacklabs2026/ui/accordion';`;
 
   readonly singleCode = `<ui-accordion>
   <ui-accordion-item title="¿Qué es Highstack UI Kit?">

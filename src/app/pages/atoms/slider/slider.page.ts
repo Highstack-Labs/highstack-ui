@@ -60,7 +60,7 @@ export class SliderPage implements AfterViewInit {
   }
 
   // --- Snippets ---
-  readonly importExample = `import { SliderComponent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { SliderComponent } from '@highstacklabs2026/ui/slider';`;
 
   readonly basicCode = `<ui-slider label="Volumen" showValue hint="También con las flechas." [(value)]="volumen" />`;
 

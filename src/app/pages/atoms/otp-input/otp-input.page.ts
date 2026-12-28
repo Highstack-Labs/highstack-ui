@@ -57,7 +57,7 @@ export class OtpInputPage implements AfterViewInit {
   }
 
   // --- Snippets ---
-  readonly importExample = `import { OtpInputComponent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { OtpInputComponent } from '@highstacklabs2026/ui/otp-input';`;
 
   readonly basicCode = `<ui-otp-input
   label="Código de verificación"

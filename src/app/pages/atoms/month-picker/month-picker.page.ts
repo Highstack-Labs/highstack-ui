@@ -49,7 +49,7 @@ export class MonthPickerPage implements AfterViewInit {
   });
 
   // --- Snippets ---
-  readonly importExample = `import { MonthPickerComponent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { MonthPickerComponent } from '@highstacklabs2026/ui/month-picker';`;
 
   readonly basicCode = `<ui-month-picker label="Periodo" [(value)]="periodo" />
 

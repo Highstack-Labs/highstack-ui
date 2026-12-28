@@ -59,6 +59,8 @@ npm pack dist/highstack/ui --dry-run
 
 Confirma que aparezcan `styles.css`, `fesm2022/`, `types/`, `package.json` y `README.md`, y que la versión listada sea la correcta.
 
+`fesm2022/` lleva más de 200 archivos: la entrada general, una por componente y los trozos que comparten.
+
 ## 4. Confirma tu sesión de npm
 
 ```bash

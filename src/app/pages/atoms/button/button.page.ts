@@ -59,7 +59,7 @@ export class ButtonPage implements AfterViewInit {
   }
 
   // --- Cómo importar ---
-  readonly importExample = `import { ButtonComponent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { ButtonComponent } from '@highstacklabs2026/ui/button';`;
 
   // --- Código de cada grupo de ejemplos ---
   readonly onWhiteCode = `<ui-button>Default</ui-button>

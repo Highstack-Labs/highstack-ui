@@ -36,7 +36,7 @@ export class BreadcrumbPage implements AfterViewInit {
     this.destroyRef.onDestroy(() => this.pageNav.stopSpy());
   }
 
-  readonly importExample = `import { BreadcrumbComponent, BreadcrumbItemComponent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { BreadcrumbComponent, BreadcrumbItemComponent } from '@highstacklabs2026/ui/breadcrumb';`;
 
   readonly basicCode = `<ui-breadcrumb>
   <ui-breadcrumb-item link="/">Inicio</ui-breadcrumb-item>

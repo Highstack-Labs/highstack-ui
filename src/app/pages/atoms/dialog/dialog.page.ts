@@ -91,7 +91,7 @@ export class DialogPage implements AfterViewInit {
   }
 
   // --- Snippets ---
-  readonly importExample = `import { DialogService } from '@highstacklabs2026/ui';
+  readonly importExample = `import { DialogService } from '@highstacklabs2026/ui/dialog';
 
 // en cualquier componente
 private dialog = inject(DialogService);`;

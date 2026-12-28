@@ -62,7 +62,7 @@ export class TimelinePage implements AfterViewInit {
   }
 
   // --- Snippets ---
-  readonly importExample = `import { TimelineComponent, TimelineItemComponent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { TimelineComponent, TimelineItemComponent } from '@highstacklabs2026/ui/timeline';`;
 
   readonly basicCode = `<ui-timeline>
   <ui-timeline-item title="Contrato firmado" time="3 dic" color="success">

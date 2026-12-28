@@ -53,7 +53,7 @@ export class SwitchPage implements AfterViewInit {
   }
 
   // --- Snippets ---
-  readonly importExample = `import { SwitchComponent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { SwitchComponent } from '@highstacklabs2026/ui/switch';`;
 
   readonly onWhiteCode = `<ui-switch label="Notificaciones" [checked]="true" />
 <ui-switch label="Modo avión" />`;
