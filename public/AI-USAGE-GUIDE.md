@@ -34,6 +34,8 @@ npx ng update @angular/core@22 @angular/cli@22
 @import '@highstacklabs2026/ui/styles.css';
 ```
 
+Funciona con Tailwind y sin él: no lo instales solo para usar la librería. Si la app ya usa Tailwind v4, este import va **después** de `@import 'tailwindcss';`.
+
 **Barra de scroll del kit** (opcional): la clase `ui-scroll` vale para ese elemento y todo lo que tenga dentro. Ponla una vez en el `<body>`; los paneles de la librería ya la traen.
 
 ```html

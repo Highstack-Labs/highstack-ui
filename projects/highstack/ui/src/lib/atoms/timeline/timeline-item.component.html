@@ -7,7 +7,7 @@
 </div>
 <div [class]="bodyClasses()">
   <div class="flex items-baseline justify-between gap-3">
-    <p [class]="titleClasses()">{{ title() }}</p>
+    <p class="ui-reset" [class]="titleClasses()">{{ title() }}</p>
     @if (time()) {
       <span class="shrink-0 text-xs text-[var(--color-muted-foreground)]">{{ time() }}</span>
     }

@@ -17,8 +17,8 @@
     </ng-content>
   </div>
 </div>
-<p [class]="titleClasses()">{{ title() }}</p>
+<p class="ui-reset" [class]="titleClasses()">{{ title() }}</p>
 @if (description()) {
-  <p [class]="descriptionClasses()">{{ description() }}</p>
+  <p class="ui-reset" [class]="descriptionClasses()">{{ description() }}</p>
 }
 <div data-actions [class]="actionsClasses()"><ng-content /></div>

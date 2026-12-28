@@ -1,5 +1,5 @@
 @if (label()) {
-  <p [id]="id() + '-label'" class="mb-1.5 text-sm font-medium text-[var(--color-foreground)]">
+  <p [id]="id() + '-label'" class="ui-reset mb-1.5 text-sm font-medium text-[var(--color-foreground)]">
     {{ label() }}
     @if (required()) {
       <span
@@ -72,14 +72,14 @@
             }
           </div>
         } @empty {
-          <p class="text-sm leading-8 @max-lg:text-right text-[var(--color-muted-foreground)]">
+          <p class="ui-reset text-sm leading-8 @max-lg:text-right text-[var(--color-muted-foreground)]">
             Cerrado
           </p>
         }
         @if (row.error) {
           <p
             role="alert"
-            class="text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]"
+            class="ui-reset text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]"
           >
             {{ row.error }}
           </p>

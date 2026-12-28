@@ -1,24 +1,24 @@
 <div [class]="cardClasses()" [attr.role]="toast().type === 'error' ? 'alert' : 'status'">
-  <svg uiNoticeIcon [type]="toast().type" [filled]="plain()" [class]="iconClasses()"></svg>
+  <svg class="ui-reset" uiNoticeIcon [type]="toast().type" [filled]="plain()" [class]="iconClasses()"></svg>
 
   <!-- Si el texto de la acción es largo, el botón baja solo a la línea siguiente. -->
   <div class="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-2">
     <div class="min-w-0 flex-[1_1_9rem] leading-snug [overflow-wrap:anywhere]">
       @if (toast().title) {
-        <p class="font-semibold">{{ toast().title }}</p>
-        <p [class]="messageClasses()">{{ toast().message }}</p>
+        <p class="ui-reset font-semibold">{{ toast().title }}</p>
+        <p class="ui-reset" [class]="messageClasses()">{{ toast().message }}</p>
       } @else {
-        <p class="font-medium">{{ toast().message }}</p>
+        <p class="ui-reset font-medium">{{ toast().message }}</p>
       }
     </div>
     @if (toast().action; as action) {
-      <button type="button" (click)="runAction()" [class]="actionClasses()">
+      <button class="ui-reset" type="button" (click)="runAction()" [class]="actionClasses()">
         {{ action.label }}
       </button>
     }
   </div>
 
-  <button type="button" (click)="close.emit()" aria-label="Cerrar" [class]="closeClasses()">
+  <button class="ui-reset" type="button" (click)="close.emit()" aria-label="Cerrar" [class]="closeClasses()">
     <ui-icon [icon]="iconClose" [size]="small() ? 13 : 16" />
   </button>
 </div>

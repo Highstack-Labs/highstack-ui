@@ -39,6 +39,7 @@ Rediseño completo de la librería, 39 componentes nuevos y modo oscuro revisado
 
 ### Correcciones
 
+- **Apps sin Tailwind:** los componentes ya no muestran el botón gris ni los márgenes del navegador. El reset solo afecta a las piezas del kit, no a lo que tu app ponga dentro.
 - **`ui-button`:** deshabilitado o cargando ya no emite `(click)`. Antes, un doble clic podía enviar un formulario dos veces.
 - Una hora o un «p. m.» permitidos ya no quedan bloqueados en el reloj de 12 horas.
 - Las flechas mueven el foco de verdad en el calendario, y un clic en la etiqueta abre el selector.

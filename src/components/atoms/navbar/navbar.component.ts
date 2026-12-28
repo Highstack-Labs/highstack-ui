@@ -97,7 +97,7 @@ export class NavbarComponent {
       {{ label() }}
     </ng-template>
     @if (link() && !disabled()) {
-      <a
+      <a class="ui-reset"
         [routerLink]="link()"
         [class]="classes()"
         [attr.aria-current]="current() ? 'page' : null"
@@ -105,7 +105,7 @@ export class NavbarComponent {
         ><ng-container [ngTemplateOutlet]="content"
       /></a>
     } @else {
-      <button
+      <button class="ui-reset"
         type="button"
         [class]="classes()"
         [disabled]="disabled()"

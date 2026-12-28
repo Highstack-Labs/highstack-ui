@@ -5,7 +5,7 @@
     class="pointer-events-auto fixed inset-0 transition-opacity duration-200 starting:opacity-0"
     (mousedown)="$event.preventDefault()"
   >
-    <svg aria-hidden="true" class="absolute inset-0 size-full">
+    <svg aria-hidden="true" class="ui-reset absolute inset-0 size-full">
       <path fill="rgb(16 16 24 / 0.5)" fill-rule="evenodd" [attr.d]="veil()" />
       <path fill="none" stroke="rgb(255 255 255 / 0.55)" [attr.d]="ring()" />
     </svg>
@@ -26,7 +26,7 @@
         <div aria-live="polite" class="min-w-0 flex-1">
           <p
             [id]="id + '-title'"
-            class="font-semibold tracking-tight"
+            class="ui-reset font-semibold tracking-tight"
             [class]="small() ? 'text-sm' : 'text-base'"
           >
             {{ step.title }}
@@ -34,14 +34,14 @@
           @if (step.text) {
             <p
               [id]="id + '-text'"
-              class="mt-1 whitespace-pre-line text-[var(--color-muted-foreground)]"
+              class="ui-reset mt-1 whitespace-pre-line text-[var(--color-muted-foreground)]"
               [class]="small() ? 'text-xs' : 'text-sm'"
             >
               {{ step.text }}
             </p>
           }
         </div>
-        <button
+        <button class="ui-reset"
           type="button"
           [title]="closeLabel()"
           [attr.aria-label]="closeLabel()"

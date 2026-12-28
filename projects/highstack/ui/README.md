@@ -45,7 +45,14 @@ La librería ya incluye su propio CSS precompilado con todas las utilidades que 
 @import '@highstacklabs2026/ui/styles.css';
 ```
 
-No necesitas Tailwind en tu app, ni añadir `@source` apuntando a `node_modules`. El CSS **no incluye preflight** (el reset global de Tailwind), así que no pisa los estilos base de tu aplicación.
+**Funciona con Tailwind y sin él.** El CSS ya viene compilado, así que no hace falta instalarlo ni añadir `@source` apuntando a `node_modules`. Si tu app usa Tailwind v4, importa la librería después:
+
+```css
+@import 'tailwindcss';
+@import '@highstacklabs2026/ui/styles.css';
+```
+
+El CSS **no incluye preflight** (el reset global de Tailwind). Los componentes traen el suyo, que solo afecta a sus propias piezas: los botones, textos y listas de tu app conservan su estilo, también los que pongas dentro de una card o un modal.
 
 ### Barra de scroll
 

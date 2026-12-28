@@ -43,7 +43,7 @@
     <svg
       #sheet
       aria-hidden="true"
-      class="pointer-events-none absolute inset-0 size-full text-[var(--color-foreground)]"
+      class="ui-reset pointer-events-none absolute inset-0 size-full text-[var(--color-foreground)]"
       [attr.viewBox]="viewBox()"
       [style.color]="ink() || null"
     >
@@ -56,7 +56,7 @@
       <img
         alt=""
         draggable="false"
-        class="pointer-events-none absolute inset-0 size-full object-contain px-6 py-4 in-[.dark]:hue-rotate-180 in-[.dark]:invert"
+        class="ui-reset pointer-events-none absolute inset-0 size-full object-contain px-6 py-4 in-[.dark]:hue-rotate-180 in-[.dark]:invert"
         [src]="saved()"
       />
     }
@@ -68,7 +68,7 @@
       [class]="drawing() ? 'pointer-events-none opacity-0' : ''"
     >
       @if (canUndo()) {
-        <button
+        <button class="ui-reset"
           type="button"
           title="Deshacer"
           aria-label="Deshacer el último trazo"
@@ -78,7 +78,7 @@
           <ui-icon [icon]="iconUndo" size="16" />
         </button>
       }
-      <button
+      <button class="ui-reset"
         type="button"
         title="Borrar"
         aria-label="Borrar la firma"

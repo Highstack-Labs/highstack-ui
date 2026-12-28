@@ -27,7 +27,7 @@
     [attr.aria-expanded]="open()"
     [attr.aria-label]="'Abrir calendario'"
     (click)="toggle(); $event.stopPropagation()"
-    class="shrink-0 inline-flex items-center text-[var(--color-muted-foreground)] transition-colors hover:text-[var(--color-foreground)] cursor-pointer disabled:cursor-not-allowed"
+    class="ui-reset shrink-0 inline-flex items-center text-[var(--color-muted-foreground)] transition-colors hover:text-[var(--color-foreground)] cursor-pointer disabled:cursor-not-allowed"
   >
     <ui-icon [icon]="iconCalendar" />
   </button>

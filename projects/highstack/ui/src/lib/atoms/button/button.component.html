@@ -1,4 +1,4 @@
-<button
+<button class="ui-reset"
   [type]="type()"
   [disabled]="isDisabled()"
   [attr.aria-label]="ariaLabel() || null"
@@ -7,7 +7,7 @@
 >
   @if (loading()) {
     <svg
-      class="h-4 w-4 animate-spin"
+      class="ui-reset h-4 w-4 animate-spin"
       xmlns="http://www.w3.org/2000/svg"
       fill="none"
       viewBox="0 0 24 24"

@@ -1,0 +1,306 @@
+/*
+ * Estilos de partida de los componentes.
+ *
+ * El paquete no incluye el reset global de Tailwind (preflight) para no tocar los estilos de la app
+ * que lo usa. Pero las utilidades cuentan con él: sin estas reglas, un <button> saldría con el gris
+ * del navegador y un <p> con sus márgenes.
+ *
+ * `.ui-reset` va en cada etiqueta nativa de las plantillas del kit, y solo ahí: lo que la app pone
+ * dentro de un componente conserva su estilo. reset.spec.ts avisa si falta en alguna.
+ *
+ * Está en la capa `base`: gana a los estilos del navegador y pierde ante las utilidades y ante
+ * cualquier regla de la app.
+ */
+@layer base {
+  /* Medidas con el relleno y el borde incluidos, en todo lo que está dentro de un componente. */
+  :where(
+    ui-accordion,
+    ui-accordion-item,
+    ui-alert,
+    ui-avatar,
+    ui-avatar-group,
+    ui-badge,
+    ui-bar-chart,
+    ui-breadcrumb,
+    ui-breadcrumb-item,
+    ui-button,
+    ui-button-group,
+    ui-calendar,
+    ui-card,
+    ui-card-content,
+    ui-card-description,
+    ui-card-footer,
+    ui-card-header,
+    ui-card-title,
+    ui-chart-axis,
+    ui-chart-legend,
+    ui-chart-table,
+    ui-chart-tooltip,
+    ui-chat,
+    ui-checkbox,
+    ui-color-picker,
+    ui-combobox,
+    ui-command,
+    ui-copy-button,
+    ui-data-item,
+    ui-data-list,
+    ui-date-range-picker,
+    ui-date-time-picker,
+    ui-datepicker,
+    ui-dialog-outlet,
+    ui-donut-chart,
+    ui-drawer,
+    ui-drawer-content,
+    ui-drawer-description,
+    ui-drawer-footer,
+    ui-drawer-header,
+    ui-drawer-title,
+    ui-dropdown,
+    ui-dropdown-checkbox-item,
+    ui-dropdown-item,
+    ui-dropdown-label,
+    ui-dropdown-radio-group,
+    ui-dropdown-radio-item,
+    ui-dropdown-separator,
+    ui-dropdown-sub,
+    ui-empty-state,
+    ui-field-message,
+    ui-file-upload,
+    ui-filter-bar,
+    ui-gallery,
+    ui-icon,
+    ui-image-cropper,
+    ui-input,
+    ui-kanban,
+    ui-label,
+    ui-line-chart,
+    ui-loading-overlay,
+    ui-mask-input,
+    ui-modal,
+    ui-modal-content,
+    ui-modal-description,
+    ui-modal-footer,
+    ui-modal-header,
+    ui-modal-title,
+    ui-month-picker,
+    ui-navbar,
+    ui-navbar-item,
+    ui-notification-center,
+    ui-number-input,
+    ui-option,
+    ui-otp-input,
+    ui-pagination,
+    ui-phone-input,
+    ui-popover,
+    ui-progress,
+    ui-progress-ring,
+    ui-radio,
+    ui-radio-group,
+    ui-rating,
+    ui-rich-text,
+    ui-rich-text-view,
+    ui-scheduler,
+    ui-segmented,
+    ui-select,
+    ui-selection-bar,
+    ui-separator,
+    ui-sidebar,
+    ui-sidebar-group,
+    ui-sidebar-item,
+    ui-signature,
+    ui-skeleton,
+    ui-slider,
+    ui-sortable,
+    ui-spinner,
+    ui-stat,
+    ui-step,
+    ui-stepper,
+    ui-switch,
+    ui-tab,
+    ui-table,
+    ui-tabs,
+    ui-tag-input,
+    ui-textarea,
+    ui-time-columns,
+    ui-timeline,
+    ui-timeline-item,
+    ui-timepicker,
+    ui-timezone-select,
+    ui-toast,
+    ui-toaster,
+    ui-tour,
+    ui-tree,
+    ui-weekly-hours,
+    [data-ui-overlay-root]
+  ),
+  :where(
+      ui-accordion,
+      ui-accordion-item,
+      ui-alert,
+      ui-avatar,
+      ui-avatar-group,
+      ui-badge,
+      ui-bar-chart,
+      ui-breadcrumb,
+      ui-breadcrumb-item,
+      ui-button,
+      ui-button-group,
+      ui-calendar,
+      ui-card,
+      ui-card-content,
+      ui-card-description,
+      ui-card-footer,
+      ui-card-header,
+      ui-card-title,
+      ui-chart-axis,
+      ui-chart-legend,
+      ui-chart-table,
+      ui-chart-tooltip,
+      ui-chat,
+      ui-checkbox,
+      ui-color-picker,
+      ui-combobox,
+      ui-command,
+      ui-copy-button,
+      ui-data-item,
+      ui-data-list,
+      ui-date-range-picker,
+      ui-date-time-picker,
+      ui-datepicker,
+      ui-dialog-outlet,
+      ui-donut-chart,
+      ui-drawer,
+      ui-drawer-content,
+      ui-drawer-description,
+      ui-drawer-footer,
+      ui-drawer-header,
+      ui-drawer-title,
+      ui-dropdown,
+      ui-dropdown-checkbox-item,
+      ui-dropdown-item,
+      ui-dropdown-label,
+      ui-dropdown-radio-group,
+      ui-dropdown-radio-item,
+      ui-dropdown-separator,
+      ui-dropdown-sub,
+      ui-empty-state,
+      ui-field-message,
+      ui-file-upload,
+      ui-filter-bar,
+      ui-gallery,
+      ui-icon,
+      ui-image-cropper,
+      ui-input,
+      ui-kanban,
+      ui-label,
+      ui-line-chart,
+      ui-loading-overlay,
+      ui-mask-input,
+      ui-modal,
+      ui-modal-content,
+      ui-modal-description,
+      ui-modal-footer,
+      ui-modal-header,
+      ui-modal-title,
+      ui-month-picker,
+      ui-navbar,
+      ui-navbar-item,
+      ui-notification-center,
+      ui-number-input,
+      ui-option,
+      ui-otp-input,
+      ui-pagination,
+      ui-phone-input,
+      ui-popover,
+      ui-progress,
+      ui-progress-ring,
+      ui-radio,
+      ui-radio-group,
+      ui-rating,
+      ui-rich-text,
+      ui-rich-text-view,
+      ui-scheduler,
+      ui-segmented,
+      ui-select,
+      ui-selection-bar,
+      ui-separator,
+      ui-sidebar,
+      ui-sidebar-group,
+      ui-sidebar-item,
+      ui-signature,
+      ui-skeleton,
+      ui-slider,
+      ui-sortable,
+      ui-spinner,
+      ui-stat,
+      ui-step,
+      ui-stepper,
+      ui-switch,
+      ui-tab,
+      ui-table,
+      ui-tabs,
+      ui-tag-input,
+      ui-textarea,
+      ui-time-columns,
+      ui-timeline,
+      ui-timeline-item,
+      ui-timepicker,
+      ui-timezone-select,
+      ui-toast,
+      ui-toaster,
+      ui-tour,
+      ui-tree,
+      ui-weekly-hours,
+      [data-ui-overlay-root]
+    )
+    :where(*, ::before, ::after) {
+    box-sizing: border-box;
+  }
+
+  .ui-reset {
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  /* El texto con formato llega como HTML, sin la clase. */
+  :where(ui-rich-text, ui-rich-text-view) :where(p, h2, h3, ul, ol, li, blockquote) {
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  :where(button, input, textarea).ui-reset {
+    border-radius: 0;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    font-feature-settings: inherit;
+    letter-spacing: inherit;
+    opacity: 1;
+  }
+  :where(h2, h3).ui-reset {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  :where(ol, ul).ui-reset {
+    list-style: none;
+  }
+  a.ui-reset {
+    color: inherit;
+    text-decoration: inherit;
+  }
+  table.ui-reset {
+    border-color: inherit;
+    border-collapse: collapse;
+    text-indent: 0;
+  }
+  :where(img, svg).ui-reset {
+    display: block;
+    vertical-align: middle;
+  }
+  img.ui-reset {
+    max-width: 100%;
+    height: auto;
+  }
+}

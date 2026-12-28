@@ -1,15 +1,15 @@
 <ul
   #list
   role="list"
-  class="relative flex flex-col"
+  class="ui-reset relative flex flex-col"
   [class]="small() ? 'gap-1.5' : 'gap-2'"
   [class.select-none]="lifted()"
   [attr.aria-label]="ariaLabel()"
 >
   @for (item of items(); track keyOf(item); let i = $index) {
-    <li [class]="rowClasses(i)" [style.translate]="shiftOf(i)">
+    <li class="ui-reset" [class]="rowClasses(i)" [style.translate]="shiftOf(i)">
       @if (!readonly()) {
-        <button
+        <button class="ui-reset"
           type="button"
           [class]="handleClasses()"
           [class.outline-none]="lifted()?.from === i"
@@ -32,7 +32,7 @@
     </li>
   } @empty {
     <li
-      class="flex items-center justify-center rounded-xl border border-dashed border-[color-mix(in_oklab,var(--color-foreground)_18%,transparent)] text-xs text-[var(--color-muted-foreground)]"
+      class="ui-reset flex items-center justify-center rounded-xl border border-dashed border-[color-mix(in_oklab,var(--color-foreground)_18%,transparent)] text-xs text-[var(--color-muted-foreground)]"
       [class]="small() ? 'h-10' : 'h-14'"
     >
       {{ emptyMessage() }}
@@ -40,7 +40,7 @@
   }
 </ul>
 
-<p class="sr-only" [id]="helpId">
+<p class="ui-reset sr-only" [id]="helpId">
   Espacio para tomarla, flechas para moverla, Espacio para soltarla y Escape para dejarla donde
   estaba.
 </p>

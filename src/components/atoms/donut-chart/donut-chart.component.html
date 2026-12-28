@@ -3,7 +3,7 @@
   <ui-skeleton class="mx-auto" circle [width]="diameter() + 'px'" [height]="diameter() + 'px'" />
 } @else if (empty()) {
   <p
-    class="flex items-center justify-center text-sm text-[var(--color-muted-foreground)]"
+    class="ui-reset flex items-center justify-center text-sm text-[var(--color-muted-foreground)]"
     [style.height.px]="diameter()"
   >
     {{ emptyMessage() }}
@@ -29,7 +29,7 @@
       (pointerdown)="onPoint($event)"
       (pointerleave)="active.set(null)"
     >
-      <svg
+      <svg class="ui-reset"
         aria-hidden="true"
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 100 100"
@@ -58,9 +58,9 @@
     </div>
 
     <!-- Parte del ancho de su texto: si no cabe entera al lado, baja en vez de cortar los nombres. -->
-    <ul aria-hidden="true" class="max-w-full min-w-0 grow basis-auto text-sm">
+    <ul aria-hidden="true" class="ui-reset max-w-full min-w-0 grow basis-auto text-sm">
       @for (slice of slices(); track slice.name; let i = $index) {
-        <li
+        <li class="ui-reset"
           data-legend
           [class]="rowClasses(i)"
           (pointerenter)="active.set(i)"

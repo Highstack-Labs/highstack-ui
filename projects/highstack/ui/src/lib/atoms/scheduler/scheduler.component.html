@@ -17,7 +17,7 @@
     <ui-icon [icon]="iconNext" />
   </ui-button>
   <h2
-    class="font-semibold first-letter:uppercase"
+    class="ui-reset font-semibold first-letter:uppercase"
     [class]="small() ? 'text-xs' : 'text-sm'"
     aria-live="polite"
   >
@@ -46,7 +46,7 @@
           [class]="lineClasses + (small() ? ' min-h-16 sm:min-h-20' : ' min-h-20 sm:min-h-26')"
           (click)="slotSelect.emit(cell.day + 'T00:00')"
         >
-          <button
+          <button class="ui-reset"
             type="button"
             [class]="numberClasses(cell.isToday)"
             [class.opacity-45]="cell.outside"
@@ -58,7 +58,7 @@
           </button>
           <div class="mt-0.5 flex flex-col gap-0.5">
             @for (event of cell.events; track event.id) {
-              <button
+              <button class="ui-reset"
                 type="button"
                 [class]="eventClasses(event) + ' truncate px-1.5 py-0.5'"
                 [attr.aria-label]="describe(event)"
@@ -68,7 +68,7 @@
               </button>
             }
             @if (cell.more) {
-              <button
+              <button class="ui-reset"
                 type="button"
                 [class]="moreClasses"
                 [attr.aria-label]="cell.more + ' más el ' + cell.name"
@@ -95,7 +95,7 @@
               <span class="text-xs text-[var(--color-muted-foreground)] capitalize">{{
                 column.weekday
               }}</span>
-              <button
+              <button class="ui-reset"
                 type="button"
                 [class]="numberClasses(column.isToday)"
                 [attr.aria-label]="column.name"
@@ -139,7 +139,7 @@
                 ></div>
               }
               @for (item of column.events; track item.event.id) {
-                <button
+                <button class="ui-reset"
                   type="button"
                   [class]="eventClasses(item.event) + ' ' + boxClasses(item)"
                   [style.top]="box(item).top"

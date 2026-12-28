@@ -16,7 +16,7 @@
         @let mine = !!message.mine;
         @if (row.day) {
           <p
-            class="mt-4 mb-1 text-center text-xs text-[var(--color-muted-foreground)] first-letter:uppercase first:mt-0"
+            class="ui-reset mt-4 mb-1 text-center text-xs text-[var(--color-muted-foreground)] first-letter:uppercase first:mt-0"
           >
             {{ row.day }}
           </p>
@@ -39,7 +39,7 @@
           }
           <div class="flex max-w-[80%] min-w-0 flex-col" [class.items-end]="mine">
             @if (row.first && !mine && message.author) {
-              <p class="mb-1 px-1 text-xs text-[var(--color-muted-foreground)]">
+              <p class="ui-reset mb-1 px-1 text-xs text-[var(--color-muted-foreground)]">
                 {{ message.author }}
               </p>
             } @else {
@@ -55,7 +55,7 @@
         </div>
         @if (row.last || message.status === 'error') {
           <p
-            class="mt-1 px-1 text-xs text-[var(--color-muted-foreground)]"
+            class="ui-reset mt-1 px-1 text-xs text-[var(--color-muted-foreground)]"
             [class.text-right]="mine"
             [class]="mine ? '' : small() ? 'ml-8' : 'ml-10'"
           >
@@ -64,7 +64,7 @@
                 class="text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]"
                 >{{ status.error }}.</span
               >
-              <button type="button" [class]="retryClasses" (click)="retry.emit(message)">
+              <button class="ui-reset" type="button" [class]="retryClasses" (click)="retry.emit(message)">
                 Reintentar
               </button>
             } @else {
@@ -76,7 +76,7 @@
           </p>
         }
       } @empty {
-        <p class="m-auto py-8 text-center text-sm text-[var(--color-muted-foreground)]">
+        <p class="ui-reset m-auto py-8 text-center text-sm text-[var(--color-muted-foreground)]">
           {{ emptyMessage() }}
         </p>
       }
@@ -107,7 +107,7 @@
   </div>
 
   @if (unseen()) {
-    <button type="button" [class]="jumpClasses" (click)="toEnd()">
+    <button class="ui-reset" type="button" [class]="jumpClasses" (click)="toEnd()">
       <ui-icon [icon]="iconArrowDown" size="13" />{{ unseenLabel() }}
     </button>
   }
@@ -118,7 +118,7 @@
     <div class="flex shrink-0 items-center empty:hidden">
       <ng-content select="[slot=actions]" />
     </div>
-    <textarea
+    <textarea class="ui-reset"
       #box
       rows="1"
       [class]="boxClasses()"

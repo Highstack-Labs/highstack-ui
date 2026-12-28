@@ -3,7 +3,7 @@
   <div class="flex min-h-14 shrink-0 items-center gap-2 px-4 py-1.5" [class.justify-center]="compact()">
     <div class="min-w-0 flex-1 truncate empty:hidden" [class.hidden]="compact()"><ng-content select="[slot=header]" /></div>
     @if (collapsible() && !mobile()) {
-      <button
+      <button class="ui-reset"
         type="button"
         [class]="toggleClasses"
         [attr.aria-label]="collapsed() ? 'Expandir menú' : 'Contraer menú'"

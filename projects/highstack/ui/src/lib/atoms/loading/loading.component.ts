@@ -16,7 +16,7 @@ export type SpinnerVariant = 'ring' | 'dots' | 'bars' | 'pulse' | 'blocks';
     @switch (variant()) {
       @case ('ring') {
         <svg
-          class="spin-ring"
+          class="ui-reset spin-ring"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -233,7 +233,7 @@ export class ProgressComponent {
 @Component({
   selector: 'ui-progress-ring',
   template: `
-    <svg viewBox="0 0 40 40" fill="none" stroke-width="4" class="size-full -rotate-90">
+    <svg viewBox="0 0 40 40" fill="none" stroke-width="4" class="ui-reset size-full -rotate-90">
       <circle cx="20" cy="20" r="17" [class]="trackClasses" />
       <circle
         cx="20"
@@ -296,7 +296,7 @@ export class ProgressRingComponent {
       >
         <ui-spinner [variant]="variant()" />
         @if (label()) {
-          <p class="text-sm font-medium">{{ label() }}</p>
+          <p class="ui-reset text-sm font-medium">{{ label() }}</p>
         }
       </div>
     }

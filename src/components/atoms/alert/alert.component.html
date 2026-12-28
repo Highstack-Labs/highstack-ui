@@ -1,6 +1,6 @@
 <svg
   uiNoticeIcon
-  class="shrink-0"
+  class="ui-reset shrink-0"
   [class]="small() ? 'size-5' : 'size-6'"
   [type]="type()"
   [filled]="plain()"
@@ -10,7 +10,7 @@
 <!-- El relleno vertical iguala la primera línea de texto al alto del ícono. -->
 <div class="min-w-0 flex-1 py-0.5">
   @if (title()) {
-    <p class="font-semibold">{{ title() }}</p>
+    <p class="ui-reset font-semibold">{{ title() }}</p>
   }
   <div [class]="bodyClasses()">
     <ng-content />
@@ -18,7 +18,7 @@
 </div>
 
 @if (closable()) {
-  <button type="button" (click)="close.emit()" aria-label="Cerrar" [class]="closeClasses()">
+  <button class="ui-reset" type="button" (click)="close.emit()" aria-label="Cerrar" [class]="closeClasses()">
     <ui-icon [icon]="iconClose" [size]="small() ? 13 : 16" />
   </button>
 }
