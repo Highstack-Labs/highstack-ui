@@ -16,6 +16,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { containsTarget } from '../../shared/overlay-container';
+import { onDocumentClick } from '../../shared/outside-click';
 import { OverlayPortalDirective } from '../../shared/overlay-portal.directive';
 import { PANEL_ENTER, PANEL_FLOAT, PANEL_SURFACE } from '../../shared/panel-styles';
 import { announceTrigger, focusableIn } from '../../shared/trigger';
@@ -65,6 +66,8 @@ export class DropdownComponent extends MenuLevel {
 
   constructor() {
     super();
+    onDocumentClick((event) => this.closeFromOutside(event), ['click', 'contextmenu']);
+
     // Capture=true reposiciona también cuando el scroll ocurre en un contenedor
     // interno (no solo la ventana), ya que el panel es `fixed`.
     const onScroll = () => {
@@ -190,9 +193,7 @@ export class DropdownComponent extends MenuLevel {
   }
 
   // El clic derecho no dispara `click`, así que también se escucha por separado.
-  @HostListener('document:click', ['$event'])
-  @HostListener('document:contextmenu', ['$event'])
-  protected onDocClick(event: MouseEvent) {
+  private closeFromOutside(event: MouseEvent) {
     if (!this.open()) return;
     // El panel vive fuera del host (portalizado): hay que preguntar por los dos,
     // o cualquier clic dentro del menú lo cerraría antes de registrarse.
