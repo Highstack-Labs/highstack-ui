@@ -3,6 +3,7 @@ import {
   DestroyRef,
   ElementRef,
   afterRenderEffect,
+  booleanAttribute,
   computed,
   inject,
   input,
@@ -13,7 +14,7 @@ import {
 } from '@angular/core';
 import { CONTROL_FOCUS } from '../../shared/field-styles';
 import { PANEL_DIVIDER, PANEL_SURFACE } from '../../shared/panel-styles';
-import { TONE, TONE_SOFT, TONE_TEXT } from '../../shared/tone-styles';
+import { TONE, TONE_SOFT, TONE_TEXT, Tone } from '../../shared/tone-styles';
 import { ButtonComponent } from '../button/button.component';
 import {
   addDays,
@@ -31,18 +32,47 @@ import { IconComponent } from '../icon/icon.component';
 import { iconChevronLeft, iconChevronRight } from '../icon/icons';
 import { SegmentedComponent } from '../segmented/segmented.component';
 import { HourFormat, formatTimeForDisplay, resolveHourFormat } from '../timepicker/time-utils';
-import { PlacedEvent, SchedulerEvent, eventsOn, placeDay } from './schedule';
+import {
+  SchedulerOpenHours,
+  blocksOn,
+  busySpans,
+  clock,
+  isBusy,
+  offerSlots,
+  openSpans,
+  subtract,
+  timeScale,
+} from './availability';
+import {
+  PlacedEvent,
+  SchedulerBlock,
+  SchedulerEvent,
+  SchedulerResource,
+  SchedulerSlot,
+  eventsOn,
+  minutesWithin,
+  placeDay,
+} from './schedule';
 
-export type { SchedulerColor, SchedulerEvent } from './schedule';
+export type { SchedulerOpenHours } from './availability';
+export type {
+  SchedulerBlock,
+  SchedulerColor,
+  SchedulerEvent,
+  SchedulerResource,
+  SchedulerSlot,
+} from './schedule';
 export type SchedulerView = 'month' | 'week' | 'day';
-export type SchedulerSize = 'sm' | 'md';
+export type SchedulerSize = 'sm' | 'md' | 'lg';
 
 /** Cuántos eventos caben en un día de la vista de mes. */
 const PER_DAY = 3;
 /** Ancho de la columna de horas (`w-14`), en px. */
 const HOURS_WIDTH = 56;
 /** Alto de una hora (rem). */
-const HOUR: Record<SchedulerSize, number> = { sm: 2.25, md: 3 };
+const HOUR: Record<SchedulerSize, number> = { sm: 2.25, md: 3, lg: 6 };
+/** Lo menos que mide un hueco que se pulsa (rem): 24 px, para acertarle con el dedo. */
+const SLOT_HEIGHT = 1.5;
 
 /**
  * Agenda con vista de mes, semana y día. Los eventos que coinciden se reparten el ancho, y las horas
@@ -56,6 +86,13 @@ const HOUR: Record<SchedulerSize, number> = { sm: 2.25, md: 3 };
  * citas = signal<SchedulerEvent[]>([
  *   { id: '1', title: 'Demo', start: '2026-08-14T09:30', end: '2026-08-14T10:30', color: 'info' },
  * ]);
+ * ```
+ *
+ * Con `resources`, el día tiene una columna por persona o sala; con `openHours`, `blocks` y
+ * `freeSlots` solo se ofrece lo que de verdad se puede reservar:
+ * ```html
+ * <ui-scheduler view="day" freeSlots [resources]="equipo" [openHours]="horario()"
+ *   [blocks]="feriados()" [events]="citas()" (slotPick)="nueva($event.start, $event.resourceId)" />
  * ```
  */
 @Component({
@@ -77,16 +114,33 @@ export class SchedulerComponent {
   readonly locale = input<string>('es-MX');
   readonly weekStartsOn = input<number | undefined>(undefined);
   readonly hourFormat = input<HourFormat>('auto');
+  /** `lg` da el doble de alto a cada hora, para citas cortas con varias líneas. */
   readonly size = input<SchedulerSize>('md');
+  /** Una columna por cada uno en la vista de día. En semana y mes se ven todos juntos. */
+  readonly resources = input<readonly SchedulerResource[]>([]);
+  readonly blocks = input<readonly SchedulerBlock[]>([]);
+  /** Lo que queda fuera se ve sombreado. Sin él, todo está abierto. */
+  readonly openHours = input<SchedulerOpenHours | undefined>(undefined);
+  /** Ofrece solo los huecos libres, como botones: también se llega a ellos con el teclado. */
+  readonly freeSlots = input(false, { transform: booleanAttribute });
+  /** Con `freeSlots`, el primer momento que se puede reservar: `'YYYY-MM-DDTHH:mm'`. */
+  readonly firstSlot = input('');
+  /** Las horas sin eventos miden la mitad, para que un día tranquilo quepa en la pantalla. */
+  readonly compact = input(false, { transform: booleanAttribute });
+  /** Zona horaria (IANA) de «hoy» y de la línea de la hora actual. Por defecto, la del equipo. */
+  readonly timeZone = input('');
+  /** Quita la barra de arriba, si la app ya tiene la suya. */
+  readonly hideToolbar = input(false, { transform: booleanAttribute });
 
   readonly eventSelect = output<SchedulerEvent>();
   /** Clic en un hueco: `'YYYY-MM-DDTHH:mm'`. */
   readonly slotSelect = output<string>();
+  /** Lo mismo que `slotSelect`, con la columna. Usa uno de los dos. */
+  readonly slotPick = output<SchedulerSlot>();
 
   protected readonly iconPrev = iconChevronLeft;
   protected readonly iconNext = iconChevronRight;
   protected readonly small = computed(() => this.size() === 'sm');
-  protected readonly hourHeight = computed(() => HOUR[this.size()]);
   protected readonly perDay = PER_DAY;
   protected readonly views = [
     { value: 'month', label: 'Mes' },
@@ -122,10 +176,8 @@ export class SchedulerComponent {
     () => this.weekStartsOn() ?? resolveWeekStart(this.locale()),
   );
   protected readonly weekdays = computed(() => weekdayLabels(this.locale(), this.weekStart()));
-  private readonly today = computed(() => {
-    this.now();
-    return today();
-  });
+  private readonly clock = computed(() => clock(this.now(), this.timeZone()));
+  private readonly today = computed(() => this.clock().day);
 
   protected readonly heading = computed(() => {
     const date = this.date();
@@ -166,25 +218,99 @@ export class SchedulerComponent {
 
   // --- Semana y día ---
 
+  /** La vista de día, con una columna por cada uno. */
+  protected readonly byResource = computed(
+    () => this.view() === 'day' && this.resources().length > 0,
+  );
+  private readonly placed = computed(() => {
+    const [events, date] = [this.events(), this.date()];
+    if (this.byResource()) {
+      return this.resources().map((resource) => ({
+        day: date,
+        resource,
+        events: placeDay(
+          events.filter((e) => e.resourceId === resource.id),
+          date,
+        ),
+      }));
+    }
+    const days = this.view() === 'day' ? [date] : this.weekDays();
+    return days.map((day) => ({ day, resource: undefined, events: placeDay(events, day) }));
+  });
+
   protected readonly columns = computed(() => {
-    const days = this.view() === 'day' ? [this.date()] : this.weekDays();
     const short = new Intl.DateTimeFormat(this.locale(), { weekday: 'short', timeZone: 'UTC' });
-    return days.map((day) => ({
-      day,
-      weekday: short.format(utc(day)),
-      number: Number(day.slice(8)),
-      name: fullDateLabel(day, this.locale()),
-      isToday: day === this.today(),
-      events: placeDay(this.events(), day),
-    }));
+    const [scale, hours] = [this.scale(), this.openHours()];
+    const { from, to } = this.range();
+    const visible = { from: from * 60, to: to * 60 };
+    return this.placed().map(({ day, resource, events }) => {
+      const open = hours ? openSpans(hours, day, resource?.id) : [{ from: 0, to: 24 * 60 }];
+      const blocks = blocksOn(this.blocks(), day, resource?.id);
+      const name = fullDateLabel(day, this.locale());
+      return {
+        key: resource ? resource.id : day,
+        day,
+        resource,
+        weekday: short.format(utc(day)),
+        number: Number(day.slice(8)),
+        name,
+        isToday: day === this.today(),
+        events,
+        closed: subtract([visible], open).map((span) => this.place(span)),
+        blocks: blocks
+          .filter(({ block }) => !block.hidden)
+          .flatMap(({ block, ...span }) => {
+            const shown = {
+              from: Math.max(span.from, visible.from),
+              to: Math.min(span.to, visible.to),
+            };
+            return shown.to > shown.from ? [{ block, ...this.place(shown) }] : [];
+          }),
+        rests: events
+          .filter(({ event, to }) => event.buffer && isBusy(event) && to < visible.to)
+          .map(({ event, to }) => ({
+            id: event.id,
+            label: `Descanso de ${event.buffer} min`,
+            ...this.place({ from: to, to: Math.min(to + event.buffer!, visible.to) }),
+          })),
+        slots: this.freeSlots()
+          ? offerSlots(
+              open.map((o) => ({
+                from: Math.max(o.from, visible.from),
+                to: Math.min(o.to, visible.to),
+              })),
+              subtract(open, [
+                ...busySpans(
+                  events.map((e) => e.event),
+                  day,
+                ),
+                ...blocks,
+              ]),
+              this.slotMinutes(),
+              (minute) => slotBucket(scale.perMinute(minute)),
+              this.firstSlot() ? minutesWithin(this.firstSlot(), day) : 0,
+            )
+              .map((slot) => ({ ...this.place(slot), start: `${day}T${clockTime(slot.from)}` }))
+              .map((slot) => ({
+                ...slot,
+                label: `Libre${resource ? `, ${resource.label}` : ''}, ${name}, ${this.time(slot.start)}`,
+              }))
+          : [],
+      };
+    });
   });
 
   /** De qué hora a qué hora se ve: lo pedido, o más si algún evento queda fuera. */
   private readonly range = computed(() => {
-    const events = this.columns().flatMap((c) => c.events);
+    const events = this.placed().flatMap((c) => c.events);
     const from = Math.min(this.startHour(), ...events.map((e) => Math.floor(e.from / 60)));
     const to = Math.max(this.endHour(), ...events.map((e) => Math.ceil(e.to / 60)));
     return { from, to };
+  });
+  protected readonly scale = computed(() => {
+    const { from, to } = this.range();
+    const events = this.placed().flatMap((c) => c.events);
+    return timeScale(from, to, HOUR[this.size()], this.compact(), events);
   });
   protected readonly hours = computed(() => {
     const { from, to } = this.range();
@@ -198,32 +324,34 @@ export class SchedulerComponent {
     });
     return Array.from({ length: to - from }, (_, i) => ({
       hour: from + i,
+      height: this.scale().rows[i],
       label: format.format(new Date(Date.UTC(2026, 0, 1, from + i))),
     }));
   });
 
-  /** Posición vertical en rem de un minuto del día. */
-  private offset(minutes: number): number {
-    return (minutes / 60 - this.range().from) * this.hourHeight();
+  /** Dónde va un tramo del día, en rem. */
+  private place({ from, to }: { from: number; to: number }) {
+    const top = this.scale().offset(from);
+    return { top, height: this.scale().offset(to) - top };
   }
   protected box({ from, to, lane, lanes }: PlacedEvent) {
+    const { top, height } = this.place({ from, to });
     return {
-      top: `${this.offset(from)}rem`,
-      height: `calc(${this.offset(to) - this.offset(from)}rem - 2px)`,
+      top: `${top}rem`,
+      height: `calc(${height}rem - 2px)`,
       left: `calc(${(lane / lanes) * 100}% + 2px)`,
       width: `calc(${100 / lanes}% - 4px)`,
     };
   }
   protected readonly nowLine = computed(() => {
-    const now = this.now();
-    const minutes = now.getHours() * 60 + now.getMinutes();
+    const { minute } = this.clock();
     const { from, to } = this.range();
-    return minutes >= from * 60 && minutes <= to * 60 ? this.offset(minutes) : null;
+    return minute >= from * 60 && minute <= to * 60 ? this.scale().offset(minute) : null;
   });
 
   /** Si en el alto del evento cabe ese número de líneas, además del título. */
-  protected fits({ from, to }: PlacedEvent, lines: number): boolean {
-    return ((to - from) / 60) * this.hourHeight() >= 0.75 + 1.5 * lines;
+  protected fits(item: PlacedEvent, lines: number): boolean {
+    return this.place(item).height >= (this.size() === 'lg' ? 1.4 + lines : 0.75 + 1.5 * lines);
   }
 
   protected time(value: string): string {
@@ -235,7 +363,13 @@ export class SchedulerComponent {
   /** Nombre completo para el lector de pantalla: título, día y horas. */
   protected describe(event: SchedulerEvent): string {
     const day = fullDateLabel(event.start.slice(0, 10), this.locale());
-    return `${event.title}, ${day}, de ${this.time(event.start)} a ${this.time(event.end)}`;
+    const who = this.byResource()
+      ? this.resources().find((resource) => resource.id === event.resourceId)?.label
+      : undefined;
+    const hours = `de ${this.time(event.start)} a ${this.time(event.end)}`;
+    return [event.title, who, day, hours, event.state === 'cancelled' && 'cancelado']
+      .filter(Boolean)
+      .join(', ');
   }
 
   // --- Acciones ---
@@ -249,7 +383,7 @@ export class SchedulerComponent {
     );
   }
   protected goToday() {
-    this.date.set(today());
+    this.date.set(this.today());
   }
   protected openDay(day: string) {
     this.date.set(day);
@@ -259,15 +393,23 @@ export class SchedulerComponent {
     this.view.set(view as SchedulerView);
   }
 
-  protected onSlot(event: MouseEvent, day: string) {
+  /** Un clic en cualquier punto de la columna. Con `freeSlots` solo cuentan los botones. */
+  protected onSlot(event: MouseEvent, day: string, resourceId?: string) {
+    if (this.freeSlots()) return;
     const box = (event.currentTarget as HTMLElement).getBoundingClientRect();
     const { from, to } = this.range();
     const step = this.slotMinutes();
-    const total = (to - from) * 60;
-    const raw = ((event.clientY - box.top) / (box.height || 1)) * total;
-    const minutes = from * 60 + Math.min(total - step, Math.max(0, Math.floor(raw / step) * step));
-    const pad = (n: number) => String(n).padStart(2, '0');
-    this.slotSelect.emit(`${day}T${pad(Math.floor(minutes / 60))}:${pad(minutes % 60)}`);
+    const scale = this.scale();
+    const raw = scale.minuteAt(((event.clientY - box.top) / (box.height || 1)) * scale.height);
+    const snapped = from * 60 + Math.floor((raw - from * 60) / step) * step;
+    this.pick(
+      `${day}T${clockTime(Math.min(to * 60 - step, Math.max(from * 60, snapped)))}`,
+      resourceId,
+    );
+  }
+  protected pick(start: string, resourceId?: string) {
+    this.slotSelect.emit(start);
+    this.slotPick.emit(resourceId === undefined ? { start } : { start, resourceId });
   }
 
   // --- Clases ---
@@ -275,7 +417,13 @@ export class SchedulerComponent {
   protected readonly surfaceClasses = `overflow-hidden rounded-2xl ${PANEL_SURFACE}`;
   protected readonly lineClasses = PANEL_DIVIDER;
   protected eventClasses(event: SchedulerEvent): string {
-    return `cursor-pointer overflow-hidden rounded-lg text-left ${this.small() ? 'text-[0.6875rem] leading-[0.9375rem]' : 'text-xs'} ${TONE[event.color ?? 'primary']} ${TONE_SOFT} ${TONE_TEXT} ${CONTROL_FOCUS}`;
+    return `cursor-pointer overflow-hidden rounded-lg text-left ${this.small() ? 'text-[0.6875rem] leading-[0.9375rem]' : 'text-xs'} ${TONE[(event.color ?? 'primary') as Tone] ?? ''} ${event.state ? 'opacity-60' : ''} ${event.state === 'cancelled' ? 'line-through' : ''} ${TONE_SOFT} ${TONE_TEXT} ${CONTROL_FOCUS}`;
+  }
+  /** Un color propio hace de tono: los acabados salen de él, como con los de la librería. */
+  protected toneOf(event: SchedulerEvent): Record<string, string> | null {
+    const color = event.color ?? 'primary';
+    if (color in TONE) return null;
+    return Object.fromEntries(['--tone', '--wash', '--edge', '--ink'].map((name) => [name, color]));
   }
   /** Los eventos cortos centran su única línea: con relleno arriba y abajo se cortaría. */
   protected boxClasses(item: PlacedEvent): string {
@@ -285,8 +433,18 @@ export class SchedulerComponent {
   protected numberClasses(isToday: boolean): string {
     return `inline-flex ${this.small() ? 'size-6 text-[0.6875rem]' : 'size-7 text-xs'} cursor-pointer items-center justify-center rounded-full font-medium tabular-nums transition-colors ${CONTROL_FOCUS} ${isToday ? 'bg-[var(--color-primary)] text-[var(--color-primary-foreground)]' : 'hover:bg-[color-mix(in_oklab,var(--color-foreground)_7%,transparent)]'}`;
   }
+  protected readonly slotClasses = `group absolute inset-x-0 cursor-pointer px-2 text-left text-xs font-medium text-transparent transition-colors hover:bg-[color-mix(in_oklab,var(--color-primary)_9%,transparent)] hover:text-[color-mix(in_oklab,var(--color-primary),var(--color-foreground)_var(--primary-ink,0%))] focus-visible:text-[color-mix(in_oklab,var(--color-primary),var(--color-foreground)_var(--primary-ink,0%))] ${CONTROL_FOCUS}`;
+  protected readonly blockClasses =
+    'absolute inset-x-0.5 overflow-hidden rounded-lg border-[length:var(--hairline,1px)] border-dashed border-[color-mix(in_oklab,var(--color-foreground)_22%,transparent)] bg-[color-mix(in_oklab,var(--color-background),var(--color-foreground)_6%)] px-2 py-1 text-xs text-[var(--color-muted-foreground)]';
   protected readonly moreClasses = `cursor-pointer rounded-md px-1.5 text-left text-[0.6875rem] text-[var(--color-muted-foreground)] hover:text-[var(--color-foreground)] ${CONTROL_FOCUS}`;
 }
+
+const pad = (n: number) => String(n).padStart(2, '0');
+/** `'HH:mm'` de un minuto del día. */
+const clockTime = (minute: number) => `${pad(Math.floor(minute / 60))}:${pad(minute % 60)}`;
+/** Los minutos que hacen falta, a esa escala, para que un hueco se pueda pulsar. */
+const slotBucket = (remPerMinute: number) =>
+  [5, 10, 15, 20, 30].find((minutes) => minutes * remPerMinute >= SLOT_HEIGHT - 1e-6) ?? 60;
 
 function utc(day: string): Date {
   return new Date(`${day}T12:00:00Z`);

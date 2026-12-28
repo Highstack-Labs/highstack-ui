@@ -1,36 +1,38 @@
-<div class="mb-3 flex flex-wrap items-center gap-2">
-  <ui-button variant="outline" [size]="small() ? 'xs' : 'sm'" (click)="goToday()">Hoy</ui-button>
-  <ui-button
-    variant="ghost"
-    [size]="small() ? 'xs' : 'icon'"
-    aria-label="Anterior"
-    (click)="move(-1)"
-  >
-    <ui-icon [icon]="iconPrev" />
-  </ui-button>
-  <ui-button
-    variant="ghost"
-    [size]="small() ? 'xs' : 'icon'"
-    aria-label="Siguiente"
-    (click)="move(1)"
-  >
-    <ui-icon [icon]="iconNext" />
-  </ui-button>
-  <h2
-    class="ui-reset font-semibold first-letter:uppercase"
-    [class]="small() ? 'text-xs' : 'text-sm'"
-    aria-live="polite"
-  >
-    {{ heading() }}
-  </h2>
-  <ui-segmented
-    class="ml-auto"
-    [size]="small() ? 'xs' : 'sm'"
-    [options]="views"
-    [value]="view()"
-    (valueChange)="onView($event)"
-  />
-</div>
+@if (!hideToolbar()) {
+  <div class="mb-3 flex flex-wrap items-center gap-2">
+    <ui-button variant="outline" [size]="small() ? 'xs' : 'sm'" (click)="goToday()">Hoy</ui-button>
+    <ui-button
+      variant="ghost"
+      [size]="small() ? 'xs' : 'icon'"
+      aria-label="Anterior"
+      (click)="move(-1)"
+    >
+      <ui-icon [icon]="iconPrev" />
+    </ui-button>
+    <ui-button
+      variant="ghost"
+      [size]="small() ? 'xs' : 'icon'"
+      aria-label="Siguiente"
+      (click)="move(1)"
+    >
+      <ui-icon [icon]="iconNext" />
+    </ui-button>
+    <h2
+      class="ui-reset font-semibold first-letter:uppercase"
+      [class]="small() ? 'text-xs' : 'text-sm'"
+      aria-live="polite"
+    >
+      {{ heading() }}
+    </h2>
+    <ui-segmented
+      class="ml-auto"
+      [size]="small() ? 'xs' : 'sm'"
+      [options]="views"
+      [value]="view()"
+      (valueChange)="onView($event)"
+    />
+  </div>
+}
 
 <div [class]="surfaceClasses">
   @if (view() === 'month') {
@@ -44,7 +46,7 @@
         <div
           class="min-w-0 border-t-[length:var(--hairline,1px)] p-1 not-nth-[7n+1]:border-l-[length:var(--hairline,1px)]"
           [class]="lineClasses + (small() ? ' min-h-16 sm:min-h-20' : ' min-h-20 sm:min-h-26')"
-          (click)="slotSelect.emit(cell.day + 'T00:00')"
+          (click)="pick(cell.day + 'T00:00')"
         >
           <button class="ui-reset"
             type="button"
@@ -61,6 +63,7 @@
               <button class="ui-reset"
                 type="button"
                 [class]="eventClasses(event) + ' truncate px-1.5 py-0.5'"
+                [style]="toneOf(event)"
                 [attr.aria-label]="describe(event)"
                 (click)="eventSelect.emit(event); $event.stopPropagation()"
               >
@@ -84,64 +87,125 @@
   } @else {
     <!-- En pantallas angostas la semana se desplaza de lado, con las horas fijas a la izquierda. -->
     <div #scroller class="ui-scroll overflow-x-auto overflow-y-hidden">
-      <div [class.min-w-136]="view() === 'week'">
+      <div
+        [class.min-w-136]="view() === 'week'"
+        [style.min-width.rem]="byResource() ? 3.5 + 7 * columns().length : null"
+      >
         <div class="flex">
           <div
             aria-hidden="true"
             class="sticky left-0 z-10 w-14 shrink-0 bg-[var(--surface)]"
           ></div>
-          @for (column of columns(); track column.day) {
-            <div class="flex min-w-0 flex-1 flex-col items-center py-2">
-              <span class="text-xs text-[var(--color-muted-foreground)] capitalize">{{
-                column.weekday
-              }}</span>
-              <button class="ui-reset"
-                type="button"
-                [class]="numberClasses(column.isToday)"
-                [attr.aria-label]="column.name"
-                [attr.aria-current]="column.isToday ? 'date' : null"
-                (click)="openDay(column.day)"
+          @for (column of columns(); track column.key) {
+            @if (column.resource; as resource) {
+              <div
+                class="flex min-w-0 flex-1 items-center justify-center px-2 font-medium"
+                [class]="small() ? 'h-9 text-[0.6875rem]' : 'h-12 text-xs'"
               >
-                {{ column.number }}
-              </button>
-            </div>
+                <span class="truncate" [attr.title]="resource.label">{{ resource.label }}</span>
+              </div>
+            } @else {
+              <div class="flex min-w-0 flex-1 flex-col items-center py-2">
+                <span class="text-xs text-[var(--color-muted-foreground)] capitalize">{{
+                  column.weekday
+                }}</span>
+                <button class="ui-reset"
+                  type="button"
+                  [class]="numberClasses(column.isToday)"
+                  [attr.aria-label]="column.name"
+                  [attr.aria-current]="column.isToday ? 'date' : null"
+                  (click)="openDay(column.day)"
+                >
+                  {{ column.number }}
+                </button>
+              </div>
+            }
           }
         </div>
 
         <div
           class="relative flex border-t-[length:var(--hairline,1px)]"
           [class]="lineClasses"
-          [style.height.rem]="hours().length * hourHeight()"
+          [style.height.rem]="scale().height"
         >
           <div aria-hidden="true" class="sticky left-0 z-10 w-14 shrink-0 bg-[var(--surface)]">
             @for (h of hours(); track h.hour) {
               <div
                 class="pt-0.5 pr-2 text-right text-[0.6875rem] whitespace-nowrap text-[var(--color-muted-foreground)] tabular-nums"
-                [style.height.rem]="hourHeight()"
+                [style.height.rem]="h.height"
               >
                 {{ h.label }}
               </div>
             }
           </div>
-          @for (column of columns(); track column.day) {
+          @for (column of columns(); track column.key) {
             <div
               data-day
+              [attr.role]="column.resource ? 'group' : null"
+              [attr.aria-label]="column.resource?.label"
+              [attr.data-resource]="column.resource?.id"
               class="relative min-w-0 flex-1 border-l-[length:var(--hairline,1px)]"
               [class]="lineClasses"
-              (click)="onSlot($event, column.day)"
+              (click)="onSlot($event, column.day, column.resource?.id)"
             >
+              @for (span of column.closed; track span.top) {
+                <div
+                  data-closed
+                  aria-hidden="true"
+                  class="absolute inset-x-0 bg-[color-mix(in_oklab,var(--color-foreground)_5%,transparent)]"
+                  [style.top.rem]="span.top"
+                  [style.height.rem]="span.height"
+                ></div>
+              }
               @for (h of hours(); track h.hour) {
                 <div
                   aria-hidden="true"
                   class="not-first:border-t-[length:var(--hairline,1px)]"
                   [class]="lineClasses"
-                  [style.height.rem]="hourHeight()"
+                  [style.height.rem]="h.height"
                 ></div>
+              }
+              @for (slot of column.slots; track slot.start) {
+                <button class="ui-reset"
+                  type="button"
+                  [class]="slotClasses"
+                  [attr.data-slot]="slot.start"
+                  [attr.aria-label]="slot.label"
+                  [style.top.rem]="slot.top"
+                  [style.height.rem]="slot.height"
+                  (click)="pick(slot.start, column.resource?.id)"
+                >
+                  <span aria-hidden="true">+ {{ time(slot.start) }}</span>
+                </button>
+              }
+              @for (rest of column.rests; track rest.id) {
+                <div
+                  data-rest
+                  class="absolute inset-x-0.5 rounded-lg bg-[repeating-linear-gradient(135deg,color-mix(in_oklab,var(--color-foreground)_14%,transparent)_0_2px,transparent_2px_7px)]"
+                  [attr.title]="rest.label"
+                  [style.top.rem]="rest.top"
+                  [style.height.rem]="rest.height"
+                ></div>
+              }
+              @for (item of column.blocks; track item.block.id) {
+                <div
+                  [class]="blockClasses"
+                  [attr.data-block]="item.block.id"
+                  [attr.title]="item.block.label || 'Bloqueado'"
+                  [style.top.rem]="item.top"
+                  [style.height.rem]="item.height"
+                  (click)="$event.stopPropagation()"
+                >
+                  {{ item.block.label || 'Bloqueado' }}
+                </div>
               }
               @for (item of column.events; track item.event.id) {
                 <button class="ui-reset"
                   type="button"
                   [class]="eventClasses(item.event) + ' ' + boxClasses(item)"
+                  [style]="toneOf(item.event)"
+                  [attr.data-event]="item.event.id"
+                  [attr.title]="describe(item.event)"
                   [style.top]="box(item).top"
                   [style.height]="box(item).height"
                   [style.left]="box(item).left"
