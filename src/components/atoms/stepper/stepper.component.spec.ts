@@ -12,6 +12,7 @@ import { StepperComponent } from './stepper.component';
       [orientation]="orientation()"
       [linear]="linear()"
       [showCheck]="showCheck()"
+      [size]="size()"
     />
   `,
 })
@@ -22,6 +23,7 @@ class HostComponent {
   orientation = signal<'horizontal' | 'vertical'>('horizontal');
   linear = signal(false);
   showCheck = signal(true);
+  size = signal<'sm' | 'md' | 'lg'>('md');
 }
 
 function setup() {
@@ -84,5 +86,19 @@ describe('StepperComponent', () => {
     fixture.detectChanges();
     const firstBtn = (fixture.nativeElement as HTMLElement).querySelector('button');
     expect(firstBtn?.querySelector('svg')).toBeTruthy();
+  });
+
+  it('el tamaño cambia el diámetro del que salen conectores y barra', () => {
+    const { fixture, host } = setup();
+    const el = fixture.nativeElement.querySelector('ui-stepper') as HTMLElement;
+    const step = () => el.style.getPropertyValue('--step');
+
+    const seen = (['sm', 'md', 'lg'] as const).map((size) => {
+      host.size.set(size);
+      fixture.detectChanges();
+      return step();
+    });
+
+    expect(seen).toEqual(['1.375rem', '1.75rem', '2.25rem']);
   });
 });

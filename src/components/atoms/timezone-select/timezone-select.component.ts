@@ -12,6 +12,7 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { LabelComponent } from '../label/label.component';
+import { FIELD_EDGE, FIELD_NO_ZOOM, FIELD_WELL } from '../../shared/field-styles';
 import {
   ModalComponent,
   ModalHeaderComponent,
@@ -26,6 +27,9 @@ import {
   listTimezones,
   toTimezoneOption,
 } from './timezone-utils';
+import { PANEL_ITEM, PANEL_ITEM_ACTIVE, PANEL_ITEM_HOVER } from '../../shared/panel-styles';
+import { IconComponent } from '../icon/icon.component';
+import { iconCheck, iconClock } from '../icon/icons';
 
 export type TimezoneSelectSize = 'sm' | 'md' | 'lg';
 
@@ -70,6 +74,7 @@ let nextId = 0;
   selector: 'ui-timezone-select',
   templateUrl: './timezone-select.component.html',
   imports: [
+    IconComponent,
     LabelComponent,
     ModalComponent,
     ModalHeaderComponent,
@@ -86,6 +91,14 @@ let nextId = 0;
   ],
 })
 export class TimezoneSelectComponent implements ControlValueAccessor {
+  protected readonly noZoom = FIELD_NO_ZOOM;
+  protected readonly iconCheck = iconCheck;
+  protected readonly iconClock = iconClock;
+
+  protected readonly itemClasses = PANEL_ITEM;
+  protected readonly itemActiveClasses = PANEL_ITEM_ACTIVE;
+  protected readonly itemHoverClasses = PANEL_ITEM_HOVER;
+
   /** Identificador IANA seleccionado. Two-way: `[(value)]`. */
   readonly value = model<string>('');
 
@@ -177,15 +190,15 @@ export class TimezoneSelectComponent implements ControlValueAccessor {
 
   protected readonly triggerClasses = computed(() => {
     const sizeMap: Record<TimezoneSelectSize, string> = {
-      sm: 'h-8 px-2.5 text-xs rounded-lg',
-      md: 'h-9 px-3 text-sm rounded-[10px]',
-      lg: 'h-10 px-3.5 text-base rounded-[10px]',
+      sm: 'h-8 px-2.5 text-xs rounded-[10px]',
+      md: 'h-9 px-3 text-sm rounded-xl',
+      lg: 'h-10 px-3.5 text-base rounded-[14px]',
     };
     const base =
-      'flex w-full items-center justify-between gap-2 border bg-[var(--color-background)] transition-all outline-none cursor-pointer text-left';
+      `flex w-full items-center justify-between gap-2 transition-[color,background-color,border-color,opacity] outline-none cursor-pointer text-left ${FIELD_WELL}`;
     const state = this.hasError()
-      ? 'border-[var(--color-destructive)] focus-visible:ring-[3px] focus-visible:ring-[var(--color-destructive)]/25'
-      : 'border-[var(--color-input)] focus-visible:border-[var(--color-ring)] focus-visible:ring-[3px] focus-visible:ring-[var(--color-ring)]/40';
+      ? 'border-[var(--color-destructive)]'
+      : `${FIELD_EDGE} focus-visible:border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_45%)] aria-expanded:border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_45%)]`;
     const disabled = this.isDisabled()
       ? 'opacity-50 cursor-not-allowed bg-[var(--color-muted)]/40'
       : '';

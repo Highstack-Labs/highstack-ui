@@ -1,0 +1,24 @@
+<!-- Medidas en `em`: la ilustración entera crece con el tamaño de letra de su contenedor. -->
+<div aria-hidden="true" [class]="artClasses()">
+  @for (side of ['left', 'right']; track side) {
+    <div [class]="side === 'left' ? leftCardClasses : rightCardClasses">
+      <span [class]="lineClasses + ' w-3/5'"></span>
+      <span [class]="lineClasses + ' w-full'"></span>
+      <span [class]="lineClasses + ' w-4/5'"></span>
+    </div>
+  }
+  <div [class]="frontCardClasses">
+    <span [class]="lineClasses + ' w-1/2'"></span>
+    <span [class]="lineClasses + ' w-full'"></span>
+  </div>
+  <div [class]="iconClasses">
+    <ng-content select="[slot=icon]">
+      <ui-icon [icon]="iconInbox" />
+    </ng-content>
+  </div>
+</div>
+<p [class]="titleClasses()">{{ title() }}</p>
+@if (description()) {
+  <p [class]="descriptionClasses()">{{ description() }}</p>
+}
+<div data-actions [class]="actionsClasses()"><ng-content /></div>

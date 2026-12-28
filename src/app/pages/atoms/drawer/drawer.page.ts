@@ -20,10 +20,12 @@ import { DemoBlockComponent } from '../../../shared/demo-block/demo-block.compon
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { PageNavService, PageSection } from '../../../shared/page-nav.service';
 import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
+import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.component';
 
 @Component({
   selector: 'app-drawer-page',
   imports: [
+    ApiTableComponent,
     PageHeaderComponent,
     DrawerComponent,
     DrawerHeaderComponent,
@@ -97,7 +99,7 @@ export class DrawerPage implements AfterViewInit {
     </div>
   </ui-drawer-content>
   <ui-drawer-footer>
-    <ui-button variant="ghost" (click)="open.set(false)">Cancelar</ui-button>
+    <ui-button variant="outline-destructive" (click)="open.set(false)">Cancelar</ui-button>
     <ui-button (click)="open.set(false)">Aplicar</ui-button>
   </ui-drawer-footer>
 </ui-drawer>
@@ -126,4 +128,17 @@ open = signal(false);`;
     </ui-select>
   </ui-drawer-content>
 </ui-drawer>`;
+
+  protected readonly apiRows: ApiRow[] = [
+    ['ui-drawer · open', 'boolean (two-way [(open)])', 'false'],
+    ['ui-drawer · side', "'right' | 'left' | 'top' | 'bottom'", "'right'"],
+    ['ui-drawer · size', "'sm' | 'md' | 'lg' | 'xl' | 'full'", "'md'"],
+    ['ui-drawer · closeOnBackdrop / closeOnEscape / showClose', 'boolean', 'true'],
+    ['ui-drawer · (opened) / (closed)', 'output<void>', '—'],
+    [
+      'ui-drawer-header / -title / -description / -content / -footer',
+      'subcomponentes (opcionales)',
+      '—',
+    ],
+  ];
 }

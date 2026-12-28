@@ -1,0 +1,64 @@
+<div class="doc">
+  <app-page-header
+    section="Filter Bar"
+    subtitle="Los filtros de una lista: los controles arriba y, debajo, lo que está filtrado, para quitarlo de uno en uno."
+  />
+
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">Importa la barra:</p>
+          </div>
+          <app-code-block [code]="importExample" lang="typescript" />
+        </section>
+
+        <app-demo-block
+          tray
+          id="basic"
+          title="Básico"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <ui-filter-bar
+            class="w-full"
+            [filters]="active()"
+            [count]="results()"
+            (remove)="remove($event)"
+            (clear)="clear()"
+          >
+            <ui-input class="w-full sm:w-56" placeholder="Buscar" [(value)]="query" />
+            <ui-select class="w-40" [(value)]="status">
+              <ui-option value="">Todos</ui-option>
+              <ui-option value="Activo">Activo</ui-option>
+              <ui-option value="Pausado">Pausado</ui-option>
+            </ui-select>
+            <ui-button slot="actions" variant="outline">Exportar</ui-button>
+          </ui-filter-bar>
+        </app-demo-block>
+
+        <app-demo-block
+          id="fondo-blanco"
+          title="Sobre el fondo de la app"
+          [code]="simpleCode"
+          class="block scroll-mt-20"
+        >
+          <ui-filter-bar class="w-full" [filters]="fixed" [count]="8" [formatCount]="customers">
+            <ui-input class="w-full sm:w-56" placeholder="Buscar cliente" />
+          </ui-filter-bar>
+        </app-demo-block>
+
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" />
+          <p class="text-xs text-[var(--color-muted-foreground)]">
+            La barra no filtra: muestra lo que le pasas y avisa. Para una tabla, prueba primero los
+            filtros por columna de ui-table.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

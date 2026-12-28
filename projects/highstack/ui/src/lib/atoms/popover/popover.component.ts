@@ -11,7 +11,10 @@ import {
   viewChild,
 } from '@angular/core';
 import { containsTarget } from '../../shared/overlay-container';
+import { overlayLayer } from '../../shared/overlay-layer';
 import { OverlayPortalDirective } from '../../shared/overlay-portal.directive';
+import { announceTrigger, focusableIn } from '../../shared/trigger';
+import { PANEL_ENTER, PANEL_FLOAT, PANEL_SURFACE } from '../../shared/panel-styles';
 
 export type PopoverSide = 'bottom' | 'top' | 'left' | 'right';
 export type PopoverAlign = 'start' | 'center' | 'end';
@@ -85,6 +88,8 @@ export class PopoverComponent {
   protected readonly panelLeft = signal(0);
 
   constructor() {
+    overlayLayer({ open: this.open, onEscape: () => this.onEscape() });
+
     // Capture=true reposiciona también cuando el scroll ocurre en un contenedor
     // interno (no solo la ventana), ya que el panel es `fixed` y vive fuera de él.
     const onScroll = () => {
@@ -96,8 +101,8 @@ export class PopoverComponent {
 
   protected readonly panelClasses = computed(() => {
     const base =
-      'fixed w-72 max-w-[calc(100vw-2rem)] rounded-[var(--radius)] border border-[var(--color-border)] bg-[var(--color-background)] p-4 shadow-md text-[var(--color-foreground)] transition-opacity duration-100';
-    return [base, this.ready() ? 'opacity-100' : 'opacity-0'].join(' ');
+      `fixed w-72 max-w-[calc(100vw-2rem)] p-4 ${PANEL_ENTER} ${PANEL_SURFACE} ${PANEL_FLOAT}`;
+    return [base, this.ready() ? 'opacity-100' : 'opacity-0 -translate-y-1'].join(' ');
   });
 
   toggle() {
@@ -233,9 +238,12 @@ export class PopoverComponent {
     if (this.open()) this.updatePosition();
   }
 
-  @HostListener('document:keydown.escape')
-  protected onEscape() {
-    if (this.open()) this.close();
+  private onEscape() {
+    // Si el foco estaba dentro del panel, que se va, vuelve al disparador.
+    const inside = containsTarget(document.activeElement, this.panelEl());
+    this.close();
+    const trigger = this.el.nativeElement.querySelector('[uiPopoverTrigger]') as HTMLElement | null;
+    if (inside && trigger) focusableIn(trigger).focus();
   }
 }
 
@@ -248,12 +256,12 @@ function clamp(value: number, min: number, max: number): number {
 /** Marca el elemento disparador del popover. */
 @Directive({
   selector: '[uiPopoverTrigger]',
-  host: {
-    '(click)': 'pop.toggle()',
-    '[attr.aria-haspopup]': '"dialog"',
-    '[attr.aria-expanded]': 'pop.open()',
-  },
+  host: { '(click)': 'pop.toggle()' },
 })
 export class PopoverTriggerDirective {
   protected readonly pop = inject(PopoverComponent);
+
+  constructor() {
+    announceTrigger('dialog', this.pop.open);
+  }
 }

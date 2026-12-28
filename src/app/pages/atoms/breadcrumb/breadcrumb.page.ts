@@ -7,10 +7,18 @@ import { DemoBlockComponent } from '../../../shared/demo-block/demo-block.compon
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { PageNavService, PageSection } from '../../../shared/page-nav.service';
 import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
+import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.component';
 
 @Component({
   selector: 'app-breadcrumb-page',
-  imports: [PageHeaderComponent, BreadcrumbComponent, BreadcrumbItemComponent, DemoBlockComponent, CodeBlockComponent],
+  imports: [
+    ApiTableComponent,
+    PageHeaderComponent,
+    BreadcrumbComponent,
+    BreadcrumbItemComponent,
+    DemoBlockComponent,
+    CodeBlockComponent,
+  ],
   templateUrl: './breadcrumb.page.html',
 })
 export class BreadcrumbPage implements AfterViewInit {
@@ -35,4 +43,9 @@ export class BreadcrumbPage implements AfterViewInit {
   <ui-breadcrumb-item link="/productos">Productos</ui-breadcrumb-item>
   <ui-breadcrumb-item>Camiseta</ui-breadcrumb-item>
 </ui-breadcrumb>`;
+
+  protected readonly apiRows: ApiRow[] = [
+    ['ui-breadcrumb-item · link', 'string | any[] | null (routerLink)', 'null'],
+    ['ui-breadcrumb-item (sin link)', 'ítem actual (aria-current)', '—'],
+  ];
 }

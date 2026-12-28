@@ -1,48 +1,28 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { ApplicationRef, Injectable, computed, inject, signal } from '@angular/core';
 
-export type ThemeId = 'default' | 'indigo' | 'teal' | 'violet' | 'rose' | 'orange' | 'cyan';
+export type ThemeId =
+  'default' | 'indigo' | 'teal' | 'violet' | 'rose' | 'orange' | 'cyan' | 'lavender';
 
 export interface ThemeOption {
   id: ThemeId;
   label: string;
-  /** Preview que refleja el color/gradiente real del tema (tokens.css) */
-  swatch: string;
 }
+
+/** Recuerdan entre visitas el modo y el tema elegidos. */
+const DARK_KEY = 'hs-dark';
+const THEME_KEY = 'hs-theme';
 
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
-  readonly themes: ThemeOption[] = [
-    { id: 'default', label: 'Zinc', swatch: 'oklch(0.205 0.006 285.82)' },
-    {
-      id: 'indigo',
-      label: 'Indigo',
-      swatch: 'linear-gradient(135deg, oklch(0.50 0.17 277), oklch(0.60 0.16 305))',
-    },
-    {
-      id: 'teal',
-      label: 'Teal',
-      swatch: 'linear-gradient(135deg, oklch(0.58 0.085 185), oklch(0.70 0.12 162))',
-    },
-    {
-      id: 'violet',
-      label: 'Violet',
-      swatch: 'linear-gradient(135deg, oklch(0.53 0.18 293), oklch(0.62 0.17 333))',
-    },
-    {
-      id: 'rose',
-      label: 'Rose',
-      swatch: 'linear-gradient(135deg, oklch(0.57 0.17 18), oklch(0.69 0.15 45))',
-    },
-    {
-      id: 'orange',
-      label: 'Orange',
-      swatch: 'linear-gradient(135deg, oklch(0.58 0.16 48), oklch(0.72 0.14 78))',
-    },
-    {
-      id: 'cyan',
-      label: 'Cyan',
-      swatch: 'linear-gradient(135deg, oklch(0.60 0.12 222), oklch(0.74 0.13 205))',
-    },
+  readonly themes: readonly ThemeOption[] = [
+    { id: 'default', label: 'Zinc' },
+    { id: 'indigo', label: 'Indigo' },
+    { id: 'teal', label: 'Teal' },
+    { id: 'violet', label: 'Violet' },
+    { id: 'rose', label: 'Rose' },
+    { id: 'orange', label: 'Orange' },
+    { id: 'cyan', label: 'Cyan' },
+    { id: 'lavender', label: 'Lavanda' },
   ];
 
   readonly current = signal<ThemeId>('default');
@@ -52,7 +32,20 @@ export class ThemeService {
 
   readonly isDark = signal(false);
 
+  private readonly app = inject(ApplicationRef);
+
+  constructor() {
+    const theme = this.themes.find((t) => t.id === read(THEME_KEY));
+    if (theme) this.applyTheme(theme.id);
+    if (read(DARK_KEY) === 'true') this.applyDark(true);
+  }
+
   setTheme(theme: ThemeId) {
+    save(THEME_KEY, theme);
+    this.crossfade(() => this.applyTheme(theme));
+  }
+
+  private applyTheme(theme: ThemeId) {
     this.current.set(theme);
     const body = document.body;
     body.classList.forEach((className) => {
@@ -66,11 +59,54 @@ export class ThemeService {
   }
 
   setDark(dark: boolean) {
+    save(DARK_KEY, String(dark));
+    this.crossfade(() => this.applyDark(dark));
+  }
+
+  private applyDark(dark: boolean) {
     this.isDark.set(dark);
     document.body.classList.toggle('dark', dark);
   }
 
   toggleDark() {
     this.setDark(!this.isDark());
+  }
+
+  /**
+   * Cambia los colores de toda la página a la vez, con un fundido. Sin esto, lo que tiene transición
+   * propia (botones, campos) llega tarde y se ve cambiar por partes.
+   */
+  private crossfade(change: () => void) {
+    const root = document.documentElement;
+    const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    root.classList.add('hs-recolor');
+    if (calm || !document.startViewTransition) {
+      change();
+      // Leer el estilo aplica ya los colores nuevos, todavía sin transiciones.
+      getComputedStyle(document.body).color;
+      root.classList.remove('hs-recolor');
+      return;
+    }
+    const fade = document.startViewTransition(() => {
+      change();
+      this.app.tick();
+    });
+    fade.finished.finally(() => root.classList.remove('hs-recolor'));
+  }
+}
+
+/** Con las cookies bloqueadas, `localStorage` lanza un error: el sitio funciona igual, sin recordar. */
+function read(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+function save(key: string, value: string) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Sin dónde guardar no hay nada que hacer.
   }
 }

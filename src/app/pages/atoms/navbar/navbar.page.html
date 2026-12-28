@@ -1,0 +1,110 @@
+<div class="doc">
+  <app-page-header
+    section="Navbar"
+    subtitle="La barra superior de una app: marca, enlaces y acciones. En el móvil los enlaces pasan a un botón de menú."
+  />
+
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">Importa la barra y sus enlaces:</p>
+          </div>
+          <app-code-block [code]="importExample" lang="typescript" />
+        </section>
+
+        <app-demo-block
+          tray
+          id="basic"
+          title="Básico"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <div
+            class="h-72 w-full overflow-y-auto rounded-2xl border border-[var(--color-border)] bg-[var(--color-background)] text-[var(--color-foreground)]"
+          >
+            <ui-navbar sticky (menu)="page.set('Menú')">
+              <strong slot="brand" class="text-sm">Café Nube</strong>
+              <ui-navbar-item
+                label="Inicio"
+                [active]="page() === 'Inicio'"
+                (select)="page.set('Inicio')"
+              />
+              <ui-navbar-item
+                label="Clientes"
+                [active]="page() === 'Clientes'"
+                (select)="page.set('Clientes')"
+              />
+              <ui-navbar-item
+                label="Reportes"
+                [active]="page() === 'Reportes'"
+                (select)="page.set('Reportes')"
+              />
+              <ui-notification-center slot="actions" [(notifications)]="notices" />
+              <ui-avatar slot="actions" size="sm" name="Sara Gil" />
+            </ui-navbar>
+            <div class="space-y-3 p-5">
+              <p class="text-sm font-semibold">{{ page() }}</p>
+              @for (n of [1, 2, 3, 4, 5, 6]; track n) {
+                <div class="h-14 rounded-xl bg-[var(--color-muted)]"></div>
+              }
+            </div>
+          </div>
+        </app-demo-block>
+
+        <app-demo-block
+          tray
+          id="floating"
+          title="Flotante"
+          [code]="floatingCode"
+          class="block scroll-mt-20"
+        >
+          <div
+            class="h-72 w-full overflow-y-auto rounded-2xl border border-[var(--color-border)] bg-[var(--color-background)] text-[var(--color-foreground)]"
+          >
+            <ui-navbar sticky variant="floating" (menu)="page.set('Menú')">
+              <strong slot="brand" class="text-sm">Café Nube</strong>
+              <ui-navbar-item
+                label="Inicio"
+                [active]="page() === 'Inicio'"
+                (select)="page.set('Inicio')"
+              />
+              <ui-navbar-item
+                label="Clientes"
+                [active]="page() === 'Clientes'"
+                (select)="page.set('Clientes')"
+              />
+              <ui-navbar-item
+                label="Reportes"
+                [active]="page() === 'Reportes'"
+                (select)="page.set('Reportes')"
+              />
+              <ui-notification-center slot="actions" [(notifications)]="notices" />
+              <ui-avatar slot="actions" size="sm" name="Sara Gil" />
+            </ui-navbar>
+            <div class="space-y-3 p-5">
+              <p class="text-sm font-semibold">{{ page() }}</p>
+              @for (n of [1, 2, 3, 4, 5, 6]; track n) {
+                <div class="h-14 rounded-xl bg-[var(--color-muted)]"></div>
+              }
+            </div>
+          </div>
+        </app-demo-block>
+
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table
+            [rows]="apiRows"
+            [headers]="['Componente / Prop', 'Tipo', 'Por defecto']"
+          />
+          <p class="text-xs text-[var(--color-muted-foreground)]">
+            Va arriba del contenido que se desplaza. El enlace activo sale de la ruta, igual que en
+            ui-sidebar.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

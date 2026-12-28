@@ -1,0 +1,256 @@
+<div class="doc">
+  <app-page-header
+    section="Sidebar"
+    subtitle="Navegación lateral con grupos, iconos y submenús. Se contrae a solo iconos y en el móvil se abre como panel."
+  />
+
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">Importa el menú, sus grupos y sus entradas:</p>
+          </div>
+          <app-code-block [code]="importExample" lang="typescript" />
+        </section>
+
+        <app-demo-block
+          tray
+          id="basic"
+          title="Básico"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <div
+            class="flex h-[27rem] w-full overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-background)] text-[var(--color-foreground)]"
+          >
+            <ui-sidebar [(open)]="open" [(collapsed)]="collapsed">
+              <span slot="header" class="text-sm font-semibold">Café Nube</span>
+              <ui-sidebar-group>
+                <ui-sidebar-item
+                  label="Resumen"
+                  [active]="page() === 'Resumen'"
+                  (select)="page.set('Resumen')"
+                  ><app-icon slot="icon" name="chart"
+                /></ui-sidebar-item>
+                <ui-sidebar-item
+                  label="Clientes"
+                  [active]="page() === 'Clientes'"
+                  (select)="page.set('Clientes')"
+                  badge="12"
+                  ><app-icon slot="icon" name="team"
+                /></ui-sidebar-item>
+                <ui-sidebar-item
+                  label="Agenda"
+                  [active]="page() === 'Agenda'"
+                  (select)="page.set('Agenda')"
+                  ><app-icon slot="icon" name="calendar"
+                /></ui-sidebar-item>
+              </ui-sidebar-group>
+              <ui-sidebar-group label="Administración">
+                <ui-sidebar-item label="Reportes"
+                  ><app-icon slot="icon" name="layers" />
+                  <ui-sidebar-item
+                    label="Por mes"
+                    [active]="page() === 'Por mes'"
+                    (select)="page.set('Por mes')"
+                  ></ui-sidebar-item>
+                  <ui-sidebar-item
+                    label="Por equipo"
+                    [active]="page() === 'Por equipo'"
+                    (select)="page.set('Por equipo')"
+                  ></ui-sidebar-item>
+                </ui-sidebar-item>
+                <ui-sidebar-item
+                  label="Permisos"
+                  [active]="page() === 'Permisos'"
+                  (select)="page.set('Permisos')"
+                  ><app-icon slot="icon" name="shield"
+                /></ui-sidebar-item>
+                <ui-sidebar-item label="Facturación" disabled
+                  ><app-icon slot="icon" name="download"
+                /></ui-sidebar-item>
+              </ui-sidebar-group>
+              <div slot="footer" class="flex items-center gap-2.5 px-1">
+                <ui-avatar size="sm" name="Sara Gil" />
+                @if (!collapsed()) {
+                  <span class="truncate text-sm">Sara Gil</span>
+                }
+              </div>
+            </ui-sidebar>
+            <div class="min-w-0 flex-1 p-5">
+              <ui-button class="mb-4 md:hidden" size="sm" variant="outline" (click)="open.set(true)"
+                ><app-icon name="menu" [size]="14" />Menú</ui-button
+              >
+              <p class="text-sm font-semibold">{{ page() }}</p>
+              <p class="mt-1 text-sm text-[var(--color-muted-foreground)]">Aquí va la página.</p>
+            </div>
+          </div>
+        </app-demo-block>
+
+        <app-demo-block
+          tray
+          id="collapsed"
+          title="Contraído"
+          [code]="collapsedCode"
+          class="block scroll-mt-20"
+        >
+          <div
+            class="flex h-[27rem] w-full overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-background)] text-[var(--color-foreground)]"
+          >
+            <ui-sidebar [(open)]="openCompact" [(collapsed)]="compact">
+              <span slot="header" class="text-sm font-semibold">Café Nube</span>
+              <ui-sidebar-group>
+                <ui-sidebar-item
+                  label="Resumen"
+                  [active]="page() === 'Resumen'"
+                  (select)="page.set('Resumen')"
+                  ><app-icon slot="icon" name="chart"
+                /></ui-sidebar-item>
+                <ui-sidebar-item
+                  label="Clientes"
+                  [active]="page() === 'Clientes'"
+                  (select)="page.set('Clientes')"
+                  badge="12"
+                  ><app-icon slot="icon" name="team"
+                /></ui-sidebar-item>
+                <ui-sidebar-item
+                  label="Agenda"
+                  [active]="page() === 'Agenda'"
+                  (select)="page.set('Agenda')"
+                  ><app-icon slot="icon" name="calendar"
+                /></ui-sidebar-item>
+              </ui-sidebar-group>
+              <ui-sidebar-group label="Administración">
+                <ui-sidebar-item label="Reportes"
+                  ><app-icon slot="icon" name="layers" />
+                  <ui-sidebar-item
+                    label="Por mes"
+                    [active]="page() === 'Por mes'"
+                    (select)="page.set('Por mes')"
+                  ></ui-sidebar-item>
+                  <ui-sidebar-item
+                    label="Por equipo"
+                    [active]="page() === 'Por equipo'"
+                    (select)="page.set('Por equipo')"
+                  ></ui-sidebar-item>
+                </ui-sidebar-item>
+                <ui-sidebar-item
+                  label="Permisos"
+                  [active]="page() === 'Permisos'"
+                  (select)="page.set('Permisos')"
+                  ><app-icon slot="icon" name="shield"
+                /></ui-sidebar-item>
+                <ui-sidebar-item label="Facturación" disabled
+                  ><app-icon slot="icon" name="download"
+                /></ui-sidebar-item>
+              </ui-sidebar-group>
+              <div slot="footer" class="flex items-center gap-2.5 px-1">
+                <ui-avatar size="sm" name="Sara Gil" />
+                @if (!compact()) {
+                  <span class="truncate text-sm">Sara Gil</span>
+                }
+              </div>
+            </ui-sidebar>
+            <div class="min-w-0 flex-1 p-5">
+              <ui-button
+                class="mb-4 md:hidden"
+                size="sm"
+                variant="outline"
+                (click)="openCompact.set(true)"
+                ><app-icon name="menu" [size]="14" />Menú</ui-button
+              >
+              <p class="text-sm font-semibold">{{ page() }}</p>
+              <p class="mt-1 text-sm text-[var(--color-muted-foreground)]">Aquí va la página.</p>
+            </div>
+          </div>
+        </app-demo-block>
+
+        <app-demo-block
+          tray
+          id="floating"
+          title="Flotante"
+          [code]="floatingCode"
+          class="block scroll-mt-20"
+        >
+          <div
+            class="flex h-[27rem] w-full overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-background)] text-[var(--color-foreground)]"
+          >
+            <ui-sidebar [(open)]="openFloating" variant="floating" [collapsible]="false">
+              <span slot="header" class="text-sm font-semibold">Café Nube</span>
+              <ui-sidebar-group>
+                <ui-sidebar-item
+                  label="Resumen"
+                  [active]="page() === 'Resumen'"
+                  (select)="page.set('Resumen')"
+                  ><app-icon slot="icon" name="chart"
+                /></ui-sidebar-item>
+                <ui-sidebar-item
+                  label="Clientes"
+                  [active]="page() === 'Clientes'"
+                  (select)="page.set('Clientes')"
+                  badge="12"
+                  ><app-icon slot="icon" name="team"
+                /></ui-sidebar-item>
+                <ui-sidebar-item
+                  label="Agenda"
+                  [active]="page() === 'Agenda'"
+                  (select)="page.set('Agenda')"
+                  ><app-icon slot="icon" name="calendar"
+                /></ui-sidebar-item>
+              </ui-sidebar-group>
+              <ui-sidebar-group label="Administración">
+                <ui-sidebar-item label="Reportes"
+                  ><app-icon slot="icon" name="layers" />
+                  <ui-sidebar-item
+                    label="Por mes"
+                    [active]="page() === 'Por mes'"
+                    (select)="page.set('Por mes')"
+                  ></ui-sidebar-item>
+                  <ui-sidebar-item
+                    label="Por equipo"
+                    [active]="page() === 'Por equipo'"
+                    (select)="page.set('Por equipo')"
+                  ></ui-sidebar-item>
+                </ui-sidebar-item>
+                <ui-sidebar-item
+                  label="Permisos"
+                  [active]="page() === 'Permisos'"
+                  (select)="page.set('Permisos')"
+                  ><app-icon slot="icon" name="shield"
+                /></ui-sidebar-item>
+                <ui-sidebar-item label="Facturación" disabled
+                  ><app-icon slot="icon" name="download"
+                /></ui-sidebar-item>
+              </ui-sidebar-group>
+            </ui-sidebar>
+            <div class="min-w-0 flex-1 p-5">
+              <ui-button
+                class="mb-4 md:hidden"
+                size="sm"
+                variant="outline"
+                (click)="openFloating.set(true)"
+                ><app-icon name="menu" [size]="14" />Menú</ui-button
+              >
+              <p class="text-sm font-semibold">{{ page() }}</p>
+              <p class="mt-1 text-sm text-[var(--color-muted-foreground)]">Aquí va la página.</p>
+            </div>
+          </div>
+        </app-demo-block>
+
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table
+            [rows]="apiRows"
+            [headers]="['Componente / Prop', 'Tipo', 'Por defecto']"
+          />
+          <p class="text-xs text-[var(--color-muted-foreground)]">
+            La entrada activa sale de la ruta. Contraído, cada nombre aparece como tooltip. Por
+            debajo de 768 px el menú se abre con open y se cierra solo al navegar.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

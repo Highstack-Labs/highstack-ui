@@ -1,6 +1,9 @@
 import { Component, booleanAttribute, computed, forwardRef, input, model, signal } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { LabelComponent } from '../label/label.component';
+import { FIELD_EDGE, FIELD_NO_ZOOM, FIELD_WELL } from '../../shared/field-styles';
+import { IconComponent } from '../icon/icon.component';
+import { iconEye, iconEyeOff } from '../icon/icons';
 
 export type InputSize = 'sm' | 'md' | 'lg';
 export type InputType = 'text' | 'email' | 'password' | 'number' | 'search' | 'tel' | 'url';
@@ -23,22 +26,33 @@ let nextId = 0;
 @Component({
   selector: 'ui-input',
   templateUrl: './input.component.html',
-  imports: [LabelComponent],
-  host: { class: 'block' },
+  imports: [IconComponent, LabelComponent],
+  // El nombre va en el <input> de dentro: en el host, el lector de pantalla no lo leería.
+  host: { class: 'block', '[attr.aria-label]': 'null' },
   providers: [
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => InputComponent), multi: true },
   ],
 })
 export class InputComponent implements ControlValueAccessor {
+  protected readonly noZoom = FIELD_NO_ZOOM;
+  protected readonly iconEye = iconEye;
+  protected readonly iconEyeOff = iconEyeOff;
+
   /** Fuente única de verdad del valor (Signal Forms + two-way). */
   readonly value = model<string>('');
 
   readonly type = input<InputType>('text');
   readonly size = input<InputSize>('md');
   readonly label = input<string>('');
+  /** Nombre para el lector de pantalla, cuando no hay `label` a la vista. */
+  readonly ariaLabel = input<string>('', { alias: 'aria-label' });
   readonly hint = input<string>('');
   readonly placeholder = input<string>('');
   readonly name = input<string>('');
+  /** Teclado que abre el móvil: `numeric`, `decimal`, `tel`… */
+  readonly inputMode = input<string>('');
+  /** Pista para el autocompletado del navegador: `email`, `cc-number`… */
+  readonly autocomplete = input<string>('');
   readonly id = input<string>(`ui-input-${nextId++}`);
 
   readonly disabled = input(false, { transform: booleanAttribute });
@@ -88,17 +102,16 @@ export class InputComponent implements ControlValueAccessor {
   protected readonly wrapperClasses = computed(() => {
     // Radio ligado al tamaño: menos alto -> menos redondez (estilo shadcn).
     const sizeMap: Record<InputSize, string> = {
-      sm: 'h-8 px-2.5 gap-2 text-xs rounded-lg',
-      md: 'h-9 px-3 gap-2 text-sm rounded-[10px]',
-      lg: 'h-10 px-3.5 gap-2 text-base rounded-[10px]',
+      sm: 'h-8 px-2.5 gap-2 text-xs rounded-[10px]',
+      md: 'h-9 px-3 gap-2 text-sm rounded-xl',
+      lg: 'h-10 px-3.5 gap-2 text-base rounded-[14px]',
     };
 
-    const base =
-      'flex items-center border bg-[var(--color-background)] transition-all';
+    const base = `flex items-center transition-[color,background-color,border-color,opacity] ${FIELD_WELL}`;
 
     const state = this.hasError()
-      ? 'border-[var(--color-destructive)] focus-within:ring-[3px] focus-within:ring-[var(--color-destructive)]/25'
-      : 'border-[var(--color-input)] focus-within:border-[var(--color-ring)] focus-within:ring-[3px] focus-within:ring-[var(--color-ring)]/40';
+      ? 'border-[var(--color-destructive)]'
+      : `${FIELD_EDGE} focus-within:border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_45%)]`;
 
     const disabled = this.isDisabled()
       ? 'opacity-50 cursor-not-allowed bg-[var(--color-muted)]/40'

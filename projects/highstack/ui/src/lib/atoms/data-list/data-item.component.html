@@ -1,0 +1,23 @@
+<span [class]="labelClasses()">{{ label() }}</span>
+<div class="flex min-w-0 items-center gap-1.5 text-[var(--color-foreground)]">
+  <!-- Pegado y en una línea: un espacio dentro impediría reconocerlo como vacío (:empty). -->
+  <div #content class="peer min-w-0 font-medium break-words empty:hidden"><ng-content />{{ text() }}</div>
+  <span class="hidden text-[var(--color-muted-foreground)] peer-empty:inline">
+    <span aria-hidden="true">—</span><span class="sr-only">Sin dato</span>
+  </span>
+  @if (copyable()) {
+    <button
+      type="button"
+      [class]="'peer-empty:hidden ' + copyClasses"
+      [attr.aria-label]="'Copiar ' + label()"
+      (click)="copy()"
+    >
+      @if (copied()) {
+        <ui-icon [icon]="iconCheck" size="13" />
+      } @else {
+        <ui-icon [icon]="iconCopy" size="13" />
+      }
+    </button>
+    <span class="sr-only" aria-live="polite">{{ copied() ? 'Copiado' : '' }}</span>
+  }
+</div>

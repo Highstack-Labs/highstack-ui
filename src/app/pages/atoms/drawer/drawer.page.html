@@ -1,14 +1,14 @@
-<div class="text-[var(--color-foreground)] font-sans antialiased">
+<div class="doc">
   <app-page-header section="Drawer" subtitle="Panel deslizante anclado a un borde. Ideal para navegación, filtros y formularios laterales." />
 
-  <div class="px-8 py-10">
-    <div class="mx-auto max-w-5xl">
-      <main class="space-y-24">
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
         <!-- Instalación -->
-        <section id="instalacion" class="space-y-4 scroll-mt-28">
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
           <div>
-            <h2 class="text-lg font-medium text-[var(--color-foreground)]">Instalación</h2>
-            <p class="mt-1 text-sm text-[var(--color-muted-foreground)]">
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">
               Importa el drawer y sus subcomponentes:
             </p>
           </div>
@@ -16,7 +16,7 @@
         </section>
 
         <!-- Básico -->
-        <app-demo-block id="basic" title="Básico" [code]="basicCode" class="block scroll-mt-28">
+        <app-demo-block tray id="basic" title="Básico" [code]="basicCode" class="block scroll-mt-20">
           <ui-button (click)="basicOpen.set(true)">Abrir panel</ui-button>
 
           <ui-drawer [(open)]="basicOpen" side="right">
@@ -31,14 +31,14 @@
               </div>
             </ui-drawer-content>
             <ui-drawer-footer>
-              <ui-button variant="ghost" (click)="basicOpen.set(false)">Cancelar</ui-button>
+              <ui-button variant="outline-destructive" (click)="basicOpen.set(false)">Cancelar</ui-button>
               <ui-button (click)="basicOpen.set(false)">Aplicar</ui-button>
             </ui-drawer-footer>
           </ui-drawer>
         </app-demo-block>
 
         <!-- Bordes -->
-        <app-demo-block id="sides" title="Bordes" [code]="sidesCode" class="block scroll-mt-28">
+        <app-demo-block tray id="sides" title="Bordes" [code]="sidesCode" class="block scroll-mt-20">
           <div class="flex flex-wrap gap-3">
             <ui-button size="sm" variant="outline" (click)="openWithSide('right')">right</ui-button>
             <ui-button size="sm" variant="outline" (click)="openWithSide('left')">left</ui-button>
@@ -63,7 +63,7 @@
         </app-demo-block>
 
         <!-- Con paneles flotantes -->
-        <app-demo-block id="overlays" title="Con paneles flotantes" [code]="overlaysCode" class="block scroll-mt-28">
+        <app-demo-block tray id="overlays" title="Con paneles flotantes" [code]="overlaysCode" class="block scroll-mt-20">
           <div class="space-y-3">
             <p class="text-sm text-[var(--color-muted-foreground)]">
               El drawer es el caso peor: su panel lleva
@@ -95,7 +95,7 @@
                 </div>
               </ui-drawer-content>
               <ui-drawer-footer>
-                <ui-button variant="ghost" (click)="overlaysOpen.set(false)">Cancelar</ui-button>
+                <ui-button variant="outline-destructive" (click)="overlaysOpen.set(false)">Cancelar</ui-button>
                 <ui-button (click)="overlaysOpen.set(false)">Guardar</ui-button>
               </ui-drawer-footer>
             </ui-drawer>
@@ -103,53 +103,11 @@
         </app-demo-block>
 
         <!-- API Reference -->
-        <section id="api" class="space-y-3 scroll-mt-28">
-          <h2 class="text-lg font-medium text-[var(--color-foreground)]">Propiedades (API Reference)</h2>
-          <div class="overflow-x-auto rounded-[var(--radius)] border border-[var(--color-border)]">
-            <table class="w-full text-left text-sm">
-              <thead class="bg-[var(--color-muted)] text-[var(--color-muted-foreground)]">
-                <tr>
-                  <th class="px-4 py-2.5 font-medium">Componente / Prop</th>
-                  <th class="px-4 py-2.5 font-medium">Tipo</th>
-                  <th class="px-4 py-2.5 font-medium">Default</th>
-                </tr>
-              </thead>
-              <tbody class="text-[var(--color-foreground)]">
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">ui-drawer · open</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">boolean (two-way [(open)])</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">false</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">ui-drawer · side</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">'right' | 'left' | 'top' | 'bottom'</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">'right'</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">ui-drawer · size</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">'sm' | 'md' | 'lg' | 'xl' | 'full'</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">'md'</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">ui-drawer · closeOnBackdrop / closeOnEscape / showClose</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">boolean</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">true</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">ui-drawer · (opened) / (closed)</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">output&lt;void&gt;</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">—</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">ui-drawer-header / -title / -description / -content / -footer</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">subcomponentes (opcionales)</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">—</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" [headers]="['Componente / Prop', 'Tipo', 'Por defecto']" />
         </section>
-      </main>
+      </div>
     </div>
   </div>
 </div>

@@ -1,0 +1,281 @@
+<!-- `is-wide`: una app necesita más ancho que un artículo, sin importar la preferencia del sitio. -->
+<div class="doc is-wide">
+  <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-3 pt-2 pb-3 sm:px-6">
+    <div>
+      <h1 class="text-sm font-medium">Demo</h1>
+      <p class="text-xs text-[var(--hs-muted)]">
+        Una app hecha con todos los componentes, e
+        <a
+          class="hs-focus rounded text-[var(--hs-accent)] underline underline-offset-4"
+          routerLink="/icons"
+          >iconos</a
+        >, del kit. Los datos son inventados.
+      </p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <ui-button size="sm" variant="outline" (click)="touring.set(true)"
+        >Hacer el recorrido</ui-button
+      >
+      <div role="group" aria-label="Tamaño de los componentes">
+        <ui-segmented
+          size="sm"
+          [options]="sizes"
+          [value]="size()"
+          (valueChange)="size.set($any($event))"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- La app. Desde tablet tiene alto propio y se desplaza por dentro, como una ventana. `clip` y no
+       `hidden`: así lo fijo de dentro sigue funcionando. -->
+  <div
+    class="hs-stage flex overflow-clip!"
+    [class]="
+      fullscreen()
+        ? 'fixed! inset-0 z-50 rounded-none! border-0!'
+        : 'mx-3 sm:mx-6 md:h-[calc(100dvh-8.5rem)] md:min-h-[36rem]'
+    "
+  >
+    <div data-tour="menu" class="flex">
+      <ui-sidebar ariaLabel="Secciones de la app" [(open)]="menuOpen" [(collapsed)]="collapsed">
+        <ui-dropdown slot="header">
+          <ui-button uiDropdownTrigger size="sm" variant="ghost" class="-ml-2">
+            <app-product-mark class="size-5!" [product]="product()" />
+            Highstack {{ product() }}
+            <ui-icon [icon]="icons.expand" size="11" />
+          </ui-button>
+          <ui-dropdown-label>Tus productos</ui-dropdown-label>
+          @for (p of products; track p.name) {
+            <ui-dropdown-item (select)="product.set(p.name)">
+              <app-product-mark slot="icon" class="size-6!" [product]="p.name" />
+              Highstack {{ p.name }}
+            </ui-dropdown-item>
+          }
+        </ui-dropdown>
+
+        <ui-sidebar-group>
+          <ui-sidebar-item label="Buscar" (select)="searching.set(true)">
+            <ui-icon slot="icon" [icon]="icons.search" />
+          </ui-sidebar-item>
+          <ui-sidebar-item label="Asistente" (select)="asking.set(true)">
+            <ui-icon slot="icon" [icon]="icons.assistant" />
+          </ui-sidebar-item>
+        </ui-sidebar-group>
+        <ui-sidebar-group label="Trabajo">
+          @for (s of work; track s.id) {
+            <ui-sidebar-item
+              [label]="s.label"
+              [active]="section() === s.id"
+              [badge]="s.id === 'clientes' ? customers.count() : ''"
+              (select)="section.set(s.id)"
+            >
+              <ui-icon slot="icon" [icon]="s.icon" />
+            </ui-sidebar-item>
+          }
+        </ui-sidebar-group>
+        <ui-sidebar-group label="Empresa">
+          @for (s of company; track s.id) {
+            <ui-sidebar-item
+              [label]="s.label"
+              [active]="section() === s.id"
+              (select)="section.set(s.id)"
+            >
+              <ui-icon slot="icon" [icon]="s.icon" />
+            </ui-sidebar-item>
+          }
+          <ui-sidebar-item label="Ajustes">
+            <ui-icon slot="icon" [icon]="icons.settings" />
+            @for (s of settings; track s.id) {
+              <ui-sidebar-item
+                [label]="s.label"
+                [active]="section() === 'ajustes' && settingsTab() === s.id"
+                (select)="openSettings(s.id)"
+              />
+            }
+          </ui-sidebar-item>
+        </ui-sidebar-group>
+        <!-- Los días de prueba y la firma de autoría -->
+        <div slot="footer" class="space-y-3 px-2.5 pb-1" [class.md:hidden]="collapsed()">
+          <div class="space-y-2">
+            <ui-progress size="sm" [value]="64" aria-label="Días de prueba usados" />
+            <p class="text-xs text-[var(--color-muted-foreground)]">Te quedan 5 días de prueba</p>
+          </div>
+          <p class="flex items-center gap-2 text-xs text-[var(--color-muted-foreground)]">
+            Built by <app-brand class="[&_img]:h-3" />
+          </p>
+        </div>
+      </ui-sidebar>
+    </div>
+
+    <div class="flex min-w-0 flex-1 flex-col">
+      <ui-navbar
+        class="shrink-0 md:[&>nav]:ml-auto md:[&>nav+div]:ml-0"
+        ariaLabel="App"
+        (menu)="menuOpen.set(true)"
+      >
+        <ui-breadcrumb slot="brand" class="min-w-0 whitespace-nowrap [&>ol]:flex-nowrap">
+          <ui-breadcrumb-item class="max-sm:hidden" link="/demo"
+            >Highstack {{ product() }}</ui-breadcrumb-item
+          >
+          <ui-breadcrumb-item>{{ sectionLabel() }}</ui-breadcrumb-item>
+        </ui-breadcrumb>
+
+        <ui-navbar-item class="max-lg:hidden" label="Novedades" (select)="showNews()" />
+        <ui-navbar-item class="max-lg:hidden" label="Tu opinión" (select)="askFeedback()" />
+
+        <ui-button
+          slot="actions"
+          class="max-[22.5rem]:hidden"
+          size="icon-sm"
+          variant="ghost"
+          data-tour="buscar"
+          uiTooltip="Buscar"
+          aria-label="Buscar en la app"
+          (click)="searching.set(true)"
+        >
+          <ui-icon [icon]="icons.search" />
+        </ui-button>
+        <ui-notification-center
+          slot="actions"
+          [(notifications)]="notifications"
+          (select)="say($event.title)"
+        />
+        <ui-button
+          slot="actions"
+          class="max-sm:hidden"
+          size="icon-sm"
+          variant="ghost"
+          [uiTooltip]="fullscreen() ? 'Salir de pantalla completa' : 'Pantalla completa'"
+          [aria-label]="fullscreen() ? 'Salir de pantalla completa' : 'Pantalla completa'"
+          (click)="toggleFullscreen()"
+        >
+          <ui-icon [icon]="fullscreen() ? icons.minimize : icons.maximize" />
+        </ui-button>
+        <ui-dropdown slot="actions" align="end">
+          <button
+            uiDropdownTrigger
+            type="button"
+            class="hs-focus cursor-pointer rounded-full"
+            aria-label="Tu cuenta"
+          >
+            <ui-avatar size="xs" name="Sara Gil" />
+          </button>
+          <ui-dropdown-label>Sara Gil</ui-dropdown-label>
+          <ui-dropdown-item (select)="openSettings()">Ajustes</ui-dropdown-item>
+          <ui-dropdown-item (select)="touring.set(true)">Ayuda</ui-dropdown-item>
+          <ui-dropdown-separator />
+          <ui-dropdown-item destructive (select)="say('Es una demo, no hay sesión que cerrar.')">
+            Cerrar sesión
+          </ui-dropdown-item>
+        </ui-dropdown>
+      </ui-navbar>
+
+      <!-- Contenido -->
+      <div class="ui-scroll min-h-0 flex-1 overflow-y-auto">
+        <div
+          class="mx-auto max-w-[84rem]"
+          [class]="size() === 'sm' ? 'space-y-4 p-4 ' + compact : 'space-y-6 p-4 sm:p-6'"
+        >
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 class="text-xl font-semibold tracking-tight">
+                {{ section() === 'resumen' ? greeting : sectionLabel() }}
+              </h2>
+              <p class="mt-1 text-sm text-[var(--color-muted-foreground)]">{{ about() }}</p>
+            </div>
+            <div class="flex gap-2">
+              @if (section() === 'resumen') {
+                <ui-button
+                  variant="outline"
+                  uiTooltip="Actualizar"
+                  aria-label="Actualizar"
+                  [size]="size() === 'sm' ? 'icon-sm' : 'icon'"
+                  (click)="refresh()"
+                >
+                  <ui-icon [icon]="icons.refresh" />
+                </ui-button>
+              }
+              @if (section() === 'agenda') {
+                <ui-button [size]="size()" (click)="newAppointment()"
+                  ><ui-icon [icon]="icons.plus" size="15" />Nueva cita</ui-button
+                >
+              } @else if (selling()) {
+                <ui-button-group data-tour="crear" ariaLabel="Crear">
+                  <ui-button [size]="size()" (click)="newCustomer()"
+                    ><ui-icon [icon]="icons.plus" size="15" />Nuevo cliente</ui-button
+                  >
+                  <ui-dropdown align="end">
+                    <ui-button
+                      uiDropdownTrigger
+                      aria-label="Crear otra cosa"
+                      [size]="size() === 'sm' ? 'icon-sm' : 'icon'"
+                    >
+                      <ui-icon [icon]="icons.expand" size="12" />
+                    </ui-button>
+                    <ui-dropdown-item (select)="newAppointment()">Nueva cita</ui-dropdown-item>
+                    <ui-dropdown-item (select)="section.set('mensajes')"
+                      >Nuevo mensaje</ui-dropdown-item
+                    >
+                  </ui-dropdown>
+                </ui-button-group>
+              }
+            </div>
+          </div>
+
+          <!-- Todas siguen montadas: al volver a una sección, lo que hiciste sigue ahí. -->
+          <app-demo-overview
+            class="block"
+            [hidden]="section() !== 'resumen'"
+            [size]="size()"
+            [refreshing]="refreshing()"
+          />
+          <app-demo-customers
+            #customers
+            class="block"
+            [hidden]="section() !== 'clientes'"
+            [size]="size()"
+            [(creating)]="creating"
+          />
+          <app-demo-sales class="block" [hidden]="section() !== 'ventas'" [size]="size()" />
+          <app-demo-messages class="block" [hidden]="section() !== 'mensajes'" [size]="size()" />
+          <app-demo-agenda
+            class="block"
+            [hidden]="section() !== 'agenda'"
+            [size]="size()"
+            [(creating)]="scheduling"
+          />
+          <app-demo-documents class="block" [hidden]="section() !== 'documentos'" [size]="size()" />
+          <app-demo-settings
+            class="block"
+            [hidden]="section() !== 'ajustes'"
+            [size]="size()"
+            [(tab)]="settingsTab"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-demo-assistant [size]="size()" [(open)]="asking" />
+
+<!-- Sin atajo: en este sitio, ⌘K ya abre el buscador de la documentación. -->
+<ui-command
+  placeholder="Busca un cliente o una acción…"
+  [hotkey]="false"
+  [items]="commands"
+  [(open)]="searching"
+  (run)="runCommand($event.id)"
+>
+  <ng-template let-item>
+    <ui-icon [icon]="iconFor(item.id)" />
+  </ng-template>
+</ui-command>
+
+<ui-tour
+  [size]="size()"
+  [steps]="tour"
+  [(open)]="touring"
+  (finished)="say('Ya conoces lo básico.')"
+/>

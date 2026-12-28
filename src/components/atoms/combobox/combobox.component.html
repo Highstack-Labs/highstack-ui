@@ -1,0 +1,163 @@
+@if (label()) {
+  <ui-label [for]="id()" [required]="required()">{{ label() }}</ui-label>
+}
+
+<div
+  #field
+  class="relative"
+  [class]="fieldClasses()"
+  (mousedown)="keepFocus($event)"
+  (click)="onFieldClick($event)"
+>
+  <div class="flex min-w-0 flex-1 flex-wrap items-center gap-1">
+    @if (tags().length) {
+      <!-- `contents`: la lista existe para el lector de pantalla sin alterar la fila. -->
+      <span role="list" aria-label="Elegidos" class="contents">
+        @for (tag of tags(); track tag.value; let i = $index) {
+          <span role="listitem" [class]="tagClasses()">
+            <span class="truncate">{{ tag.label }}</span>
+            <button
+              type="button"
+              data-tag
+              tabindex="-1"
+              [disabled]="!editable()"
+              [attr.aria-label]="'Quitar ' + tag.label"
+              [class]="removeClasses"
+              (click)="removeTag(i)"
+              (keydown)="onTagKeydown($event, i)"
+            >
+              <ui-icon [icon]="iconClose" size="10" />
+            </button>
+          </span>
+        }
+      </span>
+    }
+
+    <input
+      #box
+      type="text"
+      role="combobox"
+      autocomplete="off"
+      autocapitalize="none"
+      spellcheck="false"
+      aria-autocomplete="list"
+      aria-haspopup="listbox"
+      [id]="id()"
+      [placeholder]="tags().length ? '' : placeholder()"
+      [disabled]="isDisabled()"
+      [readonly]="readonly()"
+      [value]="text()"
+      [attr.aria-expanded]="open()"
+      [attr.aria-controls]="hasList() ? listboxId() : null"
+      [attr.aria-activedescendant]="activeId()"
+      [attr.aria-required]="required() || null"
+      [attr.aria-invalid]="hasError() || null"
+      [attr.aria-describedby]="describedById()"
+      [class]="boxClasses()"
+      (input)="onInput($event)"
+      (keydown)="onKeydown($event)"
+    />
+  </div>
+
+  @if (canClear()) {
+    <button
+      type="button"
+      data-clear
+      tabindex="-1"
+      aria-label="Borrar selección"
+      [class]="iconClasses"
+      (click)="clear()"
+    >
+      <ui-icon [icon]="iconClose" size="14" />
+    </button>
+  }
+  <button
+    type="button"
+    data-toggle
+    tabindex="-1"
+    aria-label="Mostrar opciones"
+    [disabled]="!editable()"
+    [class]="iconClasses"
+    (click)="toggle()"
+  >
+    <ui-icon
+      [icon]="iconChevronDown"
+      class="transition-transform motion-reduce:transition-none"
+      [class.rotate-180]="open()"
+    />
+  </button>
+
+  <span role="status" class="sr-only">{{ status() }}</span>
+
+  @if (open()) {
+    <!-- `mousedown` anulado: elegir o desplazar la lista no debe quitarle el foco al campo. -->
+    <div
+      #panel
+      uiOverlayPortal
+      tabindex="-1"
+      [class]="panelClasses"
+      (mousedown)="$event.preventDefault()"
+    >
+      @if (loading()) {
+        <p
+          class="flex items-center justify-center gap-2 px-2.5 py-5 text-sm text-[var(--color-muted-foreground)]"
+        >
+          <ui-spinner size="sm" aria-hidden="true" />{{ loadingMessage() }}
+        </p>
+      } @else if (visible().length) {
+        <div
+          role="listbox"
+          [id]="listboxId()"
+          [attr.aria-label]="label() || placeholder()"
+          [attr.aria-multiselectable]="multiple() || null"
+        >
+          @for (option of visible(); track option.value; let i = $index) {
+            <div
+              role="option"
+              [id]="optionId(i)"
+              [attr.data-active]="i === activeIndex() ? '' : null"
+              [attr.aria-selected]="selectedValues().includes(option.value)"
+              [attr.aria-disabled]="option.disabled || null"
+              [class]="optionClasses(option, i)"
+              (mousemove)="activeIndex.set(i)"
+              (click)="choose(option)"
+            >
+              <span class="min-w-0 flex-1">
+                <span class="block truncate">{{ option.label }}</span>
+                @if (option.description) {
+                  <span class="block truncate text-xs text-[var(--color-muted-foreground)]">{{
+                    option.description
+                  }}</span>
+                }
+              </span>
+              @if (selectedValues().includes(option.value)) {
+                <ui-icon
+                  [icon]="iconCheck"
+                  size="15"
+                  class="shrink-0 text-[color-mix(in_oklab,var(--color-primary),var(--color-foreground)_var(--primary-ink,0%))]"
+                />
+              }
+            </div>
+          }
+        </div>
+      } @else {
+        <p class="px-2.5 py-5 text-center text-sm text-[var(--color-muted-foreground)]">
+          {{ emptyText() }}
+        </p>
+      }
+    </div>
+  }
+</div>
+
+@if (errorMessage()) {
+  <p
+    [id]="describedById()"
+    class="mt-1.5 text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]"
+  >
+    {{ errorMessage() }}
+  </p>
+} @else if (hint()) {
+  <p [id]="describedById()" class="mt-1.5 text-xs text-[var(--color-muted-foreground)]">
+    {{ hint() }}
+  </p>
+}

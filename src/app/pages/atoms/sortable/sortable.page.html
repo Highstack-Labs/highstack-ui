@@ -1,0 +1,89 @@
+<div class="doc">
+  <app-page-header
+    section="Sortable"
+    subtitle="Una lista que se ordena arrastrando, con el ratón, el dedo o el teclado: prioridades, pasos, campos o columnas."
+  />
+
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">Importa la lista:</p>
+          </div>
+          <app-code-block [code]="importExample" lang="typescript" />
+        </section>
+
+        <app-demo-block
+          tray
+          id="basic"
+          title="Básico"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <ui-sortable class="max-w-md" ariaLabel="Pasos" [(items)]="steps" />
+        </app-demo-block>
+
+        <app-demo-block
+          tray
+          id="contenido"
+          title="Con tu contenido"
+          [code]="contentCode"
+          class="block scroll-mt-20"
+        >
+          <ui-sortable class="max-w-lg" ariaLabel="Prioridades" itemLabel="name" [(items)]="tasks">
+            <ng-template let-item let-i="index">
+              <div class="flex items-center gap-3 py-1">
+                <span class="w-4 text-[var(--color-muted-foreground)] tabular-nums">{{
+                  i + 1
+                }}</span>
+                <div class="min-w-0 flex-1">
+                  <p class="font-medium">{{ item.name }}</p>
+                  <p class="text-xs text-[var(--color-muted-foreground)]">{{ item.note }}</p>
+                </div>
+                <ui-badge size="sm" [color]="item.color">{{ item.area }}</ui-badge>
+              </div>
+            </ng-template>
+          </ui-sortable>
+        </app-demo-block>
+
+        <app-demo-block
+          tray
+          id="controles"
+          title="Pequeña, con controles dentro"
+          [code]="controlsCode"
+          class="block scroll-mt-20"
+        >
+          <ui-sortable
+            class="max-w-sm"
+            size="sm"
+            ariaLabel="Campos del formulario"
+            [(items)]="fields"
+          >
+            <ng-template let-item>
+              <div class="flex items-center justify-between gap-3">
+                <span class="font-medium">{{ item.label }}</span>
+                <ui-switch size="sm" label="Obligatorio" [checked]="item.required" />
+              </div>
+            </ng-template>
+          </ui-sortable>
+        </app-demo-block>
+
+        <section id="teclado" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Teclado</h2>
+          <p class="doc-p">Con el foco en el agarre de una fila:</p>
+          <app-api-table [headers]="['Tecla', 'Qué hace']" [rows]="keyRows" />
+        </section>
+
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" />
+          <p class="text-xs text-[var(--color-muted-foreground)]">
+            Para mover elementos entre varias listas, usa ui-kanban.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

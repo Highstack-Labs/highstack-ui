@@ -10,14 +10,27 @@ import {
 } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { IconComponent } from '../icon/icon.component';
+import { IconData } from '../icon/icons';
+import {
+  CONTROL_FOCUS,
+  SEGMENT_EDGE,
+  SEGMENT_IDLE,
+  SEGMENT_KEY,
+  SEGMENT_TRACK,
+} from '../../shared/field-styles';
 
-export type SegmentedSize = 'sm' | 'md';
+/** Mismas alturas que ui-button, para que alineen al ponerlos juntos. */
+export type SegmentedSize = 'xs' | 'sm' | 'md' | 'lg';
 
 export interface SegmentedOption {
   value: string;
   label: string;
-  /** SVG inline opcional mostrado a la izquierda del label. */
-  icon?: string;
+  /**
+   * Icono opcional a la izquierda del label: uno del set (`iconList`) o un SVG inline. El SVG se
+   * inserta tal cual, sin limpiar: escríbelo tú, nunca lo tomes de lo que escriba un usuario.
+   */
+  icon?: IconData | string;
   disabled?: boolean;
 }
 
@@ -35,6 +48,7 @@ let nextId = 0;
  */
 @Component({
   selector: 'ui-segmented',
+  imports: [IconComponent],
   templateUrl: './segmented.component.html',
   host: { class: 'block' },
   providers: [
@@ -83,9 +97,14 @@ export class SegmentedComponent implements ControlValueAccessor {
     this.errorMessage() || this.hint() ? `${this.id()}-desc` : null,
   );
 
-  /** Cache de SVGs saneados para no rehacer el trabajo en cada CD. */
+  protected iconData(icon: SegmentedOption['icon']): IconData | null {
+    return typeof icon === 'object' ? icon : null;
+  }
+
+  /** Cache de los SVG ya marcados como de confianza, para no rehacer el trabajo en cada CD. */
   private readonly safeIcons = new Map<string, SafeHtml>();
-  protected safeIcon(icon: string): SafeHtml {
+  protected safeIcon(icon: SegmentedOption['icon']): SafeHtml | null {
+    if (typeof icon !== 'string') return null;
     let safe = this.safeIcons.get(icon);
     if (!safe) {
       safe = this.sanitizer.bypassSecurityTrustHtml(icon);
@@ -96,14 +115,16 @@ export class SegmentedComponent implements ControlValueAccessor {
 
   protected readonly trackClasses = computed(() => {
     const sizeMap: Record<SegmentedSize, string> = {
-      sm: 'h-8 p-0.5 gap-0.5 text-xs rounded-lg',
-      md: 'h-9 p-1 gap-1 text-sm rounded-[10px]',
+      xs: 'h-6 p-px gap-px text-xs rounded-lg',
+      sm: 'h-8 p-0.5 gap-0.5 text-xs rounded-[10px]',
+      md: 'h-9 p-0.5 gap-0.5 text-sm rounded-xl',
+      lg: 'h-10 p-0.5 gap-0.5 text-sm rounded-[14px]',
     };
     const layout = this.fullWidth() ? 'flex w-full' : 'inline-flex';
-    const base = 'items-center border bg-[var(--color-muted)] transition-colors';
+    const base = `items-center transition-colors ${SEGMENT_TRACK}`;
     const state = this.hasError()
       ? 'border-[var(--color-destructive)]'
-      : 'border-transparent';
+      : SEGMENT_EDGE;
     const disabled = this.isDisabled() ? 'opacity-50 cursor-not-allowed' : '';
     return [layout, base, sizeMap[this.size()], state, disabled].join(' ');
   });
@@ -111,14 +132,19 @@ export class SegmentedComponent implements ControlValueAccessor {
   protected segmentClasses(option: SegmentedOption): string {
     const active = this.value() === option.value;
     const optDisabled = this.isDisabled() || !!option.disabled;
-    const base =
-      'inline-flex items-center justify-center gap-1.5 px-3 h-full rounded-[7px] font-medium whitespace-nowrap transition-all outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--color-ring)]/40';
+    const sizeMap: Record<SegmentedSize, string> = {
+      xs: 'gap-1 px-2 rounded-[6px]',
+      sm: 'gap-1.5 px-3 rounded-[7px]',
+      md: 'gap-1.5 px-3.5 rounded-[9px]',
+      lg: 'gap-2 px-4 rounded-[11px]',
+    };
+    const base = `inline-flex items-center justify-center h-full font-medium whitespace-nowrap transition-[color,background-color,border-color,opacity] ${CONTROL_FOCUS}`;
     const grow = this.fullWidth() ? 'flex-1' : '';
     const state = active
-      ? 'bg-[var(--color-background)] text-[var(--color-foreground)] shadow-sm'
-      : 'text-[var(--color-muted-foreground)] hover:text-[var(--color-foreground)]';
+      ? SEGMENT_KEY
+      : SEGMENT_IDLE;
     const disabled = optDisabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer';
-    return [base, grow, state, disabled].join(' ');
+    return [base, sizeMap[this.size()], grow, state, disabled].join(' ');
   }
 
   protected isOptionDisabled(option: SegmentedOption): boolean {

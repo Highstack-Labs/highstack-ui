@@ -1,0 +1,176 @@
+<div class="@container space-y-4">
+  <ui-loading-overlay
+    class="rounded-[18px]"
+    [active]="refreshing()"
+    label="Actualizando…"
+    variant="bars"
+  >
+    <!-- Una sola tira: el hueco de 1 px entre indicadores es la línea que los separa. -->
+    <div
+      class="grid grid-cols-2 gap-[var(--hairline,1px)] overflow-hidden rounded-[18px] border-[length:var(--hairline,1px)] border-[var(--color-border)] bg-[var(--color-border)] @3xl:grid-cols-4 [&>ui-stat]:rounded-none! [&>ui-stat]:border-0!"
+    >
+      @for (s of stats(); track s.label) {
+        <ui-stat
+          [label]="s.label"
+          [value]="s.value"
+          [change]="s.change"
+          [lowerIsBetter]="s.lowerIsBetter"
+        />
+      }
+    </div>
+  </ui-loading-overlay>
+
+  <div class="grid grid-cols-[minmax(0,1fr)] gap-4 @4xl:grid-cols-[minmax(0,1fr)_18rem]">
+    <ui-card>
+      <ui-card-content class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <ui-segmented size="sm" [options]="metrics" [(value)]="metric" />
+          <ui-date-range-picker
+            size="sm"
+            class="w-full sm:w-60"
+            [clearable]="false"
+            [presets]="ranges"
+            [(value)]="period"
+          />
+        </div>
+        <ui-line-chart
+          [ariaLabel]="chart().label + ' por día, junto al periodo anterior'"
+          [height]="size() === 'sm' ? 220 : 268"
+          [fromZero]="metric() !== 'clientes'"
+          [loading]="refreshing()"
+          [categories]="days()"
+          [series]="chart().series"
+          [formatValue]="chart().format"
+        />
+      </ui-card-content>
+    </ui-card>
+
+    <ui-card>
+      <ui-card-header>
+        <div class="flex items-center justify-between gap-3">
+          <ui-card-title>Para hoy</ui-card-title>
+          <span class="text-xs text-[var(--color-muted-foreground)] tabular-nums" aria-live="polite"
+            >{{ done().length }} de {{ tasks.length }}</span
+          >
+        </div>
+      </ui-card-header>
+      <ui-card-content class="flex flex-1 flex-col gap-4">
+        <div class="space-y-3">
+          @for (t of tasks; track t.id) {
+            <ui-checkbox
+              size="sm"
+              [label]="t.label"
+              [description]="t.detail"
+              [checked]="done().includes(t.id)"
+              (checkedChange)="toggleTask(t.id, $event)"
+            />
+          }
+        </div>
+        <div
+          class="mt-auto flex items-center gap-3 border-t-[length:var(--hairline,1px)] border-[var(--color-border)] pt-4"
+        >
+          <ui-progress-ring size="sm" [value]="72" aria-label="Meta del mes" />
+          <div>
+            <p class="text-sm font-medium">Meta del mes</p>
+            <p class="text-xs text-[var(--color-muted-foreground)]">Faltan $540</p>
+          </div>
+        </div>
+      </ui-card-content>
+    </ui-card>
+  </div>
+
+  <div class="grid grid-cols-[minmax(0,1fr)] gap-4 @3xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+    <ui-card>
+      <ui-card-header>
+        <ui-card-title>Ventas por producto</ui-card-title>
+        <ui-card-description>Los últimos seis meses, en dólares.</ui-card-description>
+      </ui-card-header>
+      <ui-card-content>
+        <ui-bar-chart
+          ariaLabel="Ventas por producto en los últimos seis meses"
+          stacked
+          [height]="size() === 'sm' ? 180 : 210"
+          [loading]="refreshing()"
+          [categories]="months"
+          [series]="sales"
+          [formatValue]="money"
+        />
+      </ui-card-content>
+    </ui-card>
+
+    <ui-card>
+      <ui-card-header>
+        <ui-card-title>Clientes por producto</ui-card-title>
+        <ui-card-description>Todos los de tu lista.</ui-card-description>
+      </ui-card-header>
+      <ui-card-content class="my-auto">
+        <ui-donut-chart
+          [size]="size()"
+          ariaLabel="Clientes por producto"
+          centerLabel="Clientes"
+          [loading]="refreshing()"
+          [segments]="customersByProduct"
+        />
+      </ui-card-content>
+    </ui-card>
+
+    <ui-card>
+      <ui-card-header>
+        <div class="flex items-center justify-between gap-3">
+          <ui-card-title>Actividad</ui-card-title>
+          <ui-avatar-group size="xs" [max]="3">
+            <ui-avatar size="xs" name="Sara Gil" />
+            <ui-avatar size="xs" name="Iván Peña" />
+            <ui-avatar size="xs" name="Ana Ruiz" />
+            <ui-avatar size="xs" name="Luis Mora" />
+          </ui-avatar-group>
+        </div>
+      </ui-card-header>
+      <ui-card-content>
+        <ui-timeline size="sm">
+          @for (a of activity; track a.title) {
+            <ui-timeline-item
+              [title]="a.title"
+              [time]="a.when"
+              [color]="a.color"
+              [pending]="a.pending"
+              >{{ a.detail }}</ui-timeline-item
+            >
+          }
+        </ui-timeline>
+      </ui-card-content>
+    </ui-card>
+
+    <ui-card>
+      <ui-card-header>
+        <ui-card-title>Puesta en marcha</ui-card-title>
+        <ui-card-description>Te falta poco para tener todo listo.</ui-card-description>
+      </ui-card-header>
+      <ui-card-content class="flex flex-1 flex-col justify-between gap-4">
+        <ui-stepper size="sm" variant="progress" [(active)]="step">
+          @for (s of steps; track s.label) {
+            <ui-step [label]="s.label">
+              <p class="mt-4 text-sm text-[var(--color-muted-foreground)]">{{ s.text }}</p>
+            </ui-step>
+          }
+        </ui-stepper>
+        <div class="flex justify-end gap-2">
+          <ui-button
+            size="sm"
+            variant="ghost"
+            [disabled]="step() === 0"
+            (click)="step.set(step() - 1)"
+            >Atrás</ui-button
+          >
+          <ui-button
+            size="sm"
+            variant="outline"
+            [disabled]="step() === 3"
+            (click)="step.set(step() + 1)"
+            >Continuar</ui-button
+          >
+        </div>
+      </ui-card-content>
+    </ui-card>
+  </div>
+</div>

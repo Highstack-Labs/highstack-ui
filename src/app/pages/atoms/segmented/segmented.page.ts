@@ -9,10 +9,13 @@ import {
 import { DemoBlockComponent } from '../../../shared/demo-block/demo-block.component';
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { PageNavService, PageSection } from '../../../shared/page-nav.service';
+import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.component';
+import { iconGrid, iconList } from '../../../../components/atoms/icon/icons';
 
 @Component({
   selector: 'app-segmented-page',
   imports: [
+    ApiTableComponent,
     PageHeaderComponent,
     SegmentedComponent,
     DemoBlockComponent,
@@ -36,12 +39,12 @@ export class SegmentedPage implements AfterViewInit {
     {
       value: 'list',
       label: 'Lista',
-      icon: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg>',
+      icon: iconList,
     },
     {
       value: 'grid',
       label: 'Cuadrícula',
-      icon: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>',
+      icon: iconGrid,
     },
   ];
 
@@ -73,6 +76,7 @@ export class SegmentedPage implements AfterViewInit {
   private readonly sections: PageSection[] = [
     { id: 'instalacion', label: 'Instalación' },
     { id: 'basic', label: 'Básico' },
+    { id: 'fondo-blanco', label: 'Sobre el fondo de la app' },
     { id: 'icons', label: 'Con íconos' },
     { id: 'sizes', label: 'Tamaños' },
     { id: 'full-width', label: 'Ancho completo' },
@@ -99,14 +103,16 @@ export class SegmentedPage implements AfterViewInit {
 <ui-segmented [options]="models" [(value)]="modelo" />`;
 
   readonly iconsCode = `vistas = [
-  { value: 'list', label: 'Lista', icon: '<svg>...</svg>' },
-  { value: 'grid', label: 'Cuadrícula', icon: '<svg>...</svg>' },
+  { value: 'list', label: 'Lista', icon: iconList },
+  { value: 'grid', label: 'Cuadrícula', icon: iconGrid },
 ];
 
 <ui-segmented [options]="vistas" [(value)]="vista" />`;
 
-  readonly sizesCode = `<ui-segmented size="sm" [options]="rango" [(value)]="r" />
-<ui-segmented size="md" [options]="rango" [(value)]="r" />`;
+  readonly sizesCode = `<ui-segmented size="xs" [options]="rango" [(value)]="r" />
+<ui-segmented size="sm" [options]="rango" [(value)]="r" />
+<ui-segmented size="md" [options]="rango" [(value)]="r" />
+<ui-segmented size="lg" [options]="rango" [(value)]="r" />`;
 
   readonly fullWidthCode = `<ui-segmented [fullWidth]="true" [options]="rango" [(value)]="r" />`;
 
@@ -140,4 +146,15 @@ miForm = form(this.model, (path) => {
 
   readonly signalFormsTemplate = `<!-- template -->
 <ui-segmented [formField]="miForm.modelo" [options]="models" />`;
+
+  protected readonly apiRows: ApiRow[] = [
+    ['value', 'string (model)', "''"],
+    ['options', 'SegmentedOption[] · { value, label, icon?, disabled? }', '[]'],
+    ['size', "'xs' | 'sm' | 'md' | 'lg'", "'md'"],
+    ['fullWidth', 'boolean', 'false'],
+    ['disabled', 'boolean', 'false'],
+    ['hint', 'string', '—'],
+    ['error', 'string', '—'],
+    ['required / invalid / touched / errors', 'estado de validación (Signal Forms)', '—'],
+  ];
 }

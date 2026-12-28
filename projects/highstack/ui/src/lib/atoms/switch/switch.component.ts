@@ -8,6 +8,7 @@ import {
   signal,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { CONTROL_EDGE, CONTROL_FOCUS_PEER, CONTROL_TRACK } from '../../shared/field-styles';
 
 export type SwitchSize = 'sm' | 'md';
 
@@ -42,26 +43,34 @@ export class SwitchComponent implements ControlValueAccessor {
 
   protected readonly trackClasses = computed(() => {
     const sizeMap: Record<SwitchSize, string> = {
-      sm: 'h-4 w-7',
-      md: 'h-5 w-9',
+      sm: 'h-5 w-9',
+      md: 'h-6 w-11',
     };
-    const base =
-      'relative shrink-0 inline-flex items-center rounded-full transition-colors outline-none peer-focus-visible:ring-[3px] peer-focus-visible:ring-[var(--color-ring)]/40';
+    const base = `relative block shrink-0 rounded-full transition-colors ${CONTROL_FOCUS_PEER}`;
     const state = this.checked()
-      ? 'bg-[var(--color-primary)]'
-      : 'bg-[var(--color-input)]';
+      ? 'border-[length:var(--hairline,1px)] border-[var(--color-primary)] bg-[var(--color-primary)]'
+      : `${CONTROL_TRACK} ${CONTROL_EDGE}`;
     const disabled = this.isDisabled() ? 'opacity-50' : '';
     return [base, sizeMap[this.size()], state, disabled].join(' ');
   });
 
   protected readonly thumbClasses = computed(() => {
-    // Tamaño del thumb y desplazamiento al activarse.
     const sm = this.size() === 'sm';
-    const dims = sm ? 'size-3' : 'size-4';
-    const off = 'translate-x-0.5';
-    const on = sm ? 'translate-x-3.5' : 'translate-x-4';
-    const base = 'inline-block rounded-full bg-white shadow-sm transition-transform';
-    return [base, dims, this.checked() ? on : off].join(' ');
+    const dims = sm ? 'h-3.5 w-[17px]' : 'h-[18px] w-[22px]';
+    // Medido desde el borde interior de la pista: el margen es igual en los dos extremos.
+    const position = !this.checked()
+      ? 'left-0.5'
+      : sm
+        ? 'left-[calc(100%-19px)]'
+        : 'left-[calc(100%-24px)]';
+    const base =
+      'absolute top-1/2 -translate-y-1/2 rounded-full transition-[left,background-color] duration-200 ease-out motion-reduce:transition-none';
+    // En oscuro, apagada va en gris: en blanco llamaría más la atención que encendida.
+    // Encendida toma el color de contraste del tema: con primarios claros, el blanco se perdería.
+    const state = this.checked()
+      ? 'bg-[var(--color-primary-foreground)]'
+      : 'bg-white in-[.dark]:bg-[oklch(0.7_0.01_286)]';
+    return [base, dims, position, state].join(' ');
   });
 
   // --- ControlValueAccessor ---

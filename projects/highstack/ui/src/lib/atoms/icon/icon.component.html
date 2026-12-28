@@ -1,0 +1,21 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  [attr.width]="size()"
+  [attr.height]="size()"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  [attr.stroke-width]="strokeWidth()"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  @if (icon().body; as body) {
+    <path [attr.d]="body" [attr.fill]="fill()" fill-opacity="0.2" />
+  }
+  @if (icon().detail; as detail) {
+    <path [attr.d]="detail" />
+  }
+  @if (icon().solid; as solid) {
+    <path [attr.d]="solid" fill="currentColor" stroke="none" />
+  }
+</svg>

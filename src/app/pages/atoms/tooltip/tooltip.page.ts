@@ -5,21 +5,37 @@ import { DemoBlockComponent } from '../../../shared/demo-block/demo-block.compon
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { PageNavService, PageSection } from '../../../shared/page-nav.service';
 import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
+import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.component';
+import { IconComponent } from '../../../../components/atoms/icon/icon.component';
+import { iconInfo, iconSettings, iconTrash } from '../../../../components/atoms/icon/icons';
 
 @Component({
   selector: 'app-tooltip-page',
-  imports: [PageHeaderComponent, TooltipDirective, ButtonComponent, DemoBlockComponent, CodeBlockComponent],
+  imports: [
+    IconComponent,
+    ApiTableComponent,
+    PageHeaderComponent,
+    TooltipDirective,
+    ButtonComponent,
+    DemoBlockComponent,
+    CodeBlockComponent,
+  ],
   templateUrl: './tooltip.page.html',
 })
 export class TooltipPage implements AfterViewInit {
+  protected readonly iconInfo = iconInfo;
+  protected readonly iconSettings = iconSettings;
+  protected readonly iconTrash = iconTrash;
+
   private readonly destroyRef = inject(DestroyRef);
   private readonly pageNav = inject(PageNavService);
 
   private readonly sections: PageSection[] = [
     { id: 'instalacion', label: 'Instalación' },
     { id: 'basic', label: 'Básico' },
+    { id: 'styles', label: 'Estilos' },
     { id: 'placement', label: 'Posiciones' },
-    { id: 'delay', label: 'Delay' },
+    { id: 'delay', label: 'Retraso' },
     { id: 'icons', label: 'En íconos' },
     { id: 'disabled', label: 'Deshabilitado' },
     { id: 'api', label: 'API' },
@@ -35,6 +51,9 @@ export class TooltipPage implements AfterViewInit {
 
   readonly basicCode = `<ui-button uiTooltip="Guardar cambios">Guardar</ui-button>`;
 
+  readonly variantCode = `<ui-button uiTooltip="Contrasta con la página">Oscuro</ui-button>
+<ui-button uiTooltip="Del color de las tarjetas" tooltipVariant="light">Claro</ui-button>`;
+
   readonly placementCode = `<ui-button uiTooltip="Arriba" tooltipPlacement="top">Top</ui-button>
 <ui-button uiTooltip="Abajo" tooltipPlacement="bottom">Bottom</ui-button>
 <ui-button uiTooltip="Izquierda" tooltipPlacement="left">Left</ui-button>
@@ -43,9 +62,17 @@ export class TooltipPage implements AfterViewInit {
   readonly delayCode = `<ui-button uiTooltip="Sin delay" [tooltipDelay]="0">Inmediato</ui-button>
 <ui-button uiTooltip="Medio segundo" [tooltipDelay]="500">500ms</ui-button>`;
 
-  readonly iconsCode = `<button uiTooltip="Más información" tooltipPlacement="right" class="...">
-  <svg><!-- ícono info --></svg>
-</button>`;
+  readonly iconsCode = `<ui-button size="icon" variant="outline" uiTooltip="Más información" tooltipPlacement="right">
+  <ui-icon [icon]="iconInfo" />
+</ui-button>`;
 
   readonly disabledCode = `<ui-button uiTooltip="No se muestra" [tooltipDisabled]="true">Sin tooltip</ui-button>`;
+
+  protected readonly apiRows: ApiRow[] = [
+    ['uiTooltip', 'string (texto; vacío = no muestra)', '—'],
+    ['tooltipPlacement', "'top' | 'bottom' | 'left' | 'right'", "'top'"],
+    ['tooltipVariant', "'dark' | 'light'", "'dark'"],
+    ['tooltipDelay', 'number (ms)', '300'],
+    ['tooltipDisabled', 'boolean', 'false'],
+  ];
 }

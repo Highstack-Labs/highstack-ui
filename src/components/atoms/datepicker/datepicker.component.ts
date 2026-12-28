@@ -22,6 +22,9 @@ import { formatForDisplay, isValidIso, parseLocalized } from '../calendar/date-u
 import { positionOverlay } from '../../shared/overlay-position';
 import { containsTarget } from '../../shared/overlay-container';
 import { OverlayPortalDirective } from '../../shared/overlay-portal.directive';
+import { PANEL_ENTER, PANEL_FLOAT } from '../../shared/panel-styles';
+import { IconComponent } from '../icon/icon.component';
+import { iconCalendar } from '../icon/icons';
 
 export type DatepickerSize = 'sm' | 'md' | 'lg';
 
@@ -44,13 +47,17 @@ let nextId = 0;
 @Component({
   selector: 'ui-datepicker',
   templateUrl: './datepicker.component.html',
-  imports: [InputComponent, CalendarComponent, OverlayPortalDirective],
+  imports: [IconComponent, InputComponent, CalendarComponent, OverlayPortalDirective],
   host: { class: 'block' },
   providers: [
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => DatepickerComponent), multi: true },
   ],
 })
 export class DatepickerComponent implements ControlValueAccessor {
+  protected readonly iconCalendar = iconCalendar;
+
+  protected readonly panelClasses = `fixed outline-none ${PANEL_ENTER} ${PANEL_FLOAT}`;
+
   /** Fecha en ISO 'YYYY-MM-DD', o '' si no hay. */
   readonly value = model<string>('');
 
@@ -244,8 +251,11 @@ export class DatepickerComponent implements ControlValueAccessor {
    * calendario. `readonly` sigue significando campo inerte: ni se teclea ni se
    * abre nada.
    */
-  protected onFieldClick() {
-    if (this.typeable()) return;
+  protected onFieldClick(event: MouseEvent) {
+    // La etiqueta y el mensaje también están dentro de ui-input. Pulsar la etiqueta ya hace clic en
+    // el campo por su cuenta: contarla aparte abriría el panel y lo cerraría en el mismo gesto.
+    const box = this.textInputEl()?.parentElement;
+    if (this.typeable() || !box?.contains(event.target as Node)) return;
     this.toggle();
   }
 
@@ -302,7 +312,9 @@ export class DatepickerComponent implements ControlValueAccessor {
     const trigger = this.el.nativeElement.querySelector('[data-trigger]') as HTMLElement | null;
     if (!panel || !trigger) return;
 
-    const t = trigger.getBoundingClientRect();
+    // Se ancla a la caja del campo y no al botón, que es más bajo: así el panel no pisa el borde.
+    const field = trigger.closest('ui-input')?.querySelector('input')?.parentElement ?? trigger;
+    const t = field.getBoundingClientRect();
     const p = panel.getBoundingClientRect();
     const placement = positionOverlay(
       { top: t.top, left: t.left, width: t.width, height: t.height },

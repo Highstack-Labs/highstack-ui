@@ -40,7 +40,7 @@ import { DialogService } from './dialog.service';
           @case ('component') {
             <!--
               Header automático: si pasas title/description en open(), se renderiza
-              con las mismas piezas que confirm/alert (incluye el hueco pr-12 para
+              con las mismas piezas que confirm/alert (incluye el hueco pr-16 para
               la X), así no tienes que escribirlo dentro del componente.
             -->
             @if (d.options.title || d.options.description) {
@@ -71,7 +71,7 @@ import { DialogService } from './dialog.service';
               <ui-modal-description>{{ d.confirm!.message }}</ui-modal-description>
             </ui-modal-header>
             <ui-modal-footer>
-              <ui-button variant="ghost" (click)="svc.dismiss(d.id, false)">
+              <ui-button variant="outline-destructive" (click)="svc.dismiss(d.id, false)">
                 {{ d.confirm!.cancelText ?? 'Cancelar' }}
               </ui-button>
               <ui-button

@@ -9,10 +9,12 @@ import { DemoBlockComponent } from '../../../shared/demo-block/demo-block.compon
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { PageNavService, PageSection } from '../../../shared/page-nav.service';
 import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
+import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.component';
 
 @Component({
   selector: 'app-popover-page',
   imports: [
+    ApiTableComponent,
     PageHeaderComponent,
     PopoverComponent,
     PopoverTriggerDirective,
@@ -63,4 +65,11 @@ export class PopoverPage implements AfterViewInit {
 <ui-popover side="bottom" align="start">…</ui-popover>
 <ui-popover side="bottom" align="center">…</ui-popover>
 <ui-popover side="bottom" align="end">…</ui-popover>`;
+
+  protected readonly apiRows: ApiRow[] = [
+    ['ui-popover · side', "'bottom' | 'top' | 'left' | 'right' (preferido; auto-flip)", "'bottom'"],
+    ['ui-popover · align', "'start' | 'center' | 'end' (preferido; auto-flip)", "'center'"],
+    ['[uiPopoverTrigger]', 'directiva en el elemento disparador', '—'],
+    ['contenido proyectado', 'cualquier HTML dentro de <ui-popover>', '—'],
+  ];
 }

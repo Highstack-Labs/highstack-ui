@@ -24,6 +24,9 @@
 /* Default theme tokens — override these in your app to re-theme. */
 @import './tokens.css';
 
+/* Barra de scroll: la clase `ui-scroll`. */
+@import './scroll.css';
+
 /*
  * Autofill del navegador.
  *

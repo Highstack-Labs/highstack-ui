@@ -1,0 +1,79 @@
+<div class="doc">
+  <app-page-header
+    section="Chat"
+    subtitle="Una conversación con su caja para escribir, entre personas o con una IA. Baja sola con cada mensaje nuevo."
+  />
+
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">Importa el chat y el tipo de sus mensajes:</p>
+          </div>
+          <app-code-block [code]="importExample" lang="typescript" />
+        </section>
+
+        <app-demo-block
+          tray
+          id="basic"
+          title="Básico"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <ui-chat
+            class="h-96 w-full max-w-md"
+            ariaLabel="Conversación con Ana Ruiz"
+            [messages]="messages()"
+            [typing]="typing()"
+            (send)="send($event)"
+            (retry)="resend($event)"
+          />
+        </app-demo-block>
+
+        <app-demo-block id="ai" title="Con una IA" [code]="aiCode" class="block scroll-mt-20">
+          <ui-chat
+            class="h-80 w-full max-w-md"
+            ariaLabel="Asistente"
+            placeholder="Pregúntale algo"
+            emptyMessage="Escribe una pregunta para empezar."
+            [messages]="answers()"
+            [busy]="answering()"
+            (send)="ask($event)"
+            (stop)="stopAnswer()"
+          >
+            <ui-button slot="actions" variant="ghost" size="icon" aria-label="Adjuntar un archivo">
+              <ui-icon [icon]="iconAttach" />
+            </ui-button>
+          </ui-chat>
+        </app-demo-block>
+
+        <app-demo-block
+          tray
+          id="small"
+          title="Pequeño y solo lectura"
+          [code]="smallCode"
+          class="block scroll-mt-20"
+        >
+          <ui-chat
+            class="h-60 w-full max-w-sm"
+            size="sm"
+            readonly
+            ariaLabel="Historial"
+            [messages]="history"
+          />
+        </app-demo-block>
+
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" />
+          <p class="text-xs text-[var(--color-muted-foreground)]">
+            Enter envía y Mayús + Enter baja de línea; en un teléfono se envía con el botón. El
+            texto nunca se interpreta como HTML.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

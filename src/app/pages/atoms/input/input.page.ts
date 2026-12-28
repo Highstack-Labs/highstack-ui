@@ -7,10 +7,16 @@ import { InputComponent } from '../../../../components/atoms/input/input.compone
 import { DemoBlockComponent } from '../../../shared/demo-block/demo-block.component';
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { PageNavService, PageSection } from '../../../shared/page-nav.service';
+import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.component';
+import { IconComponent } from '../../../../components/atoms/icon/icon.component';
+import { iconCheck, iconSearch } from '../../../../components/atoms/icon/icons';
 
 @Component({
   selector: 'app-input-page',
-  imports: [PageHeaderComponent, 
+  imports: [
+    IconComponent,
+    ApiTableComponent,
+    PageHeaderComponent,
     InputComponent,
     DemoBlockComponent,
     CodeBlockComponent,
@@ -20,6 +26,9 @@ import { PageNavService, PageSection } from '../../../shared/page-nav.service';
   templateUrl: './input.page.html',
 })
 export class InputPage implements AfterViewInit {
+  protected readonly iconCheck = iconCheck;
+  protected readonly iconSearch = iconSearch;
+
   private readonly destroyRef = inject(DestroyRef);
   private readonly pageNav = inject(PageNavService);
 
@@ -49,11 +58,12 @@ export class InputPage implements AfterViewInit {
   private readonly sections: PageSection[] = [
     { id: 'instalacion', label: 'Instalación' },
     { id: 'basic', label: 'Básico' },
-    { id: 'label-hint', label: 'Label y ayuda' },
+    { id: 'fondo-blanco', label: 'Sobre el fondo de la app' },
+    { id: 'label-hint', label: 'Etiqueta y ayuda' },
     { id: 'icons', label: 'Con íconos' },
     { id: 'sizes', label: 'Tamaños' },
     { id: 'states', label: 'Estados' },
-    { id: 'password', label: 'Password' },
+    { id: 'password', label: 'Contraseña' },
     { id: 'signal-forms', label: 'Signal Forms' },
     { id: 'reactive-forms', label: 'Reactive Forms' },
     { id: 'api', label: 'API' },
@@ -67,6 +77,10 @@ export class InputPage implements AfterViewInit {
   // --- Snippets ---
   readonly importExample = `import { InputComponent } from '@highstacklabs2026/ui';`;
 
+  readonly onWhiteCode = `<ui-input label="Nombre" placeholder="Nombre y apellido" />
+<ui-input label="Correo" type="email" value="correo@" error="Escribe un correo válido" />
+<ui-input label="Cuenta" value="No editable" [disabled]="true" />`;
+
   readonly basicCode = `<ui-input placeholder="Escribe algo..." [(value)]="texto" />`;
 
   readonly labelCode = `<ui-input
@@ -77,11 +91,11 @@ export class InputPage implements AfterViewInit {
 />`;
 
   readonly iconsCode = `<ui-input placeholder="Buscar...">
-  <svg slot="prefix"><!-- ícono lupa --></svg>
+  <ui-icon slot="prefix" [icon]="iconSearch" />
 </ui-input>
 
 <ui-input type="email" placeholder="tu@correo.com">
-  <svg slot="suffix"><!-- ícono check --></svg>
+  <ui-icon slot="suffix" [icon]="iconCheck" />
 </ui-input>`;
 
   readonly sizesCode = `<ui-input size="sm" placeholder="Small" />
@@ -132,4 +146,20 @@ form = new FormGroup({
     [error]="usernameError"
   />
 </form>`;
+
+  protected readonly apiRows: ApiRow[] = [
+    ['value', 'string (model)', "''"],
+    ['type', "'text' | 'email' | 'password' | 'number' | 'search' | 'tel' | 'url'", "'text'"],
+    ['size', "'sm' | 'md' | 'lg'", "'md'"],
+    ['label', 'string', '—'],
+    ['hint', 'string', '—'],
+    ['error', 'string', '—'],
+    ['disabled', 'boolean', 'false'],
+    ['readonly', 'boolean', 'false'],
+    ['required', 'boolean', 'false'],
+    ['passwordToggle', 'boolean: el ojito de type="password"', 'true'],
+    ['inputMode / autocomplete', 'string: teclado del móvil y autocompletado', '—'],
+    ['aria-label', 'string: nombre, si no hay label a la vista', '—'],
+    ['[slot=prefix] / [slot=suffix]', 'content projection (íconos)', '—'],
+  ];
 }

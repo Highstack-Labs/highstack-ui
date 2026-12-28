@@ -18,21 +18,7 @@
     <span [class]="selectedLabel() ? 'text-[var(--color-foreground)]' : 'text-[var(--color-muted-foreground)]'" class="truncate">
       {{ selectedLabel() || placeholder() }}
     </span>
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      class="shrink-0 text-[var(--color-muted-foreground)] transition-transform"
-      [class.rotate-180]="open()"
-    >
-      <path d="m6 9 6 6 6-6" />
-    </svg>
+    <ui-icon [icon]="iconChevronDown" class="shrink-0 text-[var(--color-muted-foreground)] transition-transform motion-reduce:transition-none" [class.rotate-180]="open()" />
   </button>
 
   <!--
@@ -47,9 +33,10 @@
     role="listbox"
     tabindex="-1"
     (keydown)="onPanelKeydown($event)"
-    class="fixed max-h-60 overflow-y-auto rounded-[var(--radius)] border border-[var(--color-border)] bg-[var(--color-background)] p-1 shadow-md transition-opacity duration-100 outline-none"
+    [class]="panelClasses"
     [class.hidden]="!open()"
     [class.opacity-0]="!ready()"
+    [class.-translate-y-1]="!ready()"
     [style.pointerEvents]="ready() ? 'auto' : 'none'"
   >
     <ng-content />
@@ -57,7 +44,7 @@
 </div>
 
 @if (errorMessage()) {
-  <p [id]="describedById()" class="mt-1.5 text-xs text-[var(--color-destructive)]">{{ errorMessage() }}</p>
+  <p [id]="describedById()" class="mt-1.5 text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]">{{ errorMessage() }}</p>
 } @else if (hint()) {
   <p [id]="describedById()" class="mt-1.5 text-xs text-[var(--color-muted-foreground)]">{{ hint() }}</p>
 }

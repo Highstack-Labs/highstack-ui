@@ -1,0 +1,281 @@
+/*
+ * Interfaz del showcase (menú, páginas, bloques de demo). Estilo plano con la
+ * marca Highstack Labs 4.3: grafito, hielo y el rosa de UI Kit, tipografía Geist.
+ *
+ * Solo afecta al sitio. Los componentes de la librería usan `--color-*`
+ * (tokens.css); aquí todo va con el prefijo `--hs-*` para que las demos se vean
+ * igual que en la app de quien instala el paquete.
+ */
+@font-face {
+  font-family: 'Geist';
+  src: url('/fonts/Geist.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('/fonts/GeistMono.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, Menlo, monospace;
+}
+
+:root {
+  --hs-canvas: #ebebf0;
+  --hs-window: #f8f8fb;
+  --hs-card: #ffffff;
+  --hs-well: #eeeef3;
+  --hs-tray: #eeeef2;
+  --hs-text: #1c1c24;
+  --hs-muted: #595966;
+  /* Rosa de UI Kit. El #ff94c2 del logo no se lee sobre claro: aquí va más profundo. */
+  --hs-accent: #b82468;
+  --hs-mark: #db3f87;
+
+  /* Grosor de las líneas: un píxel físico (--hairline, en tokens.css). Van como borde
+     real; dibujadas con sombra se difuminan en las esquinas. */
+  --hs-hair: var(--hairline);
+  --hs-line: rgb(28 28 36 / 0.088);
+
+  --hs-line-key: rgb(28 28 36 / 0.176);
+
+  --hs-ink: #1c1c24;
+}
+
+.dark {
+  --hs-canvas: #0f0f13;
+  --hs-window: #1a1a21;
+  --hs-card: #212129;
+  --hs-well: #131318;
+  /* Más oscuro que las tarjetas: así se despegan, igual que en claro. */
+  --hs-tray: #0f0f13;
+  --hs-text: #f8f9fc;
+  --hs-muted: #b8b8c7;
+  --hs-accent: #ff94c2;
+  --hs-mark: #ff94c2;
+
+  --hs-line: rgb(255 255 255 / 0.11);
+
+  --hs-line-key: rgb(255 255 255 / 0.15);
+
+  --hs-ink: #131318;
+  --hs-ink-line: var(--hs-line);
+}
+
+@layer components {
+  /* ---------- Superficies ---------- */
+  .hs-window {
+    background: var(--hs-window);
+    color: var(--hs-text);
+  }
+  /* En móvil la ventana ocupa toda la pantalla: sin borde. */
+  @media (width >= 64rem) {
+    .hs-window {
+      border: var(--hs-hair) solid var(--hs-line);
+    }
+  }
+  .hs-card {
+    border: var(--hs-hair) solid var(--hs-line);
+    background: var(--hs-card);
+    border-radius: 1rem;
+  }
+  .hs-focus:focus-visible {
+    outline: 2px solid var(--hs-mark);
+    outline-offset: 2px;
+  }
+
+  /* ---------- Menú ---------- */
+  .hs-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 1.75rem;
+    padding: 0 0.625rem;
+    border-radius: 0.5625rem;
+    font-size: 0.8125rem;
+    color: var(--hs-muted);
+    transition: color 0.12s ease;
+  }
+  /* Con el dedo hace falta más alto para no tocar el de al lado. */
+  @media (width < 64rem) {
+    .hs-nav-item {
+      min-height: 2.5rem;
+      font-size: 0.875rem;
+    }
+  }
+  .hs-nav-item:hover {
+    color: var(--hs-text);
+    background: color-mix(in srgb, var(--hs-text) 5%, transparent);
+  }
+  .hs-nav-item.is-active {
+    color: var(--hs-text);
+    font-weight: 500;
+    background: var(--hs-well);
+  }
+  /* Son muchas seguidas: con caja pesarían más que los nombres. Queda solo la palabra. */
+  .hs-nav-item ui-badge {
+    margin-left: auto;
+  }
+
+  /* ---------- Presentación de la portada ---------- */
+  .hs-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(2rem, 6vw, 4.5rem) clamp(1.5rem, 5vw, 3.5rem);
+    border: var(--hs-hair) solid var(--hs-line);
+    border-radius: 1.75rem;
+    background: var(--hs-card);
+  }
+  /* Símbolo: tres barras con las proporciones del logo (140 x 180). El radio va en cqi para crecer
+     con él. */
+  .hs-symbol {
+    position: relative;
+    flex-shrink: 0;
+    width: clamp(4.25rem, 20cqi, 10.5rem);
+    aspect-ratio: 140 / 180;
+  }
+  .hs-symbol i {
+    position: absolute;
+    width: 28.571%;
+    height: 50%;
+    border-radius: clamp(4px, 1.15cqi, 9px);
+    background: var(--hs-mark);
+    animation: hs-bar 900ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  }
+  .hs-symbol i:nth-child(1) {
+    height: 100%;
+  }
+  .hs-symbol i:nth-child(2) {
+    top: 25%;
+    left: 35.714%;
+    animation-delay: 90ms;
+  }
+  .hs-symbol i:nth-child(3) {
+    top: 50%;
+    left: 71.429%;
+    animation-delay: 180ms;
+  }
+  @keyframes hs-bar {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hs-symbol i {
+      animation: none;
+    }
+  }
+
+  /* ---------- Páginas ---------- */
+  .doc {
+    color: var(--hs-text);
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Ancho del contenido: centrado o, con `is-wide` en el contenedor, todo el disponible. */
+  .hs-measure {
+    max-width: 48rem;
+    transition: max-width 0.25s ease;
+  }
+  .is-wide .hs-measure {
+    max-width: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hs-measure {
+      transition: none;
+    }
+  }
+  .doc-stack > * + * {
+    margin-top: 2.75rem;
+  }
+  .doc-h2 {
+    font-size: 1rem;
+    line-height: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--hs-text);
+  }
+  .doc-p {
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    color: var(--hs-muted);
+    max-width: 65ch;
+  }
+  .doc-p strong {
+    font-weight: 600;
+    color: var(--hs-text);
+  }
+  .doc-code {
+    padding: 0.125rem 0.375rem;
+    border-radius: 0.375rem;
+    background: var(--hs-well);
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    color: var(--hs-text);
+  }
+  /* Escenario de las demos: fondo real de la librería, no el del sitio. */
+  .hs-stage {
+    border: var(--hs-hair) solid var(--hs-line);
+    background: var(--color-background);
+    color: var(--color-foreground);
+    border-radius: 1.125rem;
+  }
+  /* Bandeja gris: los botones claros se leen por contraste. */
+  .hs-stage.hs-tray {
+    background: var(--hs-tray);
+  }
+  /* En móvil, una demo más ancha que la pantalla se desplaza dentro de su caja. */
+  @media (width < 40rem) {
+    .hs-stage {
+      /* Gana a la utilidad `justify-center`: sin `safe`, lo que sobra a la izquierda no se alcanza. */
+      justify-content: safe center !important;
+      overflow-x: auto;
+    }
+    .hs-stage > * {
+      max-width: 100%;
+    }
+    /* Con scroll propio, la barra se fijaría a la caja y no a la pantalla. */
+    .hs-stage:has(ui-selection-bar) {
+      overflow-x: visible;
+    }
+  }
+
+  /* Bloque de código: placa de grafito. */
+  .hs-ink {
+    border: var(--hs-hair) solid var(--hs-ink-line, transparent);
+    background: var(--hs-ink);
+    color: #eeeef3;
+    border-radius: 1rem;
+  }
+}
+
+/* Párrafos sueltos de las páginas: van sobre la ventana, no dentro de una demo.
+   Fuera de @layer para ganar a la utilidad de color que ya traen. */
+.doc-stack > section > p {
+  color: var(--hs-muted);
+}
+
+/* Al cambiar de modo o de tema, la página entera se funde (ThemeService). */
+.hs-recolor *,
+.hs-recolor *::before,
+.hs-recolor *::after {
+  transition: none !important;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+}
+
+/* Fuera de @layer para ganar a las utilidades de ui-badge. */
+.hs-nav-item ui-badge > span {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--hs-accent);
+  font-weight: 400;
+}

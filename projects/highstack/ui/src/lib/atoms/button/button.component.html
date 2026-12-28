@@ -1,6 +1,8 @@
 <button
   [type]="type()"
   [disabled]="isDisabled()"
+  [attr.aria-label]="ariaLabel() || null"
+  [attr.aria-busy]="loading() || null"
   [class]="hostClasses()"
 >
   @if (loading()) {

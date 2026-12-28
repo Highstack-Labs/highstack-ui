@@ -1,0 +1,102 @@
+<div class="doc">
+  <app-page-header
+    section="Selection Bar"
+    subtitle="La barra que aparece al seleccionar elementos de una lista, con las acciones para todos a la vez."
+  />
+
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">Importa la barra:</p>
+          </div>
+          <app-code-block [code]="importExample" lang="typescript" />
+        </section>
+
+        <app-demo-block
+          tray
+          id="basic"
+          title="Básico"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <div class="flex w-full flex-col gap-3">
+            <ui-table
+              selectable
+              rowKey="id"
+              ariaLabel="Facturas"
+              [data]="invoices"
+              [columns]="columns"
+              [(selectedKeys)]="basic"
+            />
+            <ui-selection-bar [count]="basic().length" (clear)="basic.set([])">
+              <ui-button size="sm" variant="ghost">Exportar</ui-button>
+              <ui-button size="sm" variant="outline-destructive">Eliminar</ui-button>
+            </ui-selection-bar>
+          </div>
+        </app-demo-block>
+
+        <app-demo-block
+          tray
+          id="todos"
+          title="Elegir todos, también los de otras páginas"
+          [code]="allCode"
+          class="block scroll-mt-20"
+        >
+          <div class="flex w-full flex-col gap-3">
+            <ui-table
+              selectable
+              rowKey="id"
+              ariaLabel="Facturas, página 1"
+              [data]="firstPage"
+              [columns]="columns"
+              [(selectedKeys)]="paged"
+            />
+            <ui-selection-bar
+              [count]="paged().length"
+              [total]="invoices.length"
+              (selectAll)="selectAll()"
+              (clear)="paged.set([])"
+            >
+              <ui-button size="sm" variant="ghost">Marcar como pagadas</ui-button>
+            </ui-selection-bar>
+          </div>
+        </app-demo-block>
+
+        <app-demo-block
+          id="en-su-sitio"
+          title="En su sitio y pequeña"
+          [code]="inlineCode"
+          class="block scroll-mt-20"
+        >
+          <ui-selection-bar
+            size="sm"
+            [sticky]="false"
+            [count]="photos()"
+            [formatCount]="photosText"
+            (clear)="photos.set(0)"
+          >
+            <ui-button size="xs" variant="ghost">Mover</ui-button>
+            <ui-button size="xs" variant="ghost">Descargar</ui-button>
+          </ui-selection-bar>
+          @if (!photos()) {
+            <ui-button size="sm" variant="outline" (click)="photos.set(4)"
+              >Seleccionar 4 fotos</ui-button
+            >
+          }
+        </app-demo-block>
+
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" />
+          <p class="text-xs text-[var(--color-muted-foreground)]">
+            Ponla después de la lista y dentro del mismo contenedor. Si ese contenedor recorta lo
+            que sobresale (overflow), la barra no puede quedarse visible abajo.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
