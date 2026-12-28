@@ -80,7 +80,7 @@ export class ToastPage implements AfterViewInit {
   }
 
   // --- Snippets ---
-  readonly importExample = `import { ToastService } from '@highstacklabs2026/ui';
+  readonly importExample = `import { ToastService } from '@highstacklabs2026/ui/toast';
 
 // en cualquier componente
 private toast = inject(ToastService);`;

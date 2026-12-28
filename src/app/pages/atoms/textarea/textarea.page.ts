@@ -51,7 +51,7 @@ export class TextareaPage implements AfterViewInit {
     this.destroyRef.onDestroy(() => this.pageNav.stopSpy());
   }
 
-  readonly importExample = `import { TextareaComponent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { TextareaComponent } from '@highstacklabs2026/ui/textarea';`;
 
   readonly basicCode = `<ui-textarea
   label="Biografía"

@@ -56,7 +56,7 @@ export class SignaturePage implements AfterViewInit {
   ];
 
   // --- Snippets ---
-  readonly importExample = `import { SignatureComponent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { SignatureComponent } from '@highstacklabs2026/ui/signature';`;
 
   readonly basicCode = `<ui-signature label="Firma del cliente" required [(value)]="firma" />
 

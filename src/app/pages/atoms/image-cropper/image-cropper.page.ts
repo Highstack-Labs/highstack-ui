@@ -59,7 +59,7 @@ export class ImageCropperPage implements AfterViewInit {
   ];
 
   // --- Snippets ---
-  readonly importExample = `import { ImageCropperComponent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { ImageCropperComponent } from '@highstacklabs2026/ui/image-cropper';`;
 
   readonly basicCode = `<ui-image-cropper #recorte shape="round" [src]="archivo()" />
 <ui-button [disabled]="!recorte.ready()" (click)="guardar(recorte)">Guardar</ui-button>

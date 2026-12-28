@@ -29,6 +29,11 @@ A change to one must be copied to the other, and a **new** component also needs 
 export in `projects/highstack/ui/src/public-api.ts`. Nothing enforces this — they
 drift silently.
 
+Every component also has **its own entry point** (`@highstacklabs2026/ui/button`), listed in the
+`exports` of `projects/highstack/ui/package.json` under the name of its folder. It points at the
+component's file, or at one in `src/entry-points/` when it publishes several. A new component, or a
+new file exported from `public-api.ts`, goes there too: `entry-points.spec.ts` fails otherwise.
+
 The same applies to `AI-USAGE-GUIDE.md`: edit the root copy, then `cp` it to
 `public/` (the showcase's `/ai-guide` page fetches the `public/` one).
 

@@ -1,5 +1,13 @@
 # Cambios
 
+## 2.1.0
+
+### Cada componente, por separado
+
+- **Una entrada por componente:** `@highstacklabs2026/ui/button`, `@highstacklabs2026/ui/table`… Con ellas, cada pantalla de tu app carga solo los componentes que usa. Desde la entrada general, en cambio, casi toda la librería puede acabar en la carga inicial. En una app real, la carga inicial bajó de 887 a 587 kB.
+- **No rompe nada:** `@highstacklabs2026/ui` sigue publicando lo mismo. Puedes cambiar los imports poco a poco, empezando por los archivos que cargan al arrancar (`app.config.ts`, el componente raíz).
+- El nombre de la entrada es el del componente sin `ui-`. Las piezas van con su componente: `CardHeaderComponent` en `card`, `OptionComponent` en `select`.
+
 ## 2.0.0
 
 Rediseño completo de la librería, 39 componentes nuevos y modo oscuro revisado.

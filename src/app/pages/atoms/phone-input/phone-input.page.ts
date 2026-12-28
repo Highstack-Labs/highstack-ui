@@ -79,7 +79,7 @@ export class PhoneInputPage implements AfterViewInit {
   }
 
   // --- Snippets ---
-  readonly importExample = `import { PhoneInputComponent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { PhoneInputComponent } from '@highstacklabs2026/ui/phone-input';`;
 
   readonly basicCode = `<ui-phone-input
   label="Teléfono"

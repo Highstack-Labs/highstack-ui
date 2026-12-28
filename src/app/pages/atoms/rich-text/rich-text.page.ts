@@ -46,7 +46,7 @@ export class RichTextPage implements AfterViewInit {
   ];
 
   // --- Snippets ---
-  readonly importExample = `import { RichTextComponent, RichTextViewComponent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { RichTextComponent, RichTextViewComponent } from '@highstacklabs2026/ui/rich-text';`;
 
   readonly basicCode = `<ui-rich-text label="Notas" placeholder="Escribe aquí…" [(value)]="notas" />
 

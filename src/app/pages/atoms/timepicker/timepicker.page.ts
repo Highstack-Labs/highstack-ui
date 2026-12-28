@@ -93,7 +93,7 @@ export class TimepickerPage implements AfterViewInit {
   }
 
   // --- Snippets ---
-  readonly importExample = `import { TimepickerComponent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { TimepickerComponent } from '@highstacklabs2026/ui/timepicker';`;
 
   readonly basicCode = `<ui-timepicker
   label="Hora de la cita"

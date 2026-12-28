@@ -59,7 +59,7 @@ export class NumberInputPage implements AfterViewInit {
   }
 
   // --- Snippets ---
-  readonly importExample = `import { NumberInputComponent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { NumberInputComponent } from '@highstacklabs2026/ui/number-input';`;
 
   readonly basicCode = `<!-- cantidad = signal<number | null>(1) -->
 <ui-number-input

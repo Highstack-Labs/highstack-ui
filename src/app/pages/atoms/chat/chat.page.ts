@@ -141,7 +141,7 @@ export class ChatPage implements AfterViewInit {
   ];
 
   // --- Snippets ---
-  readonly importExample = `import { ChatComponent, ChatMessage } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { ChatComponent, ChatMessage } from '@highstacklabs2026/ui/chat';`;
 
   readonly basicCode = `<!-- El chat ocupa el alto que le des -->
 <ui-chat class="h-96" [messages]="mensajes()" [typing]="escribe()" (send)="enviar($event)" (retry)="reintentar($event)" />

@@ -54,7 +54,7 @@ export class AvatarPage implements AfterViewInit {
   }
 
   // --- Snippets ---
-  readonly importExample = `import { AvatarComponent, AvatarGroupComponent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { AvatarComponent, AvatarGroupComponent } from '@highstacklabs2026/ui/avatar';`;
 
   readonly basicCode = `<!-- Con imagen -->
 <ui-avatar src="/foto.jpg" name="Juan Díaz" />

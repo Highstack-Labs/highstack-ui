@@ -59,7 +59,7 @@ export class SidebarPage implements AfterViewInit {
   SidebarComponent,
   SidebarGroupComponent,
   SidebarItemComponent,
-} from '@highstacklabs2026/ui';`;
+} from '@highstacklabs2026/ui/sidebar';`;
 
   readonly basicCode = `<div class="flex h-dvh">
   <ui-sidebar [(open)]="menu" [(collapsed)]="collapsed">

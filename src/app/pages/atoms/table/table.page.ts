@@ -151,7 +151,7 @@ export class TablePage implements AfterViewInit {
     this.destroyRef.onDestroy(() => this.pageNav.stopSpy());
   }
 
-  readonly importExample = `import { TableComponent, TableCellDirective, TableColumn } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { TableComponent, TableCellDirective, TableColumn } from '@highstacklabs2026/ui/table';`;
 
   readonly conceptColumns = `// 1) Defines las columnas como un ARRAY (conciso, automático).
 //    'field' soporta paths anidados con punto: 'direccion.ciudad'.

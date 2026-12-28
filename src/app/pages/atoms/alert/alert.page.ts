@@ -42,7 +42,7 @@ export class AlertPage implements AfterViewInit {
   }
 
   // --- Snippets ---
-  readonly importExample = `import { AlertComponent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { AlertComponent } from '@highstacklabs2026/ui/alert';`;
 
   readonly typesCode = `<ui-alert type="info">Mensaje informativo.</ui-alert>
 <ui-alert type="success">Operación completada.</ui-alert>

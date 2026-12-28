@@ -54,7 +54,7 @@ export class DateTimePickerPage implements AfterViewInit {
   });
 
   // --- Snippets ---
-  readonly importExample = `import { DateTimePickerComponent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { DateTimePickerComponent } from '@highstacklabs2026/ui/date-time-picker';`;
 
   readonly basicCode = `<ui-date-time-picker label="Cita" defaultTime="09:00" [(value)]="cita" />
 

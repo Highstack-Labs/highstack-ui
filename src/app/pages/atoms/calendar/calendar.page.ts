@@ -51,7 +51,7 @@ export class CalendarPage implements AfterViewInit {
   }
 
   // --- Snippets ---
-  readonly importExample = `import { CalendarComponent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { CalendarComponent } from '@highstacklabs2026/ui/calendar';`;
 
   readonly basicCode = `<ui-calendar [(value)]="fecha" />
 

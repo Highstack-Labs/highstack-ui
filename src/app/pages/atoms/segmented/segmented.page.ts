@@ -92,7 +92,7 @@ export class SegmentedPage implements AfterViewInit {
   }
 
   // --- Snippets ---
-  readonly importExample = `import { SegmentedComponent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { SegmentedComponent } from '@highstacklabs2026/ui/segmented';`;
 
   readonly basicCode = `models = [
   { value: 'gpt', label: 'GPT-4' },

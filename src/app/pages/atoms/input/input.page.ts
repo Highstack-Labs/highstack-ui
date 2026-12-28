@@ -75,7 +75,7 @@ export class InputPage implements AfterViewInit {
   }
 
   // --- Snippets ---
-  readonly importExample = `import { InputComponent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { InputComponent } from '@highstacklabs2026/ui/input';`;
 
   readonly onWhiteCode = `<ui-input label="Nombre" placeholder="Nombre y apellido" />
 <ui-input label="Correo" type="email" value="correo@" error="Escribe un correo válido" />

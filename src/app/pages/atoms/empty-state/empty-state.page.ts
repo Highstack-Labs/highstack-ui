@@ -54,7 +54,7 @@ export class EmptyStatePage implements AfterViewInit {
   }
 
   // --- Snippets ---
-  readonly importExample = `import { EmptyStateComponent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { EmptyStateComponent } from '@highstacklabs2026/ui/empty-state';`;
 
   readonly basicCode = `<ui-empty-state
   title="Aún no tienes clientes"

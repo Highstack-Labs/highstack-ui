@@ -89,7 +89,7 @@ export class TourPage implements AfterViewInit {
   ];
 
   // --- Snippets ---
-  readonly importExample = `import { TourComponent, TourStep } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { TourComponent, TourStep } from '@highstacklabs2026/ui/tour';`;
 
   readonly basicCode = `<ui-input data-tour="buscar" placeholder="Buscar clientes" />
 <ui-button data-tour="crear">Nuevo cliente</ui-button>

@@ -61,7 +61,7 @@ export class CheckboxPage implements AfterViewInit {
   }
 
   // --- Snippets ---
-  readonly importExample = `import { CheckboxComponent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { CheckboxComponent } from '@highstacklabs2026/ui/checkbox';`;
 
   readonly onWhiteCode = `<ui-checkbox label="Recordarme" [checked]="true" />
 <ui-checkbox label="Recibir novedades" />`;

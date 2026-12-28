@@ -46,7 +46,7 @@ export class TabsPage implements AfterViewInit {
   }
 
   // --- Snippets ---
-  readonly importExample = `import { TabsComponent, TabComponent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { TabsComponent, TabComponent } from '@highstacklabs2026/ui/tabs';`;
 
   readonly underlineCode = `<ui-tabs [(value)]="activa">
   <ui-tab value="cuenta" label="Cuenta">Contenido de cuenta…</ui-tab>

@@ -38,7 +38,7 @@ export class ColorPickerPage implements AfterViewInit {
   ];
 
   // --- Snippets ---
-  readonly importExample = `import { ColorPickerComponent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { ColorPickerComponent } from '@highstacklabs2026/ui/color-picker';`;
 
   readonly basicCode = `<ui-color-picker label="Color de la etiqueta" [presets]="sugeridos" [(value)]="color" />
 

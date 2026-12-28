@@ -71,7 +71,7 @@ export class SchedulerPage implements AfterViewInit {
   ];
 
   // --- Snippets ---
-  readonly importExample = `import { SchedulerComponent, SchedulerEvent } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { SchedulerComponent, SchedulerEvent } from '@highstacklabs2026/ui/scheduler';`;
 
   readonly basicCode = `<ui-scheduler [events]="citas()" (eventSelect)="abrir($event)" (slotSelect)="nueva($event)" />
 

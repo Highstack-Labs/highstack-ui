@@ -78,7 +78,7 @@ export class FileUploadPage implements AfterViewInit {
   }
 
   // --- Snippets ---
-  readonly importExample = `import { FileUploadComponent, FileUploadState } from '@highstacklabs2026/ui';`;
+  readonly importExample = `import { FileUploadComponent, FileUploadState } from '@highstacklabs2026/ui/file-upload';`;
 
   readonly basicCode = `<ui-file-upload
   label="Contrato"

@@ -84,7 +84,7 @@ export class DonutChartPage implements AfterViewInit {
   }
 
   // --- Snippets ---
-  readonly importExample = `import { DonutChartComponent, DonutSegment } from '@highstacklabs2026/ui';
+  readonly importExample = `import { DonutChartComponent, DonutSegment } from '@highstacklabs2026/ui/donut-chart';
 
 productos: DonutSegment[] = [
   { name: 'CRM', value: 124 },
