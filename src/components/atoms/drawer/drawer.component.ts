@@ -243,6 +243,6 @@ export class DrawerContentComponent {}
 @Component({
   selector: 'ui-drawer-footer',
   template: `<ng-content />`,
-  host: { class: 'flex items-center justify-end gap-2.5 px-6' },
+  host: { class: 'flex items-center justify-end gap-2 px-6' },
 })
 export class DrawerFooterComponent {}

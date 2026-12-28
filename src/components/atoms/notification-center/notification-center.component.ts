@@ -1,7 +1,7 @@
 import { Component, computed, input, model, output, signal, viewChild } from '@angular/core';
 import { CONTROL_FOCUS } from '../../shared/field-styles';
 import { PANEL_DIVIDER, PANEL_ITEM_HOVER } from '../../shared/panel-styles';
-import { TONE, TONE_GLOSS, Tone } from '../../shared/tone-styles';
+import { TONE, TONE_SOLID, Tone } from '../../shared/tone-styles';
 import { ButtonComponent } from '../button/button.component';
 import { EmptyStateComponent } from '../empty-state/empty-state.component';
 import { IconComponent } from '../icon/icon.component';
@@ -98,6 +98,6 @@ export class NotificationCenterComponent {
   protected readonly headerClasses = `-mx-4 border-b-[length:var(--hairline,1px)] px-4 pb-3 ${PANEL_DIVIDER}`;
   protected dotClasses(item: NotificationItem) {
     const tone: Tone = item.color ?? 'primary';
-    return `mt-1.5 size-2 shrink-0 rounded-full ${item.read ? 'invisible' : `${TONE[tone]} ${TONE_GLOSS}`}`;
+    return `mt-1.5 size-2 shrink-0 rounded-full ${item.read ? 'invisible' : `${TONE[tone]} ${TONE_SOLID}`}`;
   }
 }

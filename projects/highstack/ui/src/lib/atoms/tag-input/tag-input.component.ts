@@ -145,11 +145,11 @@ export class TagInputComponent extends FieldBase<string[]> implements ControlVal
     };
     const edge = this.message()
       ? 'border-[var(--color-destructive)]'
-      : `${FIELD_EDGE} focus-within:border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_32%)]`;
+      : `${FIELD_EDGE} focus-within:border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_45%)]`;
     const state = this.isDisabled()
       ? 'cursor-not-allowed opacity-50 bg-[var(--color-muted)]/40'
       : 'cursor-text';
-    return `flex flex-wrap items-center gap-1.5 transition-[border-color,box-shadow] focus-within:shadow-[0_1px_2px_rgb(0_0_0/0.035),0_3px_8px_-3px_rgb(0_0_0/0.07)] ${FIELD_WELL} ${sizes[this.size()]} ${edge} ${state}`;
+    return `flex flex-wrap items-center gap-1.5 transition-[border-color] ${FIELD_WELL} ${sizes[this.size()]} ${edge} ${state}`;
   });
 
   writeValue(value: string[] | null): void {

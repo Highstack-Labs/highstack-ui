@@ -1,12 +1,12 @@
 import { Component, booleanAttribute, computed, input, output } from '@angular/core';
 import { CONTROL_FOCUS } from '../../shared/field-styles';
-import { TONE, TONE_GLOSS, TONE_PLAIN, TONE_SOFT, TONE_TEXT, Tone } from '../../shared/tone-styles';
+import { TONE, TONE_SOLID, TONE_PLAIN, TONE_SOFT, TONE_TEXT, Tone } from '../../shared/tone-styles';
 import { IconComponent } from '../icon/icon.component';
 import { iconClose } from '../icon/icons';
 
 /**
  * `soft`: teñido del color. `plain`: claro, solo el punto o el ícono lleva color.
- * `solid`: relleno brillante. `outline`: solo contorno. `glass`: translúcido, para imágenes.
+ * `solid`: relleno pleno. `outline`: solo contorno. `glass`: translúcido, para imágenes.
  */
 export type BadgeVariant = 'solid' | 'soft' | 'plain' | 'outline' | 'glass';
 export type BadgeColor = 'primary' | 'secondary' | 'info' | 'success' | 'warning' | 'destructive';
@@ -15,11 +15,11 @@ export type BadgeSize = 'sm' | 'md';
 const FINISH: Record<BadgeVariant, string> = {
   soft: `${TONE_TEXT} ${TONE_SOFT}`,
   plain: TONE_PLAIN,
-  solid: TONE_GLOSS,
+  solid: TONE_SOLID,
   outline: `${TONE_TEXT} border-[length:var(--hairline,1px)] border-[color-mix(in_oklab,var(--tone)_55%,transparent)]`,
   // Texto blanco en todos: siempre va sobre una imagen o un fondo con color.
   glass:
-    'border-[length:var(--hairline,1px)] border-white/35 bg-[color-mix(in_oklab,var(--glass,var(--tone))_42%,rgb(255_255_255/0.16))] text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_1px_2px_rgb(0_0_0/0.07)] backdrop-blur-md',
+    'border-[length:var(--hairline,1px)] border-white/35 bg-[color-mix(in_oklab,var(--glass,var(--tone))_42%,rgb(255_255_255/0.16))] text-white backdrop-blur-md',
 };
 
 /**
@@ -63,7 +63,7 @@ export class BadgeComponent {
   /** En los acabados claros el punto lleva el color puro; en los rellenos, el del texto. */
   protected readonly dotClasses = computed(() => {
     const filled = this.variant() === 'solid' || this.variant() === 'glass';
-    return `size-1.5 shrink-0 rounded-full ${filled ? 'bg-current' : 'bg-[var(--tone)] bg-[image:radial-gradient(circle_at_35%_25%,rgb(255_255_255/0.5),transparent_60%)]'}`;
+    return `size-1.5 shrink-0 rounded-full ${filled ? 'bg-current' : 'bg-[var(--tone)]'}`;
   });
 
   /** `contents` deja el ícono en la fila sin agregar un hueco cuando no hay ninguno. */

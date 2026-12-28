@@ -6,7 +6,6 @@ import { CONTROL_FOCUS } from '../../shared/field-styles';
 import {
   PANEL_DIVIDER,
   PANEL_ITEM_ACTIVE,
-  PANEL_REST,
   PANEL_SURFACE,
 } from '../../shared/panel-styles';
 import { ButtonComponent } from '../button/button.component';
@@ -79,7 +78,7 @@ export class NavbarComponent {
   protected readonly hostClasses = computed(() => {
     const surface =
       this.variant() === 'floating'
-        ? `m-2.5 rounded-[18px] ${PANEL_SURFACE} ${PANEL_REST}`
+        ? `m-2.5 rounded-[18px] ${PANEL_SURFACE}`
         : `border-b-[length:var(--hairline,1px)] bg-[var(--color-background)] text-[var(--color-foreground)] ${PANEL_DIVIDER}`;
     const place = this.sticky()
       ? `sticky z-30 ${this.variant() === 'floating' ? 'top-2.5' : 'top-0'}`

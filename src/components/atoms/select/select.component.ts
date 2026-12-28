@@ -119,10 +119,10 @@ export class SelectComponent implements ControlValueAccessor {
       lg: 'h-10 px-3.5 text-base rounded-[14px]',
     };
     const base =
-      `flex w-full items-center justify-between gap-2 transition-[color,background-color,border-color,box-shadow,opacity] outline-none cursor-pointer text-left ${FIELD_WELL}`;
+      `flex w-full items-center justify-between gap-2 transition-[color,background-color,border-color,opacity] outline-none cursor-pointer text-left ${FIELD_WELL}`;
     const state = this.hasError()
-      ? 'border-[var(--color-destructive)] focus-visible:shadow-[0_1px_2px_rgb(0_0_0/0.035),0_3px_8px_-3px_rgb(0_0_0/0.07)] aria-expanded:shadow-[0_1px_2px_rgb(0_0_0/0.035),0_3px_8px_-3px_rgb(0_0_0/0.07)]'
-      : `${FIELD_EDGE} focus-visible:border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_32%)] aria-expanded:border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_32%)] focus-visible:shadow-[0_1px_2px_rgb(0_0_0/0.035),0_3px_8px_-3px_rgb(0_0_0/0.07)] aria-expanded:shadow-[0_1px_2px_rgb(0_0_0/0.035),0_3px_8px_-3px_rgb(0_0_0/0.07)]`;
+      ? 'border-[var(--color-destructive)]'
+      : `${FIELD_EDGE} focus-visible:border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_45%)] aria-expanded:border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_45%)]`;
     const disabled = this.isDisabled()
       ? 'opacity-50 cursor-not-allowed bg-[var(--color-muted)]/40'
       : '';

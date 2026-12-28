@@ -60,7 +60,7 @@ describe('LineChartComponent', () => {
     expect(c.el.querySelector('[role=status]')!.textContent).toBe('Mié: Ingresos 50');
   });
 
-  it('la sombra es opcional y baja hasta el cero, también con negativos', () => {
+  it('el área es opcional y baja hasta el cero, también con negativos', () => {
     expect(create().el.querySelector('[data-area]')).toBeNull();
     const c = create({ area: true, series: [{ name: 'Saldo', data: [-100, 100, 50, 0] }] });
     expect(c.el.querySelector('[data-area]')!.getAttribute('d')).toContain('V50H');
@@ -83,11 +83,6 @@ describe('LineChartComponent', () => {
     const two = create({ series: [INCOME, { name: 'Gastos', data: [1] }] });
     expect(two.el.querySelector('ui-chart-legend')).not.toBeNull();
     expect(color(two, 1)).toBe('var(--chart-2)');
-  });
-
-  it('dos gráficas con sombra no comparten su degradado', () => {
-    const id = () => create({ area: true }).el.querySelector('linearGradient')!.id;
-    expect(id()).not.toBe(id());
   });
 
   it('lleva la tabla de datos, y dice cuando está vacía o cargando', () => {

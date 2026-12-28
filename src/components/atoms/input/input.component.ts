@@ -107,11 +107,11 @@ export class InputComponent implements ControlValueAccessor {
       lg: 'h-10 px-3.5 gap-2 text-base rounded-[14px]',
     };
 
-    const base = `flex items-center transition-[color,background-color,border-color,box-shadow,opacity] ${FIELD_WELL}`;
+    const base = `flex items-center transition-[color,background-color,border-color,opacity] ${FIELD_WELL}`;
 
     const state = this.hasError()
-      ? 'border-[var(--color-destructive)] focus-within:shadow-[0_1px_2px_rgb(0_0_0/0.035),0_3px_8px_-3px_rgb(0_0_0/0.07)]'
-      : `${FIELD_EDGE} focus-within:border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_32%)] focus-within:shadow-[0_1px_2px_rgb(0_0_0/0.035),0_3px_8px_-3px_rgb(0_0_0/0.07)]`;
+      ? 'border-[var(--color-destructive)]'
+      : `${FIELD_EDGE} focus-within:border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_45%)]`;
 
     const disabled = this.isDisabled()
       ? 'opacity-50 cursor-not-allowed bg-[var(--color-muted)]/40'

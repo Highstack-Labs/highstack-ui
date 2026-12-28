@@ -8,6 +8,11 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import {
+  AccordionComponent,
+  AccordionItemComponent,
+} from '../../../components/atoms/accordion/accordion.component';
+import { AlertComponent } from '../../../components/atoms/alert/alert.component';
 import { AvatarComponent } from '../../../components/atoms/avatar/avatar.component';
 import { BadgeComponent } from '../../../components/atoms/badge/badge.component';
 import { ButtonComponent } from '../../../components/atoms/button/button.component';
@@ -66,12 +71,16 @@ import {
   WeeklyHoursComponent,
 } from '../../../components/atoms/weekly-hours/weekly-hours.component';
 import { FakeUploads } from '../../shared/fake-uploads';
-import { DemoSize } from './demo-data';
+import { ProductMarkComponent } from '../../shared/brand/product-mark.component';
+import { DemoSize, PRODUCTS } from './demo-data';
 
 /** Ajustes: perfil y plan, avisos, color de marca y seguridad, cada cosa en su pestaña. */
 @Component({
   selector: 'app-demo-settings',
   imports: [
+    AccordionComponent,
+    AccordionItemComponent,
+    AlertComponent,
     AvatarComponent,
     BadgeComponent,
     ButtonComponent,
@@ -97,6 +106,7 @@ import { DemoSize } from './demo-data';
     ModalHeaderComponent,
     ModalTitleComponent,
     OtpInputComponent,
+    ProductMarkComponent,
     ProgressComponent,
     RadioComponent,
     RadioGroupComponent,
@@ -130,6 +140,8 @@ export class DemoSettingsComponent {
 
   protected readonly uploads = new FakeUploads();
   protected readonly saving = signal(false);
+  protected readonly products = PRODUCTS;
+  protected readonly showNotice = signal(true);
   protected readonly planOpen = signal(false);
   protected readonly plan = signal('Pro');
   /** Plan marcado en el modal; solo se aplica al confirmar. */

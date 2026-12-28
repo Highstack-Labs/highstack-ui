@@ -1,12 +1,15 @@
 import { Component, DestroyRef, computed, inject, input, signal } from '@angular/core';
 import { AvatarComponent } from '../../../components/atoms/avatar/avatar.component';
 import { ButtonComponent } from '../../../components/atoms/button/button.component';
-import { CardComponent, CardContentComponent } from '../../../components/atoms/card/card.component';
 import { ChatComponent, ChatMessage } from '../../../components/atoms/chat/chat.component';
+import {
+  DataItemComponent,
+  DataListComponent,
+} from '../../../components/atoms/data-list/data-list.component';
 import { IconComponent } from '../../../components/atoms/icon/icon.component';
 import { iconAttach } from '../../../components/atoms/icon/icons';
 import { ToastService } from '../../../components/atoms/toast/toast.service';
-import { CUSTOMERS, DemoSize } from './demo-data';
+import { CUSTOMERS, DemoSize, emailOf } from './demo-data';
 
 /** Mensajes: una conversación por cliente. Las respuestas son simuladas. */
 @Component({
@@ -14,43 +17,50 @@ import { CUSTOMERS, DemoSize } from './demo-data';
   imports: [
     AvatarComponent,
     ButtonComponent,
-    CardComponent,
-    CardContentComponent,
     ChatComponent,
+    DataItemComponent,
+    DataListComponent,
     IconComponent,
   ],
   template: `
-    <ui-card>
-      <ui-card-content
-        class="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-[13rem_minmax(0,1fr)]"
+    <!-- Bandeja de tres paneles: conversaciones, la abierta y quién es. -->
+    <div class="@container">
+      <div
+        class="grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-[18px] border-[length:var(--hairline,1px)] border-[var(--color-border)] divide-[var(--color-border)] max-md:divide-y-[length:var(--hairline,1px)] md:h-[34rem] md:grid-cols-[15rem_minmax(0,1fr)] md:divide-x-[length:var(--hairline,1px)] @4xl:grid-cols-[15rem_minmax(0,1fr)_16rem]"
       >
         <div
           role="group"
           aria-label="Conversaciones"
-          class="flex gap-1 max-md:flex-wrap md:flex-col"
+          class="ui-scroll space-y-0.5 overflow-y-auto p-2"
         >
           @for (person of people; track person.name) {
             <button
               type="button"
-              class="hs-focus flex cursor-pointer items-center gap-2.5 rounded-xl px-2.5 py-2 text-left transition-colors hover:bg-[var(--color-accent)]"
+              class="hs-focus flex w-full cursor-pointer items-center gap-2 rounded-xl px-2.5 py-2 text-left transition-colors hover:bg-[var(--color-accent)]"
               [class.bg-[var(--color-accent)]]="current() === person.name"
               [attr.aria-pressed]="current() === person.name"
-              (click)="current.set(person.name)"
+              (click)="open(person.name)"
             >
               <ui-avatar [size]="size() === 'sm' ? 'xs' : 'sm'" [name]="person.name" />
-              <span class="min-w-0">
+              <span class="min-w-0 flex-1">
                 <span class="block truncate text-sm font-medium">{{ person.name }}</span>
                 <span class="block truncate text-xs text-[var(--color-muted-foreground)]">{{
-                  person.company
+                  lastOf(person.name)
                 }}</span>
               </span>
+              @if (unread().includes(person.name)) {
+                <span class="size-1.5 shrink-0 rounded-full bg-[var(--color-primary)]"
+                  ><span class="sr-only">Sin leer</span></span
+                >
+              }
             </button>
           }
         </div>
+
         <!-- Una conversación nueva para cada cliente: así no hereda el borrador ni la posición. -->
         @for (name of [current()]; track name) {
           <ui-chat
-            class="h-96"
+            class="p-3 max-md:h-96"
             [size]="size()"
             [ariaLabel]="'Conversación con ' + name"
             [messages]="messages()"
@@ -68,8 +78,22 @@ import { CUSTOMERS, DemoSize } from './demo-data';
             </ui-button>
           </ui-chat>
         }
-      </ui-card-content>
-    </ui-card>
+
+        @if (customer(); as c) {
+          <div class="ui-scroll overflow-y-auto p-4 max-md:hidden @max-4xl:hidden">
+            <ui-avatar [name]="c.name" />
+            <p class="mt-3 text-sm font-medium">{{ c.name }}</p>
+            <p class="text-xs text-[var(--color-muted-foreground)]">{{ c.company }}</p>
+            <ui-data-list class="mt-4 block" size="sm" layout="stacked" divided>
+              <ui-data-item label="Producto" [value]="'Highstack ' + c.product" />
+              <ui-data-item label="Estado" [value]="c.status" />
+              <ui-data-item label="Al mes" [value]="'$' + c.amount" />
+              <ui-data-item label="Correo" [value]="emailOf(c)" copyable />
+            </ui-data-list>
+          </div>
+        }
+      </div>
+    </div>
   `,
 })
 export class DemoMessagesComponent {
@@ -96,6 +120,18 @@ export class DemoMessagesComponent {
     ),
   );
   protected readonly messages = computed(() => this.all()[this.current()]);
+  protected readonly customer = computed(() => this.people.find((p) => p.name === this.current()));
+  protected readonly emailOf = emailOf;
+
+  /** Conversaciones con algo nuevo; abrirlas las marca como leídas. */
+  protected readonly unread = signal<readonly string[]>(this.people.slice(1, 3).map((p) => p.name));
+  protected open(name: string) {
+    this.current.set(name);
+    this.unread.update((names) => names.filter((n) => n !== name));
+  }
+  protected lastOf(name: string): string {
+    return this.all()[name].at(-1)?.text ?? '';
+  }
 
   constructor() {
     inject(DestroyRef).onDestroy(() => this.timers.forEach(clearTimeout));

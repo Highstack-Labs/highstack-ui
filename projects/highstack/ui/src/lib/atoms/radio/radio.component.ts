@@ -148,7 +148,7 @@ export class RadioComponent {
   protected readonly checked = computed(() => this.group.value() === this.value());
   protected readonly isDisabled = computed(() => this.group.isDisabled() || this.disabled());
 
-  /** Hueco redondo donde encaja la esfera. */
+  /** Hueco redondo donde va el punto. */
   protected readonly circleClasses = computed(() => {
     const sizeMap: Record<RadioSize, string> = { sm: 'size-4.5', md: 'size-5.5' };
     const base = `flex shrink-0 items-center justify-center rounded-full transition-[border-color,opacity] ${CONTROL_SOCKET} ${CONTROL_FOCUS_PEER}`;
@@ -157,7 +157,7 @@ export class RadioComponent {
     return [base, sizeMap[this.group.size()], edge, disabled].join(' ');
   });
 
-  /** Esfera brillante de la opción elegida. Siempre está, para que al cambiar aparezca creciendo. */
+  /** Punto de la opción elegida. Siempre está, para que al cambiar aparezca creciendo. */
   protected readonly dotClasses = computed(() => {
     const sizeMap: Record<RadioSize, string> = { sm: 'size-2.5', md: 'size-3' };
     const state = this.checked() ? 'scale-100 opacity-100' : 'scale-40 opacity-0';
@@ -166,10 +166,10 @@ export class RadioComponent {
 
   protected readonly cardClasses = computed(() => {
     const base =
-      'rounded-[var(--radius)] border-[length:var(--hairline,1px)] p-4 transition-[background-color,border-color,box-shadow,opacity]';
+      'rounded-[var(--radius)] border-[length:var(--hairline,1px)] p-4 transition-[background-color,border-color,opacity]';
     const state = this.checked()
-      ? 'border-[var(--color-primary)] bg-[color-mix(in_oklab,color-mix(in_oklab,var(--color-background),white_6%),var(--color-primary)_4%)] shadow-[0_1px_2px_rgb(0_0_0/0.035),0_3px_8px_-3px_rgb(0_0_0/0.07)]'
-      : `${FIELD_EDGE} bg-[color-mix(in_oklab,var(--color-background),white_6%)] hover:bg-[color-mix(in_oklab,var(--color-background),white_9%)] hover:shadow-[0_1px_2px_rgb(0_0_0/0.035)]`;
+      ? 'border-[var(--color-primary)] bg-[color-mix(in_oklab,color-mix(in_oklab,var(--color-background),white_6%),var(--color-primary)_4%)]'
+      : `${FIELD_EDGE} bg-[color-mix(in_oklab,var(--color-background),white_6%)] hover:bg-[color-mix(in_oklab,var(--color-background),white_9%)]`;
     const disabled = this.isDisabled() ? 'opacity-50' : '';
     return [base, state, disabled].join(' ');
   });

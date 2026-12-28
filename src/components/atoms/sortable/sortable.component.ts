@@ -17,7 +17,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { CONTROL_FOCUS } from '../../shared/field-styles';
-import { PANEL_REST, PANEL_SURFACE } from '../../shared/panel-styles';
+import { FLOAT_SHADOW, PANEL_SURFACE } from '../../shared/panel-styles';
 import { IconComponent } from '../icon/icon.component';
 import { iconDrag } from '../icon/icons';
 import { RowBox, moveItem, rowShift, rowTarget } from './sortable';
@@ -357,10 +357,10 @@ export class SortableComponent<T> {
         lifted.offset === null
           ? 'ring-1 ring-[color-mix(in_oklab,var(--color-primary)_55%,transparent)]'
           : '';
-      return `${this.rowBase()} relative z-10 [--panel-lift:10%] shadow-[0_10px_22px_-12px_rgb(16_16_30/0.22)] ${ring}`;
+      return `${this.rowBase()} relative z-10 [--panel-lift:10%] ${FLOAT_SHADOW} ${ring}`;
     }
     const slide = lifted ? 'transition-[translate] duration-200 ease-out' : '';
-    return `${this.rowBase()} ${PANEL_REST} ${slide} motion-reduce:transition-none`;
+    return `${this.rowBase()} ${slide} motion-reduce:transition-none`;
   }
 }
 

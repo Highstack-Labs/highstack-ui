@@ -1,4 +1,4 @@
-<div class="h-dvh bg-[image:var(--hs-canvas)] lg:p-3">
+<div class="h-dvh bg-[var(--hs-canvas)] lg:p-3">
   <div class="hs-window flex h-full overflow-hidden lg:rounded-[1.75rem]">
     <!-- Fondo del menú en móvil -->
     @if (menuOpen()) {
@@ -58,7 +58,6 @@
                 @if (item.isNew) {
                   <ui-badge size="sm">New</ui-badge>
                 }
-                <app-icon name="chevron" [size]="12" class="hs-nav-chevron" />
               </a>
             }
           </div>
@@ -73,7 +72,7 @@
     <!-- Contenido -->
     <main #content id="app-content" class="min-w-0 flex-1 overflow-y-auto" [class.is-wide]="wide()">
       <div
-        class="sticky top-0 z-20 flex h-14 items-center gap-2 sm:gap-3 bg-linear-to-b from-[var(--hs-window)] from-70% to-transparent px-4 sm:px-8"
+        class="sticky top-0 z-20 flex h-14 items-center gap-2 sm:gap-3 bg-[var(--hs-window)] px-4 sm:px-8"
       >
         <ui-button
           variant="outline"
@@ -229,7 +228,3 @@
 >
   <ng-template let-item><app-icon [name]="commandIcon(item)" [size]="16" /></ng-template>
 </ui-command>
-
-@if (canCompare) {
-  <app-version-compare />
-}

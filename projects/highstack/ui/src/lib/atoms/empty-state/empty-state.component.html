@@ -1,6 +1,5 @@
 <!-- Medidas en `em`: la ilustración entera crece con el tamaño de letra de su contenedor. -->
 <div aria-hidden="true" [class]="artClasses()">
-  <div [class]="haloClasses"></div>
   @for (side of ['left', 'right']; track side) {
     <div [class]="side === 'left' ? leftCardClasses : rightCardClasses">
       <span [class]="lineClasses + ' w-3/5'"></span>

@@ -1,12 +1,4 @@
-import {
-  Component,
-  ElementRef,
-  computed,
-  inject,
-  isDevMode,
-  signal,
-  viewChild,
-} from '@angular/core';
+import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
@@ -31,7 +23,6 @@ import { IconComponent, IconName } from '../shared/icon/icon.component';
 import { PageNavService } from '../shared/page-nav.service';
 import { ThemeScopeDirective } from '../shared/theme-scope.directive';
 import { ThemeId, ThemeService } from '../shared/theme.service';
-import { VersionCompareComponent } from '../shared/version-compare/version-compare.component';
 import { NAV, filterNav } from './nav';
 
 /** Recuerda entre visitas si el contenido va centrado o a todo el ancho. */
@@ -58,7 +49,6 @@ const WIDE_KEY = 'hs-content-wide';
     InputComponent,
     ThemeScopeDirective,
     TooltipDirective,
-    VersionCompareComponent,
   ],
   templateUrl: './shell.html',
   host: {
@@ -75,8 +65,6 @@ export class Shell {
   private readonly content = viewChild.required<ElementRef<HTMLElement>>('content');
 
   protected readonly version = '2.0.0';
-  /** Comparador con el sitio original: solo en desarrollo. */
-  protected readonly canCompare = isDevMode();
 
   protected readonly menuOpen = signal(false);
   protected readonly query = signal('');

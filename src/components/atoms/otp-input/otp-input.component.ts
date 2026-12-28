@@ -214,15 +214,12 @@ export class OtpInputComponent implements ControlValueAccessor {
       md: 'h-11 w-10 text-lg rounded-xl',
       lg: 'h-13 w-12 text-xl rounded-[14px]',
     };
-    const lift = active
-      ? '-translate-y-0.5 shadow-[0_1px_2px_rgb(0_0_0/0.035),0_3px_8px_-3px_rgb(0_0_0/0.07)]!'
-      : '';
     const edge = this.hasError()
       ? 'border-[var(--color-destructive)]'
       : active
-        ? 'border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_32%)]'
+        ? 'border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_60%)]'
         : FIELD_EDGE;
-    return `relative flex min-w-0 shrink items-center justify-center font-semibold text-[var(--color-foreground)] transition-[border-color,box-shadow,translate] duration-200 ease-[cubic-bezier(0.3,1.4,0.5,1)] motion-reduce:transition-none ${FIELD_WELL} ${sizeMap[this.size()]} ${edge} ${lift}`;
+    return `relative flex min-w-0 shrink items-center justify-center font-semibold text-[var(--color-foreground)] transition-colors ${FIELD_WELL} ${sizeMap[this.size()]} ${edge}`;
   }
 
   /** Lleva el foco al código, por ejemplo al abrir la ventana que lo pide. */

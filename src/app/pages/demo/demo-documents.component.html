@@ -6,7 +6,7 @@
       <ui-card-header>
         <ui-card-title>Carpetas</ui-card-title>
       </ui-card-header>
-      <ui-card-content class="space-y-5">
+      <ui-card-content class="space-y-4">
         <ui-tree ariaLabel="Carpetas" [nodes]="folders" [(selected)]="folder" [(expanded)]="open" />
         <div class="space-y-2">
           <ui-progress size="sm" [value]="64" aria-label="Espacio usado" />
@@ -23,7 +23,7 @@
             <ui-button uiPopoverTrigger size="sm" variant="outline">
               <ui-icon [icon]="icons.share" size="15" />Compartir
             </ui-button>
-            <div class="space-y-3.5">
+            <div class="space-y-3">
               <ui-switch
                 size="sm"
                 label="Cualquiera con el enlace"
@@ -122,7 +122,7 @@
           </div>
         } @else {
           <ui-rich-text-view [html]="note()" />
-          <div class="flex flex-wrap gap-1.5">
+          <div class="flex flex-wrap gap-2">
             @for (tag of tags(); track tag) {
               <ui-badge size="sm" variant="plain">{{ tag }}</ui-badge>
             }

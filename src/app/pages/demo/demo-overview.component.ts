@@ -1,10 +1,5 @@
 import { Component, computed, input, signal } from '@angular/core';
 import {
-  AccordionComponent,
-  AccordionItemComponent,
-} from '../../../components/atoms/accordion/accordion.component';
-import { AlertComponent } from '../../../components/atoms/alert/alert.component';
-import {
   AvatarComponent,
   AvatarGroupComponent,
 } from '../../../components/atoms/avatar/avatar.component';
@@ -17,60 +12,57 @@ import {
   CardHeaderComponent,
   CardTitleComponent,
 } from '../../../components/atoms/card/card.component';
+import { CheckboxComponent } from '../../../components/atoms/checkbox/checkbox.component';
 import { addDays } from '../../../components/atoms/calendar/date-utils';
 import {
   DateRangePickerComponent,
   commonDateRanges,
 } from '../../../components/atoms/date-range-picker/date-range-picker.component';
 import { DonutChartComponent } from '../../../components/atoms/donut-chart/donut-chart.component';
-import { IconComponent } from '../../../components/atoms/icon/icon.component';
-import { iconDollar, iconTeam, iconTicket } from '../../../components/atoms/icon/icons';
 import { LineChartComponent } from '../../../components/atoms/line-chart/line-chart.component';
 import {
   LoadingOverlayComponent,
   ProgressRingComponent,
 } from '../../../components/atoms/loading/loading.component';
+import {
+  SegmentedComponent,
+  SegmentedOption,
+} from '../../../components/atoms/segmented/segmented.component';
 import { StatComponent } from '../../../components/atoms/stat/stat.component';
 import {
   StepComponent,
   StepperComponent,
 } from '../../../components/atoms/stepper/stepper.component';
-import { SwitchComponent } from '../../../components/atoms/switch/switch.component';
 import {
   TimelineColor,
   TimelineComponent,
   TimelineItemComponent,
 } from '../../../components/atoms/timeline/timeline.component';
 import { CUSTOMERS, DemoSize, PRODUCTS } from './demo-data';
-import { BrandLockupComponent } from '../../shared/brand/product-mark.component';
 
-/** Resumen: indicadores, puesta en marcha, productos, actividad y preguntas. */
+/** Resumen: los números, su gráfica, lo pendiente de hoy, ventas y actividad. */
 @Component({
   selector: 'app-demo-overview',
   imports: [
-    AccordionComponent,
-    AccordionItemComponent,
-    AlertComponent,
     AvatarComponent,
     AvatarGroupComponent,
     BarChartComponent,
-    BrandLockupComponent,
     ButtonComponent,
     CardComponent,
     CardContentComponent,
     CardDescriptionComponent,
     CardHeaderComponent,
     CardTitleComponent,
+    CheckboxComponent,
     DateRangePickerComponent,
     DonutChartComponent,
-    IconComponent,
     LineChartComponent,
     LoadingOverlayComponent,
     ProgressRingComponent,
+    SegmentedComponent,
     StatComponent,
     StepComponent,
     StepperComponent,
-    SwitchComponent,
     TimelineComponent,
     TimelineItemComponent,
   ],
@@ -80,10 +72,8 @@ export class DemoOverviewComponent {
   readonly size = input<DemoSize>('md');
   readonly refreshing = input(false);
 
-  protected readonly products = PRODUCTS;
   protected readonly ranges = commonDateRanges();
   protected readonly period = signal({ start: this.ranges[2].start, end: this.ranges[2].end });
-  protected readonly showNotice = signal(true);
 
   protected readonly money = (value: number) => `$${value.toLocaleString('es-MX')}`;
   /** Los nombres de los últimos seis meses, terminando en el actual. */
@@ -116,54 +106,72 @@ export class DemoOverviewComponent {
       }),
     ),
   );
-  protected readonly income = computed(() => [
+
+  // --- Números. Son inventados, pero siempre los mismos para el mismo periodo ---
+  protected readonly metrics: SegmentedOption[] = [
+    { value: 'ingresos', label: 'Ingresos' },
+    { value: 'clientes', label: 'Clientes' },
+    { value: 'tickets', label: 'Tickets' },
+  ];
+  protected readonly metric = signal('ingresos');
+
+  private readonly income = computed(() => series(this.length(), 64, 0.35));
+  private readonly customers = computed(() => series(this.length(), 240, 0.04));
+  private readonly tickets = computed(() => series(this.length(), 19, 0.25));
+
+  protected readonly stats = computed(() => [
     {
-      name: 'Este periodo',
-      data: series(this.length(), 64, 0.35),
-      color: 'var(--color-primary)',
+      label: 'Ingresos',
+      value: this.money(this.income().reduce((sum, day) => sum + day, 0)),
+      change: 12,
+      lowerIsBetter: false,
     },
     {
-      name: 'Anterior',
-      data: series(this.length(), 57, 0.3),
-      color: 'var(--color-muted-foreground)',
+      label: 'Clientes activos',
+      value: this.customers().at(-1)!,
+      change: 5,
+      lowerIsBetter: false,
     },
+    { label: 'Ventas cerradas', value: '38 %', change: 4, lowerIsBetter: false },
+    { label: 'Tickets abiertos', value: this.tickets().at(-1)!, change: -3, lowerIsBetter: true },
   ]);
-  /** Datos inventados, pero siempre los mismos para el mismo periodo. */
-  protected readonly stats = computed(() => {
-    const income = this.income()[0].data;
-    const customers = series(this.length(), 240, 0.04);
-    const tickets = series(this.length(), 19, 0.25);
-    const money = this.money;
-    const plain = { format: String, lowerIsBetter: false, changeLabel: 'vs. periodo anterior' };
-    return [
-      {
-        ...plain,
-        label: 'Ingresos',
-        icon: iconDollar,
-        value: money(income.reduce((sum, day) => sum + day, 0)),
-        change: 12,
-        data: income,
-        format: money,
-      },
-      {
-        ...plain,
-        label: 'Clientes activos',
-        icon: iconTeam,
-        value: customers.at(-1)!,
-        change: 5,
-        data: customers,
-      },
-      {
-        ...plain,
-        label: 'Tickets abiertos',
-        icon: iconTicket,
-        value: tickets.at(-1)!,
-        change: -3,
-        data: tickets,
-        lowerIsBetter: true,
-      },
-    ];
+
+  /** Lo que dibuja la gráfica principal, según el indicador elegido. */
+  protected readonly chart = computed(() => {
+    const length = this.length();
+    const kind = this.metric();
+    const [now, before] =
+      kind === 'clientes'
+        ? [this.customers(), series(length, 229, 0.035)]
+        : kind === 'tickets'
+          ? [this.tickets(), series(length, 21, 0.2)]
+          : [this.income(), series(length, 57, 0.3)];
+    return {
+      label: this.metrics.find((m) => m.value === kind)!.label,
+      format: kind === 'ingresos' ? this.money : String,
+      series: [
+        { name: 'Este periodo', data: now, color: 'var(--color-primary)' },
+        {
+          name: 'Anterior',
+          data: before,
+          // Más tenue: acompaña a la de este periodo, no compite con ella.
+          color: 'color-mix(in oklab, var(--color-muted-foreground) 65%, var(--color-background))',
+        },
+      ],
+    };
   });
+
+  // --- Para hoy ---
+  protected readonly tasks = [
+    { id: 'demo', label: 'Demo con Café Nube', detail: '9:30, por llamada' },
+    { id: 'propuesta', label: 'Enviar propuesta a Logística Andes', detail: 'Vence hoy' },
+    { id: 'contrato', label: 'Firmar con Clínica Alba', detail: 'El contrato está en Documentos' },
+    { id: 'visita', label: 'Visita a Taller Sur', detail: '16:15' },
+  ];
+  protected readonly done = signal<readonly string[]>(['demo']);
+  protected toggleTask(id: string, done: boolean) {
+    this.done.update((ids) => (done ? [...ids, id] : ids.filter((i) => i !== id)));
+  }
 
   protected readonly step = signal(2);
   protected readonly steps = [

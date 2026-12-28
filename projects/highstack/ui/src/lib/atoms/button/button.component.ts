@@ -8,6 +8,7 @@ export type ButtonVariant =
   | 'ghost'
   | 'link'
   | 'secondary'
+  /** @deprecated El kit ya no usa degradados: se ve igual que `default`. */
   | 'gradient'
   | 'glass'
   | 'success'
@@ -64,7 +65,7 @@ export class ButtonComponent {
   }
 
   protected readonly hostClasses = computed(() => {
-    // Layout y tipografía en Tailwind; relleno, relieve y estados en button.component.css.
+    // Layout y tipografía en Tailwind; relleno, borde y estados en button.component.css.
     const base = [
       'ui-btn inline-flex items-center justify-center gap-2 whitespace-nowrap',
       this.pill() ? 'rounded-full' : '',
@@ -75,15 +76,15 @@ export class ButtonComponent {
       .join(' ');
 
     const variantMap: Record<ButtonVariant, string> = {
-      default: 'ui-btn-raised ui-btn-solid ui-btn-default',
-      destructive: 'ui-btn-raised ui-btn-solid ui-btn-destructive',
-      success: 'ui-btn-raised ui-btn-solid ui-btn-success',
-      warning: 'ui-btn-raised ui-btn-solid ui-btn-warning',
-      gradient: 'ui-btn-raised ui-btn-solid ui-btn-gradient',
-      secondary: 'ui-btn-raised ui-btn-key ui-btn-secondary',
-      outline: 'ui-btn-raised ui-btn-key ui-btn-outline',
-      'outline-destructive': 'ui-btn-line ui-btn-outline-destructive',
-      glass: 'ui-btn-raised ui-btn-glass',
+      default: 'ui-btn-edge ui-btn-solid ui-btn-default',
+      destructive: 'ui-btn-edge ui-btn-solid ui-btn-destructive',
+      success: 'ui-btn-edge ui-btn-solid ui-btn-success',
+      warning: 'ui-btn-edge ui-btn-solid ui-btn-warning',
+      gradient: 'ui-btn-edge ui-btn-solid ui-btn-default',
+      secondary: 'ui-btn-edge ui-btn-key ui-btn-secondary',
+      outline: 'ui-btn-edge ui-btn-key ui-btn-outline',
+      'outline-destructive': 'ui-btn-edge ui-btn-outline-destructive',
+      glass: 'ui-btn-edge ui-btn-glass',
       ghost: 'ui-btn-ghost',
       link: 'ui-btn-link',
     };

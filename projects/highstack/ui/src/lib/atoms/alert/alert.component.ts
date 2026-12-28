@@ -3,9 +3,7 @@ import { CONTROL_FOCUS } from '../../shared/field-styles';
 import { NoticeIconComponent } from '../../shared/notice-icon.component';
 import {
   NOTICE_PLAIN,
-  NOTICE_PLAIN_REST,
   NOTICE_SOFT,
-  NOTICE_SOFT_REST,
   NOTICE_TONE,
 } from '../../shared/notice-styles';
 import { TONE_SOLID } from '../../shared/tone-styles';
@@ -21,8 +19,8 @@ export type AlertVariant = 'soft' | 'plain' | 'solid';
 export type AlertSize = 'sm' | 'md';
 
 const FINISH: Record<AlertVariant, string> = {
-  soft: `${NOTICE_SOFT} ${NOTICE_SOFT_REST}`,
-  plain: `${NOTICE_PLAIN} ${NOTICE_PLAIN_REST}`,
+  soft: NOTICE_SOFT,
+  plain: NOTICE_PLAIN,
   solid: TONE_SOLID,
 };
 

@@ -1,5 +1,5 @@
 import { Component, booleanAttribute, computed, inject, input } from '@angular/core';
-import { TONE, TONE_GLOSS, TONE_PLAIN, Tone } from '../../shared/tone-styles';
+import { TONE, TONE_SOLID, TONE_PLAIN, Tone } from '../../shared/tone-styles';
 
 export type TimelineSize = 'sm' | 'md';
 export type TimelineColor =
@@ -80,16 +80,16 @@ export class TimelineItemComponent {
       : '';
     return `peer/marker relative flex items-center justify-center rounded-full ${box} ${finish} ${this.tone()}`;
   });
-  /** Acabado de la pieza con ícono: brillante con color, y clara si es neutra. */
+  /** Acabado de la pieza con ícono: del color, y clara si es neutra. */
   protected readonly pieceClasses = computed(() => {
     if (this.pending()) return 'contents';
-    const finish = this.color() === 'secondary' ? TONE_PLAIN : TONE_GLOSS;
+    const finish = this.color() === 'secondary' ? TONE_PLAIN : TONE_SOLID;
     return `hidden size-full items-center justify-center rounded-full has-[svg]:flex ${finish}`;
   });
   protected readonly dotClasses = computed(() => {
     const finish = this.pending()
       ? 'border-[length:max(var(--hairline,1px),1px)] border-[color-mix(in_oklab,var(--color-foreground)_34%,transparent)]'
-      : TONE_GLOSS;
+      : TONE_SOLID;
     return `rounded-full peer-has-[svg]/piece:hidden ${this.small() ? 'size-2' : 'size-2.5'} ${finish}`;
   });
 

@@ -57,7 +57,6 @@ export class LoadingPage implements AfterViewInit {
     { id: 'spinner', label: 'Spinner' },
     { id: 'spinner-variants', label: 'Tipos de spinner' },
     { id: 'skeleton', label: 'Skeleton' },
-    { id: 'shimmer', label: 'Skeleton con brillo' },
     { id: 'progress', label: 'Barra de progreso' },
     { id: 'ring', label: 'Progreso circular' },
     { id: 'overlay', label: 'Velo de carga' },
@@ -115,9 +114,6 @@ export class LoadingPage implements AfterViewInit {
 <ui-spinner variant="pulse" />
 <ui-spinner variant="blocks" />`;
 
-  readonly shimmerCode = `<ui-skeleton effect="shimmer" height="7rem" />
-<ui-skeleton effect="shimmer" width="70%" />`;
-
   readonly ringCode = `<ui-progress-ring [value]="60" />
 <ui-progress-ring [value]="60" size="lg" />
 
@@ -133,7 +129,6 @@ export class LoadingPage implements AfterViewInit {
     ['ui-spinner · variant', "'ring' | 'dots' | 'bars' | 'pulse' | 'blocks'", "'ring'"],
     ['ui-skeleton · width / height', 'string (CSS)', '100% / 1rem'],
     ['ui-skeleton · circle', 'boolean', 'false'],
-    ['ui-skeleton · effect', "'pulse' | 'shimmer'", "'pulse'"],
     ['ui-progress · value', 'number (0-100)', '0'],
     ['ui-progress · indeterminate', 'boolean', 'false'],
     ['ui-progress · size', "'sm' | 'md' | 'lg'", "'md'"],

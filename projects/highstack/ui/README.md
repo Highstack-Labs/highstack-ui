@@ -121,7 +121,7 @@ import { ButtonComponent } from '@highstacklabs2026/ui';
 @Component({
   selector: 'app-mi-componente',
   imports: [ButtonComponent],
-  template: `<ui-button variant="gradient">Mi Botón</ui-button>`,
+  template: `<ui-button>Mi Botón</ui-button>`,
 })
 export class MiComponente {}
 ```
@@ -163,14 +163,14 @@ El mensaje se renderiza debajo del control (en Radio, debajo del grupo). Con Rea
 ### `<ui-button>`
 
 ```html
-<ui-button variant="gradient" size="lg">Empezar</ui-button>
+<ui-button size="lg">Empezar</ui-button>
 <ui-button variant="outline" [loading]="cargando">Guardar</ui-button>
 <ui-button size="icon" variant="ghost" aria-label="Cerrar">✕</ui-button>
 ```
 
 | Prop       | Tipo                                                                                                              | Default     |
 | ---------- | ----------------------------------------------------------------------------------------------------------------- | ----------- |
-| `variant`  | `'default' \| 'secondary' \| 'destructive' \| 'outline' \| 'outline-destructive' \| 'ghost' \| 'link' \| 'gradient' \| 'glass' \| 'success' \| 'warning'` | `'default'` |
+| `variant`  | `'default' \| 'secondary' \| 'destructive' \| 'outline' \| 'outline-destructive' \| 'ghost' \| 'link' \| 'glass' \| 'success' \| 'warning'` | `'default'` |
 | `size`     | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'icon' \| 'icon-sm'`                                                                | `'md'`      |
 | `disabled` | `boolean`                                                                                                           | `false`     |
 | `loading`  | `boolean` (deshabilita y muestra spinner)                                                                           | `false`     |
@@ -1288,7 +1288,7 @@ Cómo cambia algo en el tiempo. Usa las mismas `categories` y `series` que `<ui-
 
 | Prop       | Tipo      | Default |
 | ---------- | --------- | ------- |
-| `area`     | `boolean`, sombra bajo la línea | `false` |
+| `area`     | `boolean`, relleno bajo la línea | `false` |
 | `fromZero` | `boolean`, el eje empieza en cero | `true` |
 
 Más `ariaLabel`, `categories`, `series`, `height`, `formatValue`, `loading`, `emptyMessage` y `locale`, igual que en `<ui-bar-chart>`. Un `null` en los datos corta la línea.
@@ -1574,7 +1574,7 @@ async enviar(campo: SignatureComponent) {
 ```
 
 - **Spinner**: `size` (`'sm' | 'md' | 'lg'`), `variant` (`'ring' | 'dots' | 'bars' | 'pulse' | 'blocks'`). Hereda el color con `currentColor`.
-- **Skeleton**: `width`, `height` (valores CSS), `circle` (boolean), `effect` (`'pulse' | 'shimmer'`).
+- **Skeleton**: `width`, `height` (valores CSS), `circle` (boolean).
 - **Progress**: `value` (0-100), `size` (`'sm' | 'md' | 'lg'`), `indeterminate`.
 - **ProgressRing**: `value` (0-100), `size`, `showValue`. Su contenido reemplaza al porcentaje.
 - **LoadingOverlay**: cubre su contenido con un velo mientras `active`; `label`, `variant`.

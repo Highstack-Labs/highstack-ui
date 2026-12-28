@@ -7,7 +7,7 @@ import {
   signal,
 } from '@angular/core';
 import { CONTROL_FOCUS } from '../../shared/field-styles';
-import { PANEL_DIVIDER, PANEL_REST, PANEL_ROUND_KEY, PANEL_SURFACE } from '../../shared/panel-styles';
+import { PANEL_DIVIDER, PANEL_ROUND_KEY, PANEL_SURFACE } from '../../shared/panel-styles';
 import { IconComponent } from '../icon/icon.component';
 import { iconChevronDown } from '../icon/icons';
 
@@ -20,7 +20,7 @@ let nextId = 0;
 @Component({
   selector: 'ui-accordion',
   template: `<ng-content />`,
-  host: { class: `block rounded-[18px] ${PANEL_SURFACE} ${PANEL_REST}` },
+  host: { class: `block rounded-[18px] ${PANEL_SURFACE}` },
 })
 export class AccordionComponent {
   readonly multiple = input(false, { transform: booleanAttribute });

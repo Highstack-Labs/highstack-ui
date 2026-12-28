@@ -1,5 +1,5 @@
 /*
- * Interfaz del showcase (menú, páginas, bloques de demo). Estilo Soft UI con la
+ * Interfaz del showcase (menú, páginas, bloques de demo). Estilo plano con la
  * marca Highstack Labs 4.3: grafito, hielo y el rosa de UI Kit, tipografía Geist.
  *
  * Solo afecta al sitio. Los componentes de la librería usan `--color-*`
@@ -25,10 +25,9 @@
 }
 
 :root {
-  --hs-canvas: linear-gradient(160deg, #ededf2, #e3e3ea);
+  --hs-canvas: #ebebf0;
   --hs-window: #f8f8fb;
   --hs-card: #ffffff;
-  --hs-key: linear-gradient(180deg, #ffffff, #f8f8fb);
   --hs-well: #eeeef3;
   --hs-tray: #eeeef2;
   --hs-text: #1c1c24;
@@ -42,24 +41,15 @@
   --hs-hair: var(--hairline);
   --hs-line: rgb(28 28 36 / 0.088);
 
-  /* Elevado: una sola sombra corta; el contorno es un borde. */
-  --hs-raise: 0 1px 2px rgb(28 28 36 / 0.02);
   --hs-line-key: rgb(28 28 36 / 0.176);
-  --hs-line-well: rgb(28 28 36 / 0.064);
-  --hs-raise-sm: 0 1px 1.5px rgb(28 28 36 / 0.045), 0 2px 5px -2px rgb(28 28 36 / 0.065);
-  --hs-float: 0 5px 16px -10px rgb(28 28 36 / 0.065);
-  /* Hundido: apenas una sombra interior. */
-  --hs-press: inset 0 1px 1.5px rgb(28 28 36 / 0.03);
 
   --hs-ink: #1c1c24;
-  --hs-ink-shadow: inset 0 var(--hs-hair) 0 rgb(255 255 255 / 0.16);
 }
 
 .dark {
-  --hs-canvas: linear-gradient(160deg, #131318, #0c0c10);
+  --hs-canvas: #0f0f13;
   --hs-window: #1a1a21;
   --hs-card: #212129;
-  --hs-key: linear-gradient(180deg, #30303b, #2a2a34);
   --hs-well: #131318;
   /* Más oscuro que las tarjetas: así se despegan, igual que en claro. */
   --hs-tray: #0f0f13;
@@ -70,15 +60,10 @@
 
   --hs-line: rgb(255 255 255 / 0.11);
 
-  --hs-raise: 0 1px 2px rgb(0 0 0 / 0.1);
   --hs-line-key: rgb(255 255 255 / 0.15);
-  --hs-line-well: rgb(255 255 255 / 0.08);
-  --hs-raise-sm: 0 1px 2px rgb(0 0 0 / 0.13);
-  --hs-float: 0 5px 16px -10px rgb(0 0 0 / 0.25);
-  --hs-press: none;
 
   --hs-ink: #131318;
-  --hs-ink-shadow: inset 0 0 0 var(--hs-hair) rgb(255 255 255 / 0.1);
+  --hs-ink-line: var(--hs-line);
 }
 
 @layer components {
@@ -86,7 +71,6 @@
   .hs-window {
     background: var(--hs-window);
     color: var(--hs-text);
-    box-shadow: var(--hs-float);
   }
   /* En móvil la ventana ocupa toda la pantalla: sin borde. */
   @media (width >= 64rem) {
@@ -98,40 +82,10 @@
     border: var(--hs-hair) solid var(--hs-line);
     background: var(--hs-card);
     border-radius: 1rem;
-    box-shadow: var(--hs-raise);
   }
   .hs-focus:focus-visible {
     outline: 2px solid var(--hs-mark);
     outline-offset: 2px;
-  }
-
-  /* ---------- Controles ---------- */
-  .hs-key {
-    border: var(--hs-hair) solid var(--hs-line-key);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    height: 2.25rem;
-    min-width: 2.25rem;
-    border-radius: 0.75rem;
-    background: var(--hs-key) border-box;
-    color: var(--hs-text);
-    box-shadow: var(--hs-raise-sm);
-    cursor: pointer;
-    transition: box-shadow 0.15s ease;
-  }
-  .hs-key:active,
-  .hs-key[aria-pressed='true'] {
-    background: var(--hs-well);
-    box-shadow: var(--hs-press);
-  }
-
-  .hs-well {
-    border: var(--hs-hair) solid var(--hs-line-well);
-    background: var(--hs-well);
-    border-radius: 0.875rem;
-    box-shadow: var(--hs-press);
   }
 
   /* ---------- Menú ---------- */
@@ -161,15 +115,10 @@
     color: var(--hs-text);
     font-weight: 500;
     background: var(--hs-well);
-    box-shadow: var(--hs-press);
   }
-  .hs-nav-item .hs-nav-chevron {
+  /* Son muchas seguidas: con caja pesarían más que los nombres. Queda solo la palabra. */
+  .hs-nav-item ui-badge {
     margin-left: auto;
-    opacity: 0;
-    color: var(--hs-accent);
-  }
-  .hs-nav-item.is-active .hs-nav-chevron {
-    opacity: 1;
   }
 
   /* ---------- Presentación de la portada ---------- */
@@ -180,18 +129,10 @@
     padding: clamp(2rem, 6vw, 4.5rem) clamp(1.5rem, 5vw, 3.5rem);
     border: var(--hs-hair) solid var(--hs-line);
     border-radius: 1.75rem;
-    background:
-      radial-gradient(60% 90% at 100% 0%, rgb(255 148 194 / 0.3), transparent),
-      radial-gradient(50% 80% at 70% 110%, rgb(165 155 255 / 0.22), transparent), var(--hs-card);
-    box-shadow: var(--hs-raise), var(--hs-float);
+    background: var(--hs-card);
   }
-  .dark .hs-hero {
-    background:
-      radial-gradient(60% 90% at 100% 0%, rgb(255 148 194 / 0.17), transparent),
-      radial-gradient(50% 80% at 70% 110%, rgb(165 155 255 / 0.14), transparent), var(--hs-card);
-  }
-  /* Símbolo en volumen: tres barras con las proporciones del logo (140 x 180) y el brillo de
-     ui-button. El radio va en cqi para crecer con él. */
+  /* Símbolo: tres barras con las proporciones del logo (140 x 180). El radio va en cqi para crecer
+     con él. */
   .hs-symbol {
     position: relative;
     flex-shrink: 0;
@@ -203,14 +144,7 @@
     width: 28.571%;
     height: 50%;
     border-radius: clamp(4px, 1.15cqi, 9px);
-    background:
-      radial-gradient(90% 34% at 32% 0%, rgb(255 255 255 / 0.6), transparent),
-      linear-gradient(170deg, #ffb3d3, #ff94c2 38%, #e9609f);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.65),
-      inset 0 0 0 0.5px rgb(255 255 255 / 0.3),
-      0 1px 3px rgb(184 36 104 / 0.1),
-      0 12px 22px -14px rgb(219 63 135 / 0.28);
+    background: var(--hs-mark);
     animation: hs-bar 900ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
   }
   .hs-symbol i:nth-child(1) {
@@ -290,9 +224,8 @@
     background: var(--color-background);
     color: var(--color-foreground);
     border-radius: 1.125rem;
-    box-shadow: var(--hs-raise);
   }
-  /* Bandeja gris: las teclas claras se leen por contraste, sin contorno. */
+  /* Bandeja gris: los botones claros se leen por contraste. */
   .hs-stage.hs-tray {
     background: var(--hs-tray);
   }
@@ -314,10 +247,10 @@
 
   /* Bloque de código: placa de grafito. */
   .hs-ink {
+    border: var(--hs-hair) solid var(--hs-ink-line, transparent);
     background: var(--hs-ink);
     color: #eeeef3;
     border-radius: 1rem;
-    box-shadow: var(--hs-ink-shadow);
   }
 }
 
@@ -336,4 +269,13 @@
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 220ms;
+}
+
+/* Fuera de @layer para ganar a las utilidades de ui-badge. */
+.hs-nav-item ui-badge > span {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--hs-accent);
+  font-weight: 400;
 }

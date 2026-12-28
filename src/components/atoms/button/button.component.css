@@ -1,6 +1,6 @@
 /*
  * Superficies del botón. Tamaño, radio y tipografía siguen en Tailwind (ver hostClasses);
- * aquí vive solo el "material": relleno, luz, borde, sombra y estados.
+ * aquí viven el relleno, el borde y los estados. Todo es plano: sin sombras ni degradados.
  * Los colores derivan de los tokens con color-mix(), así el efecto se adapta solo
  * a modo claro/oscuro y a cada .theme-* sin reglas específicas.
  */
@@ -18,15 +18,12 @@
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition:
-    transform 120ms ease,
-    box-shadow 160ms ease,
     background-color 160ms ease,
-    background-position 300ms ease-out,
     color 160ms ease,
     opacity 160ms ease;
 }
 
-/* Brillo de hover: capa entre el fondo y el contenido (z-index -1 dentro de isolation) */
+/* Tinte de hover: capa entre el fondo y el contenido (z-index -1 dentro de isolation) */
 .ui-btn::before {
   content: '';
   position: absolute;
@@ -52,17 +49,10 @@
   pointer-events: none;
 }
 
-/* ---------- Relieve suave: filo de luz finísimo, contacto y una sombra corta y difusa ---------- */
-.ui-btn-raised {
-  box-shadow:
-    inset 0 var(--btn-hair) 0 var(--btn-hi),
-    0 1px 1.5px var(--btn-drop),
-    0 2px 5px -2px var(--btn-glow);
-}
+/* ---------- Borde ---------- */
 /* La línea es un borde real, no una sombra: una sombra de medio píxel se difumina en las
    curvas y deja las esquinas desparejas. Va en ::after para no alterar el tamaño. */
-.ui-btn-raised::after,
-.ui-btn-line::after {
+.ui-btn-edge::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -70,38 +60,19 @@
   border-radius: inherit;
   pointer-events: none;
 }
-/* Presionado: el botón se hunde (sombra interior, sin sombra exterior) */
-.ui-btn-raised:active {
-  transform: translateY(1px);
-  box-shadow:
-    inset 0 1px 2px var(--btn-press),
-    0 0 0 transparent,
-    0 0 0 transparent;
-}
-.ui-btn-raised:disabled {
-  box-shadow: none;
+
+/* Presionado: el mismo tinte, más marcado */
+.ui-btn:active::before {
+  opacity: 1;
+  background: color-mix(in oklab, currentColor 16%, transparent);
 }
 
-/* ---------- Rellenos con color: --btn-bg da el tono y --btn-fill lo pinta ---------- */
+/* ---------- Rellenos con color ---------- */
 .ui-btn-solid {
-  --btn-hi: rgb(255 255 255 / 0.3);
-  --btn-edge: rgb(255 255 255 / 0.12); /* filo interior de luz; la forma la da el relleno */
-  --btn-drop: rgb(0 0 0 / 0.09);
-  --btn-glow: color-mix(in oklab, color-mix(in oklab, var(--btn-bg), black 40%) 18%, transparent);
-  --btn-press: rgb(0 0 0 / 0.24);
-  --btn-sheen: linear-gradient(rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.04));
+  --btn-edge: transparent;
+  --btn-sheen: color-mix(in oklab, var(--btn-fg) 12%, transparent);
   color: var(--btn-fg);
-  /* Reflejo difuso arriba a la izquierda; se apaga antes del texto para no restar contraste */
-  background:
-    radial-gradient(55% 52% at 30% 0%, rgb(255 255 255 / 0.3), transparent),
-    var(
-      --btn-fill,
-      linear-gradient(
-        color-mix(in oklab, var(--btn-bg), white 15%),
-        var(--btn-bg) 55%,
-        color-mix(in oklab, var(--btn-bg), black 10%)
-      )
-    );
+  background: var(--btn-bg);
 }
 
 .ui-btn-default {
@@ -129,41 +100,13 @@
   --btn-ring: oklch(0.75 0.16 70);
 }
 
-/* Bicolor del tema; el relleno se desliza en hover */
-.ui-btn-gradient {
-  --btn-bg: var(--color-primary);
-  --btn-fg: var(--color-primary-foreground);
-  --btn-fill: linear-gradient(
-    135deg,
-    var(--color-primary),
-    var(--color-primary-gradient) 50%,
-    var(--color-primary)
-  );
-  background-size:
-    100% 100%,
-    200% 100%;
-}
-.ui-btn-gradient:hover {
-  background-position:
-    0 0,
-    100% 0;
-}
-
-/* ---------- Teclas claras: secondary (gris) y outline (superficie del fondo) ----------
+/* ---------- Claros: secondary (gris) y outline (superficie del fondo) ----------
    Se aclaran con blanco: en modo claro no cambia nada y en oscuro las despega del fondo. */
 .ui-btn-key {
-  --btn-hi: color-mix(in oklab, var(--btn-bg), white 45%);
-  /* Línea fina pero legible: sobre fondos blancos la sombra sola no basta */
   --btn-edge: color-mix(in oklab, var(--color-foreground) 20%, transparent);
-  --btn-drop: rgb(0 0 0 / 0.045);
-  --btn-glow: rgb(0 0 0 / 0.065);
-  --btn-press: rgb(0 0 0 / 0.09);
   --btn-sheen: color-mix(in oklab, var(--color-foreground) 4%, transparent);
   color: var(--btn-fg);
-  background: linear-gradient(
-    color-mix(in oklab, var(--btn-bg), white 15%),
-    color-mix(in oklab, color-mix(in oklab, var(--btn-bg), white 9%), black 2.5%)
-  );
+  background: color-mix(in oklab, var(--btn-bg), white 9%);
 }
 .ui-btn-secondary {
   --btn-bg: color-mix(in oklab, var(--color-secondary), var(--color-foreground) 1.5%);
@@ -174,17 +117,13 @@
   --btn-fg: var(--color-foreground);
 }
 
-/* ---------- Glass: vidrio con filo de luz ---------- */
+/* ---------- Glass: translúcido, para imágenes ---------- */
 .ui-btn-glass {
-  --btn-hi: rgb(255 255 255 / 0.4);
   --btn-edge: rgb(255 255 255 / 0.3);
-  --btn-drop: rgb(0 0 0 / 0.08);
-  --btn-glow: rgb(0 0 0 / 0.15);
-  --btn-press: rgb(0 0 0 / 0.13);
   --btn-sheen: rgb(255 255 255 / 0.08);
   --btn-ring: white;
   color: white;
-  background: linear-gradient(rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.07));
+  background: rgb(255 255 255 / 0.14);
   -webkit-backdrop-filter: blur(24px);
   backdrop-filter: blur(24px);
 }
@@ -193,10 +132,6 @@
 .ui-btn-ghost:hover {
   background-color: var(--color-accent);
   color: var(--color-accent-foreground);
-}
-.ui-btn-ghost:active {
-  transform: translateY(1px);
-  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.05);
 }
 
 /* Solo contorno y texto rojo: para cancelar o descartar junto a la acción principal */
@@ -212,9 +147,6 @@
 .ui-btn-outline-destructive:hover {
   background-color: color-mix(in oklab, var(--color-destructive) 6%, transparent);
 }
-.ui-btn-outline-destructive:active {
-  transform: translateY(1px);
-}
 
 .ui-btn-link {
   color: color-mix(in oklab, var(--color-primary), var(--color-foreground) var(--primary-ink, 0%));
@@ -228,8 +160,5 @@
   .ui-btn,
   .ui-btn::before {
     transition: none;
-  }
-  .ui-btn:active {
-    transform: none;
   }
 }

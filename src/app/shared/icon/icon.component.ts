@@ -27,7 +27,7 @@ import {
   iconTeam,
 } from '../../../components/atoms/icon/icons';
 
-/** Iconos que usa el sitio, por nombre. Los dos últimos son solo suyos. */
+/** Iconos que usa el sitio, por nombre. Los tres últimos son solo suyos. */
 const ICONS = {
   agent: iconAgent,
   arrow: iconArrowRight,
@@ -52,6 +52,10 @@ const ICONS = {
   shield: iconShield,
   sun: iconSun,
   team: iconTeam,
+  /** Regla: las medidas del diseño. */
+  ruler: {
+    detail: 'M3 8.5h18v7H3zM7 8.5v3M11 8.5v3.5M15 8.5v3M19 8.5v.01',
+  },
   /** Flechas hacia adentro: contenido centrado. */
   contract: {
     detail: 'M2.5 12H9M6 8.5 9.5 12 6 15.5M21.5 12H15M18 8.5 14.5 12l3.5 3.5M12 3.5v17',

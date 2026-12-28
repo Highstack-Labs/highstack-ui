@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, computed, inject, input, model, signal } from '@angular/core';
 import { BadgeComponent } from '../../../components/atoms/badge/badge.component';
 import { ButtonComponent } from '../../../components/atoms/button/button.component';
 import { CalendarComponent } from '../../../components/atoms/calendar/calendar.component';
@@ -10,6 +10,14 @@ import {
 } from '../../../components/atoms/card/card.component';
 import { ComboboxComponent } from '../../../components/atoms/combobox/combobox.component';
 import { DateTimePickerComponent } from '../../../components/atoms/date-time-picker/date-time-picker.component';
+import {
+  DrawerComponent,
+  DrawerContentComponent,
+  DrawerDescriptionComponent,
+  DrawerFooterComponent,
+  DrawerHeaderComponent,
+  DrawerTitleComponent,
+} from '../../../components/atoms/drawer/drawer.component';
 import { EmptyStateComponent } from '../../../components/atoms/empty-state/empty-state.component';
 import { IconComponent } from '../../../components/atoms/icon/icon.component';
 import { iconCalendar } from '../../../components/atoms/icon/icons';
@@ -43,6 +51,12 @@ interface Appointment {
     CardTitleComponent,
     ComboboxComponent,
     DateTimePickerComponent,
+    DrawerComponent,
+    DrawerContentComponent,
+    DrawerDescriptionComponent,
+    DrawerFooterComponent,
+    DrawerHeaderComponent,
+    DrawerTitleComponent,
     EmptyStateComponent,
     IconComponent,
     InputComponent,
@@ -54,6 +68,8 @@ interface Appointment {
 })
 export class DemoAgendaComponent {
   readonly size = input<DemoSize>('md');
+  /** Abre la cita nueva; la página también la abre desde su botón. */
+  readonly creating = model(false);
   private readonly toast = inject(ToastService);
   protected readonly iconCalendar = iconCalendar;
 
@@ -118,6 +134,7 @@ export class DemoAgendaComponent {
   protected pickSlot(start: string) {
     this.when.set(start);
     this.selectDay(start.slice(0, 10));
+    this.creating.set(true);
   }
 
   protected add() {
@@ -126,6 +143,7 @@ export class DemoAgendaComponent {
     const title = this.title().trim() || (customer ? `Cita con ${customer}` : 'Cita sin título');
     this.appointments.update((list) => [...list, { day, time, title, kind: this.kind() }]);
     this.selectDay(day);
+    this.creating.set(false);
     this.title.set('');
     this.customer.set('');
     this.toast.success(title, { title: 'Cita agendada', size: this.size() });

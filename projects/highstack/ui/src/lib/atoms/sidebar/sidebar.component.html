@@ -1,6 +1,6 @@
 <!-- El mismo contenido en los dos sitios; solo uno existe a la vez. -->
 <ng-template #body>
-  <div class="flex min-h-14 shrink-0 items-center gap-2 px-4 pt-3 pb-1" [class.justify-center]="compact()">
+  <div class="flex min-h-14 shrink-0 items-center gap-2 px-4 py-1.5" [class.justify-center]="compact()">
     <div class="min-w-0 flex-1 truncate empty:hidden" [class.hidden]="compact()"><ng-content select="[slot=header]" /></div>
     @if (collapsible() && !mobile()) {
       <button

@@ -21,7 +21,6 @@ import { CONTROL_FOCUS } from '../../shared/field-styles';
 import {
   PANEL_DIVIDER,
   PANEL_ITEM_ACTIVE,
-  PANEL_REST,
   PANEL_SURFACE,
 } from '../../shared/panel-styles';
 import { TONE, TONE_SOFT, TONE_TEXT } from '../../shared/tone-styles';
@@ -90,7 +89,7 @@ export class SidebarComponent {
   protected readonly asideClasses = computed(() => {
     const surface =
       this.variant() === 'floating'
-        ? `m-2.5 rounded-[18px] ${PANEL_SURFACE} ${PANEL_REST}`
+        ? `m-2.5 rounded-[18px] ${PANEL_SURFACE}`
         : `border-r-[length:var(--hairline,1px)] bg-[var(--color-background)] text-[var(--color-foreground)] ${PANEL_DIVIDER}`;
     return `flex shrink-0 flex-col overflow-hidden transition-[width] duration-200 ease-out motion-reduce:transition-none ${this.compact() ? 'w-16' : 'w-60'} ${surface}`;
   });

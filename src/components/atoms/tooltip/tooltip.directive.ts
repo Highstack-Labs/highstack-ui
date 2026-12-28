@@ -10,6 +10,7 @@ import {
   numberAttribute,
   DOCUMENT,
 } from '@angular/core';
+import { FLOAT_SHADOW } from '../../shared/panel-styles';
 import { overlayContainer } from '../../shared/overlay-container';
 
 export type TooltipPlacement = 'top' | 'bottom' | 'left' | 'right';
@@ -21,14 +22,13 @@ const GAP = 10; // separación entre trigger y tooltip, con sitio para la flecha
 const MARGIN = 8; // margen mínimo al borde del viewport (px)
 const ARROW = { width: 18, height: 8, inset: 16 }; // inset: lo más cerca que llega a una esquina
 
-const BASE =
-  'fixed w-max max-w-64 rounded-[10px] border-[length:var(--hairline,1px)] border-[var(--tip-line)] bg-linear-to-b from-[var(--tip-top)] to-[var(--tip-bottom)] px-2.5 py-1.5 text-xs leading-snug font-medium text-pretty pointer-events-none';
+const BASE = `fixed w-max max-w-64 rounded-[10px] border-[length:var(--hairline,1px)] border-[var(--tip-line)] bg-[var(--tip)] px-2.5 py-1.5 text-xs leading-snug font-medium text-pretty pointer-events-none ${FLOAT_SHADOW}`;
 
 /** Cada estilo define los colores de la superficie; la flecha los reutiliza. */
 const VARIANT: Record<TooltipVariant, string> = {
-  dark: '[--tip-top:color-mix(in_oklab,var(--color-foreground),white_20%)] [--tip-bottom:color-mix(in_oklab,var(--color-foreground),black_6%)] [--tip-line:color-mix(in_oklab,var(--color-foreground),var(--color-background)_12%)] text-[var(--color-background)] shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_1px_3px_rgb(16_16_30/0.06),0_6px_14px_-8px_rgb(16_16_30/0.2)]',
+  dark: '[--tip:color-mix(in_oklab,var(--color-foreground),white_8%)] [--tip-line:color-mix(in_oklab,var(--color-foreground),var(--color-background)_12%)] text-[var(--color-background)]',
   light:
-    '[--tip-top:color-mix(in_oklab,var(--color-background),white_12%)] [--tip-bottom:color-mix(in_oklab,color-mix(in_oklab,var(--color-background),white_7%),oklch(0.55_0.07_286)_4%)] [--tip-line:color-mix(in_oklab,var(--color-input),var(--color-foreground)_10%)] text-[var(--color-foreground)] shadow-[0_1px_2px_rgb(16_16_30/0.035),0_6px_14px_-8px_rgb(16_16_30/0.14)]',
+    '[--tip:color-mix(in_oklab,var(--color-background),white_10%)] [--tip-line:color-mix(in_oklab,var(--color-input),var(--color-foreground)_10%)] text-[var(--color-foreground)]',
 };
 
 /** Hacia dónde queda el trigger: de ahí nace la animación. */
@@ -228,8 +228,8 @@ export class TooltipDirective implements OnDestroy {
     const narrow = '0.6 1';
 
     const styles: Record<TooltipPlacement, Partial<CSSStyleDeclaration>> = {
-      top: { top: '100%', left: alongX, rotate: '0deg', fill: 'var(--tip-bottom)' },
-      bottom: { bottom: '100%', left: alongX, rotate: '180deg', fill: 'var(--tip-top)' },
+      top: { top: '100%', left: alongX, rotate: '0deg', fill: 'var(--tip)' },
+      bottom: { bottom: '100%', left: alongX, rotate: '180deg', fill: 'var(--tip)' },
       left: { left: side, top: alongY, rotate: '-90deg', scale: narrow },
       right: { right: side, top: alongY, rotate: '90deg', scale: narrow },
     };
@@ -241,7 +241,7 @@ export class TooltipDirective implements OnDestroy {
         bottom: '',
         left: '',
         scale: '',
-        fill: 'color-mix(in oklab, var(--tip-top), var(--tip-bottom))',
+        fill: 'var(--tip)',
       },
       styles[place],
     );

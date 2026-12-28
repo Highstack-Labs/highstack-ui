@@ -19,13 +19,16 @@ import { DialogService } from '../../../components/atoms/dialog/dialog.service';
 import { IconComponent } from '../../../components/atoms/icon/icon.component';
 import {
   IconData,
+  iconAgent,
   iconBell,
   iconCalendar,
   iconChart,
   iconChevronDown,
   iconFolder,
   iconKanban,
+  iconMaximize,
   iconMessage,
+  iconMinimize,
   iconPalette,
   iconPlus,
   iconRefresh,
@@ -56,8 +59,10 @@ import {
 import { ToastService } from '../../../components/atoms/toast/toast.service';
 import { TooltipDirective } from '../../../components/atoms/tooltip/tooltip.directive';
 import { TourComponent, TourStep } from '../../../components/atoms/tour/tour.component';
-import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
+import { BrandComponent } from '../../shared/brand/brand.component';
+import { ProductMarkComponent, Product } from '../../shared/brand/product-mark.component';
 import { DemoAgendaComponent } from './demo-agenda.component';
+import { DemoAssistantComponent } from './demo-assistant.component';
 import { DemoCustomersComponent } from './demo-customers.component';
 import { CUSTOMERS, DemoSize, PRODUCTS } from './demo-data';
 import { DemoDocumentsComponent } from './demo-documents.component';
@@ -66,27 +71,46 @@ import { DemoMessagesComponent } from './demo-messages.component';
 import { DemoOverviewComponent } from './demo-overview.component';
 import { DemoSalesComponent } from './demo-sales.component';
 import { DemoSettingsComponent } from './demo-settings.component';
-import {
-  BrandLockupComponent,
-  Product,
-  ProductMarkComponent,
-} from '../../shared/brand/product-mark.component';
 
 interface Section {
   id: string;
   label: string;
   icon: IconData;
+  /** Qué se hace ahí, en una línea. */
+  about?: string;
 }
 
 /** Secciones de la app, por grupo del menú. */
 const WORK: readonly Section[] = [
-  { id: 'resumen', label: 'Resumen', icon: iconChart },
-  { id: 'clientes', label: 'Clientes', icon: iconTeam },
-  { id: 'ventas', label: 'Ventas', icon: iconKanban },
-  { id: 'mensajes', label: 'Mensajes', icon: iconMessage },
-  { id: 'agenda', label: 'Agenda', icon: iconCalendar },
+  { id: 'resumen', label: 'Resumen', icon: iconChart, about: 'Así va tu negocio.' },
+  { id: 'clientes', label: 'Clientes', icon: iconTeam, about: 'Quién te compra y cuánto paga.' },
+  {
+    id: 'ventas',
+    label: 'Ventas',
+    icon: iconKanban,
+    about: 'Lo que está por cerrarse, etapa por etapa.',
+  },
+  {
+    id: 'mensajes',
+    label: 'Mensajes',
+    icon: iconMessage,
+    about: 'Lo que te escriben tus clientes.',
+  },
+  {
+    id: 'agenda',
+    label: 'Agenda',
+    icon: iconCalendar,
+    about: 'Presiona un hueco libre para agendar.',
+  },
 ];
-const COMPANY: readonly Section[] = [{ id: 'documentos', label: 'Documentos', icon: iconFolder }];
+const COMPANY: readonly Section[] = [
+  {
+    id: 'documentos',
+    label: 'Documentos',
+    icon: iconFolder,
+    about: 'Contratos, notas y fotos del equipo.',
+  },
+];
 /** Pestañas de Ajustes, que en el menú van dentro de su entrada. */
 const SETTINGS: readonly Section[] = [
   { id: 'perfil', label: 'Perfil', icon: iconUser },
@@ -100,13 +124,14 @@ const SETTINGS: readonly Section[] = [
   selector: 'app-demo-page',
   imports: [
     AvatarComponent,
-    BrandLockupComponent,
+    BrandComponent,
     BreadcrumbComponent,
     BreadcrumbItemComponent,
     ButtonComponent,
     ButtonGroupComponent,
     CommandComponent,
     DemoAgendaComponent,
+    DemoAssistantComponent,
     DemoCustomersComponent,
     DemoDocumentsComponent,
     DemoMessagesComponent,
@@ -122,7 +147,6 @@ const SETTINGS: readonly Section[] = [
     NavbarComponent,
     NavbarItemComponent,
     NotificationCenterComponent,
-    PageHeaderComponent,
     ProductMarkComponent,
     ProgressComponent,
     RouterLink,
@@ -141,7 +165,10 @@ export class DemoPage {
 
   /** Los iconos que usa la plantilla: `ui-icon` recibe la constante, no su nombre. */
   protected readonly icons = {
+    assistant: iconAgent,
     expand: iconChevronDown,
+    maximize: iconMaximize,
+    minimize: iconMinimize,
     plus: iconPlus,
     refresh: iconRefresh,
     search: iconSearch,
@@ -170,15 +197,36 @@ export class DemoPage {
   );
   /** El menú en el móvil, donde es un panel. */
   protected readonly menuOpen = signal(false);
-  /** En pantallas medianas empieza contraído, para dejarle el ancho al contenido. */
-  protected readonly collapsed = signal(window.innerWidth < 1400);
+  /** Dentro del sitio empieza contraído: al lado ya está el menú de la documentación. */
+  protected readonly collapsed = signal(window.innerWidth < 1700);
 
   protected openSettings(tab = 'perfil') {
     this.settingsTab.set(tab);
     this.section.set('ajustes');
   }
 
+  protected readonly about = computed(
+    () =>
+      [...WORK, ...COMPANY].find((s) => s.id === this.section())?.about ??
+      'Tu cuenta, tu marca y tu equipo.',
+  );
+  protected readonly greeting = greet(new Date().getHours());
+  /** La app ocupa toda la pantalla, sin el sitio alrededor. */
+  protected readonly fullscreen = signal(false);
+  protected toggleFullscreen() {
+    this.fullscreen.update((on) => !on);
+    // Sin el sitio alrededor hay ancho para el menú completo.
+    this.collapsed.set(window.innerWidth < (this.fullscreen() ? 1200 : 1700));
+  }
+
+  /** Donde lo principal es sumar un cliente; en el resto, ese botón estorba. */
+  protected readonly selling = computed(() =>
+    ['resumen', 'clientes', 'ventas'].includes(this.section()),
+  );
+
+  protected readonly asking = signal(false);
   protected readonly creating = signal(false);
+  protected readonly scheduling = signal(false);
   protected readonly refreshing = signal(false);
 
   protected readonly notifications = signal<readonly NotificationItem[]>([
@@ -194,6 +242,7 @@ export class DemoPage {
     nuevo: iconPlus,
     actualizar: iconRefresh,
     ajustes: iconSettings,
+    asistente: iconAgent,
     ...Object.fromEntries([...WORK, ...COMPANY].map(({ id, icon }) => [id, icon])),
   };
   protected iconFor(id: string): IconData {
@@ -201,6 +250,7 @@ export class DemoPage {
   }
   protected readonly commands: CommandItem[] = [
     { id: 'nuevo', label: 'Nuevo cliente', group: 'Acciones', keywords: 'crear agregar' },
+    { id: 'asistente', label: 'Preguntar al asistente', group: 'Acciones', keywords: 'ia ayuda' },
     { id: 'actualizar', label: 'Actualizar los números', group: 'Acciones' },
     { id: 'resumen', label: 'Resumen', group: 'Ir a' },
     { id: 'clientes', label: 'Clientes', group: 'Ir a' },
@@ -220,6 +270,7 @@ export class DemoPage {
   protected runCommand(id: string) {
     if (id === 'nuevo') this.newCustomer();
     else if (id === 'actualizar') this.refresh();
+    else if (id === 'asistente') this.asking.set(true);
     else if (id.startsWith('cliente:')) this.say(`Abriendo la ficha de ${id.slice(8)}`);
     else this.section.set(id);
   }
@@ -262,6 +313,11 @@ export class DemoPage {
     this.creating.set(true);
   }
 
+  protected newAppointment() {
+    this.section.set('agenda');
+    this.scheduling.set(true);
+  }
+
   protected refresh() {
     this.section.set('resumen');
     this.refreshing.set(true);
@@ -289,4 +345,9 @@ export class DemoPage {
   protected say(message: string) {
     this.toast.info(message, { variant: 'plain', size: this.size() });
   }
+}
+
+function greet(hour: number): string {
+  if (hour < 12) return 'Buenos días, Sara';
+  return hour < 19 ? 'Buenas tardes, Sara' : 'Buenas noches, Sara';
 }

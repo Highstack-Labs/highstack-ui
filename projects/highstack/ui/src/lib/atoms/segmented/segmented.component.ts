@@ -138,7 +138,7 @@ export class SegmentedComponent implements ControlValueAccessor {
       md: 'gap-1.5 px-3.5 rounded-[9px]',
       lg: 'gap-2 px-4 rounded-[11px]',
     };
-    const base = `inline-flex items-center justify-center h-full font-medium whitespace-nowrap transition-[color,background-color,border-color,box-shadow,opacity] ${CONTROL_FOCUS}`;
+    const base = `inline-flex items-center justify-center h-full font-medium whitespace-nowrap transition-[color,background-color,border-color,opacity] ${CONTROL_FOCUS}`;
     const grow = this.fullWidth() ? 'flex-1' : '';
     const state = active
       ? SEGMENT_KEY

@@ -3,7 +3,6 @@
   --color-foreground: oklch(0.145 0.005 285.82);
 
   --color-primary: oklch(0.205 0.006 285.82);
-  --color-primary-gradient: oklch(0.35 0.01 285.82);
   --color-primary-foreground: oklch(0.985 0 0);
 
   --color-destructive: oklch(0.55 0.222 27.33);
@@ -87,7 +86,6 @@
 
   /* Por defecto (zinc) el primario se invierte: claro con texto oscuro. */
   --color-primary: oklch(0.92 0.004 286);
-  --color-primary-gradient: oklch(0.80 0.01 286);
   --color-primary-foreground: oklch(0.21 0.006 285.82);
 
   --color-destructive: oklch(0.62 0.21 25);
@@ -162,65 +160,54 @@
 }
 
 /* Paletas balanceadas: chroma reducido para no verse tan vivos ni apagados.
-   El gradiente usa un color destino con el TONO desplazado (hue shift)
-   para lograr un degradado bicolor moderno, no solo claro/oscuro.
 
-   La claridad la fija el texto blanco, que necesita un contraste de 4.5. El primario apunta a 5.5
-   porque los botones lo aclaran por arriba, y el gradiente a 4.6. Si subes una, vuelve a medir. */
+   La claridad la fija el texto blanco, que necesita un contraste de 4.5; el primario apunta a 5.5.
+   Si subes una, vuelve a medir. */
 .theme-indigo {
   --color-primary: oklch(0.50 0.17 277);
-  --color-primary-gradient: oklch(0.60 0.16 305); /* → violeta */
   --color-primary-foreground: var(--color-white);
   --color-ring: oklch(0.66 0.12 277);
 }
 
 .theme-teal {
   --color-primary: oklch(0.505 0.085 185);
-  --color-primary-gradient: oklch(0.548 0.12 162); /* → verde */
   --color-primary-foreground: var(--color-white);
   --color-ring: oklch(0.70 0.10 183);
 }
 
 .theme-violet {
   --color-primary: oklch(0.53 0.18 293);
-  --color-primary-gradient: oklch(0.62 0.17 333); /* → fucsia */
   --color-primary-foreground: var(--color-white);
   --color-ring: oklch(0.69 0.13 293);
 }
 
 .theme-rose {
   --color-primary: oklch(0.539 0.17 18);
-  --color-primary-gradient: oklch(0.577 0.15 45); /* → ámbar */
   --color-primary-foreground: var(--color-white);
   --color-ring: oklch(0.70 0.13 14);
 }
 
-/* El gradiente sube de tono (46 → 62) a propósito: rose ya recorre 18 → 45, y
-   bajar hacia el rojo dejaría los dos swatches como espejos casi idénticos. */
 .theme-orange {
   --color-primary: oklch(0.531 0.146 46);
-  --color-primary-gradient: oklch(0.572 0.13 62); /* → dorado */
   --color-primary-foreground: var(--color-white);
   --color-ring: oklch(0.70 0.13 48);
 }
 
 /* Cyan de marca, oscurecido: el #0edcf4 del logo (L≈0.83) no deja leer texto blanco
    ni sirve como color de link. El primario baja y se aleja del teal (185) hacia el
-   azul (226); el gradiente vuelve hacia el tono del logo. */
+   azul (226). */
 .theme-cyan {
   --color-primary: oklch(0.51 0.09 226);
-  --color-primary-gradient: oklch(0.54 0.091 203); /* → cyan de marca, en oscuro */
   --color-primary-foreground: var(--color-white);
   --color-ring: oklch(0.72 0.11 218);
 }
 
 /* Lavanda de marca (Highstack Labs 4.3). El #a59bff del logo no deja leer texto
    blanco ni sirve como color de link sobre fondo claro, así que en claro el primario
-   es un violeta más profundo y el gradiente gira hacia la lavanda. En oscuro sí se
+   es un violeta más profundo. En oscuro sí se
    usa la lavanda original, con texto carbón encima. */
 .theme-lavender {
   --color-primary: oklch(0.536 0.216 282.4);
-  --color-primary-gradient: oklch(0.579 0.175 296); /* → lavanda, más profunda */
   --color-primary-foreground: var(--color-white);
   --color-ring: oklch(0.70 0.14 286);
 }
@@ -228,7 +215,6 @@
 .dark.theme-lavender,
 .dark .theme-lavender {
   --color-primary: oklch(0.739 0.142 287);
-  --color-primary-gradient: oklch(0.84 0.085 289);
   --color-primary-foreground: oklch(0.175 0.008 285);
 }
 

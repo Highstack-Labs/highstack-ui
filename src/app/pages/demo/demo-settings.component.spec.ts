@@ -10,7 +10,7 @@ describe('DemoSettingsComponent', () => {
       [...document.querySelectorAll('button')].find((b) => b.textContent?.trim() === text)!.click();
       fixture.detectChanges();
     };
-    const plan = () => el.querySelector('p.text-lg')?.textContent?.trim();
+    const plan = () => el.querySelector('p.text-base')?.textContent?.trim();
 
     click('Cambiar plan');
     const radio = [...document.querySelectorAll('ui-radio')].find((r) =>

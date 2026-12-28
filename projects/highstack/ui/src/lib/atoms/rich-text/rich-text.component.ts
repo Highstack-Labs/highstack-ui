@@ -282,7 +282,7 @@ export class RichTextComponent extends FieldBase<string> implements ControlValue
   protected readonly boxClasses = computed(() => {
     const edge = this.hasError()
       ? 'border-[var(--color-destructive)]'
-      : `${FIELD_EDGE} focus-within:border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_32%)]`;
+      : `${FIELD_EDGE} focus-within:border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_45%)]`;
     return `overflow-hidden rounded-xl transition-[border-color] ${FIELD_WELL} ${edge} ${this.isDisabled() ? 'opacity-50' : ''}`;
   });
   protected readonly barClasses = `flex flex-wrap items-center gap-0.5 border-b-[length:var(--hairline,1px)] p-1 ${PANEL_DIVIDER}`;

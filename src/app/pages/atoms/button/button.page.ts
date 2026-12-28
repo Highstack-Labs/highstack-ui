@@ -6,7 +6,7 @@ import { PageNavService, PageSection } from '../../../shared/page-nav.service';
 import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
 import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.component';
 import { IconComponent } from '../../../../components/atoms/icon/icon.component';
-import { iconBolt, iconChevronRight, iconCopy, iconDownload, iconExternal, iconPlus, iconSave, iconSend, iconSettings, iconTrash, iconUpload } from '../../../../components/atoms/icon/icons';
+import { iconChevronRight, iconCopy, iconDownload, iconExternal, iconPlus, iconSave, iconSend, iconSettings, iconTrash, iconUpload } from '../../../../components/atoms/icon/icons';
 
 @Component({
   selector: 'app-button-page',
@@ -21,7 +21,6 @@ import { iconBolt, iconChevronRight, iconCopy, iconDownload, iconExternal, iconP
   templateUrl: './button.page.html',
 })
 export class ButtonPage implements AfterViewInit {
-  protected readonly iconBolt = iconBolt;
   protected readonly iconChevronRight = iconChevronRight;
   protected readonly iconCopy = iconCopy;
   protected readonly iconDownload = iconDownload;
@@ -49,7 +48,6 @@ export class ButtonPage implements AfterViewInit {
     { id: 'trailing-icon', label: 'Ícono al final' },
     { id: 'loading', label: 'Cargando' },
     { id: 'disabled', label: 'Deshabilitado' },
-    { id: 'gradient', label: 'Degradado' },
     { id: 'glass', label: 'Cristal' },
     { id: 'social', label: 'Redes y OAuth' },
     { id: 'api', label: 'API' },
@@ -78,7 +76,6 @@ export class ButtonPage implements AfterViewInit {
 <ui-button variant="outline-destructive">Outline destructive</ui-button>
 <ui-button variant="ghost">Ghost</ui-button>
 <ui-button variant="link">Link</ui-button>
-<ui-button variant="gradient">Gradient</ui-button>
 <ui-button variant="success">Success</ui-button>
 <ui-button variant="warning">Warning</ui-button>`;
 
@@ -93,7 +90,6 @@ export class ButtonPage implements AfterViewInit {
   readonly pillCode = `<ui-button [pill]="true">Pill Button</ui-button>
 <ui-button variant="secondary" [pill]="true">Secondary Pill</ui-button>
 <ui-button variant="outline" [pill]="true">Outline Pill</ui-button>
-<ui-button variant="gradient" [pill]="true">Gradient Pill</ui-button>
 <ui-button size="icon" [pill]="true">
   <ui-icon [icon]="iconPlus" />
 </ui-button>`;
@@ -142,13 +138,6 @@ export class ButtonPage implements AfterViewInit {
 <ui-button variant="ghost" [disabled]="true">Ghost</ui-button>
 <ui-button variant="link" [disabled]="true">Link</ui-button>`;
 
-  readonly gradientCode = `<ui-button variant="gradient">Gradient</ui-button>
-<ui-button variant="gradient" size="sm">Small</ui-button>
-<ui-button variant="gradient" size="lg">Large</ui-button>
-<ui-button variant="gradient" size="icon">
-  <ui-icon [icon]="iconBolt" />
-</ui-button>`;
-
   readonly glassCode = `<!-- Colocar sobre una imagen o fondo oscuro -->
 <ui-button variant="glass">Glass</ui-button>
 <ui-button variant="glass" size="sm">Small</ui-button>
@@ -173,7 +162,7 @@ export class ButtonPage implements AfterViewInit {
   protected readonly apiRows: ApiRow[] = [
     [
       'variant',
-      "'default' | 'secondary' | 'destructive' | 'outline' | 'outline-destructive' | 'ghost' | 'link' | 'gradient' | 'glass' | 'success' | 'warning'",
+      "'default' | 'secondary' | 'destructive' | 'outline' | 'outline-destructive' | 'ghost' | 'link' | 'glass' | 'success' | 'warning'",
       "'default'",
     ],
     ['size', "'xs' | 'sm' | 'md' | 'lg' | 'icon' | 'icon-sm'", "'md'"],

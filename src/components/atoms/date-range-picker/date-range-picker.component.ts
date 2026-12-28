@@ -314,14 +314,14 @@ export class DateRangePickerComponent implements ControlValueAccessor {
       lg: 'h-10 gap-2 pr-3.5 text-base rounded-[14px]',
     };
     const lift =
-      'has-[[data-trigger]:focus-visible]:shadow-[0_1px_2px_rgb(0_0_0/0.035),0_3px_8px_-3px_rgb(0_0_0/0.07)] has-aria-expanded:shadow-[0_1px_2px_rgb(0_0_0/0.035),0_3px_8px_-3px_rgb(0_0_0/0.07)]';
+      '';
     const state = this.hasError()
       ? 'border-[var(--color-destructive)]'
-      : `${FIELD_EDGE} has-[[data-trigger]:focus-visible]:border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_32%)] has-aria-expanded:border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_32%)]`;
+      : `${FIELD_EDGE} has-[[data-trigger]:focus-visible]:border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_45%)] has-aria-expanded:border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_45%)]`;
     const disabled = this.isDisabled()
       ? 'opacity-50 cursor-not-allowed bg-[var(--color-muted)]/40'
       : '';
-    return `flex w-full items-center transition-[color,background-color,border-color,box-shadow,opacity] ${FIELD_WELL} ${lift} ${sizeMap[this.size()]} ${state} ${disabled}`;
+    return `flex w-full items-center transition-[color,background-color,border-color,opacity] ${FIELD_WELL} ${lift} ${sizeMap[this.size()]} ${state} ${disabled}`;
   });
   protected readonly triggerClasses = computed(() => {
     const sizeMap: Record<DateRangePickerSize, string> = {

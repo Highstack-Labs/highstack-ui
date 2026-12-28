@@ -93,7 +93,7 @@ export class CardPage implements AfterViewInit {
     <p class="text-3xl font-semibold">$29<span class="text-sm">/mes</span></p>
   </ui-card-content>
   <ui-card-footer>
-    <ui-button variant="gradient" [full]="true">Empezar</ui-button>
+    <ui-button [full]="true">Empezar</ui-button>
   </ui-card-footer>
 </ui-card>`;
 

@@ -8,7 +8,9 @@ Rediseño completo de la librería, 39 componentes nuevos y modo oscuro revisado
 
 - **Angular 22.3.4 o superior.** Las versiones anteriores tienen vulnerabilidades conocidas. En tu proyecto: `npx ng update @angular/core@22 @angular/cli@22`.
 - **Nuevas dependencias que tu app debe tener:** `@angular/forms`, `@angular/platform-browser` y `@angular/router`, además de `common` y `core`. Un proyecto normal de Angular ya las trae.
-- **Todo cambia de aspecto.** La API de la 1.8 sigue funcionando, pero revisa tus pantallas: botones, campos, paneles y tarjetas tienen otro material, y los temas Teal, Rose, Orange y Cyan son más oscuros para que el texto blanco se lea.
+- **Todo cambia de aspecto.** La API de la 1.8 sigue funcionando, pero revisa tus pantallas: el estilo es plano, sin degradados ni relieve, y solo lo que flota lleva sombra; y los temas Teal, Rose, Orange y Cyan son más oscuros para que el texto blanco se lea.
+- **`ui-button` `variant="gradient"` y `ui-skeleton` `effect="shimmer"`:** se aceptan todavía, pero ya no llevan degradado: se ven como `default` y `pulse`. El token `--color-primary-gradient` ya no existe.
+- **`ui-card` `variant="outline"`:** no lleva relleno, deja ver el fondo donde se apoya.
 - **`ui-table`:** el fondo por defecto es el de una card. Si pasas un color fijo en `headerColor` o `contentColor`, el texto se vuelve claro u oscuro según ese color.
 - **`ui-dropdown`:** al elegir una opción, el foco vuelve al disparador antes de emitir `(select)`.
 - **`ui-button`:** el `aria-label` pasa al botón de dentro. Si lo buscas en tus pruebas, ya no está en `<ui-button>`.
@@ -33,7 +35,7 @@ Rediseño completo de la librería, 39 componentes nuevos y modo oscuro revisado
 - **Tamaño pequeño:** `size="sm"` en Calendar, Scheduler, Kanban, Alert y Toast. Los selectores de fecha y hora pequeños abren también un panel pequeño.
 - **`ui-button`:** tamaño `icon-sm`, para el botón pequeño de solo ícono.
 - **Barra de scroll:** clase `ui-scroll`, fina y a juego con el tema. En el `<body>` la usa toda la app; los paneles del kit ya la traen.
-- **Segmented y Tabs:** la opción elegida tiene más relieve y se distingue mejor de la pista.
+- **Segmented y Tabs:** la opción elegida se distingue mejor de la pista.
 
 ### Correcciones
 

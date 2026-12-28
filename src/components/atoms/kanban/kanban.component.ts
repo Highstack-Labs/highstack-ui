@@ -17,7 +17,7 @@ import {
 import { NgTemplateOutlet } from '@angular/common';
 import { CONTROL_FOCUS } from '../../shared/field-styles';
 import { OverlayPortalDirective } from '../../shared/overlay-portal.directive';
-import { PANEL_REST, PANEL_SURFACE } from '../../shared/panel-styles';
+import { FLOAT_SHADOW, PANEL_SURFACE } from '../../shared/panel-styles';
 import { KanbanCard, KanbanColumn, KanbanPlace, findCard, moveCard } from './kanban';
 
 export type { KanbanCard, KanbanColumn } from './kanban';
@@ -324,11 +324,11 @@ export class KanbanComponent {
   // `select-none`: arrastrar seleccionaría el texto de todo el tablero.
   protected readonly cardClasses = computed(
     () =>
-      `${this.cardSize()} select-none [-webkit-touch-callout:none] ${PANEL_SURFACE} ${PANEL_REST} ${CONTROL_FOCUS}`,
+      `${this.cardSize()} select-none [-webkit-touch-callout:none] ${PANEL_SURFACE} ${CONTROL_FOCUS}`,
   );
   protected readonly ghostClasses = computed(
     () =>
-      `pointer-events-none fixed top-0 left-0 rotate-2 cursor-grabbing ${this.cardSize()} [--panel-lift:10%] ${PANEL_SURFACE} shadow-[0_12px_26px_-12px_rgb(16_16_30/0.25)]`,
+      `pointer-events-none fixed top-0 left-0 rotate-2 cursor-grabbing ${this.cardSize()} [--panel-lift:10%] ${PANEL_SURFACE} ${FLOAT_SHADOW}`,
   );
   protected isOver({ cards, limit }: KanbanColumn): boolean {
     return limit !== undefined && cards.length > limit;

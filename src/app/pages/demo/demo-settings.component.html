@@ -54,15 +54,65 @@
         </ui-card>
       </ui-loading-overlay>
 
-      <ui-card>
-        <ui-card-content class="flex items-center justify-between gap-4">
-          <div>
-            <ui-label>Plan actual</ui-label>
-            <p class="text-lg font-semibold">{{ plan() }}</p>
-          </div>
-          <ui-button [size]="size()" variant="outline" (click)="openPlan()">Cambiar plan</ui-button>
-        </ui-card-content>
-      </ui-card>
+      <div class="space-y-4">
+        @if (showNotice()) {
+          <ui-alert
+            [size]="size()"
+            variant="plain"
+            type="warning"
+            title="Tu prueba termina en 5 días"
+            closable
+            (close)="showNotice.set(false)"
+          >
+            Elige un plan para no perder tus datos.
+          </ui-alert>
+        }
+
+        <ui-card>
+          <ui-card-content class="flex items-center justify-between gap-4">
+            <div>
+              <ui-label>Plan actual</ui-label>
+              <p class="text-base font-semibold">{{ plan() }}</p>
+            </div>
+            <ui-button [size]="size()" variant="outline" (click)="openPlan()"
+              >Cambiar plan</ui-button
+            >
+          </ui-card-content>
+        </ui-card>
+
+        <ui-card>
+          <ui-card-header>
+            <ui-card-title>Tus productos</ui-card-title>
+            <ui-card-description>Enciende los que quieras usar.</ui-card-description>
+          </ui-card-header>
+          <ui-card-content class="space-y-3">
+            @for (p of products; track p.name) {
+              <div class="flex items-center gap-3">
+                <app-product-mark class="size-7!" [product]="p.name" />
+                <ui-switch
+                  class="flex-1"
+                  size="sm"
+                  [label]="p.name"
+                  [description]="p.description"
+                  [checked]="p.name !== 'Studio'"
+                />
+              </div>
+            }
+          </ui-card-content>
+        </ui-card>
+
+        <ui-accordion>
+          <ui-accordion-item title="¿Cómo invito a mi equipo?">
+            En Ajustes, agrega su correo y elige qué puede ver.
+          </ui-accordion-item>
+          <ui-accordion-item title="¿Puedo cambiar de plan?">
+            Sí, cuando quieras. El cambio se aplica al instante.
+          </ui-accordion-item>
+          <ui-accordion-item title="¿Dónde veo mis recibos?">
+            Te llegan por correo el primer día de cada mes.
+          </ui-accordion-item>
+        </ui-accordion>
+      </div>
     </div>
   </ui-tab>
 
@@ -113,7 +163,7 @@
         <ui-card-title>Color de tu marca</ui-card-title>
         <ui-card-description>Se usa en tus botones y en tus correos.</ui-card-description>
       </ui-card-header>
-      <ui-card-content class="space-y-5">
+      <ui-card-content class="space-y-4">
         <ui-color-picker
           class="max-w-60"
           label="Color"

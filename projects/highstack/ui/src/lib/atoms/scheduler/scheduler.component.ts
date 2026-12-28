@@ -12,7 +12,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { CONTROL_FOCUS } from '../../shared/field-styles';
-import { PANEL_DIVIDER, PANEL_REST, PANEL_SURFACE } from '../../shared/panel-styles';
+import { PANEL_DIVIDER, PANEL_SURFACE } from '../../shared/panel-styles';
 import { TONE, TONE_SOFT, TONE_TEXT } from '../../shared/tone-styles';
 import { ButtonComponent } from '../button/button.component';
 import {
@@ -272,7 +272,7 @@ export class SchedulerComponent {
 
   // --- Clases ---
 
-  protected readonly surfaceClasses = `overflow-hidden rounded-2xl ${PANEL_SURFACE} ${PANEL_REST}`;
+  protected readonly surfaceClasses = `overflow-hidden rounded-2xl ${PANEL_SURFACE}`;
   protected readonly lineClasses = PANEL_DIVIDER;
   protected eventClasses(event: SchedulerEvent): string {
     return `cursor-pointer overflow-hidden rounded-lg text-left ${this.small() ? 'text-[0.6875rem] leading-[0.9375rem]' : 'text-xs'} ${TONE[event.color ?? 'primary']} ${TONE_SOFT} ${TONE_TEXT} ${CONTROL_FOCUS}`;

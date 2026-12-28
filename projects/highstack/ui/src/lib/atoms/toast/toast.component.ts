@@ -4,12 +4,11 @@ import { CONTROL_FOCUS, SEGMENT_KEY } from '../../shared/field-styles';
 import { NoticeIconComponent } from '../../shared/notice-icon.component';
 import {
   NOTICE_PLAIN,
-  NOTICE_PLAIN_FLOAT,
   NOTICE_SOFT,
-  NOTICE_SOFT_FLOAT,
   NOTICE_SOFT_KEY,
   NOTICE_TONE,
 } from '../../shared/notice-styles';
+import { FLOAT_SHADOW } from '../../shared/panel-styles';
 import { IconComponent } from '../icon/icon.component';
 import { iconClose } from '../icon/icons';
 
@@ -34,8 +33,8 @@ export class ToastComponent {
       : 'w-[23.75rem] gap-3 rounded-[18px] py-2.5 pr-2.5 pl-3.5 text-sm';
     const base = `flex max-w-[calc(100vw-2rem)] items-center ${size}`;
     const finish = this.plain()
-      ? `${NOTICE_PLAIN} ${NOTICE_PLAIN_FLOAT}`
-      : `${NOTICE_SOFT} ${NOTICE_SOFT_FLOAT}`;
+      ? `${NOTICE_PLAIN} ${FLOAT_SHADOW}`
+      : `${NOTICE_SOFT} ${FLOAT_SHADOW}`;
     return `${base} ${NOTICE_TONE[this.toast().type]} ${finish}`;
   });
 

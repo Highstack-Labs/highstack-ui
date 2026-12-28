@@ -172,45 +172,17 @@ export class SpinnerComponent {
   protected readonly px = computed(() => ({ sm: 16, md: 24, lg: 36 })[this.size()]);
 }
 
-/** `pulse`: parpadeo suave. `shimmer`: un brillo que recorre la pieza. */
+/** `shimmer` se conserva para no romper a quien ya lo usa: hoy se ve igual que `pulse`. */
 export type SkeletonEffect = 'pulse' | 'shimmer';
 
 /** Placeholder animado mientras carga el contenido real. */
 @Component({
   selector: 'ui-skeleton',
   template: '',
-  styles: `
-    :host(.shimmer) {
-      background-image: linear-gradient(
-        100deg,
-        transparent 30%,
-        color-mix(in oklab, var(--color-background) 75%, transparent) 50%,
-        transparent 70%
-      );
-      background-size: 250% 100%;
-      animation: skeleton-shimmer 1.6s linear infinite;
-    }
-    @keyframes skeleton-shimmer {
-      from {
-        background-position: 150% 0;
-      }
-      to {
-        background-position: -100% 0;
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      :host(.shimmer) {
-        animation: none;
-        background-image: none;
-      }
-    }
-  `,
   host: {
     'aria-hidden': 'true',
     class:
-      'block bg-[color-mix(in_oklab,color-mix(in_oklab,var(--color-foreground),oklch(0.55_0.12_286)_50%)_16%,transparent)]',
-    '[class.animate-pulse]': "effect() === 'pulse'",
-    '[class.shimmer]': "effect() === 'shimmer'",
+      'block animate-pulse bg-[color-mix(in_oklab,color-mix(in_oklab,var(--color-foreground),oklch(0.55_0.12_286)_50%)_16%,transparent)]',
     '[class.rounded-full]': 'circle()',
     '[class.rounded-lg]': '!circle()',
     '[style.width]': 'width()',

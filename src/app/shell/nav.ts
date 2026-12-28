@@ -70,6 +70,7 @@ export const NAV: NavGroup[] = [
       { label: 'Instalación', route: '/installation', icon: 'download' },
       { label: 'Demo', route: '/demo', icon: 'chart' },
       { label: 'Temas', route: '/themes', icon: 'layers' },
+      { label: 'Reglas de diseño', route: '/design-rules', icon: 'ruler', isNew: true },
       { label: 'Iconos', route: '/icons', icon: 'grid', isNew: true },
       { label: 'Guía para IA', route: '/ai-guide', icon: 'agent' },
     ],

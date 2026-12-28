@@ -246,10 +246,10 @@ export class ComboboxComponent<
       lg: 'min-h-10 gap-2 pr-3 text-base rounded-[14px]',
     };
     const startMap: Record<ComboboxSize, string> = { sm: 'pl-2.5', md: 'pl-3', lg: 'pl-3.5' };
-    const base = `flex w-full items-center py-[5px] transition-[color,background-color,border-color,box-shadow,opacity] ${FIELD_WELL}`;
+    const base = `flex w-full items-center py-[5px] transition-[color,background-color,border-color,opacity] ${FIELD_WELL}`;
     const state = this.hasError()
-      ? 'border-[var(--color-destructive)] focus-within:shadow-[0_1px_2px_rgb(0_0_0/0.035),0_3px_8px_-3px_rgb(0_0_0/0.07)]'
-      : `${FIELD_EDGE} focus-within:border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_32%)] focus-within:shadow-[0_1px_2px_rgb(0_0_0/0.035),0_3px_8px_-3px_rgb(0_0_0/0.07)]`;
+      ? 'border-[var(--color-destructive)]'
+      : `${FIELD_EDGE} focus-within:border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_45%)]`;
     const cursor = this.isDisabled()
       ? 'opacity-50 cursor-not-allowed bg-[var(--color-muted)]/40'
       : 'cursor-text';

@@ -201,10 +201,7 @@ export class BarChartComponent extends ChartBase {
           `inset-x-0 starting:scale-y-0 ${bar.negative ? 'origin-top' : 'origin-bottom'}`,
           bar.negative ? 'rounded-b-[6px]' : 'rounded-t-[6px]',
         ];
-    // Un filo de luz arriba, como el resto de las piezas del kit.
-    const paint =
-      'bg-linear-to-b from-[color-mix(in_oklab,var(--bar),white_18%)] to-[var(--bar)] shadow-[inset_0_0.5px_0_rgb(255_255_255/0.3)]';
-    return `absolute ${grow} ${this.stacked() ? 'rounded-[2px]' : ''} ${bar.tip ? tip : ''} ${paint} transition-[scale,height,width,bottom,left] duration-500 ease-[cubic-bezier(0.3,0.9,0.4,1)] motion-reduce:transition-none`;
+    return `absolute ${grow} ${this.stacked() ? 'rounded-[2px]' : ''} ${bar.tip ? tip : ''} bg-[var(--bar)] transition-[scale,height,width,bottom,left] duration-500 ease-[cubic-bezier(0.3,0.9,0.4,1)] motion-reduce:transition-none`;
   }
 
   protected readonly plotClasses = `rounded-md outline-none ${CONTROL_FOCUS}`;

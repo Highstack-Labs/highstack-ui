@@ -12,6 +12,7 @@
 4. **Theming por CSS variables.** Nunca hardcodees colores; todo sale de tokens `--color-*`. Para personalizar, redefine los tokens, no toques los componentes.
 5. **No inventes inputs.** Usa solo los listados aquí. Si algo no está, no existe.
 6. Requiere `@angular/forms` (CVA/Reactive), `@angular/router` y `@angular/platform-browser`, que npm instala si faltan. Signal Forms viene en `@angular/forms/signals` (experimental en Angular 22).
+7. **Respeta las reglas de diseño de la sección 3** en todo lo que armes: espacios, letra, color y composición. Repasa su lista antes de terminar.
 
 ---
 
@@ -53,7 +54,7 @@ import { ButtonComponent, BadgeComponent } from '@highstacklabs2026/ui';
   selector: 'app-demo',
   imports: [ButtonComponent, BadgeComponent],
   template: `
-    <ui-button variant="gradient">Guardar</ui-button>
+    <ui-button>Guardar</ui-button>
     <ui-badge color="success">Activo</ui-badge>
   `,
 })
@@ -89,7 +90,153 @@ O manual:
 
 ---
 
-## 3. Cómo funcionan los FORMULARIOS (importante)
+## 3. Reglas de diseño (obligatorias en cualquier pantalla)
+
+Usar los componentes no basta: la pantalla entera tiene que verse **minimalista y ordenada**. Estas reglas mandan sobre tus costumbres de diseño. Si el usuario pide algo que las rompe, hazlo como lo pide y dile qué regla se rompe.
+
+**Principios**
+
+- **Quita antes de agregar.** Si algo no ayuda a leer o a decidir, sobra: líneas, cajas, iconos y colores incluidos.
+- **El espacio ordena.** Lo que va junto está cerca, y lo que no, lejos. Una línea o una caja son el segundo recurso.
+- **Una sola cosa manda.** Cada pantalla tiene un título, un botón principal y un dato que se ve primero.
+
+**Espacios**, en px. Solo estos valores:
+
+| px | Para qué |
+|---|---|
+| 4 | Un título y su descripción. |
+| 8 | Un icono y su texto; botones vecinos. |
+| 12 | Filas de una lista; controles de una barra de filtros. |
+| 16 | Campos de un formulario; tarjetas vecinas. |
+| 24 | Bloques de la página; el margen de la pantalla. |
+| 48 | Secciones de una página larga de lectura. |
+
+- Si dudas entre dos, usa el menor dentro de un grupo y el mayor entre grupos.
+- El espacio va entre las piezas (`gap`), no como margen de cada una.
+
+**Márgenes**
+
+- Margen de la pantalla: 24, y 16 en el móvil (menos de 640 px).
+- Tarjetas, ventanas y paneles ya traen su aire (24 a los lados, 20 arriba y abajo). No se lo cambies ni les sumes `padding`.
+- El contenido no pasa de 1344 px de ancho, y un párrafo, de 65 letras por línea (`65ch`).
+
+**Letra:** Geist para todo, y Geist Mono solo para códigos y claves. Pesos: 400, 500 y 600. No uses otros tamaños.
+
+| Uso | Tamaño / línea (px) | Peso | Cuándo |
+|---|---|---|---|
+| Cifra | 24 / 32 | 600 | El número de un indicador. |
+| Título de página | 20 / 28 | 600 | Uno por pantalla. |
+| Título de ventana | 18 / 28 | 600 | Modal y panel lateral. |
+| Título de tarjeta | 16 / 24 | 600 | Encabeza un grupo. |
+| Texto | 14 / 20 | 400 | Todo lo demás. Etiquetas y botones, en 500. |
+| Secundario | 12 / 16 | 400 | Descripciones, fechas y ayudas. |
+
+- La jerarquía sale del tamaño y del peso, no de MAYÚSCULAS, cursivas ni colores.
+- Texto a la izquierda. Las cifras de una tabla, a la derecha (`align: 'right'`) y con `font-variant-numeric: tabular-nums`.
+- Solo la primera letra en mayúscula, también en títulos y botones.
+
+**Bordes y tamaños.** Los componentes ya los traen; úsalos en lo que hagas a mano. Lo de dentro es siempre menos redondo que lo de fuera.
+
+| Radio (px) | Pieza |
+|---|---|
+| 7 | Badge y casilla |
+| 10 | Opción de una lista; control pequeño |
+| 12 | Botón y campo |
+| 16 | Menú, calendario y tabla |
+| 18 | Tarjeta |
+| 22 | Ventana y panel lateral |
+
+- Líneas: `var(--hairline) solid var(--color-border)`. Nunca más gruesas para destacar.
+- Alto de los controles, en px: `sm` 32, `md` 36, `lg` 40. En una misma fila, todos con el mismo `size`. Si la pantalla es densa, usa `size="sm"` en toda ella, no en piezas sueltas.
+
+**Color y sombras**
+
+- La pantalla es neutra: `--color-foreground` para el texto y `--color-muted-foreground` para lo secundario.
+- `--color-primary` solo en la acción principal, lo elegido y el avance.
+- Verde, ámbar, rojo y azul solo para estados, siempre con una palabra al lado. Lo normal va en `variant="plain"`.
+- **Sin degradados, brillos ni relieve.** Lo que se apoya en la página lleva borde y no sombra. Solo lo que flota (menús, avisos, ventanas) lleva sombra, y ya la trae.
+
+**Composición**
+
+- Orden de cada pantalla: título y acción principal, lo más importante, y después el detalle.
+- **Un solo botón `default` a la vista.** Los demás, `outline` o `ghost`. Cancelar en una ventana: `outline-destructive`.
+- Nunca una `ui-card` dentro de otra: separa con espacio o con `ui-separator`.
+- No pongas en tarjeta lo que ya se entiende sin ella: un título, un filtro o una tabla no la necesitan.
+- Lo que se consulta de vez en cuando va en `ui-drawer`; lo que hay que decidir ya, en `ui-modal`.
+- En el móvil, todo en una columna y sin desplazamiento horizontal de la página.
+
+Punto de partida de una pantalla (CSS propio; el paquete no trae clases de maquetación):
+
+```html
+<main class="pantalla">
+  <header class="encabezado">
+    <div>
+      <h1>Clientes</h1>
+      <p>Quién te compra y cuánto paga.</p>
+    </div>
+    <ui-button (click)="crear()">Nuevo cliente</ui-button>
+  </header>
+  <div class="tarjetas">
+    <ui-card>…</ui-card>
+    <ui-card>…</ui-card>
+  </div>
+</main>
+```
+
+```css
+.pantalla {
+  display: grid;
+  gap: 24px;
+  max-width: 1344px;
+  margin-inline: auto;
+  padding: 24px;
+}
+.encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+}
+.encabezado h1 {
+  margin: 0;
+  font: 600 20px/28px Geist, system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+.encabezado p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-muted-foreground);
+}
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+}
+@media (width < 640px) {
+  .pantalla {
+    padding: 16px;
+  }
+}
+```
+
+**Antes de terminar**, revisa la pantalla contra esta lista. Si algo no se cumple, corrígelo antes de entregarla:
+
+1. Hay un solo botón principal a la vista.
+2. Todos los espacios son de la escala, y lo relacionado está más junto que lo que no lo está.
+3. Los bordes izquierdos coinciden: título, tarjetas, tablas y texto.
+4. Los controles de una misma fila tienen el mismo tamaño.
+5. Ninguna tarjeta está dentro de otra.
+6. El color señala un estado o una acción; nunca adorna.
+7. No hay degradados ni relieve, y solo lo que flota lleva sombra.
+8. Se entiende en gris: ningún dato depende solo del color.
+9. Existen el estado vacío, el de carga y el de error.
+10. Se ve bien en claro, en oscuro y a 375 px de ancho.
+
+---
+
+## 4. Cómo funcionan los FORMULARIOS (importante)
 
 Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Select, Combobox, Segmented, Datepicker, Timepicker, Timezone Select, File Upload, Slider, Number Input, Date Range Picker, Month Picker, Date Time Picker, Mask Input, Tag Input, Rating, Color Picker, Rich Text, Signature, OTP Input**) soportan **3 formas** de enlace, todas sobre la misma fuente de verdad:
 
@@ -123,20 +270,20 @@ Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Selec
 
 ---
 
-## 4. Catálogo de componentes
+## 5. Catálogo de componentes
 
 > Formato: **import** · **selector** · inputs/outputs · ejemplo.
 
 ### Button
 `ButtonComponent` · `<ui-button>`
-- `variant`: `'default' | 'secondary' | 'destructive' | 'outline' | 'outline-destructive' | 'ghost' | 'link' | 'gradient' | 'glass' | 'success' | 'warning'` (def. `'default'`)
+- `variant`: `'default' | 'secondary' | 'destructive' | 'outline' | 'outline-destructive' | 'ghost' | 'link' | 'glass' | 'success' | 'warning'` (def. `'default'`)
 - `size`: `'xs' | 'sm' | 'md' | 'lg' | 'icon' | 'icon-sm'` (def. `'md'`)
 - `disabled`, `loading`, `pill`, `full`: boolean · `type`: `'button'|'submit'|'reset'`
 - Contenido proyectado (texto, íconos SVG).
 - `outline-destructive`: solo contorno con texto rojo. Es el botón de cancelar de modales y drawers.
 
 ```html
-<ui-button variant="gradient" size="lg">Empezar</ui-button>
+<ui-button size="lg">Empezar</ui-button>
 <ui-button variant="outline" [loading]="cargando">Guardar</ui-button>
 <ui-button size="icon" variant="ghost" aria-label="Agregar"><ui-icon [icon]="iconPlus" /></ui-button>
 ```
@@ -661,7 +808,7 @@ export class Demo {
 
 ### Card
 `CardComponent` + subcomponentes · `<ui-card>` + `<ui-card-header>`, `<ui-card-title>`, `<ui-card-description>`, `<ui-card-content>`, `<ui-card-footer>`
-- Card: `variant` (`'elevated'|'outline'|'soft'|'interactive'`, def. `'elevated'`).
+- Card: `variant` (`'elevated'|'outline'|'soft'|'interactive'`, def. `'elevated'`). `outline` no lleva relleno: deja ver el fondo.
 
 ```html
 <ui-card>
@@ -1012,7 +1159,7 @@ this.toast.show({ type: 'info', message: 'Eliminado', action: { label: 'Deshacer
 ### Loading: Spinner / Skeleton / Progress / ProgressRing / LoadingOverlay
 `SpinnerComponent`, `SkeletonComponent`, `ProgressComponent`, `ProgressRingComponent`, `LoadingOverlayComponent` · `<ui-spinner>`, `<ui-skeleton>`, `<ui-progress>`, `<ui-progress-ring>`, `<ui-loading-overlay>`
 - Spinner: `size` (`'sm'|'md'|'lg'`), `variant` (`'ring'|'dots'|'bars'|'pulse'|'blocks'`, def. `'ring'`). Hereda color (`currentColor`).
-- Skeleton: `width`, `height` (CSS), `circle` (boolean), `effect` (`'pulse'|'shimmer'`, def. `'pulse'`).
+- Skeleton: `width`, `height` (CSS), `circle` (boolean).
 - Progress: `value` (0-100), `size` (`'sm'|'md'|'lg'`), `indeterminate`.
 - ProgressRing: `value` (0-100), `size`, `showValue` (def. `true`); su contenido proyectado reemplaza al porcentaje.
 - LoadingOverlay: envuelve contenido y lo cubre con un velo mientras `active`; `label`, `variant` (igual que Spinner).
@@ -1089,7 +1236,7 @@ this.toast.show({ type: 'info', message: 'Eliminado', action: { label: 'Deshacer
 ### Line Chart (líneas)
 `LineChartComponent` · `<ui-line-chart>`
 - Cómo cambia algo en el tiempo. Para comparar categorías sin orden usa `ui-bar-chart`.
-- Mismos inputs base que Bar Chart: `ariaLabel`, `categories` y `series` (**requeridos**), `height`, `formatValue`, `loading`, `emptyMessage`, `locale`. Además: `area` (sombra bajo la línea; mejor con una sola serie) y `fromZero` (def. `true`).
+- Mismos inputs base que Bar Chart: `ariaLabel`, `categories` y `series` (**requeridos**), `height`, `formatValue`, `loading`, `emptyMessage`, `locale`. Además: `area` (relleno bajo la línea; mejor con una sola serie) y `fromZero` (def. `true`).
 - **`null` corta la línea**: úsalo para un dato que falta. No pongas `0`, que dibujaría una caída que no existió.
 - `[fromZero]="false"` ciñe el eje a los datos: útil para cambios pequeños en números grandes, pero los hace ver mayores.
 - Para comparar con el periodo anterior, dale a esa serie `color: 'var(--color-muted-foreground)'`.
@@ -1281,7 +1428,7 @@ cols: TableColumn[] = [
 
 ---
 
-## 5. Gotchas / errores frecuentes (para diagnosticar rápido)
+## 6. Gotchas / errores frecuentes (para diagnosticar rápido)
 
 - **"X is not a known element" / no se ve el componente** → faltó importar la clase en `imports: [...]` del componente que lo usa (todos son standalone).
 - **Estilos no aplican / se ve sin formato** → falta `@import '@highstacklabs2026/ui/styles.css'` en el `styles.css` global.
@@ -1302,7 +1449,7 @@ cols: TableColumn[] = [
 
 ---
 
-## 6. Lista rápida de imports (todos desde `@highstacklabs2026/ui`)
+## 7. Lista rápida de imports (todos desde `@highstacklabs2026/ui`)
 
 ```
 ButtonComponent, ButtonGroupComponent, ChatComponent, ChatMessage (tipo), ImageCropperComponent, SignatureComponent, SignatureImageOptions (tipo), WeeklyHoursComponent, WeeklyHours (tipo), weeklyHoursErrors,

@@ -78,7 +78,7 @@ export class AvatarComponent {
 
   protected readonly innerClasses = computed(() => {
     const base =
-      'inline-flex items-center justify-center size-full overflow-hidden select-none font-medium bg-linear-to-b from-[color-mix(in_oklab,var(--color-background),oklch(0.55_0.07_286)_5%)] to-[color-mix(in_oklab,var(--color-background),oklch(0.55_0.07_286)_18%)] text-[color-mix(in_oklab,var(--color-muted-foreground),var(--color-foreground)_30%)] shadow-[inset_0_0_0_var(--hairline,1px)_color-mix(in_oklab,var(--color-foreground)_12%,transparent)]';
+      'inline-flex items-center justify-center size-full overflow-hidden select-none font-medium bg-[color-mix(in_oklab,var(--color-background),oklch(0.55_0.07_286)_11%)] text-[color-mix(in_oklab,var(--color-muted-foreground),var(--color-foreground)_30%)] shadow-[inset_0_0_0_var(--hairline,1px)_color-mix(in_oklab,var(--color-foreground)_12%,transparent)]';
     const shape = this.shape() === 'square' ? 'rounded-[var(--radius)]' : 'rounded-full';
     return [base, shape].join(' ');
   });
@@ -108,10 +108,7 @@ export class AvatarComponent {
       >+{{ overflow() }}</span>
     }
   `,
-  host: {
-    class:
-      'flex items-center [&>ui-avatar]:ring-2 [&>ui-avatar]:ring-[var(--surface,var(--color-background))] [&>ui-avatar:not(:first-child)]:-ml-1.5',
-  },
+  host: { '[class]': 'hostClasses()' },
 })
 export class AvatarGroupComponent {
   readonly max = input<number | null>(null);
@@ -125,10 +122,21 @@ export class AvatarGroupComponent {
     return m != null && n > m ? n - m : 0;
   });
 
+  /** En `xs` se montan menos, o el de al lado taparía las iniciales. */
+  protected readonly hostClasses = computed(
+    () =>
+      `flex items-center [&>ui-avatar]:ring-2 [&>ui-avatar]:ring-[var(--surface,var(--color-background))] ${
+        this.size() === 'xs'
+          ? '[&>ui-avatar:not(:first-child)]:-ml-0.5'
+          : '[&>ui-avatar:not(:first-child)]:-ml-1.5'
+      }`,
+  );
+
   protected readonly moreClasses = computed(() =>
     [
-      'relative inline-flex items-center justify-center shrink-0 rounded-full font-medium -ml-1.5',
-      'ring-2 ring-[var(--color-background)] bg-linear-to-b from-[color-mix(in_oklab,var(--color-background),oklch(0.55_0.07_286)_5%)] to-[color-mix(in_oklab,var(--color-background),oklch(0.55_0.07_286)_18%)] text-[color-mix(in_oklab,var(--color-muted-foreground),var(--color-foreground)_30%)]',
+      'relative inline-flex items-center justify-center shrink-0 rounded-full font-medium',
+      this.size() === 'xs' ? '-ml-0.5' : '-ml-1.5',
+      'ring-2 ring-[var(--surface,var(--color-background))] bg-[color-mix(in_oklab,var(--color-background),oklch(0.55_0.07_286)_11%)] text-[color-mix(in_oklab,var(--color-muted-foreground),var(--color-foreground)_30%)]',
       SIZE_BOX[this.size()],
     ].join(' '),
   );

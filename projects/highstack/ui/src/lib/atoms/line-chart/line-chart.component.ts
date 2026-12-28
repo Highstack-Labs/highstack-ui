@@ -24,8 +24,6 @@ interface Point {
   y: number;
 }
 
-let nextId = 0;
-
 /**
  * Gráfica de líneas: cómo cambia algo en el tiempo.
  *
@@ -64,7 +62,6 @@ export class LineChartComponent extends ChartBase {
    */
   readonly fromZero = input(true, { transform: booleanAttribute });
 
-  protected readonly gradientId = `ui-line-chart-${nextId++}`;
 
   protected readonly scale = computed(() =>
     niceScale(
@@ -96,7 +93,7 @@ export class LineChartComponent extends ChartBase {
   }
 
   protected readonly lines = computed(() => {
-    // La sombra baja hasta el cero, o hasta el borde si el cero no está a la vista.
+    // El área baja hasta el cero, o hasta el borde si el cero no está a la vista.
     const { min, max } = this.scale();
     const floor = 100 - this.position(Math.min(max, Math.max(min, 0)));
 
@@ -108,7 +105,7 @@ export class LineChartComponent extends ChartBase {
       const runs = splitRuns(points);
       return {
         color: this.legend()[s].color,
-        // Un primario casi negro, diluido, se ve gris sucio: la sombra conserva su matiz.
+        // Un primario casi negro, diluido, se ve gris sucio: el área conserva su matiz.
         shade:
           this.legend()[s].color === 'var(--color-primary)'
             ? 'var(--wash)'

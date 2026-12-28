@@ -32,6 +32,10 @@ drift silently.
 The same applies to `AI-USAGE-GUIDE.md`: edit the root copy, then `cp` it to
 `public/` (the showcase's `/ai-guide` page fetches the `public/` one).
 
+The design rules live twice as well: the `/design-rules` page
+(`src/app/pages/design-rules/design-rules.ts`) and section 3 of the guide. Change both;
+`design-rules.spec.ts` fails if their values differ. Any new screen or component must follow them.
+
 - **Entry point**: `src/main.ts` bootstraps `src/app/app.config.ts`
 - **App config**: `src/app/app.config.ts` — registers providers (router, error listeners)
 - **Routing**: `src/app/app.routes.ts` — add routes here; `<router-outlet>` is in the root `App` component

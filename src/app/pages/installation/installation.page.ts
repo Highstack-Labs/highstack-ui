@@ -61,7 +61,7 @@ import { ButtonComponent, BadgeComponent } from '@highstacklabs2026/ui';
   selector: 'app-mi-componente',
   imports: [ButtonComponent, BadgeComponent],
   template: \`
-    <ui-button variant="gradient">Guardar</ui-button>
+    <ui-button>Guardar</ui-button>
     <ui-badge color="success">Activo</ui-badge>
   \`,
 })
