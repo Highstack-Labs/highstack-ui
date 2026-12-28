@@ -1,5 +1,19 @@
 # Cambios
 
+## 2.2.0
+
+### `ui-scheduler`, para agendas de citas
+
+Todo es opcional: una agenda que ya funciona se ve y se comporta igual.
+
+- **Una columna por persona o sala** en la vista de día, con `resources` y el `resourceId` de cada evento.
+- **Horario de atención** con `openHours`: el valor de `ui-weekly-hours`, o una función si cambia según el día o la columna. Lo cerrado se sombrea.
+- **Bloqueos** con `blocks`, para todos o para una columna. Con `hidden` ocupan su hora sin dibujarse.
+- **Solo los huecos libres** con `freeSlots`: son botones, se llega con el teclado y nunca miden menos de 24 px. `firstSlot` deja fuera lo que ya pasó, y `(slotPick)` dice también la columna.
+- **Eventos:** `buffer` (descanso entre uno y otro), `state` (`muted` o `cancelled`), `busy` y cualquier color de CSS.
+- `compact` encoge las horas vacías, `size="lg"` da más alto a las citas cortas, `timeZone` fija la zona de la hora actual y `hideToolbar` quita la barra.
+- Al pasar el ratón por un evento se lee entero, aunque la columna sea angosta.
+
 ## 2.1.0
 
 ### Cada componente, por separado

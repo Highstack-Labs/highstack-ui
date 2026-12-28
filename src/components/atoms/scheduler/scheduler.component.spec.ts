@@ -116,4 +116,135 @@ describe('SchedulerComponent', () => {
     expect(top('md')).toBe('6rem'); // dos horas de 3rem
     expect(top('sm')).toBe('4.5rem'); // dos horas de 2.25rem
   });
+
+  describe('columnas y huecos libres', () => {
+    const team = [
+      { id: 'ana', label: 'Dra. Ana' },
+      { id: 'luis', label: 'Dr. Luis' },
+    ];
+    const day = {
+      view: 'day',
+      resources: team,
+      freeSlots: true,
+      startHour: 9,
+      endHour: 12,
+      openHours: { 5: [{ start: '09:00', end: '11:00' }] },
+    };
+    const slotsOf = (el: HTMLElement, id: string) =>
+      [...el.querySelectorAll(`[data-resource="${id}"] [data-slot]`)].map((slot) =>
+        slot.getAttribute('data-slot')!.slice(11),
+      );
+
+    it('el día tiene una columna por cada uno, con los suyos', () => {
+      const events = [
+        { ...event('a', '14T09:00', '14T10:00'), resourceId: 'ana' },
+        { ...event('b', '14T09:00', '14T10:00'), resourceId: 'luis' },
+        event('c', '14T09:00', '14T10:00'),
+      ];
+      const { el, button } = create({ ...day, events });
+      expect(el.querySelectorAll('[data-day]').length).toBe(2);
+      const luis = el.querySelector('[data-resource="luis"]')!;
+      expect(luis.getAttribute('aria-label')).toBe('Dr. Luis');
+      expect([...luis.querySelectorAll('[data-event]')].map((e) => e.textContent)).toEqual([
+        expect.stringContaining('Cita b'),
+      ]);
+      expect(button('Cita a').getAttribute('aria-label')).toContain('Dra. Ana');
+    });
+
+    it('en la semana se ven juntos, un día por columna', () => {
+      expect(create({ ...day, view: 'week' }).el.querySelectorAll('[data-day]').length).toBe(7);
+    });
+
+    it('ofrece solo lo que se puede reservar, y dice de quién es', () => {
+      const events = [{ ...event('a', '14T09:00', '14T09:30'), resourceId: 'ana' }];
+      const blocks = [
+        { id: 'x', start: '2026-08-14T10:30', end: '2026-08-14T11:00', label: 'Reunión' },
+        {
+          id: 'y',
+          start: '2026-08-14T09:30',
+          end: '2026-08-14T10:00',
+          resourceId: 'luis',
+          hidden: true,
+        },
+      ];
+      const { el, button, click, scheduler } = create({ ...day, events, blocks });
+      expect(slotsOf(el, 'ana')).toEqual(['09:30', '10:00']);
+      expect(slotsOf(el, 'luis')).toEqual(['09:00', '10:00']);
+      expect(el.querySelectorAll('[data-block="x"]').length).toBe(2);
+      expect(el.querySelector('[data-block="y"]')).toBeNull();
+
+      const [start, pick] = [vi.fn(), vi.fn()];
+      scheduler.slotSelect.subscribe(start);
+      scheduler.slotPick.subscribe(pick);
+      click(button('Libre, Dr. Luis'));
+      expect(pick).toHaveBeenCalledExactlyOnceWith({
+        start: '2026-08-14T09:00',
+        resourceId: 'luis',
+      });
+      expect(start).toHaveBeenCalledExactlyOnceWith('2026-08-14T09:00');
+      // Fuera de los botones, la columna no responde.
+      click(el.querySelector<HTMLElement>('[data-resource="ana"]')!);
+      expect(pick).toHaveBeenCalledOnce();
+    });
+
+    it('sombrea lo cerrado, y no ofrece lo que ya pasó', () => {
+      const { el } = create({ ...day, firstSlot: '2026-08-14T10:10' });
+      const closed = el.querySelector<HTMLElement>('[data-resource="ana"] [data-closed]')!;
+      expect([closed.style.top, closed.style.height]).toEqual(['6rem', '3rem']); // de 11 a 12
+      expect(slotsOf(el, 'ana')).toEqual(['10:30']);
+    });
+
+    it('dibuja el descanso, y lo respeta antes y después', () => {
+      const events = [{ ...event('a', '14T09:30', '14T10:00'), resourceId: 'ana', buffer: 15 }];
+      const { el } = create({ ...day, events });
+      expect(el.querySelector('[data-rest]')!.getAttribute('title')).toBe('Descanso de 15 min');
+      expect(slotsOf(el, 'ana')).toEqual(['10:30']);
+    });
+
+    it('uno cancelado se tacha y deja libre su hora', () => {
+      const events = [
+        { ...event('a', '14T09:00', '14T10:00'), resourceId: 'ana', state: 'cancelled' },
+      ];
+      const { el, button } = create({ ...day, events });
+      expect(button('Cita a').className).toContain('line-through');
+      expect(button('Cita a').getAttribute('aria-label')).toContain('cancelado');
+      expect(slotsOf(el, 'ana')).toContain('09:00');
+    });
+
+    it('un hueco nunca mide menos de 24 px, aunque los haya cada 5 minutos', () => {
+      const { el } = create({ ...day, slotMinutes: 5, compact: true });
+      const heights = [...el.querySelectorAll<HTMLElement>('[data-slot]')].map((slot) =>
+        parseFloat(slot.style.height),
+      );
+      expect(heights.length).toBeGreaterThan(0);
+      expect(Math.min(...heights)).toBeGreaterThanOrEqual(1.5);
+    });
+  });
+
+  it('en compacto encoge las horas vacías, y un clic sigue dando la hora correcta', () => {
+    const { el, click, scheduler } = create({
+      view: 'day',
+      compact: true,
+      startHour: 8,
+      endHour: 11,
+      events: [event('a', '14T09:00', '14T10:00')],
+    });
+    expect(el.querySelector<HTMLElement>('[data-event="a"]')!.style.top).toBe('1.5rem');
+    const slot = vi.fn();
+    scheduler.slotSelect.subscribe(slot);
+    const column = el.querySelector<HTMLElement>('[data-day]')!;
+    column.getBoundingClientRect = () => ({ top: 0, height: 600 }) as DOMRect; // 100 px por rem
+    click(column, { clientY: 525 }); // la mitad de la última hora, que mide 150 px
+    expect(slot).toHaveBeenCalledWith('2026-08-14T10:30');
+  });
+
+  it('acepta un color propio y puede ir sin su barra', () => {
+    const { el } = create({
+      hideToolbar: true,
+      events: [{ ...event('a', '14T09:00', '14T10:00'), color: 'rebeccapurple' }],
+    });
+    expect(el.querySelector('ui-segmented')).toBeNull();
+    const own = el.querySelector<HTMLElement>('[data-event="a"]')!;
+    expect(own.style.getPropertyValue('--tone')).toBe('rebeccapurple');
+  });
 });
