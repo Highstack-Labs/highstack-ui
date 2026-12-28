@@ -4,31 +4,52 @@ import { DemoBlockComponent } from '../../../shared/demo-block/demo-block.compon
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { PageNavService, PageSection } from '../../../shared/page-nav.service';
 import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
+import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.component';
+import { IconComponent } from '../../../../components/atoms/icon/icon.component';
+import { iconChevronRight, iconCopy, iconDownload, iconExternal, iconPlus, iconSave, iconSend, iconSettings, iconTrash, iconUpload } from '../../../../components/atoms/icon/icons';
 
 @Component({
   selector: 'app-button-page',
-  imports: [PageHeaderComponent, ButtonComponent, DemoBlockComponent, CodeBlockComponent],
+  imports: [
+    IconComponent,
+    ApiTableComponent,
+    PageHeaderComponent,
+    ButtonComponent,
+    DemoBlockComponent,
+    CodeBlockComponent,
+  ],
   templateUrl: './button.page.html',
 })
 export class ButtonPage implements AfterViewInit {
+  protected readonly iconChevronRight = iconChevronRight;
+  protected readonly iconCopy = iconCopy;
+  protected readonly iconDownload = iconDownload;
+  protected readonly iconExternal = iconExternal;
+  protected readonly iconPlus = iconPlus;
+  protected readonly iconSave = iconSave;
+  protected readonly iconSend = iconSend;
+  protected readonly iconSettings = iconSettings;
+  protected readonly iconTrash = iconTrash;
+  protected readonly iconUpload = iconUpload;
+
   private readonly destroyRef = inject(DestroyRef);
   private readonly pageNav = inject(PageNavService);
 
   // --- Secciones para el scroll-spy (mismo orden que en la plantilla) ---
   private readonly sections: PageSection[] = [
     { id: 'instalacion', label: 'Instalación' },
-    { id: 'variants', label: 'Variants' },
-    { id: 'sizes', label: 'Sizes' },
-    { id: 'pill', label: 'Pill Shape' },
-    { id: 'full-width', label: 'Full Width' },
-    { id: 'with-icon', label: 'With Icon' },
-    { id: 'icon-only', label: 'Icon Only' },
-    { id: 'trailing-icon', label: 'Trailing Icon' },
-    { id: 'loading', label: 'Loading' },
-    { id: 'disabled', label: 'Disabled' },
-    { id: 'gradient', label: 'Gradient' },
-    { id: 'glass', label: 'Glass' },
-    { id: 'social', label: 'Social & OAuth' },
+    { id: 'variants', label: 'Variantes' },
+    { id: 'fondo-blanco', label: 'Sobre el fondo de la app' },
+    { id: 'sizes', label: 'Tamaños' },
+    { id: 'pill', label: 'Forma de píldora' },
+    { id: 'full-width', label: 'Ancho completo' },
+    { id: 'with-icon', label: 'Con ícono' },
+    { id: 'icon-only', label: 'Solo ícono' },
+    { id: 'trailing-icon', label: 'Ícono al final' },
+    { id: 'loading', label: 'Cargando' },
+    { id: 'disabled', label: 'Deshabilitado' },
+    { id: 'glass', label: 'Cristal' },
+    { id: 'social', label: 'Redes y OAuth' },
     { id: 'api', label: 'API' },
   ];
 
@@ -41,13 +62,20 @@ export class ButtonPage implements AfterViewInit {
   readonly importExample = `import { ButtonComponent } from '@highstacklabs2026/ui';`;
 
   // --- Código de cada grupo de ejemplos ---
+  readonly onWhiteCode = `<ui-button>Default</ui-button>
+<ui-button variant="secondary">Secondary</ui-button>
+<ui-button variant="outline">Outline</ui-button>
+<ui-button variant="ghost">Ghost</ui-button>
+<ui-button variant="destructive">Destructive</ui-button>
+<ui-button variant="outline" size="icon" aria-label="Agregar"><ui-icon [icon]="iconPlus" /></ui-button>`;
+
   readonly variantsCode = `<ui-button variant="default">Default</ui-button>
 <ui-button variant="secondary">Secondary</ui-button>
 <ui-button variant="destructive">Destructive</ui-button>
 <ui-button variant="outline">Outline</ui-button>
+<ui-button variant="outline-destructive">Outline destructive</ui-button>
 <ui-button variant="ghost">Ghost</ui-button>
 <ui-button variant="link">Link</ui-button>
-<ui-button variant="gradient">Gradient</ui-button>
 <ui-button variant="success">Success</ui-button>
 <ui-button variant="warning">Warning</ui-button>`;
 
@@ -56,46 +84,45 @@ export class ButtonPage implements AfterViewInit {
 <ui-button size="md">Default</ui-button>
 <ui-button size="lg">Large</ui-button>
 <ui-button size="icon" variant="outline">
-  <svg><!-- icono --></svg>
+  <ui-icon [icon]="iconPlus" />
 </ui-button>`;
 
   readonly pillCode = `<ui-button [pill]="true">Pill Button</ui-button>
 <ui-button variant="secondary" [pill]="true">Secondary Pill</ui-button>
 <ui-button variant="outline" [pill]="true">Outline Pill</ui-button>
-<ui-button variant="gradient" [pill]="true">Gradient Pill</ui-button>
 <ui-button size="icon" [pill]="true">
-  <svg><!-- icono --></svg>
+  <ui-icon [icon]="iconPlus" />
 </ui-button>`;
 
   readonly fullWidthCode = `<ui-button [full]="true">Full Width Button</ui-button>
 <ui-button variant="secondary" [full]="true">Secondary Full Width</ui-button>`;
 
   readonly withIconCode = `<ui-button>
-  <svg><!-- icono --></svg>
+  <svg><!-- logo --></svg>
   Login with GitHub
 </ui-button>
 <ui-button variant="secondary">
-  <svg><!-- icono --></svg>
+  <ui-icon [icon]="iconDownload" />
   Download
 </ui-button>`;
 
   readonly iconOnlyCode = `<ui-button size="icon" variant="default">
-  <svg><!-- icono --></svg>
+  <ui-icon [icon]="iconCopy" />
 </ui-button>
 <ui-button size="icon" variant="outline">
-  <svg><!-- icono --></svg>
+  <ui-icon [icon]="iconSettings" />
 </ui-button>
 <ui-button size="icon" variant="destructive">
-  <svg><!-- icono --></svg>
+  <ui-icon [icon]="iconTrash" />
 </ui-button>`;
 
   readonly trailingIconCode = `<ui-button>
   Next
-  <svg><!-- icono --></svg>
+  <ui-icon [icon]="iconChevronRight" />
 </ui-button>
 <ui-button variant="outline">
   Open
-  <svg><!-- icono --></svg>
+  <ui-icon [icon]="iconExternal" />
 </ui-button>`;
 
   readonly loadingCode = `<ui-button [loading]="true">Please wait</ui-button>
@@ -111,19 +138,12 @@ export class ButtonPage implements AfterViewInit {
 <ui-button variant="ghost" [disabled]="true">Ghost</ui-button>
 <ui-button variant="link" [disabled]="true">Link</ui-button>`;
 
-  readonly gradientCode = `<ui-button variant="gradient">Gradient</ui-button>
-<ui-button variant="gradient" size="sm">Small</ui-button>
-<ui-button variant="gradient" size="lg">Large</ui-button>
-<ui-button variant="gradient" size="icon">
-  <svg><!-- icono --></svg>
-</ui-button>`;
-
   readonly glassCode = `<!-- Colocar sobre una imagen o fondo oscuro -->
 <ui-button variant="glass">Glass</ui-button>
 <ui-button variant="glass" size="sm">Small</ui-button>
 <ui-button variant="glass" size="lg">Large</ui-button>
 <ui-button variant="glass" size="icon">
-  <svg><!-- icono --></svg>
+  <ui-icon [icon]="iconPlus" />
 </ui-button>`;
 
   readonly socialCode = `<ui-button variant="outline">
@@ -139,4 +159,17 @@ export class ButtonPage implements AfterViewInit {
   Continue with Apple
 </ui-button>`;
 
+  protected readonly apiRows: ApiRow[] = [
+    [
+      'variant',
+      "'default' | 'secondary' | 'destructive' | 'outline' | 'outline-destructive' | 'ghost' | 'link' | 'glass' | 'success' | 'warning'",
+      "'default'",
+    ],
+    ['size', "'xs' | 'sm' | 'md' | 'lg' | 'icon' | 'icon-sm'", "'md'"],
+    ['disabled', 'boolean', 'false'],
+    ['loading', 'boolean', 'false'],
+    ['type', "'button' | 'submit' | 'reset'", "'button'"],
+    ['pill', 'boolean', 'false'],
+    ['full', 'boolean', 'false'],
+  ];
 }

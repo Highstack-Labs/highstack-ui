@@ -1,11 +1,13 @@
 import { Component, computed, contentChildren, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { IconComponent } from '../icon/icon.component';
+import { iconChevronRight } from '../icon/icons';
 
 /** Ruta de navegación jerárquica. Inserta un separador entre ítems. */
 @Component({
   selector: 'ui-breadcrumb',
   templateUrl: './breadcrumb.component.html',
-  host: { 'aria-label': 'Breadcrumb' },
+  host: { class: 'block', 'aria-label': 'Breadcrumb' },
 })
 export class BreadcrumbComponent {
   readonly items = contentChildren(BreadcrumbItemComponent);
@@ -27,13 +29,15 @@ export class BreadcrumbComponent {
       <ng-content />
     </a>
     @if (!isLast()) {
-      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mx-1.5 text-[var(--color-muted-foreground)]/60"><path d="m9 18 6-6-6-6" /></svg>
+      <ui-icon [icon]="iconChevronRight" size="13" class="mx-2 text-[var(--color-muted-foreground)]/60" />
     }
   `,
-  imports: [RouterLink],
+  imports: [IconComponent, RouterLink],
   host: { class: 'inline-flex items-center' },
 })
 export class BreadcrumbItemComponent {
+  protected readonly iconChevronRight = iconChevronRight;
+
   /** Destino de routerLink; si se omite, el ítem es el actual (no navegable). */
   readonly link = input<string | unknown[] | null>(null);
 

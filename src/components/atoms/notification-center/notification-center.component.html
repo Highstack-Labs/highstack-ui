@@ -1,0 +1,66 @@
+<ui-popover align="end">
+  <ui-button uiPopoverTrigger variant="ghost" size="icon" [aria-label]="triggerLabel()">
+    <span class="relative inline-flex">
+      <ui-icon [icon]="iconBell" size="18" />
+      @if (unread()) {
+        <span
+          aria-hidden="true"
+          class="absolute -top-1.5 -right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--color-destructive)] px-1 text-[0.625rem] leading-none font-semibold text-white tabular-nums"
+          >{{ badge() }}</span
+        >
+      }
+    </span>
+  </ui-button>
+
+  <div [class]="headerClasses">
+    <div class="flex h-7 items-center justify-between gap-3">
+      <p class="text-sm font-semibold">{{ title() }}</p>
+      @if (unread()) {
+        <ui-button variant="ghost" size="xs" (click)="readAll()">Marcar como leídas</ui-button>
+      }
+    </div>
+    <ui-segmented class="mt-2.5 block" size="xs" fullWidth [options]="views" [(value)]="view" />
+  </div>
+
+  <ul class="-mx-2.5 -mb-2 max-h-80 overflow-y-auto pt-2">
+    @for (item of shown(); track item.id) {
+      <li [class]="rowClasses">
+        <button type="button" [class]="openClasses" (click)="open(item)">
+          <span aria-hidden="true" [class]="dotClasses(item)"></span>
+          <span class="min-w-0 flex-1">
+            @if (!item.read) {
+              <span class="sr-only">Sin leer: </span>
+            }
+            <span class="block text-sm leading-5" [class.font-medium]="!item.read">{{
+              item.title
+            }}</span>
+            @if (item.description) {
+              <span class="block text-xs text-[var(--color-muted-foreground)]">{{
+                item.description
+              }}</span>
+            }
+            @if (item.time) {
+              <span class="mt-0.5 block text-xs text-[var(--color-muted-foreground)]">{{
+                item.time
+              }}</span>
+            }
+          </span>
+        </button>
+        <button
+          type="button"
+          [class]="dismissClasses"
+          [attr.aria-label]="'Quitar ' + item.title"
+          (click)="dismiss(item)"
+        >
+          <ui-icon [icon]="iconClose" size="12" />
+        </button>
+      </li>
+    } @empty {
+      <li class="px-2 pb-3">
+        <ui-empty-state size="sm" [title]="emptyTitle()" [description]="emptyDescription()">
+          <ui-icon slot="icon" [icon]="iconBell" />
+        </ui-empty-state>
+      </li>
+    }
+  </ul>
+</ui-popover>

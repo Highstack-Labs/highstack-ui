@@ -1,17 +1,17 @@
-<div class="text-[var(--color-foreground)] font-sans antialiased">
+<div class="doc">
   <app-page-header
     section="Stepper"
     subtitle="Indicador de pasos / wizard. Círculos o barra de progreso, horizontal o vertical, con navegación opcional."
   />
 
-  <div class="px-8 py-10">
-    <div class="mx-auto max-w-5xl">
-      <main class="space-y-24">
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
         <!-- Instalación -->
-        <section id="instalacion" class="space-y-4 scroll-mt-28">
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
           <div>
-            <h2 class="text-lg font-medium text-[var(--color-foreground)]">Uso básico</h2>
-            <p class="mt-1 text-sm text-[var(--color-muted-foreground)]">
+            <h2 class="doc-h2">Uso básico</h2>
+            <p class="doc-p mt-1">
               Define los pasos con <code class="font-mono text-xs">[steps]</code> o con
               componentes <code class="font-mono text-xs">&lt;ui-step&gt;</code> hijos.
             </p>
@@ -20,51 +20,61 @@
         </section>
 
         <!-- Círculos -->
-        <app-demo-block id="circles" title="Círculos numerados" [code]="basicCode" class="block scroll-mt-28">
-          <ui-stepper [(active)]="basic" [steps]="steps" />
+        <app-demo-block tray id="circles" title="Círculos numerados" [code]="basicCode" class="block scroll-mt-20">
+          <ui-stepper class="w-full max-w-md" [(active)]="basic" [steps]="steps" />
         </app-demo-block>
 
         <!-- Con check -->
-        <app-demo-block id="check" title="Check al completar" [code]="checkCode" class="block scroll-mt-28">
-          <ui-stepper [active]="2" [steps]="steps" [showCheck]="true" [clickable]="false" />
+        <app-demo-block tray id="check" title="Marca al completar" [code]="checkCode" class="block scroll-mt-20">
+          <ui-stepper class="w-full max-w-md" [active]="2" [steps]="steps" [showCheck]="true" [clickable]="false" />
         </app-demo-block>
 
         <!-- Con descripción -->
-        <app-demo-block id="description" title="Con descripción" [code]="descCode" class="block scroll-mt-28">
-          <ui-stepper [(active)]="withDesc" [steps]="stepsDesc" />
+        <app-demo-block tray id="description" title="Con descripción" [code]="descCode" class="block scroll-mt-20">
+          <ui-stepper class="w-full max-w-md" [(active)]="withDesc" [steps]="stepsDesc" />
         </app-demo-block>
 
         <!-- Vertical -->
-        <app-demo-block id="vertical" title="Vertical" [code]="verticalCode" class="block scroll-mt-28">
+        <app-demo-block tray id="vertical" title="Vertical" [code]="verticalCode" class="block scroll-mt-20">
           <ui-stepper [(active)]="vertical" orientation="vertical" [steps]="stepsDesc" />
         </app-demo-block>
 
         <!-- Barra de progreso -->
-        <app-demo-block id="progress" title="Barra de progreso" [code]="progressCode" class="block scroll-mt-28">
-          <ui-stepper [(active)]="progress" variant="progress" [steps]="steps" />
+        <app-demo-block tray id="progress" title="Barra de progreso" [code]="progressCode" class="block scroll-mt-20">
+          <ui-stepper class="w-full max-w-md" [(active)]="progress" variant="progress" [steps]="steps" />
+        </app-demo-block>
+
+        <!-- Tamaños -->
+        <app-demo-block tray id="sizes" title="Tamaños" [code]="sizesCode" class="block scroll-mt-20">
+          <div class="flex w-full max-w-md flex-col gap-8">
+            <ui-stepper size="sm" [(active)]="basic" [steps]="steps" />
+            <ui-stepper [(active)]="basic" [steps]="steps" />
+            <ui-stepper size="lg" [(active)]="basic" [steps]="steps" />
+            <ui-stepper size="lg" variant="progress" [(active)]="basic" [steps]="steps" />
+          </div>
         </app-demo-block>
 
         <!-- Composicional -->
-        <app-demo-block
+        <app-demo-block tray
           id="composicional"
           title="Composicional (con contenido)"
           [code]="compositionalCode"
-          class="block scroll-mt-28"
+          class="block scroll-mt-20"
         >
-          <div class="space-y-6">
+          <div class="w-full max-w-md space-y-6">
             <ui-stepper [(active)]="compositional">
               <ui-step label="Cuenta" description="Email y contraseña">
-                <div class="rounded-[var(--radius)] border border-[var(--color-border)] p-4 text-sm">
+                <div class="mt-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-background)] p-4 text-sm">
                   Formulario de la <strong>cuenta</strong>.
                 </div>
               </ui-step>
               <ui-step label="Perfil" description="Tus datos">
-                <div class="rounded-[var(--radius)] border border-[var(--color-border)] p-4 text-sm">
+                <div class="mt-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-background)] p-4 text-sm">
                   Formulario del <strong>perfil</strong>.
                 </div>
               </ui-step>
               <ui-step label="Confirmar">
-                <div class="rounded-[var(--radius)] border border-[var(--color-border)] p-4 text-sm">
+                <div class="mt-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-background)] p-4 text-sm">
                   Resumen y <strong>envío</strong>.
                 </div>
               </ui-step>
@@ -91,12 +101,12 @@
         </app-demo-block>
 
         <!-- Wizard completo -->
-        <app-demo-block id="wizard" title="Wizard con navegación" [code]="wizardCode" class="block scroll-mt-28">
-          <div class="space-y-8">
+        <app-demo-block tray id="wizard" title="Asistente con navegación" [code]="wizardCode" class="block scroll-mt-20">
+          <div class="w-full max-w-md space-y-8">
             <ui-stepper [(active)]="wizard" [steps]="wizardSteps" [linear]="true" />
 
             <div
-              class="rounded-[var(--radius)] border border-[var(--color-border)] bg-[var(--color-muted)] p-6 text-sm text-[var(--color-foreground)]"
+              class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-background)] p-4 text-sm text-[var(--color-foreground)]"
             >
               Paso {{ wizard() + 1 }}: <strong>{{ wizardSteps[wizard()].label }}</strong>
             </div>
@@ -109,58 +119,11 @@
         </app-demo-block>
 
         <!-- API -->
-        <section id="api" class="space-y-3 scroll-mt-28">
-          <h2 class="text-lg font-medium text-[var(--color-foreground)]">API Reference</h2>
-          <div class="overflow-x-auto rounded-[var(--radius)] border border-[var(--color-border)]">
-            <table class="w-full text-left text-sm">
-              <thead class="bg-[var(--color-muted)] text-[var(--color-muted-foreground)]">
-                <tr>
-                  <th class="px-4 py-2.5 font-medium">Input</th>
-                  <th class="px-4 py-2.5 font-medium">Tipo</th>
-                  <th class="px-4 py-2.5 font-medium">Default</th>
-                </tr>
-              </thead>
-              <tbody class="text-[var(--color-foreground)]">
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">active</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">number (two-way)</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">0</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">steps</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">StepItem[] (&#123; label, description? &#125;)</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">[]</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">variant</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">'circles' | 'progress'</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">'circles'</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">orientation</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">'horizontal' | 'vertical'</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">'horizontal'</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">showCheck</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">boolean</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">true</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">linear</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">boolean (solo navega a completados)</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">false</td>
-                </tr>
-                <tr class="border-t border-[var(--color-border)]">
-                  <td class="px-4 py-2.5 font-mono text-xs">clickable</td>
-                  <td class="px-4 py-2.5 font-mono text-xs text-[var(--color-muted-foreground)]">boolean</td>
-                  <td class="px-4 py-2.5 font-mono text-xs">true</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" [headers]="['Input', 'Tipo', 'Por defecto']" />
         </section>
-      </main>
+      </div>
     </div>
   </div>
 </div>

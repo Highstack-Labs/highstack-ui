@@ -1,0 +1,51 @@
+<div
+  role="tree"
+  [attr.aria-label]="ariaLabel()"
+  [attr.aria-multiselectable]="checkable() || null"
+  (keydown)="onKeydown($event)"
+>
+  @for (row of rows(); track row.node.id) {
+    <div
+      role="treeitem"
+      [attr.aria-level]="row.level"
+      [attr.aria-posinset]="row.position"
+      [attr.aria-setsize]="row.siblings"
+      [attr.aria-expanded]="row.branch ? row.expanded : null"
+      [attr.aria-selected]="checkable() ? null : row.node.id === selected()"
+      [attr.aria-checked]="
+        row.state === null ? null : row.state === 'some' ? 'mixed' : row.state === 'all'
+      "
+      [attr.aria-disabled]="row.node.disabled || null"
+      [tabindex]="row.node.id === focused() ? 0 : -1"
+      [class]="rowClasses(row)"
+      [style.padding-left.rem]="0.375 + (row.level - 1) * 1.25"
+      (click)="choose(row)"
+    >
+      <!-- La flecha es para el ratón; con el teclado se abre con →. -->
+      <span
+        aria-hidden="true"
+        class="flex size-5 shrink-0 items-center justify-center rounded-md text-[var(--color-muted-foreground)]"
+        [class.invisible]="!row.branch"
+        (click)="toggle(row); $event.stopPropagation()"
+      >
+        <ui-icon
+          [icon]="iconChevron"
+          size="13"
+          class="transition-transform motion-reduce:transition-none"
+          [class.rotate-90]="row.expanded"
+        />
+      </span>
+      @if (row.state; as state) {
+        <span aria-hidden="true" [class]="boxClasses(state !== 'none')">
+          @if (state !== 'none') {
+            <ui-icon [icon]="state === 'all' ? iconCheck : iconMinus" size="11" />
+          }
+        </span>
+      }
+      @if (row.node.icon; as icon) {
+        <ui-icon [icon]="icon" class="text-[var(--color-muted-foreground)]" />
+      }
+      <span class="min-w-0 truncate">{{ row.node.label }}</span>
+    </div>
+  }
+</div>

@@ -4,10 +4,12 @@ import { DemoBlockComponent } from '../../../shared/demo-block/demo-block.compon
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { PageNavService, PageSection } from '../../../shared/page-nav.service';
 import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
+import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.component';
 
 @Component({
   selector: 'app-separator-page',
   imports: [
+    ApiTableComponent,
     PageHeaderComponent,
     SeparatorComponent,
     DemoBlockComponent,
@@ -44,4 +46,9 @@ export class SeparatorPage implements AfterViewInit {
   <ui-separator orientation="vertical" />
   <span>Ajustes</span>
 </div>`;
+
+  protected readonly apiRows: ApiRow[] = [
+    ['orientation', "'horizontal' | 'vertical'", "'horizontal'"],
+    ['decorative', 'boolean', 'true'],
+  ];
 }

@@ -30,6 +30,7 @@ export function overlayContainer(doc: Document): HTMLElement {
 
   const root = doc.createElement('div');
   root.setAttribute(ROOT_ATTR, '');
+  root.className = 'ui-scroll';
   root.style.position = 'fixed';
   root.style.top = '0';
   root.style.left = '0';

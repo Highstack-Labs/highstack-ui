@@ -1,4 +1,4 @@
-<ng-content select="[uiDropdownTrigger]" />
+<ng-content select="[uiDropdownTrigger], [uiDropdownContextTrigger]" />
 
 <!--
   El panel está portalizado a nivel de <body> (uiOverlayPortal) para que no lo
@@ -13,6 +13,7 @@
     role="menu"
     tabindex="-1"
     (keydown)="onPanelKeydown($event)"
+    (mouseover)="onPanelHover($event)"
     [class]="panelClasses()"
     [style.top.px]="panelTop()"
     [style.left.px]="panelLeft()"

@@ -1,0 +1,260 @@
+<div class="space-y-4">
+  <ui-filter-bar
+    [filters]="activeFilters()"
+    [count]="filtered().length"
+    [formatCount]="countText"
+    (remove)="removeFilter($event)"
+    (clear)="clearFilters()"
+  >
+    <ui-input
+      [size]="size()"
+      class="w-full sm:w-64"
+      placeholder="Buscar cliente o empresa"
+      [value]="query()"
+      (valueChange)="filter('query', $event)"
+    >
+      <ui-icon slot="prefix" [icon]="icons.search" size="15" />
+    </ui-input>
+    <ui-select
+      class="w-40"
+      [size]="size()"
+      [value]="status()"
+      (valueChange)="filter('status', $event)"
+    >
+      <ui-option value="todos">Todos</ui-option>
+      <ui-option value="activo">Activos</ui-option>
+      <ui-option value="prueba">En prueba</ui-option>
+      <ui-option value="pausado">Pausados</ui-option>
+    </ui-select>
+    <ui-slider
+      class="w-full sm:w-52"
+      size="sm"
+      label="Al mes"
+      range
+      showValue
+      [max]="maxAmount"
+      [step]="10"
+      [formatValue]="money"
+      [value]="amounts()"
+      (valueChange)="filterAmounts($event)"
+    />
+    <ui-dropdown slot="actions" align="end">
+      <ui-button uiDropdownTrigger variant="outline" [size]="size()">
+        <ui-icon [icon]="icons.columns" size="15" />Columnas
+      </ui-button>
+      <ui-dropdown-label>Mostrar</ui-dropdown-label>
+      @for (c of optional; track c.field) {
+        <ui-dropdown-checkbox-item
+          [checked]="!hidden().includes(c.field!)"
+          (checkedChange)="toggleColumn(c.field!, $event)"
+          >{{ c.header }}</ui-dropdown-checkbox-item
+        >
+      }
+    </ui-dropdown>
+  </ui-filter-bar>
+
+  @if (filtered().length) {
+    <div class="overflow-x-auto">
+      <ui-table
+        [size]="size()"
+        class="block min-w-[38rem]"
+        rowKey="id"
+        selectable
+        [columns]="columns()"
+        [data]="$any(rows())"
+        [(selectedKeys)]="selected"
+      >
+        <ng-template tableCell="name" let-row="row">
+          <div class="flex items-center gap-3">
+            <ui-avatar [size]="size() === 'sm' ? 'xs' : 'sm'" [name]="row.name" />
+            <div>
+              <p class="font-medium whitespace-nowrap">{{ row.name }}</p>
+              <p class="text-xs whitespace-nowrap text-[var(--color-muted-foreground)]">
+                {{ row.company }}
+              </p>
+            </div>
+          </div>
+        </ng-template>
+        <ng-template tableCell="product" let-value>
+          <span class="flex items-center gap-2">
+            <app-product-mark class="size-5!" [product]="value" />{{ value }}
+          </span>
+        </ng-template>
+        <ng-template tableCell="status" let-value>
+          <ui-badge dot [size]="size()" [color]="statusColor(value)">{{ value }}</ui-badge>
+        </ng-template>
+        <ng-template tableCell="amount" let-value>
+          <span class="tabular-nums">{{ '$' + value }}</span>
+        </ng-template>
+        <ng-template tableCell="id" let-row="row">
+          <ui-dropdown align="end">
+            <ui-button
+              uiDropdownTrigger
+              [size]="size() === 'sm' ? 'icon-sm' : 'icon'"
+              variant="ghost"
+            >
+              <ui-icon [icon]="icons.more" />
+              <span class="sr-only">Acciones de {{ row.name }}</span>
+            </ui-button>
+            <ui-dropdown-item (select)="show(row)">Ver ficha</ui-dropdown-item>
+            <ui-dropdown-item (select)="notify('Correo listo para ' + row.name)">
+              Enviar correo<span slot="shortcut">⌘E</span>
+            </ui-dropdown-item>
+            <ui-dropdown-sub label="Cambiar estado">
+              <ui-dropdown-radio-group
+                ariaLabel="Estado"
+                [value]="row.status"
+                (valueChange)="setStatus(row, $event)"
+              >
+                @for (s of statuses; track s.value) {
+                  <ui-dropdown-radio-item [value]="s.value">{{ s.label }}</ui-dropdown-radio-item>
+                }
+              </ui-dropdown-radio-group>
+            </ui-dropdown-sub>
+            <ui-dropdown-separator />
+            <ui-dropdown-item destructive (select)="remove(row)">Eliminar</ui-dropdown-item>
+          </ui-dropdown>
+        </ng-template>
+        <ng-template tableDetail let-row>
+          <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 py-1">
+            <div class="w-44 space-y-2">
+              <p class="text-sm font-medium">Uso del plan: {{ row.usage }} %</p>
+              <ui-progress size="sm" [value]="row.usage" aria-label="Uso del plan" />
+            </div>
+            <ui-rating
+              readonly
+              half
+              showValue
+              size="sm"
+              label="Satisfacción"
+              [value]="row.rating"
+            />
+            <ui-copy-button [text]="emailOf(row)" label="Copiar correo" />
+          </div>
+        </ng-template>
+      </ui-table>
+    </div>
+
+    <ui-selection-bar
+      [size]="size()"
+      [count]="selected().length"
+      [total]="filtered().length"
+      (selectAll)="selectAll()"
+      (clear)="selected.set([])"
+    >
+      <ui-dropdown>
+        <ui-button uiDropdownTrigger size="sm" variant="ghost">Cambiar estado</ui-button>
+        @for (s of statuses; track s.value) {
+          <ui-dropdown-item (select)="setSelectedStatus(s.value)">{{ s.label }}</ui-dropdown-item>
+        }
+      </ui-dropdown>
+      <ui-button size="sm" variant="outline-destructive" (click)="removeSelected()"
+        >Eliminar</ui-button
+      >
+    </ui-selection-bar>
+
+    <ui-pagination
+      size="sm"
+      [(page)]="page"
+      [(pageSize)]="pageSize"
+      [pageSizeOptions]="[5, 10]"
+      [totalPages]="totalPages()"
+    />
+  } @else {
+    <ui-empty-state
+      [size]="size()"
+      title="Ningún cliente coincide"
+      description="Prueba con otros filtros."
+    >
+      <ui-icon slot="icon" [icon]="icons.search" />
+      <ui-button size="sm" variant="outline" (click)="clearFilters()">Quitar filtros</ui-button>
+    </ui-empty-state>
+  }
+</div>
+
+<ui-drawer [(open)]="creating">
+  <ui-drawer-header>
+    <ui-drawer-title>Nuevo cliente</ui-drawer-title>
+    <ui-drawer-description>Empieza con una prueba de 14 días.</ui-drawer-description>
+  </ui-drawer-header>
+  <ui-drawer-content>
+    <div class="space-y-4">
+      <ui-input
+        [size]="size()"
+        label="Nombre"
+        placeholder="Nombre y apellido"
+        required
+        [(value)]="name"
+        [error]="nameError()"
+      />
+      <ui-input [size]="size()" label="Empresa" placeholder="Opcional" [(value)]="company" />
+      <ui-mask-input
+        [size]="size()"
+        label="RNC"
+        placeholder="000-00000-0"
+        hint="Opcional, para sus facturas."
+        [mask]="masks.rncDO"
+      />
+      <ui-phone-input [size]="size()" label="Teléfono" />
+      <ui-select [size]="size()" label="Producto" [(value)]="product">
+        @for (p of products; track p.name) {
+          <ui-option [value]="p.name">Highstack {{ p.name }}</ui-option>
+        }
+      </ui-select>
+      <ui-number-input
+        [size]="size()"
+        label="Valor al mes"
+        prefix="$"
+        suffix="USD"
+        hint="Déjalo en 0 si empieza con una prueba."
+        [min]="0"
+        [max]="maxAmount"
+        [step]="10"
+        [(value)]="amount"
+      />
+      <ui-combobox
+        [size]="size()"
+        multiple
+        label="Etiquetas"
+        placeholder="Agrega etiquetas"
+        [options]="tagOptions"
+        [(value)]="tags"
+      />
+      <ui-datepicker [size]="size()" label="Primer contacto" />
+      <ui-month-picker [size]="size()" label="Renovación" placeholder="Elige el mes" />
+      <ui-textarea label="Notas" placeholder="¿Qué necesita?" />
+      <ui-checkbox [size]="size()" label="Enviarle un correo de bienvenida" [checked]="true" />
+    </div>
+  </ui-drawer-content>
+  <ui-drawer-footer>
+    <ui-button [size]="size()" variant="outline-destructive" (click)="creating.set(false)"
+      >Cancelar</ui-button
+    >
+    <ui-button [size]="size()" [loading]="saving()" (click)="save()">Crear cliente</ui-button>
+  </ui-drawer-footer>
+</ui-drawer>
+
+<ui-drawer size="sm" [(open)]="viewOpen">
+  @if (viewing(); as c) {
+    <ui-drawer-header>
+      <ui-drawer-title>{{ c.name }}</ui-drawer-title>
+      <ui-drawer-description>{{ c.company }}</ui-drawer-description>
+    </ui-drawer-header>
+    <ui-drawer-content>
+      <ui-data-list [size]="size()" divided>
+        <ui-data-item label="Estado">
+          <ui-badge dot [size]="size()" [color]="statusColor(c.status)">{{ c.status }}</ui-badge>
+        </ui-data-item>
+        <ui-data-item label="Producto" [value]="'Highstack ' + c.product" />
+        <ui-data-item label="Al mes" [value]="'$' + c.amount" />
+        <ui-data-item label="Número de cliente" [value]="'C-' + c.id" copyable />
+        <ui-data-item label="Correo" [value]="emailOf(c)" copyable />
+        <ui-data-item label="Teléfono" />
+      </ui-data-list>
+      <div class="mt-5 space-y-1">
+        <ui-label>Notas</ui-label>
+        <ui-rich-text-view [html]="notes" />
+      </div>
+    </ui-drawer-content>
+  }
+</ui-drawer>

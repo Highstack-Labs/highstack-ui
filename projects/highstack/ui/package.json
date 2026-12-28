@@ -1,12 +1,12 @@
 {
   "name": "@highstacklabs2026/ui",
-  "version": "1.8.0",
+  "version": "2.0.0",
   "peerDependencies": {
-    "@angular/common": "^22.0.0",
-    "@angular/core": "^22.0.0"
-  },
-  "dependencies": {
-    "tslib": "^2.3.0"
+    "@angular/common": "^22.3.4",
+    "@angular/core": "^22.3.4",
+    "@angular/forms": "^22.3.4",
+    "@angular/platform-browser": "^22.3.4",
+    "@angular/router": "^22.3.4"
   },
   "sideEffects": [
     "**/*.css"
@@ -14,6 +14,7 @@
   "exports": {
     "./styles.css": {
       "default": "./styles.css"
-    }
+    },
+    ".": "./src/public-api.ts"
   }
 }

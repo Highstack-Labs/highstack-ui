@@ -1,18 +1,18 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
+import { BadgeComponent } from '../../../components/atoms/badge/badge.component';
+import { NAV } from '../../shell/nav';
 
-/**
- * Header sticky reutilizable de cada página de la documentación.
- * Barra glass con un glow ambiental detrás del título (profundidad sutil).
- * `actions` se proyecta a la derecha (botones, enlaces, etc.).
- */
+/** Título y descripción de cada página de la documentación. */
 @Component({
   selector: 'app-page-header',
+  imports: [BadgeComponent],
   templateUrl: './page-header.component.html',
 })
 export class PageHeaderComponent {
-  /** Texto que sigue a "highstack-ui ·" (p. ej. "Button"). */
   readonly section = input.required<string>();
   readonly subtitle = input<string>('');
-  /** Ancho del contenido centrado, para coincidir con el de la página. */
-  readonly width = input<'5xl' | '3xl'>('5xl');
+
+  protected readonly isNew = computed(() =>
+    NAV.some((group) => group.items.some((item) => item.isNew && item.label === this.section())),
+  );
 }

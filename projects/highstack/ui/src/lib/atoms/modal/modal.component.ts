@@ -1,8 +1,8 @@
 import { DOCUMENT } from '@angular/common';
 import {
   Component,
+  DestroyRef,
   ElementRef,
-  HostListener,
   booleanAttribute,
   computed,
   effect,
@@ -12,8 +12,20 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { overlayLayer } from '../../shared/overlay-layer';
+import {
+  PANEL_BACKDROP,
+  PANEL_ROUND_KEY,
+  PANEL_SHEET,
+  PANEL_SURFACE,
+} from '../../shared/panel-styles';
+import { lockScroll } from '../../shared/scroll-lock';
+import { IconComponent } from '../icon/icon.component';
+import { iconClose } from '../icon/icons';
 
 export type ModalSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
+
+let nextTitleId = 0;
 
 /**
  * Ventana modal (diálogo) con overlay, animación de entrada/salida, bloqueo de
@@ -38,7 +50,7 @@ export type ModalSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
  *   </ui-modal-content>
  *
  *   <ui-modal-footer>
- *     <ui-button variant="ghost" (click)="open.set(false)">Cancelar</ui-button>
+ *     <ui-button variant="outline-destructive" (click)="open.set(false)">Cancelar</ui-button>
  *     <ui-button variant="destructive" (click)="confirmar()">Eliminar</ui-button>
  *   </ui-modal-footer>
  * </ui-modal>
@@ -51,9 +63,12 @@ export type ModalSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
  */
 @Component({
   selector: 'ui-modal',
+  imports: [IconComponent],
   templateUrl: './modal.component.html',
 })
 export class ModalComponent {
+  protected readonly iconClose = iconClose;
+
   /** Estado abierto/cerrado. Two-way: `[(open)]="miSignal"`. */
   readonly open = model(false);
 
@@ -72,6 +87,9 @@ export class ModalComponent {
   /** Etiqueta accesible del diálogo (usa el título si lo omites). */
   readonly ariaLabel = input<string>();
 
+  /** Id del título proyectado, que da nombre al diálogo cuando no hay `ariaLabel`. */
+  readonly titleId = signal<string | null>(null);
+
   /** Se emite cuando el modal termina de abrirse. */
   readonly opened = output<void>();
 
@@ -89,9 +107,11 @@ export class ModalComponent {
   /** Elemento que tenía el foco antes de abrir, para restaurarlo al cerrar. */
   private previousActive: HTMLElement | null = null;
 
+  protected readonly backdropClasses = `${PANEL_BACKDROP} transition-opacity duration-200`;
+  protected readonly closeClasses = `absolute right-6 top-5 z-10 size-8 ${PANEL_ROUND_KEY}`;
+
   protected readonly panelClasses = computed(() => {
-    const base =
-      'relative w-full flex flex-col gap-6 py-6 rounded-[var(--radius)] border border-[var(--color-border)] bg-[var(--color-background)] text-[var(--color-foreground)] shadow-xl transition-all duration-200';
+    const base = `relative w-full flex flex-col gap-5 py-5 transition-[opacity,scale] duration-200 ease-out ${PANEL_SURFACE} ${PANEL_SHEET}`;
     const sizeMap: Record<ModalSize, string> = {
       sm: 'max-w-sm',
       md: 'max-w-md',
@@ -99,11 +119,18 @@ export class ModalComponent {
       xl: 'max-w-2xl',
       full: 'max-w-[calc(100vw-2rem)] h-[calc(100vh-2rem)]',
     };
-    const anim = this.shown() ? 'opacity-100 scale-100' : 'opacity-0 scale-95';
+    const anim = this.shown() ? 'opacity-100 scale-100' : 'opacity-0 scale-95 motion-reduce:scale-100';
     return [base, sizeMap[this.size()], anim].join(' ');
   });
 
   constructor() {
+    lockScroll(this.open);
+    overlayLayer({
+      open: this.open,
+      onEscape: () => this.closeOnEscape() && this.close(),
+      trap: () => this.dialog(),
+    });
+
     // Reacciona a cambios de `open` (vía binding o programáticos) y orquesta
     // la animación + el bloqueo de scroll del body.
     effect(() => {
@@ -124,23 +151,16 @@ export class ModalComponent {
     if (this.closeOnBackdrop()) this.close();
   }
 
-  @HostListener('document:keydown.escape')
-  protected onEscape() {
-    if (this.visible() && this.closeOnEscape()) this.close();
-  }
-
   private onOpen() {
     if (this.visible()) return;
     this.previousActive = this.document.activeElement as HTMLElement | null;
     this.visible.set(true);
-    this.lockScroll(true);
 
     // Espera un frame para que el panel monte invisible y luego transicione.
     requestAnimationFrame(() => {
       this.shown.set(true);
       // Enfoca el panel para capturar el teclado dentro del diálogo.
-      const dialog = this.el.nativeElement.querySelector('[role="dialog"]') as HTMLElement | null;
-      dialog?.focus();
+      this.dialog()?.focus();
       this.opened.emit();
     });
   }
@@ -148,7 +168,6 @@ export class ModalComponent {
   private onClose() {
     if (!this.visible()) return;
     this.shown.set(false);
-    this.lockScroll(false);
     this.closed.emit();
     this.previousActive?.focus?.();
 
@@ -156,8 +175,8 @@ export class ModalComponent {
     setTimeout(() => this.visible.set(false), 200);
   }
 
-  private lockScroll(lock: boolean) {
-    this.document.body.style.overflow = lock ? 'hidden' : '';
+  private dialog(): HTMLElement | null {
+    return this.el.nativeElement.querySelector('[role="dialog"]');
   }
 }
 
@@ -165,7 +184,7 @@ export class ModalComponent {
 @Component({
   selector: 'ui-modal-header',
   template: `<ng-content />`,
-  host: { class: 'flex flex-col gap-1.5 px-6 pr-12' },
+  host: { class: 'flex flex-col gap-1 pl-6 pr-16' },
 })
 export class ModalHeaderComponent {}
 
@@ -174,10 +193,19 @@ export class ModalHeaderComponent {}
   selector: 'ui-modal-title',
   template: `<ng-content />`,
   host: {
+    '[id]': 'id',
     class: 'block text-lg font-semibold tracking-tight text-[var(--color-foreground)]',
   },
 })
-export class ModalTitleComponent {}
+export class ModalTitleComponent {
+  protected readonly id = `ui-modal-title-${nextTitleId++}`;
+
+  constructor() {
+    const titleId = inject(ModalComponent, { optional: true })?.titleId;
+    titleId?.set(this.id);
+    inject(DestroyRef).onDestroy(() => titleId?.set(null));
+  }
+}
 
 /** Descripción / subtítulo del modal. */
 @Component({
@@ -195,7 +223,7 @@ export class ModalDescriptionComponent {}
 @Component({
   selector: 'ui-modal-content',
   template: `<ng-content />`,
-  host: { class: 'flex-1 min-h-0 px-6 text-sm text-[var(--color-foreground)] overflow-y-auto' },
+  host: { class: 'flex-1 min-h-0 px-6 text-sm text-[var(--color-foreground)] ui-scroll overflow-y-auto' },
 })
 export class ModalContentComponent {}
 
@@ -203,6 +231,6 @@ export class ModalContentComponent {}
 @Component({
   selector: 'ui-modal-footer',
   template: `<ng-content />`,
-  host: { class: 'flex items-center justify-end gap-3 px-6' },
+  host: { class: 'flex items-center justify-end gap-2 px-6' },
 })
 export class ModalFooterComponent {}

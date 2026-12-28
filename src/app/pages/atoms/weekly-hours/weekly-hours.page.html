@@ -1,0 +1,74 @@
+<div class="doc">
+  <app-page-header
+    section="Weekly Hours"
+    subtitle="Qué días se abre y a qué horas, con varios tramos por día. Un horario se copia al resto de la semana con dos clics."
+  />
+
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">Importa el campo y su tipo:</p>
+          </div>
+          <app-code-block [code]="importExample" lang="typescript" />
+        </section>
+
+        <app-demo-block
+          tray
+          id="basic"
+          title="Básico"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-lg">
+            <ui-weekly-hours label="Horario de atención" [(value)]="hours" />
+            <p class="mt-3 text-xs text-[var(--color-muted-foreground)]" aria-live="polite">
+              {{ summary() }}
+            </p>
+          </div>
+        </app-demo-block>
+
+        <app-demo-block
+          id="small"
+          title="Pequeño y desde el lunes"
+          [code]="smallCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-md">
+            <ui-weekly-hours
+              size="sm"
+              label="Turnos"
+              hint="Hasta las 12:00 a. m. es el día completo."
+              [weekStartsOn]="1"
+              [(value)]="shifts"
+            />
+          </div>
+        </app-demo-block>
+
+        <app-demo-block
+          tray
+          id="states"
+          title="Solo lectura y deshabilitado"
+          [code]="statesCode"
+          class="block scroll-mt-20"
+        >
+          <div class="grid w-full gap-6">
+            <ui-weekly-hours size="sm" label="Solo lectura" readonly [value]="shifts()" />
+            <ui-weekly-hours size="sm" label="Deshabilitado" disabled [value]="shifts()" />
+          </div>
+        </app-demo-block>
+
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" />
+          <p class="text-xs text-[var(--color-muted-foreground)]">
+            Funciona con Signal Forms, Reactive Forms y ngModel. Avisa en cada día si falta una hora
+            o si dos tramos se cruzan, pero no bloquea el guardado: revísalo con weeklyHoursErrors.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

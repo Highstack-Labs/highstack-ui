@@ -1,0 +1,126 @@
+@if (label()) {
+  <ui-label [for]="id()" [required]="required()">{{ label() }}</ui-label>
+}
+
+<div class="relative">
+  <!-- El campo nativo sigue ahí, invisible: aporta el teclado y el selector de archivos. -->
+  <input
+    #picker
+    type="file"
+    class="peer sr-only"
+    [id]="id()"
+    [accept]="accept()"
+    [multiple]="multiple()"
+    [disabled]="!editable()"
+    [attr.aria-invalid]="hasError() || null"
+    [attr.aria-describedby]="describedById()"
+    (change)="onPick($event)"
+    (blur)="onTouched()"
+  />
+  <label
+    data-dropzone
+    [attr.for]="id()"
+    [class]="zoneClasses()"
+    (dragover)="onDragOver($event)"
+    (dragleave)="dragging.set(false)"
+    (drop)="onDrop($event)"
+  >
+    <!-- `pointer-events-none`: pasar por encima del ícono o del texto no cuenta como salir. -->
+    <ui-icon
+      [icon]="iconUpload"
+      class="pointer-events-none shrink-0 text-[var(--color-muted-foreground)]"
+      [size]="size() === 'sm' ? 18 : 24"
+    />
+    <span class="pointer-events-none min-w-0 space-y-0.5">
+      <span class="block font-medium text-[var(--color-foreground)]">{{ prompt() }}</span>
+      @if (limits()) {
+        <span class="block text-xs text-[var(--color-muted-foreground)]">{{ limits() }}</span>
+      }
+    </span>
+  </label>
+</div>
+
+@if (errorMessage()) {
+  <p [id]="describedById()" class="mt-1.5 text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]">
+    {{ errorMessage() }}
+  </p>
+} @else if (hint()) {
+  <p [id]="describedById()" class="mt-1.5 text-xs text-[var(--color-muted-foreground)]">
+    {{ hint() }}
+  </p>
+}
+
+@if (rows().length) {
+  <ul class="mt-2 space-y-2" aria-label="Archivos elegidos">
+    @for (row of rows(); track row.file; let i = $index) {
+      <li [class]="rowClasses">
+        <ui-icon
+          [icon]="row.error ? iconAlert : iconDocument"
+          size="18"
+          class="shrink-0"
+          [class]="
+            row.error ? 'text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]' : 'text-[var(--color-muted-foreground)]'
+          "
+        />
+        <div class="min-w-0 flex-1">
+          <p class="truncate font-medium">{{ row.file.name }}</p>
+          @if (row.error) {
+            <p role="alert" class="text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]">{{ row.error }}</p>
+          } @else {
+            <p class="text-xs text-[var(--color-muted-foreground)] tabular-nums">
+              {{ row.size }}
+              @if (row.uploading) {
+                · {{ row.progress }} %
+              } @else if (row.done) {
+                · Listo
+              }
+            </p>
+          }
+          @if (row.uploading) {
+            <ui-progress
+              size="sm"
+              class="mt-1.5 mb-0.5"
+              [value]="row.progress"
+              [attr.aria-label]="'Subiendo ' + row.file.name"
+            />
+          }
+        </div>
+        @if (row.done) {
+          <ui-icon [icon]="iconCheck" size="15" class="shrink-0 text-[color-mix(in_oklab,var(--color-primary),var(--color-foreground)_var(--primary-ink,0%))]" />
+        }
+        <button
+          type="button"
+          data-remove
+          [disabled]="!editable()"
+          [attr.aria-label]="'Quitar ' + row.file.name"
+          [class]="removeClasses"
+          (click)="remove(row.file, i)"
+        >
+          <ui-icon [icon]="iconClose" size="14" />
+        </button>
+      </li>
+    }
+  </ul>
+}
+
+<!-- Siempre presente, para que el lector de pantalla anuncie los rechazos al aparecer. -->
+<div role="alert">
+  @for (rejection of rejections(); track rejection; let i = $index) {
+    <div class="mt-2" [class]="rowClasses">
+      <ui-icon [icon]="iconAlert" size="18" class="shrink-0 text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]" />
+      <div class="min-w-0 flex-1">
+        <p class="truncate font-medium">{{ rejection.file.name }}</p>
+        <p class="text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]">{{ rejection.message }}</p>
+      </div>
+      <button
+        type="button"
+        data-remove
+        [attr.aria-label]="'Descartar aviso de ' + rejection.file.name"
+        [class]="removeClasses"
+        (click)="dismiss(rejection, i)"
+      >
+        <ui-icon [icon]="iconClose" size="14" />
+      </button>
+    </div>
+  }
+</div>

@@ -1,0 +1,122 @@
+<ui-input
+  [id]="id()"
+  [name]="name()"
+  [label]="label()"
+  [hint]="hint()"
+  [error]="error()"
+  [placeholder]="placeholder()"
+  [size]="size()"
+  [disabled]="isDisabled()"
+  readonly
+  [required]="required()"
+  [invalid]="invalid()"
+  [touched]="touched()"
+  [errors]="errors()"
+  [value]="text()"
+  [attr.data-picker-only]="editable() ? '' : null"
+  (click)="onFieldClick($event)"
+  (keydown)="onFieldKeydown($event)"
+>
+  <span slot="suffix" class="flex items-center gap-2">
+    @if (canClear()) {
+      <button
+        type="button"
+        aria-label="Borrar"
+        [class]="iconClasses"
+        (click)="clear(); $event.stopPropagation()"
+      >
+        <ui-icon [icon]="iconClose" size="14" />
+      </button>
+    }
+    <button
+      type="button"
+      tabindex="-1"
+      aria-haspopup="dialog"
+      [attr.aria-expanded]="open()"
+      aria-label="Elegir mes"
+      [disabled]="!editable()"
+      [class]="iconClasses"
+      (click)="toggle(); $event.stopPropagation()"
+    >
+      <ui-icon [icon]="iconCalendar" />
+    </button>
+  </span>
+</ui-input>
+
+@if (open()) {
+  <div
+    #panel
+    uiOverlayPortal
+    role="dialog"
+    aria-label="Elegir mes"
+    tabindex="-1"
+    [class]="panelClasses"
+    (keydown)="onPanelKeydown($event)"
+    (focusout)="onFocusOut($event)"
+  >
+    <div [class]="bodyClasses()">
+      <div class="flex items-center justify-between gap-2 pb-2.5">
+        <button
+          type="button"
+          [class]="navClasses()"
+          [attr.aria-label]="view() === 'months' ? 'Año anterior' : 'Años anteriores'"
+          (click)="shift(-1)"
+        >
+          <ui-icon [icon]="iconChevronLeft" size="14" />
+        </button>
+        <button
+          type="button"
+          [class]="headingClasses()"
+          (click)="show(view() === 'months' ? 'years' : 'months')"
+        >
+          <span aria-live="polite">{{ heading() }}</span>
+          <span class="sr-only">{{
+            view() === 'months' ? 'Elegir año' : 'Volver a los meses'
+          }}</span>
+          <ui-icon
+            [icon]="iconChevronDown"
+            size="12"
+            [class.rotate-180]="view() === 'years'"
+            class="transition-transform motion-reduce:transition-none"
+          />
+        </button>
+        <button
+          type="button"
+          [class]="navClasses()"
+          [attr.aria-label]="view() === 'months' ? 'Año siguiente' : 'Años siguientes'"
+          (click)="shift(1)"
+        >
+          <ui-icon [icon]="iconChevronRight" size="14" />
+        </button>
+      </div>
+
+      <div
+        role="grid"
+        [attr.aria-label]="view() === 'months' ? 'Meses de ' + year() : 'Años'"
+        class="grid gap-1"
+        (keydown)="onGridKeydown($event)"
+      >
+        @for (row of rows(); track $index) {
+          <div role="row" class="grid grid-cols-3 gap-1">
+            @for (cell of row; track cell.month) {
+              <div role="gridcell" [attr.aria-selected]="cell.selected">
+                <button
+                  type="button"
+                  [attr.data-month]="cell.month"
+                  [attr.aria-label]="cell.name"
+                  [attr.aria-current]="cell.current ? 'date' : null"
+                  [attr.aria-disabled]="cell.disabled || null"
+                  [tabindex]="cell.month === focused() ? 0 : -1"
+                  [class]="cellClasses(cell)"
+                  (click)="pick(cell)"
+                >
+                  {{ cell.label }}
+                </button>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+}

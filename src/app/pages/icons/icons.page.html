@@ -1,0 +1,283 @@
+<div class="doc">
+  <app-page-header
+    section="Iconos"
+    subtitle="Los iconos del kit, dibujados para sus componentes. En línea para los controles y en suave para las piezas grandes."
+  />
+
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
+        <!-- Instalación -->
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Cómo usarlos</h2>
+            <p class="doc-p mt-1">
+              Cada icono es una constante: tu app solo carga los que importes.
+            </p>
+          </div>
+          <ol class="doc-p list-decimal space-y-1.5 pl-5">
+            <li>Busca el icono en el set de abajo y presiónalo: se copia su nombre.</li>
+            <li>
+              Impórtalo junto a <code class="doc-code">IconComponent</code> y ponlo en la clase,
+              porque la plantilla solo ve lo que está ahí.
+            </li>
+            <li>
+              Pásalo a <code class="doc-code">ui-icon</code> con corchetes:
+              <code class="doc-code">[icon]="iconPlus"</code>.
+            </li>
+          </ol>
+          <app-code-block [code]="importExample" lang="typescript" />
+          <p class="doc-p">
+            Si usas varios, júntalos en un objeto. La plantilla queda más clara y no repites una
+            línea por cada uno:
+          </p>
+          <app-code-block [code]="groupExample" lang="typescript" />
+        </section>
+
+        <!-- Galería -->
+        <section id="set" class="relative space-y-3 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">El set</h2>
+            <p class="doc-p mt-1">Presiona un icono para copiar su nombre.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <ui-input
+              class="min-w-48 flex-1"
+              size="sm"
+              type="search"
+              placeholder="Buscar en {{ total }} iconos"
+              [(value)]="query"
+            >
+              <ui-icon slot="prefix" [icon]="set.iconSearch" size="14" />
+            </ui-input>
+            <div role="group" aria-label="Estilo de los iconos">
+              <ui-segmented size="sm" [options]="looks" [(value)]="look" />
+            </div>
+          </div>
+          @for (group of found(); track group.label) {
+            <section class="hs-stage p-3" [attr.aria-label]="group.label">
+              <h3 class="px-2 pt-1 pb-2 text-sm font-medium">
+                {{ group.label }}
+                <span class="ml-1 text-xs font-normal text-[var(--color-muted-foreground)]">{{
+                  group.icons.length
+                }}</span>
+              </h3>
+              <ul
+                class="grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-1 sm:grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))]"
+              >
+                @for (item of group.icons; track item.name) {
+                  <li>
+                    <button
+                      type="button"
+                      class="hs-focus flex w-full cursor-pointer flex-col items-center gap-2.5 rounded-xl px-1 py-4 transition-colors hover:bg-[var(--hs-well)]"
+                      [attr.aria-label]="'Copiar ' + item.name"
+                      (click)="copy(item.name)"
+                    >
+                      <ui-icon [icon]="item.icon" [look]="galleryLook()" size="24" />
+                      <span
+                        class="max-w-full truncate text-[11px] text-[var(--color-muted-foreground)]"
+                        >{{ copied() === item.name ? 'Copiado' : item.name }}</span
+                      >
+                    </button>
+                  </li>
+                }
+              </ul>
+            </section>
+          } @empty {
+            <div class="hs-stage p-3">
+              <ui-empty-state
+                size="sm"
+                title="Sin resultados"
+                description="Prueba con otra palabra."
+              >
+                <ui-icon slot="icon" [icon]="set.iconSearch" />
+              </ui-empty-state>
+            </div>
+          }
+          <span class="sr-only" role="status">{{ copied() ? copied() + ' copiado' : '' }}</span>
+        </section>
+
+        <!-- Highstack Labs -->
+        <app-demo-block
+          id="highstack"
+          title="Iconos de Highstack Labs"
+          [code]="highstackCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-xl space-y-4">
+            <div class="grid grid-cols-3 gap-y-6 rounded-2xl bg-[#1c1c24] px-3 py-7 sm:grid-cols-6">
+              @for (product of products; track product.name) {
+                <span class="flex flex-col items-center gap-2.5" [style.color]="product.color">
+                  <ui-icon [icon]="product.icon" size="28" />
+                  <span class="text-[11px]">{{ product.name }}</span>
+                </span>
+              }
+            </div>
+            <p class="doc-p text-pretty">
+              Llevan el símbolo de la marca, sin alterar sus barras. Úsalos desde 20 px, con el
+              acento del producto sobre grafito o con el color del texto sobre claro.
+            </p>
+          </div>
+        </app-demo-block>
+
+        <!-- Línea -->
+        <app-demo-block tray id="line" title="Línea" [code]="lineCode" class="block scroll-mt-20">
+          <ui-button><ui-icon [icon]="set.iconPlus" /> Nuevo cliente</ui-button>
+          <ui-button variant="outline"><ui-icon [icon]="set.iconDownload" /> Exportar</ui-button>
+          <ui-button variant="outline" size="icon" aria-label="Avisos">
+            <ui-icon [icon]="set.iconBell" />
+          </ui-button>
+          <ui-input class="w-56" placeholder="Buscar clientes">
+            <ui-icon slot="prefix" [icon]="set.iconSearch" />
+          </ui-input>
+        </app-demo-block>
+
+        <!-- Suave -->
+        <app-demo-block tray id="soft" title="Suave" [code]="softCode" class="block scroll-mt-20">
+          <div class="grid w-full max-w-md gap-4 sm:grid-cols-2">
+            <ui-stat label="Clientes" [value]="248" [change]="12">
+              <ui-icon slot="icon" [icon]="set.iconTeam" look="soft" size="20" />
+            </ui-stat>
+            <ui-stat label="Ventas" value="$1,930" [change]="4">
+              <ui-icon slot="icon" [icon]="set.iconChart" look="soft" size="20" />
+            </ui-stat>
+          </div>
+        </app-demo-block>
+
+        <!-- En los demás componentes -->
+        <app-demo-block
+          tray
+          id="components"
+          title="En los demás componentes"
+          [code]="componentsCode"
+          class="block scroll-mt-20"
+        >
+          <ui-dropdown>
+            <ui-button uiDropdownTrigger variant="outline">
+              Acciones <ui-icon [icon]="set.iconChevronDown" size="12" />
+            </ui-button>
+            <ui-dropdown-item>
+              <ui-icon slot="icon" [icon]="set.iconEdit" />Editar
+            </ui-dropdown-item>
+            <ui-dropdown-item destructive>
+              <ui-icon slot="icon" [icon]="set.iconTrash" />Eliminar
+            </ui-dropdown-item>
+          </ui-dropdown>
+          <ui-badge color="success">
+            <ui-icon slot="icon" [icon]="set.iconCheck" size="12" />Pagado
+          </ui-badge>
+          <ui-segmented [options]="views" [(value)]="view" />
+        </app-demo-block>
+        <app-api-table
+          class="mt-4! block"
+          [headers]="['Componente', 'Dónde va el icono']"
+          [rows]="places"
+        />
+
+        <!-- Color -->
+        <app-demo-block id="color" title="Color" [code]="colorCode" class="block scroll-mt-20">
+          <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 text-sm">
+            <span class="flex items-center gap-2">
+              <ui-icon [icon]="set.iconInfo" size="20" />El del texto
+            </span>
+            <span class="flex items-center gap-2">
+              <ui-icon
+                [icon]="set.iconWarning"
+                size="20"
+                class="text-[var(--color-destructive)]"
+              />Uno propio
+            </span>
+            <span class="flex items-center gap-2">
+              <ui-icon [icon]="set.iconTeam" look="soft" size="22" />El del tema
+            </span>
+          </div>
+        </app-demo-block>
+
+        <!-- Sobre color -->
+        <app-demo-block
+          tray
+          id="inherit"
+          title="Suave sobre un relleno de color"
+          [code]="inheritCode"
+          class="block scroll-mt-20"
+        >
+          <ui-empty-state title="Sin documentos" description="Sube el primero para compartirlo.">
+            <ui-icon slot="icon" [icon]="set.iconDocument" look="soft" inherit />
+          </ui-empty-state>
+        </app-demo-block>
+
+        <!-- Tamaños -->
+        <app-demo-block id="sizes" title="Tamaños" [code]="sizesCode" class="block scroll-mt-20">
+          <div class="space-y-5">
+            @for (option of looks; track option.value) {
+              <div class="flex items-end gap-6">
+                @for (size of sizes; track size) {
+                  <span class="flex flex-col items-center gap-2">
+                    <ui-icon
+                      [icon]="set.iconCalendar"
+                      [look]="option.value === 'soft' ? 'soft' : 'line'"
+                      [size]="size"
+                    />
+                    <span class="text-[11px] text-[var(--color-muted-foreground)]">{{ size }}</span>
+                  </span>
+                }
+              </div>
+            }
+          </div>
+        </app-demo-block>
+
+        <!-- Según un dato -->
+        <section id="data" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Elegirlo según un dato</h2>
+            <p class="doc-p mt-1">
+              Un dato trae texto, no un icono. Haz una lista que diga cuál le toca a cada valor.
+            </p>
+          </div>
+          <app-code-block [code]="dataExample" lang="typescript" />
+        </section>
+
+        <!-- Lectores de pantalla -->
+        <section id="a11y" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Para lectores de pantalla</h2>
+            <p class="doc-p mt-1">
+              Al lado de un texto, el icono es un adorno y no se lee. Si va solo, di qué significa:
+              en un botón, con el <code class="doc-code">aria-label</code> del botón; suelto, con
+              <code class="doc-code">label</code>.
+            </p>
+          </div>
+          <app-code-block [code]="a11yExample" lang="html" />
+        </section>
+
+        <!-- Uno propio -->
+        <app-demo-block id="own" title="Un icono tuyo" [code]="ownCode" class="block scroll-mt-20">
+          <div class="flex items-center gap-6">
+            <ui-icon [icon]="ownIcon" size="28" />
+            <ui-icon [icon]="ownIcon" look="soft" size="28" />
+            <ui-button><ui-icon [icon]="ownIcon" /> Nuevo módulo</ui-button>
+          </div>
+        </app-demo-block>
+        <p class="doc-p mt-4!">
+          Dibújalo en una cuadrícula de 24 × 24, solo con trazos.
+          <code class="doc-code">body</code> es la forma cerrada, que el estilo suave rellena;
+          <code class="doc-code">detail</code>, las líneas sueltas. Si ya tienes un
+          <code class="doc-code">svg</code>, también puedes ponerlo tal cual en cualquier espacio de
+          icono.
+        </p>
+
+        <!-- Errores -->
+        <section id="errors" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Si algo no sale</h2>
+          <app-api-table [headers]="['Qué pasa', 'Cómo se arregla']" [rows]="problems" />
+        </section>
+
+        <!-- API -->
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" />
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

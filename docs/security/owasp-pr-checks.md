@@ -1,0 +1,12 @@
+---
+type: security-pr-checks
+---
+
+# OWASP Top 10:2025 checks of each pull request
+
+One row per pull request, most recent on top, added by the `owasp-top-10` skill before the PR is opened.
+
+| Date | PR | Branch | Verdict | Categories | Open findings |
+|------|----|--------|---------|------------|---------------|
+| 2026-12-28 | #13 | feat/ui-redesign | PASS WITH WARNINGS | A03, A04, A05, A10 | low A05 (pre-existing) |
+| 2026-12-25 | #12 | feat/ui-redesign | PASS WITH WARNINGS | A03, A04, A05, A10 | low A05 (pre-existing) |

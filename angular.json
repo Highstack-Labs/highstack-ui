@@ -38,7 +38,7 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "4kB",
+                  "maximumWarning": "5kB",
                   "maximumError": "8kB"
                 }
               ],
@@ -79,16 +79,23 @@
       "prefix": "lib",
       "architect": {
         "build": {
-          "builder": "@angular/build:ng-packagr",
+          "builder": "@angular/build:library",
           "configurations": {
             "production": {
               "tsConfig": "projects/highstack/ui/tsconfig.lib.prod.json"
             },
             "development": {
-              "tsConfig": "projects/highstack/ui/tsconfig.lib.json"
+              "compilationMode": "full"
             }
           },
-          "defaultConfiguration": "production"
+          "defaultConfiguration": "production",
+          "options": {
+            "tsConfig": "projects/highstack/ui/tsconfig.lib.json",
+            "outputPath": "dist/highstack/ui",
+            "assets": [
+              "projects/highstack/ui/styles.css"
+            ]
+          }
         },
         "test": {
           "builder": "@angular/build:unit-test",

@@ -45,9 +45,9 @@ npm run build:lib
 Esto hace, en orden:
 
 1. `node scripts/build-css.mjs` — compila `projects/highstack/ui/styles/index.css` con Tailwind y genera `projects/highstack/ui/styles.css` (archivo generado, está en `.gitignore`).
-2. `ng build @highstack/ui` — ng-packagr compila la librería y copia `styles.css` (declarado como asset en `ng-package.json`) a la salida.
+2. `ng build @highstack/ui` — `@angular/build:library` compila la librería y copia `styles.css` (declarado en `assets` dentro de `angular.json`) a la salida.
 
-> ⚠️ El CSS se genera **antes** de `ng build` a propósito: ng-packagr limpia `dist/` en cada build, así que el `styles.css` tiene que existir como asset de origen al momento de compilar.
+> ⚠️ El CSS se genera **antes** de `ng build` a propósito: el builder limpia `dist/` en cada build, así que el `styles.css` tiene que existir como asset de origen al momento de compilar.
 
 Artefactos publicables → **`dist/highstack/ui`** (contiene `fesm2022/`, `types/`, `styles.css`, `package.json`, `README.md`).
 

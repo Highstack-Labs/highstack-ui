@@ -1,0 +1,95 @@
+<ui-input
+  [id]="id()"
+  [name]="name()"
+  [label]="label()"
+  [hint]="hint()"
+  [error]="error()"
+  [placeholder]="placeholder()"
+  [size]="size()"
+  [disabled]="isDisabled()"
+  readonly
+  [required]="required()"
+  [invalid]="invalid()"
+  [touched]="touched()"
+  [errors]="errors()"
+  [value]="text()"
+  [attr.data-picker-only]="editable() ? '' : null"
+  (click)="onFieldClick($event)"
+  (keydown)="onFieldKeydown($event)"
+>
+  <span slot="suffix" class="flex items-center gap-2">
+    @if (canClear()) {
+      <button
+        type="button"
+        aria-label="Borrar"
+        [class]="iconClasses"
+        (click)="clear(); $event.stopPropagation()"
+      >
+        <ui-icon [icon]="iconClose" size="14" />
+      </button>
+    }
+    <button
+      type="button"
+      tabindex="-1"
+      aria-haspopup="dialog"
+      [attr.aria-expanded]="open()"
+      aria-label="Elegir fecha y hora"
+      [disabled]="!editable()"
+      [class]="iconClasses"
+      (click)="toggle(); $event.stopPropagation()"
+    >
+      <ui-icon [icon]="iconCalendarClock" />
+    </button>
+  </span>
+</ui-input>
+
+@if (open()) {
+  <div
+    #panel
+    uiOverlayPortal
+    role="dialog"
+    aria-label="Elegir fecha y hora"
+    tabindex="-1"
+    [class]="panelClasses"
+    (keydown)="onPanelKeydown($event)"
+    (focusout)="onFocusOut($event)"
+  >
+    <div class="max-h-[calc(100dvh-1rem)] overflow-y-auto rounded-[inherit]">
+      <div class="flex max-sm:flex-col">
+        <ui-calendar
+          [size]="size() === 'sm' ? 'sm' : 'md'"
+          [class]="calendarClasses"
+          [value]="date()"
+          [month]="date() ? '' : startDate()"
+          [locale]="locale()"
+          [weekStartsOn]="weekStartsOn()"
+          [min]="minDate()"
+          [max]="maxDate()"
+          [dateDisabled]="isDateDisabled()"
+          (valueChange)="pickDate($event)"
+        />
+        <ui-time-columns
+          [size]="size() === 'sm' ? 'sm' : 'md'"
+          [class]="timeClasses()"
+          [value]="time()"
+          [locale]="locale()"
+          [hourFormat]="hourFormat()"
+          [minuteStep]="minuteStep()"
+          [isDisabled]="isTimeDisabled"
+          (picked)="pickTime($event)"
+          (keydown)="onTimeKeydown($event)"
+        />
+      </div>
+
+      <!-- Elegir no cierra el panel (faltaría la otra mitad), así que hace falta una salida. -->
+      <div [class]="footerClasses">
+        <p class="text-xs text-[var(--color-muted-foreground)]" aria-live="polite">
+          {{ text() || 'Elige el día y la hora.' }}
+        </p>
+        <button type="button" data-action="done" [class]="doneClasses" (click)="close()">
+          Listo
+        </button>
+      </div>
+    </div>
+  </div>
+}

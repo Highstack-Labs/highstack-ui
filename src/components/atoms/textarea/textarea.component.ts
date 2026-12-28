@@ -12,6 +12,7 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { LabelComponent } from '../label/label.component';
+import { FIELD_EDGE, FIELD_NO_ZOOM, FIELD_WELL } from '../../shared/field-styles';
 
 interface TextareaValidationError {
   kind?: string;
@@ -77,10 +78,10 @@ export class TextareaComponent implements ControlValueAccessor {
 
   protected readonly fieldClasses = computed(() => {
     const base =
-      'w-full rounded-[10px] border bg-[var(--color-background)] px-3 py-2 text-sm text-[var(--color-foreground)] placeholder:text-[var(--color-muted-foreground)] transition-all outline-none resize-y disabled:cursor-not-allowed';
+      `block w-full rounded-xl ${FIELD_WELL} px-3 py-2 text-sm ${FIELD_NO_ZOOM} text-[var(--color-foreground)] placeholder:text-[var(--color-muted-foreground)] transition-[color,background-color,border-color,opacity] outline-none resize-y disabled:cursor-not-allowed`;
     const state = this.hasError()
-      ? 'border-[var(--color-destructive)] focus:ring-[3px] focus:ring-[var(--color-destructive)]/25'
-      : 'border-[var(--color-input)] focus:border-[var(--color-ring)] focus:ring-[3px] focus:ring-[var(--color-ring)]/40';
+      ? 'border-[var(--color-destructive)]'
+      : `${FIELD_EDGE} focus:border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_45%)]`;
     const disabled = this.isDisabled() ? 'opacity-50 bg-[var(--color-muted)]/40' : '';
     const grow = this.autoGrow() ? 'resize-none overflow-hidden' : '';
     return [base, state, disabled, grow].join(' ');

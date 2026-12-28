@@ -17,8 +17,17 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { LabelComponent } from '../label/label.component';
+import { FIELD_EDGE, FIELD_WELL } from '../../shared/field-styles';
 import { containsTarget } from '../../shared/overlay-container';
 import { OverlayPortalDirective } from '../../shared/overlay-portal.directive';
+import {
+  PANEL_ENTER, PANEL_FLOAT,
+  PANEL_ITEM,
+  PANEL_ITEM_HOVER,
+  PANEL_SURFACE,
+} from '../../shared/panel-styles';
+import { IconComponent } from '../icon/icon.component';
+import { iconCheck, iconChevronDown } from '../icon/icons';
 
 export type SelectSize = 'sm' | 'md' | 'lg';
 
@@ -40,13 +49,15 @@ let nextId = 0;
 @Component({
   selector: 'ui-select',
   templateUrl: './select.component.html',
-  imports: [LabelComponent, OverlayPortalDirective],
+  imports: [IconComponent, LabelComponent, OverlayPortalDirective],
   host: { class: 'block' },
   providers: [
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => SelectComponent), multi: true },
   ],
 })
 export class SelectComponent implements ControlValueAccessor {
+  protected readonly iconChevronDown = iconChevronDown;
+
   readonly value = model<string>('');
 
   readonly placeholder = input<string>('Selecciona…');
@@ -63,6 +74,8 @@ export class SelectComponent implements ControlValueAccessor {
   readonly errors = input<readonly SelectValidationError[]>([]);
 
   readonly open = signal(false);
+  protected readonly panelClasses = `fixed max-h-60 overflow-y-auto p-1.5 outline-none ${PANEL_ENTER} ${PANEL_SURFACE} ${PANEL_FLOAT}`;
+
   /** Oculta el panel un frame hasta posicionarlo, para que no salte. */
   protected readonly ready = signal(false);
   private readonly el = inject(ElementRef<HTMLElement>);
@@ -101,15 +114,15 @@ export class SelectComponent implements ControlValueAccessor {
 
   protected readonly triggerClasses = computed(() => {
     const sizeMap: Record<SelectSize, string> = {
-      sm: 'h-8 px-2.5 text-xs rounded-lg',
-      md: 'h-9 px-3 text-sm rounded-[10px]',
-      lg: 'h-10 px-3.5 text-base rounded-[10px]',
+      sm: 'h-8 px-2.5 text-xs rounded-[10px]',
+      md: 'h-9 px-3 text-sm rounded-xl',
+      lg: 'h-10 px-3.5 text-base rounded-[14px]',
     };
     const base =
-      'flex w-full items-center justify-between gap-2 border bg-[var(--color-background)] transition-all outline-none cursor-pointer text-left';
+      `flex w-full items-center justify-between gap-2 transition-[color,background-color,border-color,opacity] outline-none cursor-pointer text-left ${FIELD_WELL}`;
     const state = this.hasError()
-      ? 'border-[var(--color-destructive)] focus-visible:ring-[3px] focus-visible:ring-[var(--color-destructive)]/25'
-      : 'border-[var(--color-input)] focus-visible:border-[var(--color-ring)] focus-visible:ring-[3px] focus-visible:ring-[var(--color-ring)]/40';
+      ? 'border-[var(--color-destructive)]'
+      : `${FIELD_EDGE} focus-visible:border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_45%)] aria-expanded:border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_45%)]`;
     const disabled = this.isDisabled()
       ? 'opacity-50 cursor-not-allowed bg-[var(--color-muted)]/40'
       : '';
@@ -294,10 +307,11 @@ export class SelectComponent implements ControlValueAccessor {
 /** Opción dentro de ui-select. */
 @Component({
   selector: 'ui-option',
+  imports: [IconComponent],
   template: `
     <span class="flex-1"><ng-content /></span>
     @if (selected()) {
-      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--color-primary)]"><polyline points="20 6 9 17 4 12" /></svg>
+      <ui-icon [icon]="iconCheck" size="15" class="text-[color-mix(in_oklab,var(--color-primary),var(--color-foreground)_var(--primary-ink,0%))]" />
     }
   `,
   host: {
@@ -310,6 +324,8 @@ export class SelectComponent implements ControlValueAccessor {
   },
 })
 export class OptionComponent {
+  protected readonly iconCheck = iconCheck;
+
   readonly value = input.required<string>();
   readonly disabled = input(false, { transform: booleanAttribute });
 
@@ -320,10 +336,10 @@ export class OptionComponent {
 
   protected readonly hostClasses = computed(() => {
     const base =
-      'flex items-center gap-2 rounded-md px-2 py-1.5 text-sm cursor-pointer select-none outline-none transition-colors text-[var(--color-foreground)]';
+      `flex items-center gap-2 cursor-pointer select-none outline-none text-[var(--color-foreground)] ${PANEL_ITEM}`;
     const state = this.disabled()
       ? 'opacity-50 pointer-events-none'
-      : 'hover:bg-[var(--color-accent)] focus-visible:bg-[var(--color-accent)] focus-visible:ring-1 focus-visible:ring-[var(--color-ring)]';
+      : PANEL_ITEM_HOVER;
     return [base, state].join(' ');
   });
 

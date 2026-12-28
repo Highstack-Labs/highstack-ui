@@ -34,7 +34,7 @@ export class SeparatorComponent {
   protected readonly hostClasses = computed(() => {
     // `block` es necesario: un custom element es inline por defecto e ignoraría
     // width/height (un separador horizontal colapsaría a 0).
-    const base = 'block shrink-0 bg-[var(--color-border)]';
-    return this.orientation() === 'vertical' ? `${base} h-full w-px` : `${base} h-px w-full`;
+    const base = 'block shrink-0 bg-[color-mix(in_oklab,var(--color-foreground)_16%,transparent)]';
+    return this.orientation() === 'vertical' ? `${base} h-full w-[var(--hairline,1px)]` : `${base} h-[var(--hairline,1px)] w-full`;
   });
 }

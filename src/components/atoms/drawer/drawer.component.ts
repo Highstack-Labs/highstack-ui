@@ -1,8 +1,8 @@
 import { DOCUMENT } from '@angular/common';
 import {
   Component,
+  DestroyRef,
   ElementRef,
-  HostListener,
   booleanAttribute,
   computed,
   effect,
@@ -12,9 +12,21 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { overlayLayer } from '../../shared/overlay-layer';
+import {
+  PANEL_BACKDROP,
+  PANEL_ROUND_KEY,
+  PANEL_SHEET,
+  PANEL_SURFACE,
+} from '../../shared/panel-styles';
+import { lockScroll } from '../../shared/scroll-lock';
+import { IconComponent } from '../icon/icon.component';
+import { iconClose } from '../icon/icons';
 
 export type DrawerSide = 'right' | 'left' | 'top' | 'bottom';
 export type DrawerSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
+
+let nextTitleId = 0;
 
 /**
  * Panel lateral deslizante (sheet). Entra desde cualquier borde con overlay,
@@ -35,7 +47,7 @@ export type DrawerSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
  *   </ui-drawer-header>
  *   <ui-drawer-content>…</ui-drawer-content>
  *   <ui-drawer-footer>
- *     <ui-button variant="ghost" (click)="open.set(false)">Cancelar</ui-button>
+ *     <ui-button variant="outline-destructive" (click)="open.set(false)">Cancelar</ui-button>
  *     <ui-button (click)="open.set(false)">Aplicar</ui-button>
  *   </ui-drawer-footer>
  * </ui-drawer>
@@ -47,9 +59,12 @@ export type DrawerSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
  */
 @Component({
   selector: 'ui-drawer',
+  imports: [IconComponent],
   templateUrl: './drawer.component.html',
 })
 export class DrawerComponent {
+  protected readonly iconClose = iconClose;
+
   /** Estado abierto/cerrado. Two-way: `[(open)]="miSignal"`. */
   readonly open = model(false);
 
@@ -71,6 +86,9 @@ export class DrawerComponent {
   /** Etiqueta accesible (usa el título si lo omites). */
   readonly ariaLabel = input<string>();
 
+  /** Id del título proyectado, que da nombre al diálogo cuando no hay `ariaLabel`. */
+  readonly titleId = signal<string | null>(null);
+
   readonly opened = output<void>();
   readonly closed = output<void>();
 
@@ -85,17 +103,19 @@ export class DrawerComponent {
   /** ¿El panel entra horizontalmente (left/right) o verticalmente (top/bottom)? */
   private readonly horizontal = computed(() => this.side() === 'left' || this.side() === 'right');
 
+  protected readonly backdropClasses = `${PANEL_BACKDROP} transition-opacity duration-300`;
+  protected readonly closeClasses = `absolute right-6 top-5 z-10 size-8 ${PANEL_ROUND_KEY}`;
+
   protected readonly panelClasses = computed(() => {
     const side = this.side();
-    const base =
-      'relative flex flex-col gap-6 py-6 border-[var(--color-border)] bg-[var(--color-background)] text-[var(--color-foreground)] shadow-xl transition-transform duration-300 ease-out';
+    const base = `relative flex flex-col gap-5 py-5 transition-transform duration-300 ease-out motion-reduce:transition-none ${PANEL_SURFACE} ${PANEL_SHEET}`;
 
-    // Posición / borde / redondeo del lado interno.
+    // Posición. El panel flota: la separación del borde es el `p-2` del contenedor.
     const sideMap: Record<DrawerSide, string> = {
-      right: 'ml-auto h-full border-l rounded-l-[var(--radius)]',
-      left: 'mr-auto h-full border-r rounded-r-[var(--radius)]',
-      top: 'mb-auto w-full border-b rounded-b-[var(--radius)]',
-      bottom: 'mt-auto w-full border-t rounded-t-[var(--radius)]',
+      right: 'ml-auto h-full',
+      left: 'mr-auto h-full',
+      top: 'mb-auto w-full',
+      bottom: 'mt-auto w-full',
     };
 
     // Tamaño según orientación.
@@ -117,10 +137,10 @@ export class DrawerComponent {
 
     // Transform de entrada/salida según el borde.
     const closedMap: Record<DrawerSide, string> = {
-      right: 'translate-x-full',
-      left: '-translate-x-full',
-      top: '-translate-y-full',
-      bottom: 'translate-y-full',
+      right: 'translate-x-[calc(100%+0.5rem)]',
+      left: '-translate-x-[calc(100%+0.5rem)]',
+      top: '-translate-y-[calc(100%+0.5rem)]',
+      bottom: 'translate-y-[calc(100%+0.5rem)]',
     };
     const anim = this.shown() ? 'translate-x-0 translate-y-0' : closedMap[side];
 
@@ -128,6 +148,13 @@ export class DrawerComponent {
   });
 
   constructor() {
+    lockScroll(this.open);
+    overlayLayer({
+      open: this.open,
+      onEscape: () => this.closeOnEscape() && this.close(),
+      trap: () => this.dialog(),
+    });
+
     effect(() => {
       if (this.open()) this.onOpen();
       else this.onClose();
@@ -142,21 +169,14 @@ export class DrawerComponent {
     if (this.closeOnBackdrop()) this.close();
   }
 
-  @HostListener('document:keydown.escape')
-  protected onEscape() {
-    if (this.visible() && this.closeOnEscape()) this.close();
-  }
-
   private onOpen() {
     if (this.visible()) return;
     this.previousActive = this.document.activeElement as HTMLElement | null;
     this.visible.set(true);
-    this.lockScroll(true);
 
     requestAnimationFrame(() => {
       this.shown.set(true);
-      const dialog = this.el.nativeElement.querySelector('[role="dialog"]') as HTMLElement | null;
-      dialog?.focus();
+      this.dialog()?.focus();
       this.opened.emit();
     });
   }
@@ -164,7 +184,6 @@ export class DrawerComponent {
   private onClose() {
     if (!this.visible()) return;
     this.shown.set(false);
-    this.lockScroll(false);
     this.closed.emit();
     this.previousActive?.focus?.();
 
@@ -172,8 +191,8 @@ export class DrawerComponent {
     setTimeout(() => this.visible.set(false), 300);
   }
 
-  private lockScroll(lock: boolean) {
-    this.document.body.style.overflow = lock ? 'hidden' : '';
+  private dialog(): HTMLElement | null {
+    return this.el.nativeElement.querySelector('[role="dialog"]');
   }
 }
 
@@ -181,7 +200,7 @@ export class DrawerComponent {
 @Component({
   selector: 'ui-drawer-header',
   template: `<ng-content />`,
-  host: { class: 'flex flex-col gap-1.5 px-6 pr-12' },
+  host: { class: 'flex flex-col gap-1 pl-6 pr-16' },
 })
 export class DrawerHeaderComponent {}
 
@@ -189,9 +208,20 @@ export class DrawerHeaderComponent {}
 @Component({
   selector: 'ui-drawer-title',
   template: `<ng-content />`,
-  host: { class: 'block text-lg font-semibold tracking-tight text-[var(--color-foreground)]' },
+  host: {
+    '[id]': 'id',
+    class: 'block text-lg font-semibold tracking-tight text-[var(--color-foreground)]',
+  },
 })
-export class DrawerTitleComponent {}
+export class DrawerTitleComponent {
+  protected readonly id = `ui-drawer-title-${nextTitleId++}`;
+
+  constructor() {
+    const titleId = inject(DrawerComponent, { optional: true })?.titleId;
+    titleId?.set(this.id);
+    inject(DestroyRef).onDestroy(() => titleId?.set(null));
+  }
+}
 
 /** Descripción / subtítulo del drawer. */
 @Component({
@@ -205,7 +235,7 @@ export class DrawerDescriptionComponent {}
 @Component({
   selector: 'ui-drawer-content',
   template: `<ng-content />`,
-  host: { class: 'flex-1 min-h-0 px-6 text-sm text-[var(--color-foreground)] overflow-y-auto' },
+  host: { class: 'flex-1 min-h-0 px-6 text-sm text-[var(--color-foreground)] ui-scroll overflow-y-auto' },
 })
 export class DrawerContentComponent {}
 
@@ -213,6 +243,6 @@ export class DrawerContentComponent {}
 @Component({
   selector: 'ui-drawer-footer',
   template: `<ng-content />`,
-  host: { class: 'flex items-center justify-end gap-3 px-6' },
+  host: { class: 'flex items-center justify-end gap-2 px-6' },
 })
 export class DrawerFooterComponent {}

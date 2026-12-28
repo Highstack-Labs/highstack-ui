@@ -1,4 +1,5 @@
 import { Component, computed, input } from '@angular/core';
+import { PANEL_SURFACE } from '../../shared/panel-styles';
 
 export type CardVariant = 'elevated' | 'outline' | 'soft' | 'interactive';
 
@@ -13,14 +14,16 @@ export class CardComponent {
 
   protected readonly hostClasses = computed(() => {
     const base =
-      'flex flex-col gap-6 py-6 rounded-[var(--radius)] bg-[var(--color-background)] text-[var(--color-foreground)]';
+      'flex flex-col gap-4 rounded-[18px] py-5';
 
     const variantMap: Record<CardVariant, string> = {
-      elevated: 'border border-[var(--color-border)] shadow-sm',
-      outline: 'border border-[var(--color-border)]',
-      soft: 'bg-[var(--color-muted)]/40',
-      interactive:
-        'border border-[var(--color-border)] shadow-sm transition-all hover:shadow-md hover:border-[var(--color-ring)]/40 active:scale-[0.995] cursor-pointer',
+      elevated: `${PANEL_SURFACE}`,
+      // Sin relleno: deja ver el fondo donde se apoya.
+      outline:
+        'border-[length:var(--hairline,1px)] border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_3%)] text-[var(--color-foreground)]',
+      soft:
+        'border-[length:var(--hairline,1px)] border-transparent bg-[color-mix(in_oklab,var(--color-background),oklch(0.55_0.07_286)_5%)] text-[var(--color-foreground)]',
+      interactive: `${PANEL_SURFACE} cursor-pointer transition-colors hover:border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_30%)]`,
     };
 
     return `${base} ${variantMap[this.variant()]}`;
@@ -31,7 +34,7 @@ export class CardComponent {
 @Component({
   selector: 'ui-card-header',
   template: `<ng-content />`,
-  host: { class: 'flex flex-col gap-1.5 px-6' },
+  host: { class: 'flex flex-col gap-1 px-6' },
 })
 export class CardHeaderComponent {}
 
@@ -63,6 +66,6 @@ export class CardContentComponent {}
 @Component({
   selector: 'ui-card-footer',
   template: `<ng-content />`,
-  host: { class: 'flex items-center gap-3 px-6' },
+  host: { class: 'flex items-center gap-2 px-6' },
 })
 export class CardFooterComponent {}

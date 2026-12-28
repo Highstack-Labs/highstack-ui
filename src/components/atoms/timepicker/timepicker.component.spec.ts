@@ -496,3 +496,30 @@ describe('TimepickerComponent — teclado del panel', () => {
     fuera.remove();
   });
 });
+
+describe('TimepickerComponent — horario en reloj de 12', () => {
+  it('desde la mañana se puede llegar a la tarde aunque la misma hora p. m. no valga', () => {
+    // Regresión: con 9:00 a. m. y tope a las 18:00, «p. m.» (21:00) y las 3 (3 a. m.) se bloqueaban.
+    const fixture = create({ hourFormat: 12, value: '09:00', min: '09:00', max: '18:00' });
+    openPanel(fixture);
+
+    expect(option('period', 'pm').hasAttribute('aria-disabled')).toBe(false);
+    option('period', 'pm').click();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.value()).toBe('18:00');
+
+    option('hour', '3').click();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.value()).toBe('15:00');
+    expect(option('hour', '7').getAttribute('aria-disabled')).toBe('true');
+  });
+
+  it('una hora con solo algunos minutos libres se puede elegir, y toma el más cercano', () => {
+    const fixture = create({ hourFormat: 24, value: '11:00', min: '09:30' });
+    openPanel(fixture);
+    option('hour', '9').click();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.value()).toBe('09:30');
+    expect(option('hour', '8').getAttribute('aria-disabled')).toBe('true');
+  });
+});

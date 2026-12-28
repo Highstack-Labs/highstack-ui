@@ -1,0 +1,106 @@
+<div class="doc">
+  <app-page-header
+    section="Tour"
+    subtitle="Un recorrido guiado para quien llega por primera vez: resalta partes de la pantalla y las explica paso a paso."
+  />
+
+  <div class="py-7">
+    <div class="mx-auto hs-measure px-5 sm:px-10">
+      <div class="doc-stack">
+        <section id="instalacion" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Instalación</h2>
+            <p class="doc-p mt-1">Importa el recorrido:</p>
+          </div>
+          <app-code-block [code]="importExample" lang="typescript" />
+        </section>
+
+        <app-demo-block
+          tray
+          id="basic"
+          title="Básico"
+          [code]="basicCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-lg space-y-5">
+            <ui-card>
+              <ui-card-header>
+                <ui-card-title>Clientes</ui-card-title>
+              </ui-card-header>
+              <ui-card-content>
+                <div class="flex flex-wrap items-center gap-3">
+                  <ui-input
+                    data-tour="buscar"
+                    class="min-w-40 flex-1"
+                    aria-label="Buscar clientes"
+                    placeholder="Buscar clientes"
+                  />
+                  <ui-button data-tour="crear">Nuevo cliente</ui-button>
+                </div>
+              </ui-card-content>
+            </ui-card>
+            <ui-button variant="outline" (click)="basicOpen.set(true)"
+              >Empezar el recorrido</ui-button
+            >
+          </div>
+          <ui-tour [steps]="basicSteps" [(open)]="basicOpen" />
+        </app-demo-block>
+
+        <app-demo-block
+          tray
+          id="preparar"
+          title="Preparar la pantalla"
+          [code]="beforeCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-md space-y-5">
+            <ui-tabs variant="pills" [(value)]="tab">
+              <ui-tab value="perfil" label="Perfil">
+                <ui-input data-tour="nombre" class="block" label="Nombre" value="Sara Gil" />
+              </ui-tab>
+              <ui-tab value="avisos" label="Avisos">
+                <ui-switch
+                  data-tour="avisos"
+                  class="block"
+                  label="Resumen semanal"
+                  description="Llega los lunes por correo."
+                />
+              </ui-tab>
+            </ui-tabs>
+            <ui-button size="sm" variant="outline" (click)="tabsOpen.set(true)"
+              >Empezar el recorrido</ui-button
+            >
+          </div>
+          <ui-tour size="sm" [steps]="tabsSteps" [(open)]="tabsOpen" />
+        </app-demo-block>
+
+        <section id="una-vez" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="doc-h2">Solo la primera vez</h2>
+            <p class="doc-p mt-1">
+              El componente no recuerda quién lo vio. Guárdalo al terminar o al saltarlo, y deja un
+              botón para repetirlo:
+            </p>
+          </div>
+          <app-code-block [code]="onceCode" lang="typescript" />
+        </section>
+
+        <section id="teclado" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Teclado</h2>
+          <app-api-table [headers]="['Tecla', 'Qué hace']" [rows]="keyRows" />
+        </section>
+
+        <section id="api" class="space-y-3 scroll-mt-20">
+          <h2 class="doc-h2">Referencia de API</h2>
+          <app-api-table [rows]="apiRows" />
+          <h3 class="pt-3 text-sm font-semibold">TourStep</h3>
+          <app-api-table [headers]="['Campo', 'Tipo', 'Por defecto']" [rows]="stepRows" />
+          <p class="text-xs text-[var(--color-muted-foreground)]">
+            Si lo resaltado tarda en cargar, espera hasta 2 segundos; si no aparece, el paso sale en
+            el centro. No abras un modal ni un drawer desde before: quedaría debajo del velo.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

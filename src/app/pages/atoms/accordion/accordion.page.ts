@@ -7,10 +7,18 @@ import { DemoBlockComponent } from '../../../shared/demo-block/demo-block.compon
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { PageNavService, PageSection } from '../../../shared/page-nav.service';
 import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
+import { ApiRow, ApiTableComponent } from '../../../shared/api-table/api-table.component';
 
 @Component({
   selector: 'app-accordion-page',
-  imports: [PageHeaderComponent, AccordionComponent, AccordionItemComponent, DemoBlockComponent, CodeBlockComponent],
+  imports: [
+    ApiTableComponent,
+    PageHeaderComponent,
+    AccordionComponent,
+    AccordionItemComponent,
+    DemoBlockComponent,
+    CodeBlockComponent,
+  ],
   templateUrl: './accordion.page.html',
 })
 export class AccordionPage implements AfterViewInit {
@@ -19,8 +27,8 @@ export class AccordionPage implements AfterViewInit {
 
   private readonly sections: PageSection[] = [
     { id: 'instalacion', label: 'Instalación' },
-    { id: 'single', label: 'Single' },
-    { id: 'multiple', label: 'Multiple' },
+    { id: 'single', label: 'Uno abierto' },
+    { id: 'multiple', label: 'Varios abiertos' },
     { id: 'api', label: 'API' },
   ];
 
@@ -32,7 +40,7 @@ export class AccordionPage implements AfterViewInit {
   readonly importExample = `import { AccordionComponent, AccordionItemComponent } from '@highstacklabs2026/ui';`;
 
   readonly singleCode = `<ui-accordion>
-  <ui-accordion-item title="¿Qué es highstack-ui?">
+  <ui-accordion-item title="¿Qué es Highstack UI Kit?">
     Una librería de componentes para Angular.
   </ui-accordion-item>
   <ui-accordion-item title="¿Es gratis?">
@@ -44,4 +52,10 @@ export class AccordionPage implements AfterViewInit {
   <ui-accordion-item title="Envíos">…</ui-accordion-item>
   <ui-accordion-item title="Devoluciones">…</ui-accordion-item>
 </ui-accordion>`;
+
+  protected readonly apiRows: ApiRow[] = [
+    ['ui-accordion · multiple', 'boolean', 'false'],
+    ['ui-accordion-item · title', 'string', '—'],
+    ['ui-accordion-item · disabled', 'boolean', 'false'],
+  ];
 }
