@@ -1,6 +1,6 @@
 <label
   [for]="id()"
-  class="flex items-start gap-2.5"
+  class="ui-reset flex items-start gap-2.5"
   [class.cursor-pointer]="!isDisabled()"
   [class.cursor-not-allowed]="isDisabled()"
 >
@@ -14,7 +14,7 @@
       [disabled]="isDisabled()"
       [required]="required()"
       (change)="toggle($event)"
-      class="peer absolute inset-0 size-full opacity-0 m-0 cursor-pointer disabled:cursor-not-allowed"
+      class="ui-reset peer absolute inset-0 size-full opacity-0 m-0 cursor-pointer disabled:cursor-not-allowed"
     />
     <span [class]="trackClasses()">
       <span [class]="thumbClasses()"></span>

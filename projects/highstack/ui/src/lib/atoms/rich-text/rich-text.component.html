@@ -19,7 +19,7 @@
     <div role="toolbar" aria-label="Formato" [class]="barClasses" [attr.aria-controls]="id()">
       @for (tool of buttons(); track tool.id) {
         <!-- mousedown sin efecto: si el botón tomara el foco, se perdería lo seleccionado. -->
-        <button
+        <button class="ui-reset"
           type="button"
           [class]="toolClasses(tool.on)"
           [disabled]="isDisabled()"

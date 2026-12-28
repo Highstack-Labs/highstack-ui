@@ -16,7 +16,7 @@
         @for (tag of tags(); track tag.value; let i = $index) {
           <span role="listitem" [class]="tagClasses()">
             <span class="truncate">{{ tag.label }}</span>
-            <button
+            <button class="ui-reset"
               type="button"
               data-tag
               tabindex="-1"
@@ -33,7 +33,7 @@
       </span>
     }
 
-    <input
+    <input class="ui-reset"
       #box
       type="text"
       role="combobox"
@@ -60,7 +60,7 @@
   </div>
 
   @if (canClear()) {
-    <button
+    <button class="ui-reset"
       type="button"
       data-clear
       tabindex="-1"
@@ -71,7 +71,7 @@
       <ui-icon [icon]="iconClose" size="14" />
     </button>
   }
-  <button
+  <button class="ui-reset"
     type="button"
     data-toggle
     tabindex="-1"
@@ -100,7 +100,7 @@
     >
       @if (loading()) {
         <p
-          class="flex items-center justify-center gap-2 px-2.5 py-5 text-sm text-[var(--color-muted-foreground)]"
+          class="ui-reset flex items-center justify-center gap-2 px-2.5 py-5 text-sm text-[var(--color-muted-foreground)]"
         >
           <ui-spinner size="sm" aria-hidden="true" />{{ loadingMessage() }}
         </p>
@@ -141,7 +141,7 @@
           }
         </div>
       } @else {
-        <p class="px-2.5 py-5 text-center text-sm text-[var(--color-muted-foreground)]">
+        <p class="ui-reset px-2.5 py-5 text-center text-sm text-[var(--color-muted-foreground)]">
           {{ emptyText() }}
         </p>
       }
@@ -152,12 +152,12 @@
 @if (errorMessage()) {
   <p
     [id]="describedById()"
-    class="mt-1.5 text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]"
+    class="ui-reset mt-1.5 text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]"
   >
     {{ errorMessage() }}
   </p>
 } @else if (hint()) {
-  <p [id]="describedById()" class="mt-1.5 text-xs text-[var(--color-muted-foreground)]">
+  <p [id]="describedById()" class="ui-reset mt-1.5 text-xs text-[var(--color-muted-foreground)]">
     {{ hint() }}
   </p>
 }

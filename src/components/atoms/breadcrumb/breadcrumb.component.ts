@@ -17,7 +17,7 @@ export class BreadcrumbComponent {
 @Component({
   selector: 'ui-breadcrumb-item',
   template: `
-    <a
+    <a class="ui-reset"
       [routerLink]="link() || null"
       [attr.aria-current]="link() ? null : 'page'"
       [class]="

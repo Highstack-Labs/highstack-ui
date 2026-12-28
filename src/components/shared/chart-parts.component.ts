@@ -42,9 +42,9 @@ export class ChartLegendComponent {
 @Component({
   selector: 'ui-chart-tooltip',
   template: `
-    <p class="font-medium text-[var(--color-foreground)]">{{ readout().title }}</p>
+    <p class="ui-reset font-medium text-[var(--color-foreground)]">{{ readout().title }}</p>
     @for (row of readout().rows; track row.name) {
-      <p class="flex items-center gap-2">
+      <p class="ui-reset flex items-center gap-2">
         <span class="h-3 w-[3px] rounded-full" [style.background]="row.color"></span>
         <span>{{ row.name }}</span>
         <span class="ml-auto pl-3 font-semibold text-[var(--color-foreground)]">{{
@@ -53,7 +53,7 @@ export class ChartLegendComponent {
       </p>
     }
     @if (readout().total) {
-      <p [class]="totalClasses">
+      <p class="ui-reset" [class]="totalClasses">
         <span>Total</span>
         <span class="font-semibold text-[var(--color-foreground)]">{{ readout().total }}</span>
       </p>
@@ -74,26 +74,26 @@ export class ChartTooltipComponent {
 @Component({
   selector: 'ui-chart-table',
   template: `
-    <table>
-      <caption>
+    <table class="ui-reset">
+      <caption class="ui-reset">
         {{
           caption()
         }}
       </caption>
-      <thead>
-        <tr>
-          <td></td>
+      <thead class="ui-reset">
+        <tr class="ui-reset">
+          <td class="ui-reset"></td>
           @for (column of columns(); track $index) {
-            <th scope="col">{{ column }}</th>
+            <th class="ui-reset" scope="col">{{ column }}</th>
           }
         </tr>
       </thead>
-      <tbody>
+      <tbody class="ui-reset">
         @for (row of cells(); track $index; let i = $index) {
-          <tr>
-            <th scope="row">{{ rows()[i] }}</th>
+          <tr class="ui-reset">
+            <th class="ui-reset" scope="row">{{ rows()[i] }}</th>
             @for (cell of row; track $index) {
-              <td>{{ cell }}</td>
+              <td class="ui-reset">{{ cell }}</td>
             }
           </tr>
         }

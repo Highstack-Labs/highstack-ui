@@ -1,10 +1,10 @@
 @if (variant() === 'circles') {
   @if (orientation() === 'horizontal') {
     <!-- Círculos horizontales: conector como línea absoluta centrada en el círculo. -->
-    <ol class="flex items-start" role="list">
+    <ol class="ui-reset flex items-start" role="list">
       @for (state of states(); track state.index; let first = $first) {
         <li
-          class="relative flex flex-1 flex-col items-center"
+          class="ui-reset relative flex flex-1 flex-col items-center"
           [attr.aria-current]="state.current ? 'step' : null"
         >
           @if (!first) {
@@ -16,7 +16,7 @@
           }
           <button
             type="button"
-            class="relative z-10"
+            class="ui-reset relative z-10"
             [class]="circleClasses(state)"
             [disabled]="!canSelect(state.index)"
             (click)="select(state.index)"
@@ -41,10 +41,10 @@
     </ol>
   } @else {
     <!-- Círculos verticales: conector vertical absoluto entre círculos. -->
-    <ol class="flex flex-col" role="list">
+    <ol class="ui-reset flex flex-col" role="list">
       @for (state of states(); track state.index; let last = $last) {
         <li
-          class="relative flex gap-3 pb-6 last:pb-0"
+          class="ui-reset relative flex gap-3 pb-6 last:pb-0"
           [attr.aria-current]="state.current ? 'step' : null"
         >
           <div class="relative flex flex-col items-center">
@@ -57,7 +57,7 @@
             }
             <button
               type="button"
-              class="relative z-10"
+              class="ui-reset relative z-10"
               [class]="circleClasses(state)"
               [disabled]="!canSelect(state.index)"
               (click)="select(state.index)"
@@ -95,18 +95,18 @@
           [class]="fillClasses"
           [style.width]="'calc((100% - var(--step)) * ' + progressPct() + ' / 100)'"
         ></div>
-        <ol class="relative flex justify-between" role="list">
+        <ol class="ui-reset relative flex justify-between" role="list">
           <!-- Cada paso mide lo que su círculo y la etiqueta sobresale: así los círculos quedan
                repartidos por igual y los de los extremos coinciden con las puntas de la barra. -->
           @for (state of states(); track state.index; let first = $first, last = $last) {
             <li
-              class="flex w-[var(--step)] flex-col"
+              class="ui-reset flex w-[var(--step)] flex-col"
               [class]="first ? 'items-start text-left' : last ? 'items-end text-right' : 'items-center text-center'"
               [attr.aria-current]="state.current ? 'step' : null"
             >
               <button
                 type="button"
-                class="relative z-10"
+                class="ui-reset relative z-10"
                 [class]="circleClasses(state)"
                 [disabled]="!canSelect(state.index)"
                 (click)="select(state.index)"
@@ -141,12 +141,12 @@
           [class]="fillClasses"
           [style.height]="'calc((100% - var(--step)) * ' + progressPct() + ' / 100)'"
         ></div>
-        <ol class="relative flex h-full flex-col justify-between" role="list">
+        <ol class="ui-reset relative flex h-full flex-col justify-between" role="list">
           @for (state of states(); track state.index) {
-            <li>
+            <li class="ui-reset">
               <button
                 type="button"
-                class="relative z-10"
+                class="ui-reset relative z-10"
                 [class]="circleClasses(state)"
                 [disabled]="!canSelect(state.index)"
                 (click)="select(state.index)"
@@ -162,9 +162,9 @@
           }
         </ol>
       </div>
-      <ol class="flex flex-1 flex-col justify-between py-1" role="list">
+      <ol class="ui-reset flex flex-1 flex-col justify-between py-1" role="list">
         @for (state of states(); track state.index) {
-          <li [attr.aria-current]="state.current ? 'step' : null">
+          <li class="ui-reset" [attr.aria-current]="state.current ? 'step' : null">
             <div [class]="labelClasses(state)">{{ state.label }}</div>
             @if (state.description) {
               <div class="mt-0.5 text-[var(--color-muted-foreground)]" [class]="descriptionSize()">

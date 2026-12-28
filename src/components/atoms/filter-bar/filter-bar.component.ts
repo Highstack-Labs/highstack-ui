@@ -36,7 +36,7 @@ export interface ActiveFilter {
     @if (filters().length || count() !== null) {
       <div class="mt-3 flex min-h-8 flex-wrap items-center gap-2">
         @if (count() !== null) {
-          <p class="mr-1 text-xs text-[var(--color-muted-foreground)]" aria-live="polite">
+          <p class="ui-reset mr-1 text-xs text-[var(--color-muted-foreground)]" aria-live="polite">
             {{ countText() }}
           </p>
         }

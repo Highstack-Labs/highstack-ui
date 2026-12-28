@@ -35,7 +35,7 @@
       <input
         #native
         type="range"
-        class="peer pointer-events-none absolute inset-0 size-full opacity-0"
+        class="ui-reset peer pointer-events-none absolute inset-0 size-full opacity-0"
         [id]="$first ? id() : id() + '-to'"
         [min]="thumb.min"
         [max]="thumb.max"
@@ -57,12 +57,12 @@
 @if (errorMessage()) {
   <p
     [id]="describedById()"
-    class="mt-1.5 text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]"
+    class="ui-reset mt-1.5 text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]"
   >
     {{ errorMessage() }}
   </p>
 } @else if (hint()) {
-  <p [id]="describedById()" class="mt-1.5 text-xs text-[var(--color-muted-foreground)]">
+  <p [id]="describedById()" class="ui-reset mt-1.5 text-xs text-[var(--color-muted-foreground)]">
     {{ hint() }}
   </p>
 }

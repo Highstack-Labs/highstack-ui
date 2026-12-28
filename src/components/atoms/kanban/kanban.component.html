@@ -15,7 +15,7 @@
         class="flex items-center gap-2 px-1.5"
         [class]="small() ? 'pt-0.5 pb-1.5' : 'pt-1 pb-2.5'"
       >
-        <h3 class="truncate font-semibold" [class]="small() ? 'text-xs' : 'text-sm'">
+        <h3 class="ui-reset truncate font-semibold" [class]="small() ? 'text-xs' : 'text-sm'">
           {{ column.title }}
         </h3>
         <span
@@ -32,9 +32,9 @@
           }
         </span>
       </div>
-      <ul class="flex min-h-12 flex-col" [class]="small() ? 'gap-1.5' : 'gap-2'">
+      <ul class="ui-reset flex min-h-12 flex-col" [class]="small() ? 'gap-1.5' : 'gap-2'">
         @for (card of column.cards; track card.id) {
-          <li>
+          <li class="ui-reset">
             <div
               role="button"
               tabindex="0"
@@ -60,7 +60,7 @@
         } @empty {
           <li
             [class]="small() ? 'h-12 rounded-lg' : 'h-14 rounded-xl'"
-            class="flex items-center justify-center border border-dashed border-[color-mix(in_oklab,var(--color-foreground)_18%,transparent)] text-xs text-[var(--color-muted-foreground)]"
+            class="ui-reset flex items-center justify-center border border-dashed border-[color-mix(in_oklab,var(--color-foreground)_18%,transparent)] text-xs text-[var(--color-muted-foreground)]"
           >
             {{ emptyMessage() }}
           </li>
@@ -70,7 +70,7 @@
   }
 </div>
 
-<p class="sr-only" [id]="helpId">
+<p class="ui-reset sr-only" [id]="helpId">
   Espacio para tomarla, flechas para moverla, Espacio para soltarla y Escape para dejarla donde
   estaba.
 </p>

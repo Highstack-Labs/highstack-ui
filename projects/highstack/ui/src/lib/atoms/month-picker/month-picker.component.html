@@ -19,7 +19,7 @@
 >
   <span slot="suffix" class="flex items-center gap-2">
     @if (canClear()) {
-      <button
+      <button class="ui-reset"
         type="button"
         aria-label="Borrar"
         [class]="iconClasses"
@@ -28,7 +28,7 @@
         <ui-icon [icon]="iconClose" size="14" />
       </button>
     }
-    <button
+    <button class="ui-reset"
       type="button"
       tabindex="-1"
       aria-haspopup="dialog"
@@ -56,7 +56,7 @@
   >
     <div [class]="bodyClasses()">
       <div class="flex items-center justify-between gap-2 pb-2.5">
-        <button
+        <button class="ui-reset"
           type="button"
           [class]="navClasses()"
           [attr.aria-label]="view() === 'months' ? 'Año anterior' : 'Años anteriores'"
@@ -64,7 +64,7 @@
         >
           <ui-icon [icon]="iconChevronLeft" size="14" />
         </button>
-        <button
+        <button class="ui-reset"
           type="button"
           [class]="headingClasses()"
           (click)="show(view() === 'months' ? 'years' : 'months')"
@@ -80,7 +80,7 @@
             class="transition-transform motion-reduce:transition-none"
           />
         </button>
-        <button
+        <button class="ui-reset"
           type="button"
           [class]="navClasses()"
           [attr.aria-label]="view() === 'months' ? 'Año siguiente' : 'Años siguientes'"
@@ -100,7 +100,7 @@
           <div role="row" class="grid grid-cols-3 gap-1">
             @for (cell of row; track cell.month) {
               <div role="gridcell" [attr.aria-selected]="cell.selected">
-                <button
+                <button class="ui-reset"
                   type="button"
                   [attr.data-month]="cell.month"
                   [attr.aria-label]="cell.name"

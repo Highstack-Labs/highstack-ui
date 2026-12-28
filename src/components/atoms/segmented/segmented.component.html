@@ -7,7 +7,7 @@
   [attr.aria-describedby]="describedById()"
 >
   @for (option of options(); track option.value) {
-    <button
+    <button class="ui-reset"
       type="button"
       role="radio"
       [class]="segmentClasses(option)"
@@ -26,7 +26,7 @@
 </div>
 
 @if (errorMessage()) {
-  <p [id]="describedById()" class="mt-1.5 text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]">{{ errorMessage() }}</p>
+  <p [id]="describedById()" class="ui-reset mt-1.5 text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]">{{ errorMessage() }}</p>
 } @else if (hint()) {
-  <p [id]="describedById()" class="mt-1.5 text-xs text-[var(--color-muted-foreground)]">{{ hint() }}</p>
+  <p [id]="describedById()" class="ui-reset mt-1.5 text-xs text-[var(--color-muted-foreground)]">{{ hint() }}</p>
 }

@@ -7,7 +7,7 @@
   <input
     #picker
     type="file"
-    class="peer sr-only"
+    class="ui-reset peer sr-only"
     [id]="id()"
     [accept]="accept()"
     [multiple]="multiple()"
@@ -17,7 +17,7 @@
     (change)="onPick($event)"
     (blur)="onTouched()"
   />
-  <label
+  <label class="ui-reset"
     data-dropzone
     [attr.for]="id()"
     [class]="zoneClasses()"
@@ -41,19 +41,19 @@
 </div>
 
 @if (errorMessage()) {
-  <p [id]="describedById()" class="mt-1.5 text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]">
+  <p [id]="describedById()" class="ui-reset mt-1.5 text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]">
     {{ errorMessage() }}
   </p>
 } @else if (hint()) {
-  <p [id]="describedById()" class="mt-1.5 text-xs text-[var(--color-muted-foreground)]">
+  <p [id]="describedById()" class="ui-reset mt-1.5 text-xs text-[var(--color-muted-foreground)]">
     {{ hint() }}
   </p>
 }
 
 @if (rows().length) {
-  <ul class="mt-2 space-y-2" aria-label="Archivos elegidos">
+  <ul class="ui-reset mt-2 space-y-2" aria-label="Archivos elegidos">
     @for (row of rows(); track row.file; let i = $index) {
-      <li [class]="rowClasses">
+      <li class="ui-reset" [class]="rowClasses">
         <ui-icon
           [icon]="row.error ? iconAlert : iconDocument"
           size="18"
@@ -63,11 +63,11 @@
           "
         />
         <div class="min-w-0 flex-1">
-          <p class="truncate font-medium">{{ row.file.name }}</p>
+          <p class="ui-reset truncate font-medium">{{ row.file.name }}</p>
           @if (row.error) {
-            <p role="alert" class="text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]">{{ row.error }}</p>
+            <p role="alert" class="ui-reset text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]">{{ row.error }}</p>
           } @else {
-            <p class="text-xs text-[var(--color-muted-foreground)] tabular-nums">
+            <p class="ui-reset text-xs text-[var(--color-muted-foreground)] tabular-nums">
               {{ row.size }}
               @if (row.uploading) {
                 · {{ row.progress }} %
@@ -88,7 +88,7 @@
         @if (row.done) {
           <ui-icon [icon]="iconCheck" size="15" class="shrink-0 text-[color-mix(in_oklab,var(--color-primary),var(--color-foreground)_var(--primary-ink,0%))]" />
         }
-        <button
+        <button class="ui-reset"
           type="button"
           data-remove
           [disabled]="!editable()"
@@ -109,10 +109,10 @@
     <div class="mt-2" [class]="rowClasses">
       <ui-icon [icon]="iconAlert" size="18" class="shrink-0 text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]" />
       <div class="min-w-0 flex-1">
-        <p class="truncate font-medium">{{ rejection.file.name }}</p>
-        <p class="text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]">{{ rejection.message }}</p>
+        <p class="ui-reset truncate font-medium">{{ rejection.file.name }}</p>
+        <p class="ui-reset text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]">{{ rejection.message }}</p>
       </div>
-      <button
+      <button class="ui-reset"
         type="button"
         data-remove
         [attr.aria-label]="'Descartar aviso de ' + rejection.file.name"

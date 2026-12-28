@@ -1,6 +1,6 @@
 <div [class]="panelClasses()">
   <div [class]="headerClasses()">
-    <button
+    <button class="ui-reset"
       type="button"
       data-nav="prev"
       (click)="shiftMonth(-1)"
@@ -15,7 +15,7 @@
       {{ heading() }}
     </div>
 
-    <button
+    <button class="ui-reset"
       type="button"
       data-nav="next"
       (click)="shiftMonth(1)"
@@ -31,23 +31,23 @@
     role="grid"
     tabindex="-1"
     (keydown)="onKeydown($event)"
-    class="border-collapse outline-none"
+    class="ui-reset border-collapse outline-none"
   >
-    <thead>
-      <tr>
+    <thead class="ui-reset">
+      <tr class="ui-reset">
         @for (w of weekdays(); track $index) {
-          <th data-weekday scope="col" [attr.abbr]="w" [class]="weekdayClasses()">
+          <th class="ui-reset" data-weekday scope="col" [attr.abbr]="w" [class]="weekdayClasses()">
             {{ w }}
           </th>
         }
       </tr>
     </thead>
-    <tbody>
+    <tbody class="ui-reset">
       @for (week of weeks(); track $index) {
-        <tr role="row">
+        <tr class="ui-reset" role="row">
           @for (day of week; track day.iso) {
-            <td role="gridcell" [attr.aria-selected]="day.selected" class="p-0">
-              <button
+            <td role="gridcell" [attr.aria-selected]="day.selected" class="ui-reset p-0">
+              <button class="ui-reset"
                 type="button"
                 [attr.data-date]="day.iso"
                 [attr.data-outside]="day.outside"

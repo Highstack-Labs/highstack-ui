@@ -1,5 +1,6 @@
 @import "./styles/tokens.css";
 @import "tailwindcss";
+@import "./styles/reset.css";
 @import "./styles/scroll.css";
 @import "./styles/showcase.css";
 

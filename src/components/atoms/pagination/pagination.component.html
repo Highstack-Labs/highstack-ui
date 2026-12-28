@@ -1,6 +1,6 @@
 <div class="flex max-w-full min-w-0 items-center gap-1">
   <!-- Prev -->
-  <button
+  <button class="ui-reset"
     type="button"
     [class]="arrowClasses + ' ' + btnSize()"
     [disabled]="!canPrev()"
@@ -19,7 +19,7 @@
       @if (isGap(p)) {
         <span class="inline-flex min-w-0 items-center justify-center text-[var(--color-muted-foreground)]" [class]="btnSize()">{{ gap }}</span>
       } @else {
-        <button
+        <button class="ui-reset"
           type="button"
           (click)="go(p)"
           [attr.aria-current]="p === page() ? 'page' : null"
@@ -32,7 +32,7 @@
   }
 
   <!-- Next -->
-  <button
+  <button class="ui-reset"
     type="button"
     [class]="arrowClasses + ' ' + btnSize()"
     [disabled]="!canNext()"

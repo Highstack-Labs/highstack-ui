@@ -2,7 +2,7 @@
   <ui-label [for]="id()" [required]="required()">{{ label() }}</ui-label>
 }
 
-<button
+<button class="ui-reset"
   type="button"
   [id]="id()"
   data-trigger
@@ -29,9 +29,9 @@
 </button>
 
 @if (errorMessage()) {
-  <p [id]="describedById()" class="mt-1.5 text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]">{{ errorMessage() }}</p>
+  <p [id]="describedById()" class="ui-reset mt-1.5 text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]">{{ errorMessage() }}</p>
 } @else if (hint()) {
-  <p [id]="describedById()" class="mt-1.5 text-xs text-[var(--color-muted-foreground)]">{{ hint() }}</p>
+  <p [id]="describedById()" class="ui-reset mt-1.5 text-xs text-[var(--color-muted-foreground)]">{{ hint() }}</p>
 }
 
 <ui-modal [(open)]="open" size="lg" (opened)="onOpened()" (closed)="onClosed()">
@@ -63,7 +63,7 @@
         (input)="onSearch($any($event.target).value)"
         (keydown)="onSearchKeydown($event)"
         [class]="noZoom"
-        class="h-9 w-full rounded-xl border-[length:var(--hairline,1px)] border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_12%)] bg-[var(--color-background)] px-3 shadow-[inset_0_1px_2px_rgb(0_0_0/0.03)] text-sm text-[var(--color-foreground)] outline-none transition-[color,background-color,border-color,opacity] placeholder:text-[var(--color-muted-foreground)] focus-visible:border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_45%)]"
+        class="ui-reset h-9 w-full rounded-xl border-[length:var(--hairline,1px)] border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_12%)] bg-[var(--color-background)] px-3 shadow-[inset_0_1px_2px_rgb(0_0_0/0.03)] text-sm text-[var(--color-foreground)] outline-none transition-[color,background-color,border-color,opacity] placeholder:text-[var(--color-muted-foreground)] focus-visible:border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_45%)]"
       />
     </div>
 
@@ -108,7 +108,7 @@
           </div>
         }
       } @empty {
-        <p role="status" class="px-3 py-6 text-center text-sm text-[var(--color-muted-foreground)]">
+        <p role="status" class="ui-reset px-3 py-6 text-center text-sm text-[var(--color-muted-foreground)]">
           Sin resultados para «{{ search() }}»
         </p>
       }
