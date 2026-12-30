@@ -21,6 +21,7 @@ import { InputComponent } from '../input/input.component';
 import { formatForDisplay, isValidIso, parseLocalized } from '../calendar/date-utils';
 import { positionOverlay } from '../../shared/overlay-position';
 import { containsTarget } from '../../shared/overlay-container';
+import { onDocumentClick } from '../../shared/outside-click';
 import { OverlayPortalDirective } from '../../shared/overlay-portal.directive';
 import { PANEL_ENTER, PANEL_FLOAT } from '../../shared/panel-styles';
 import { IconComponent } from '../icon/icon.component';
@@ -112,6 +113,8 @@ export class DatepickerComponent implements ControlValueAccessor {
   protected readonly isDisabled = computed(() => this.disabled() || this.cvaDisabled());
 
   constructor() {
+    onDocumentClick((event) => this.closeFromOutside(event));
+
     // El valor puede cambiar desde afuera (writeValue, [(value)], formField).
     // Reformatear mientras el campo tiene foco movería el caret bajo el cursor,
     // así que solo se sincroniza cuando no está enfocado.
@@ -332,8 +335,7 @@ export class DatepickerComponent implements ControlValueAccessor {
     if (this.open()) this.updatePosition();
   }
 
-  @HostListener('document:click', ['$event'])
-  protected onDocumentClick(event: MouseEvent) {
+  private closeFromOutside(event: MouseEvent) {
     if (!this.open()) return;
     // El panel vive fuera del host (portalizado), así que hay que preguntar por
     // los dos: si no, cualquier clic dentro del calendario cerraría el panel.

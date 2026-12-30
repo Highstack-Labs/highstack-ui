@@ -20,6 +20,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { InputComponent } from '../input/input.component';
 import { positionOverlay } from '../../shared/overlay-position';
 import { containsTarget } from '../../shared/overlay-container';
+import { onDocumentClick } from '../../shared/outside-click';
 import { OverlayPortalDirective } from '../../shared/overlay-portal.directive';
 import {
   Country,
@@ -167,6 +168,8 @@ export class PhoneInputComponent implements ControlValueAccessor {
   protected readonly effectiveCountry = computed(() => this.country() || this.resolvedDefaultCountry());
 
   constructor() {
+    onDocumentClick((event) => this.closeFromOutside(event));
+
     // El valor puede cambiar desde afuera (writeValue, [(value)], formField).
     // Reformatear mientras el campo tiene foco movería el caret, así que solo se
     // sincroniza cuando no está enfocado.
@@ -468,8 +471,7 @@ export class PhoneInputComponent implements ControlValueAccessor {
     if (this.open()) this.updatePosition();
   }
 
-  @HostListener('document:click', ['$event'])
-  protected onDocumentClick(event: MouseEvent) {
+  private closeFromOutside(event: MouseEvent) {
     if (!this.open()) return;
     // El panel vive fuera del host (portalizado): hay que preguntar por los dos,
     // o cualquier clic dentro de la lista cerraría el panel.

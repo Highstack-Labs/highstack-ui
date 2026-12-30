@@ -19,6 +19,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { LabelComponent } from '../label/label.component';
 import { FIELD_EDGE, FIELD_WELL } from '../../shared/field-styles';
 import { containsTarget } from '../../shared/overlay-container';
+import { onDocumentClick } from '../../shared/outside-click';
 import { OverlayPortalDirective } from '../../shared/overlay-portal.directive';
 import {
   PANEL_ENTER, PANEL_FLOAT,
@@ -83,6 +84,8 @@ export class SelectComponent implements ControlValueAccessor {
   private readonly options = contentChildren(OptionComponent);
 
   constructor() {
+    onDocumentClick((event) => this.closeFromOutside(event));
+
     // Capture=true reposiciona también con scroll de contenedores internos.
     const onScroll = () => {
       if (this.open()) this.updatePosition();
@@ -220,8 +223,7 @@ export class SelectComponent implements ControlValueAccessor {
     this.triggerEl()?.focus();
   }
 
-  @HostListener('document:click', ['$event'])
-  protected onDocClick(event: MouseEvent) {
+  private closeFromOutside(event: MouseEvent) {
     if (!this.open()) return;
     // El panel vive fuera del host (portalizado): hay que preguntar por los dos,
     // o elegir una opción cerraría el panel antes de registrar el clic.

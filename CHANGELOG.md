@@ -1,5 +1,11 @@
 # Cambios
 
+## 2.2.1
+
+### Correcciones
+
+- **Paneles flotantes dentro de `ui-modal` y `ui-drawer`:** Select, Datepicker, Time Picker, Phone Input, Dropdown y Popover se cierran al pulsar en otra parte del diálogo. Antes seguían abiertos al abrir otro, y quedaban encima de la página al cerrar el diálogo.
+
 ## 2.2.0
 
 ### `ui-scheduler`, para agendas de citas

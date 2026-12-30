@@ -11,6 +11,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { containsTarget } from '../../shared/overlay-container';
+import { onDocumentClick } from '../../shared/outside-click';
 import { overlayLayer } from '../../shared/overlay-layer';
 import { OverlayPortalDirective } from '../../shared/overlay-portal.directive';
 import { announceTrigger, focusableIn } from '../../shared/trigger';
@@ -88,6 +89,8 @@ export class PopoverComponent {
   protected readonly panelLeft = signal(0);
 
   constructor() {
+    onDocumentClick((event) => this.closeFromOutside(event));
+
     overlayLayer({ open: this.open, onEscape: () => this.onEscape() });
 
     // Capture=true reposiciona también cuando el scroll ocurre en un contenedor
@@ -223,8 +226,7 @@ export class PopoverComponent {
     this.ready.set(true);
   }
 
-  @HostListener('document:click', ['$event'])
-  protected onDocClick(event: MouseEvent) {
+  private closeFromOutside(event: MouseEvent) {
     if (!this.open()) return;
     // El panel vive fuera del host (portalizado): hay que preguntar por los dos,
     // o cualquier clic en el contenido proyectado cerraría el popover.
