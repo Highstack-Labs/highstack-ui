@@ -2,7 +2,7 @@
   @for (part of parts; track $index) {
     @if (part.code) {
       <code
-        class="rounded-[5px] bg-[color-mix(in_oklab,var(--hs-text)_7%,transparent)] px-1 py-0.5 font-mono text-[0.85em] break-words text-[var(--hs-text)]"
+        class="rounded-sm bg-[color-mix(in_oklab,var(--hs-text)_7%,transparent)] px-1 py-0.5 font-mono text-[0.85em] break-words text-[var(--hs-text)]"
         [class.font-semibold]="part.bold"
         >{{ part.text }}</code
       >

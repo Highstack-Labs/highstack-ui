@@ -2,7 +2,7 @@
   <ui-label [for]="id()" [required]="required()">{{ label() }}</ui-label>
 }
 
-<div [class]="wrapperClasses()">
+<div [class]="wrapperClasses()" [uiTooltip]="errorTip()" tooltipPlacement="bottom">
   <span
     class="shrink-0 flex items-center text-[var(--color-muted-foreground)] empty:hidden"
   ><ng-content select="[slot=prefix]" /></span>
@@ -24,8 +24,12 @@
     [attr.aria-invalid]="hasError() || null"
     [attr.aria-describedby]="describedById()"
     [class]="noZoom"
-    class="ui-reset w-full min-w-0 bg-transparent border-0 p-0 outline-none text-[var(--color-foreground)] placeholder:text-[var(--color-muted-foreground)] disabled:cursor-not-allowed"
+    class="ui-reset w-full min-w-0 text-ellipsis bg-transparent border-0 p-0 outline-none text-[var(--color-foreground)] placeholder:text-[var(--color-muted-foreground)] disabled:cursor-not-allowed"
   />
+
+  @if (errorInside()) {
+    <ui-field-error [for]="id()" [message]="errorMessage()" />
+  }
 
   <span
     class="shrink-0 flex items-center text-[var(--color-muted-foreground)] empty:hidden"
@@ -48,12 +52,12 @@
   }
 </div>
 
-@if (errorMessage()) {
-  <p [id]="describedById()" class="ui-reset mt-1.5 text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]">
+@if (errorMessage() && !errorInside()) {
+  <p [id]="id() + '-desc'" class="ui-reset mt-1.5 text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]">
     {{ errorMessage() }}
   </p>
 } @else if (hint()) {
-  <p [id]="describedById()" class="ui-reset mt-1.5 text-xs text-[var(--color-muted-foreground)]">
+  <p [id]="id() + '-desc'" class="ui-reset mt-1.5 text-xs text-[var(--color-muted-foreground)]">
     {{ hint() }}
   </p>
 }

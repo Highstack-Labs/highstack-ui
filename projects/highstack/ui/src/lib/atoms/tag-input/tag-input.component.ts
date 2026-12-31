@@ -139,9 +139,9 @@ export class TagInputComponent extends FieldBase<string[]> implements ControlVal
 
   protected readonly boxClasses = computed(() => {
     const sizes: Record<FieldSize, string> = {
-      sm: 'min-h-8 px-1.5 py-1 text-xs rounded-[10px]',
-      md: 'min-h-9 px-1.5 py-1 text-sm rounded-xl',
-      lg: 'min-h-10 px-2 py-1.5 text-base rounded-[14px]',
+      sm: 'min-h-8 px-1.5 py-1 text-xs rounded-lg',
+      md: 'min-h-9 px-1.5 py-1 text-sm rounded-[10px]',
+      lg: 'min-h-10 px-2 py-1.5 text-base rounded-xl',
     };
     const edge = this.message()
       ? 'border-[var(--color-destructive)]'

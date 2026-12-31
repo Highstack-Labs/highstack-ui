@@ -316,10 +316,10 @@ export class KanbanComponent {
   protected readonly small = computed(() => this.size() === 'sm');
   protected readonly columnClasses = computed(
     () =>
-      `flex shrink-0 flex-col bg-[color-mix(in_oklab,oklch(0.55_0.07_286)_8%,transparent)] sm:w-auto sm:flex-1 ${this.small() ? 'w-52 rounded-xl p-1.5 sm:min-w-44' : 'w-64 rounded-2xl p-2 sm:min-w-56'}`,
+      `flex shrink-0 flex-col bg-[color-mix(in_oklab,oklch(0.55_0.07_286)_8%,transparent)] sm:w-auto sm:flex-1 ${this.small() ? 'w-52 rounded-[10px] p-1.5 sm:min-w-44' : 'w-64 rounded-xl p-2 sm:min-w-56'}`,
   );
   private readonly cardSize = computed(() =>
-    this.small() ? 'rounded-lg p-2 text-xs' : 'rounded-xl p-3 text-sm',
+    this.small() ? 'rounded-md p-2 text-xs' : 'rounded-[10px] p-3 text-sm',
   );
   // `select-none`: arrastrar seleccionaría el texto de todo el tablero.
   protected readonly cardClasses = computed(

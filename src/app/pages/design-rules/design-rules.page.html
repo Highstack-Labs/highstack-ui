@@ -54,7 +54,7 @@
           <span class="absolute top-1/2 left-1.5 -translate-y-1/2">24</span>
           <div class="flex items-center justify-between bg-[var(--color-background)] p-1">
             <span class="h-3 w-28 rounded-[3px] bg-[var(--color-foreground)] opacity-80"></span>
-            <span class="h-6 w-16 rounded-lg bg-[var(--color-primary)]"></span>
+            <span class="h-6 w-16 rounded-md bg-[var(--color-primary)]"></span>
           </div>
           <p class="flex h-6 items-center justify-center">24</p>
           <div class="grid grid-cols-[1fr_1rem_1fr] items-center">
@@ -161,7 +161,7 @@
           <div>
             <span
               aria-hidden="true"
-              class="flex h-8 overflow-hidden rounded-[10px] border-[length:var(--hairline)] border-[var(--hs-line)]"
+              class="flex h-8 overflow-hidden rounded-lg border-[length:var(--hairline)] border-[var(--hs-line)]"
             >
               @for (swatch of c.swatches; track swatch) {
                 <span class="flex-1" [class]="swatch"></span>

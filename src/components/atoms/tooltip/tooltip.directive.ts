@@ -7,6 +7,7 @@ import {
   OnDestroy,
   Renderer2,
   booleanAttribute,
+  effect,
   numberAttribute,
   DOCUMENT,
 } from '@angular/core';
@@ -22,7 +23,7 @@ const GAP = 10; // separación entre trigger y tooltip, con sitio para la flecha
 const MARGIN = 8; // margen mínimo al borde del viewport (px)
 const ARROW = { width: 18, height: 8, inset: 16 }; // inset: lo más cerca que llega a una esquina
 
-const BASE = `fixed w-max max-w-64 rounded-[10px] border-[length:var(--hairline,1px)] border-[var(--tip-line)] bg-[var(--tip)] px-2.5 py-1.5 text-xs leading-snug font-medium text-pretty pointer-events-none ${FLOAT_SHADOW}`;
+const BASE = `fixed w-max max-w-64 rounded-lg border-[length:var(--hairline,1px)] border-[var(--tip-line)] bg-[var(--tip)] px-2.5 py-1.5 text-xs leading-snug font-medium text-pretty pointer-events-none ${FLOAT_SHADOW}`;
 
 /** Cada estilo define los colores de la superficie; la flecha los reutiliza. */
 const VARIANT: Record<TooltipVariant, string> = {
@@ -88,6 +89,19 @@ export class TooltipDirective implements OnDestroy {
   @HostListener('document:keydown.escape')
   protected onEscape() {
     this.hide();
+  }
+
+  constructor() {
+    // Si el texto cambia con el tooltip abierto, se actualiza; si se queda vacío, se cierra.
+    effect(() => {
+      const text = this.disabled() ? '' : this.text();
+      const label = this.tooltipEl?.firstChild;
+      if (!label) return;
+      if (!text) return this.hide();
+      if (label.textContent === text) return;
+      label.textContent = text;
+      this.position();
+    });
   }
 
   private scheduleShow() {

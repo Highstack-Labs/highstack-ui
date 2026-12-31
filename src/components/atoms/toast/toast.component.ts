@@ -29,8 +29,8 @@ export class ToastComponent {
 
   protected readonly cardClasses = computed(() => {
     const size = this.small()
-      ? 'w-[18rem] gap-2 rounded-[14px] py-1.5 pr-1.5 pl-2.5 text-xs'
-      : 'w-[23.75rem] gap-3 rounded-[18px] py-2.5 pr-2.5 pl-3.5 text-sm';
+      ? 'w-[18rem] gap-2 rounded-xl py-1.5 pr-1.5 pl-2.5 text-xs'
+      : 'w-[23.75rem] gap-3 rounded-[14px] py-2.5 pr-2.5 pl-3.5 text-sm';
     const base = `flex max-w-[calc(100vw-2rem)] items-center ${size}`;
     const finish = this.plain()
       ? `${NOTICE_PLAIN} ${FLOAT_SHADOW}`
@@ -50,7 +50,7 @@ export class ToastComponent {
 
   protected readonly actionClasses = computed(
     () =>
-      `${this.small() ? 'h-6 rounded-lg px-2' : 'h-8 rounded-[10px] px-3'} shrink-0 cursor-pointer text-xs font-medium ${CONTROL_FOCUS} ${this.plain() ? SEGMENT_KEY : NOTICE_SOFT_KEY}`,
+      `${this.small() ? 'h-6 rounded-md px-2' : 'h-8 rounded-lg px-3'} shrink-0 cursor-pointer text-xs font-medium ${CONTROL_FOCUS} ${this.plain() ? SEGMENT_KEY : NOTICE_SOFT_KEY}`,
   );
 
   protected readonly closeClasses = computed(

@@ -89,6 +89,7 @@ export class NumberInputPage implements AfterViewInit {
 <ui-number-input size="lg" [min]="0" [value]="10" />`;
 
   readonly statesCode = `<ui-number-input label="Con error" required error="Escribe una cantidad" />
+<ui-number-input label="Error dentro" errorPlacement="inside" error="Mínimo 1" />
 <ui-number-input label="Vacío" placeholder="0" />
 <ui-number-input label="Deshabilitado" disabled [value]="8" />
 <ui-number-input label="Solo lectura" readonly [value]="8" />`;
@@ -115,6 +116,7 @@ form = form(this.model, (path) => {
     ['locale', 'string', "'es-MX'"],
     ['placeholder', 'string', "''"],
     ['label / hint / error', 'string', "''"],
+    ['errorPlacement', "'below' | 'inside': debajo o dentro del campo", "'below'"],
     ['size', "'sm' | 'md' | 'lg'", "'md'"],
     ['disabled / readonly / required', 'boolean', 'false'],
   ];

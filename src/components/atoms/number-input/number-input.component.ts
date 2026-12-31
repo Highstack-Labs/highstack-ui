@@ -8,10 +8,17 @@ import {
   input,
   model,
   signal,
+  viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { LabelComponent } from '../label/label.component';
 import { FIELD_EDGE, FIELD_NO_ZOOM, FIELD_WELL } from '../../shared/field-styles';
+import {
+  ErrorPlacement,
+  FieldErrorComponent,
+  describedBy,
+} from '../../shared/field-error.component';
+import { TooltipDirective } from '../tooltip/tooltip.directive';
 import { clamp, decimalsOf, roundTo } from '../../shared/number-step';
 import { decimalSeparator, parseNumber } from './number-input-utils';
 import { IconComponent } from '../icon/icon.component';
@@ -48,7 +55,7 @@ let nextId = 0;
 @Component({
   selector: 'ui-number-input',
   templateUrl: './number-input.component.html',
-  imports: [IconComponent, LabelComponent],
+  imports: [FieldErrorComponent, IconComponent, LabelComponent, TooltipDirective],
   host: { class: 'block' },
   providers: [
     {
@@ -80,6 +87,8 @@ export class NumberInputComponent implements ControlValueAccessor {
   readonly label = input<string>('');
   readonly hint = input<string>('');
   readonly error = input<string>('');
+  /** Dónde se lee el error: debajo del campo o dentro de su caja. */
+  readonly errorPlacement = input<ErrorPlacement>('below');
   readonly size = input<NumberInputSize>('md');
   readonly id = input<string>(`ui-number-input-${nextId++}`);
 
@@ -154,21 +163,27 @@ export class NumberInputComponent implements ControlValueAccessor {
   protected readonly hasError = computed(
     () => !!this.errorMessage() || (this.invalid() && this.touched()),
   );
-  /** Solo apunta a un `<p>` que realmente se renderiza (error con texto o hint). */
+  /** Solo apunta a textos que realmente se renderizan (error con texto o hint). */
   protected readonly describedById = computed(() =>
-    this.errorMessage() || this.hint() ? `${this.id()}-desc` : null,
+    describedBy(this.id(), this.errorPlacement(), this.errorMessage(), this.hint()),
+  );
+  protected readonly errorInside = computed(() => this.errorPlacement() === 'inside');
+  private readonly insideError = viewChild(FieldErrorComponent);
+  /** El mensaje entero, si dentro del campo no cabe. */
+  protected readonly errorTip = computed(() =>
+    this.insideError()?.clipped() ? this.errorMessage() : '',
   );
 
   // --- Clases ---
 
   protected readonly fieldClasses = computed(() => {
     const sizeMap: Record<NumberInputSize, string> = {
-      sm: 'h-8 pl-2.5 text-xs rounded-[10px]',
-      md: 'h-9 pl-3 text-sm rounded-xl',
-      lg: 'h-10 pl-3.5 text-base rounded-[14px]',
+      sm: 'h-8 pl-2.5 text-xs rounded-lg',
+      md: 'h-9 pl-3 text-sm rounded-[10px]',
+      lg: 'h-10 pl-3.5 text-base rounded-xl',
     };
     // `overflow-hidden`: el fondo de los botones sigue las esquinas del campo.
-    const base = `flex items-center gap-1.5 overflow-hidden transition-[color,background-color,border-color,opacity] ${FIELD_WELL}`;
+    const base = `relative flex items-center gap-1.5 overflow-hidden transition-[color,background-color,border-color,opacity] ${FIELD_WELL}`;
     const state = this.hasError()
       ? 'border-[var(--color-destructive)]'
       : `${FIELD_EDGE} focus-within:border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_45%)]`;

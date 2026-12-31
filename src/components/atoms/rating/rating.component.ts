@@ -73,7 +73,7 @@ export class RatingComponent extends FieldBase<number> implements ControlValueAc
   );
   protected readonly trackClasses = computed(
     () =>
-      `inline-flex w-fit rounded-lg ${this.isDisabled() ? 'opacity-50' : ''} ${this.editable() ? `cursor-pointer touch-none ${CONTROL_FOCUS}` : ''}`,
+      `inline-flex w-fit rounded-md ${this.isDisabled() ? 'opacity-50' : ''} ${this.editable() ? `cursor-pointer touch-none ${CONTROL_FOCUS}` : ''}`,
   );
 
   /** La estrella (o media) que queda bajo el puntero. */

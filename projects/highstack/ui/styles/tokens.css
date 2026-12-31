@@ -21,7 +21,7 @@
   --color-input: oklch(0.922 0.005 285.82);
   --color-ring: oklch(0.705 0.015 285.82);
 
-  --radius: 0.75rem; /* Redondez suavizada de 12px para estilo premium */
+  --radius: 0.625rem; /* 10px, el mismo radio que botones y campos */
 
   /* Grosor de las líneas finas: un píxel físico (ver la regla 2dppx de abajo). */
   --hairline: 1px;

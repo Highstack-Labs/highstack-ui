@@ -101,7 +101,7 @@ export class TimeColumnsComponent {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   protected optionClasses(opt: TimeOption): string {
-    const base = `shrink-0 ${this.size() === 'sm' ? 'rounded-lg px-2.5 py-1 text-xs' : 'rounded-[10px] px-3 py-1.5 text-sm'} tabular-nums transition-colors ${CONTROL_FOCUS}`;
+    const base = `shrink-0 ${this.size() === 'sm' ? 'rounded-md px-2.5 py-1 text-xs' : 'rounded-lg px-3 py-1.5 text-sm'} tabular-nums transition-colors ${CONTROL_FOCUS}`;
     const state = opt.selected
       ? `${CONTROL_PIECE} font-medium`
       : opt.disabled

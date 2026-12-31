@@ -1,13 +1,13 @@
 <div class="@container space-y-4">
   <ui-loading-overlay
-    class="rounded-[18px]"
+    class="rounded-[14px]"
     [active]="refreshing()"
     label="Actualizando…"
     variant="bars"
   >
     <!-- Una sola tira: el hueco de 1 px entre indicadores es la línea que los separa. -->
     <div
-      class="grid grid-cols-2 gap-[var(--hairline,1px)] overflow-hidden rounded-[18px] border-[length:var(--hairline,1px)] border-[var(--color-border)] bg-[var(--color-border)] @3xl:grid-cols-4 [&>ui-stat]:rounded-none! [&>ui-stat]:border-0!"
+      class="grid grid-cols-2 gap-[var(--hairline,1px)] overflow-hidden rounded-[14px] border-[length:var(--hairline,1px)] border-[var(--color-border)] bg-[var(--color-border)] @3xl:grid-cols-4 [&>ui-stat]:rounded-none! [&>ui-stat]:border-0!"
     >
       @for (s of stats(); track s.label) {
         <ui-stat

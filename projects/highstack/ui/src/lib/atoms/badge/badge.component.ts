@@ -54,8 +54,8 @@ export class BadgeComponent {
   protected readonly hostClasses = computed(() => {
     const base = 'inline-flex items-center font-medium whitespace-nowrap align-middle';
     const sizeMap: Record<BadgeSize, string> = {
-      sm: 'h-5 gap-1 px-1.5 text-[11px] rounded-[7px]',
-      md: 'h-6 gap-1.5 px-2 text-xs rounded-[9px]',
+      sm: 'h-5 gap-1 px-1.5 text-[11px] rounded-md',
+      md: 'h-6 gap-1.5 px-2 text-xs rounded-lg',
     };
     return [base, sizeMap[this.size()], TONE[this.tone()], FINISH[this.variant()]].join(' ');
   });

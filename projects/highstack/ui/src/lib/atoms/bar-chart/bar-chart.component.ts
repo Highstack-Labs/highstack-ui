@@ -195,23 +195,23 @@ export class BarChartComponent extends ChartBase {
     const [grow, tip] = this.horizontal()
       ? [
           `inset-y-0 starting:scale-x-0 ${bar.negative ? 'origin-right' : 'origin-left'}`,
-          bar.negative ? 'rounded-l-[6px]' : 'rounded-r-[6px]',
+          bar.negative ? 'rounded-l-[5px]' : 'rounded-r-[5px]',
         ]
       : [
           `inset-x-0 starting:scale-y-0 ${bar.negative ? 'origin-top' : 'origin-bottom'}`,
-          bar.negative ? 'rounded-b-[6px]' : 'rounded-t-[6px]',
+          bar.negative ? 'rounded-b-[5px]' : 'rounded-t-[5px]',
         ];
     return `absolute ${grow} ${this.stacked() ? 'rounded-[2px]' : ''} ${bar.tip ? tip : ''} bg-[var(--bar)] transition-[scale,height,width,bottom,left] duration-500 ease-[cubic-bezier(0.3,0.9,0.4,1)] motion-reduce:transition-none`;
   }
 
-  protected readonly plotClasses = `rounded-md outline-none ${CONTROL_FOCUS}`;
+  protected readonly plotClasses = `rounded-[5px] outline-none ${CONTROL_FOCUS}`;
   protected readonly gridClasses = CHART_GRID;
   protected readonly baselineClasses = CHART_BASELINE;
   protected readonly activeLabel = CHART_LABEL_ACTIVE;
   /** Franja suave detrás de la categoría señalada. */
   protected bandClasses(index: number): string {
     const shown = this.active() === index ? 'opacity-100' : 'opacity-0';
-    return `absolute inset-0 rounded-lg bg-[color-mix(in_oklab,oklch(0.55_0.07_286)_8%,transparent)] transition-opacity duration-150 motion-reduce:transition-none ${shown}`;
+    return `absolute inset-0 rounded-md bg-[color-mix(in_oklab,oklch(0.55_0.07_286)_8%,transparent)] transition-opacity duration-150 motion-reduce:transition-none ${shown}`;
   }
 
   protected override total(row: readonly (number | null)[]) {

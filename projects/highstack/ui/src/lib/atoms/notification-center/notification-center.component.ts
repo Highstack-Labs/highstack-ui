@@ -92,9 +92,9 @@ export class NotificationCenterComponent {
     this.notifications.update((list) => list.map((n) => ({ ...n, read: true })));
   }
 
-  protected readonly rowClasses = `group/row relative flex items-start gap-1 rounded-xl ${PANEL_ITEM_HOVER}`;
-  protected readonly openClasses = `flex min-w-0 flex-1 cursor-pointer items-start gap-2.5 rounded-xl px-2.5 py-2.5 text-left ${CONTROL_FOCUS}`;
-  protected readonly dismissClasses = `mt-2 mr-1.5 flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-[var(--color-muted-foreground)] opacity-0 transition-opacity group-hover/row:opacity-100 hover:text-[var(--color-foreground)] focus-visible:opacity-100 pointer-coarse:opacity-100 ${CONTROL_FOCUS}`;
+  protected readonly rowClasses = `group/row relative flex items-start gap-1 rounded-[10px] ${PANEL_ITEM_HOVER}`;
+  protected readonly openClasses = `flex min-w-0 flex-1 cursor-pointer items-start gap-2.5 rounded-[10px] px-2.5 py-2.5 text-left ${CONTROL_FOCUS}`;
+  protected readonly dismissClasses = `mt-2 mr-1.5 flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-[5px] text-[var(--color-muted-foreground)] opacity-0 transition-opacity group-hover/row:opacity-100 hover:text-[var(--color-foreground)] focus-visible:opacity-100 pointer-coarse:opacity-100 ${CONTROL_FOCUS}`;
   protected readonly headerClasses = `-mx-4 border-b-[length:var(--hairline,1px)] px-4 pb-3 ${PANEL_DIVIDER}`;
   protected dotClasses(item: NotificationItem) {
     const tone: Tone = item.color ?? 'primary';

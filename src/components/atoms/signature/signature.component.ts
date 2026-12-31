@@ -232,9 +232,9 @@ export class SignatureComponent extends FieldBase<string> implements ControlValu
 
   protected readonly boxClasses = computed(() => {
     const sizes: Record<FieldSize, string> = {
-      sm: 'h-28 rounded-xl',
-      md: 'h-40 rounded-2xl',
-      lg: 'h-52 rounded-[18px]',
+      sm: 'h-28 rounded-[10px]',
+      md: 'h-40 rounded-xl',
+      lg: 'h-52 rounded-[14px]',
     };
     const edge = this.hasError()
       ? 'border-[var(--color-destructive)]'
@@ -247,5 +247,5 @@ export class SignatureComponent extends FieldBase<string> implements ControlValu
     () =>
       `absolute inset-0 select-none ${this.canDraw() ? 'cursor-crosshair touch-none' : this.isDisabled() ? 'cursor-not-allowed' : ''}`,
   );
-  protected readonly buttonClasses = `flex size-8 cursor-pointer items-center justify-center rounded-lg text-[var(--color-muted-foreground)] transition-colors hover:bg-[var(--color-accent)] hover:text-[var(--color-foreground)] pointer-coarse:size-10 ${CONTROL_FOCUS}`;
+  protected readonly buttonClasses = `flex size-8 cursor-pointer items-center justify-center rounded-md text-[var(--color-muted-foreground)] transition-colors hover:bg-[var(--color-accent)] hover:text-[var(--color-foreground)] pointer-coarse:size-10 ${CONTROL_FOCUS}`;
 }

@@ -117,9 +117,9 @@ export class SelectComponent implements ControlValueAccessor {
 
   protected readonly triggerClasses = computed(() => {
     const sizeMap: Record<SelectSize, string> = {
-      sm: 'h-8 px-2.5 text-xs rounded-[10px]',
-      md: 'h-9 px-3 text-sm rounded-xl',
-      lg: 'h-10 px-3.5 text-base rounded-[14px]',
+      sm: 'h-8 px-2.5 text-xs rounded-lg',
+      md: 'h-9 px-3 text-sm rounded-[10px]',
+      lg: 'h-10 px-3.5 text-base rounded-xl',
     };
     const base =
       `flex w-full items-center justify-between gap-2 transition-[color,background-color,border-color,opacity] outline-none cursor-pointer text-left ${FIELD_WELL}`;

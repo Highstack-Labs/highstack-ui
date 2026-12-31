@@ -74,12 +74,12 @@ export const TYPE: readonly {
 
 /** Redondeo por pieza, de menor a mayor. */
 export const RADII: readonly { px: number; use: string }[] = [
-  { px: 7, use: 'Badge y casilla' },
-  { px: 10, use: 'Opción de una lista; control pequeño' },
-  { px: 12, use: 'Botón y campo' },
-  { px: 16, use: 'Menú, calendario y tabla' },
-  { px: 18, use: 'Tarjeta' },
-  { px: 22, use: 'Ventana y panel lateral' },
+  { px: 6, use: 'Badge y casilla' },
+  { px: 8, use: 'Opción de una lista; control pequeño' },
+  { px: 10, use: 'Botón y campo' },
+  { px: 12, use: 'Menú, calendario y tabla' },
+  { px: 14, use: 'Tarjeta' },
+  { px: 18, use: 'Ventana y panel lateral' },
 ];
 
 /** Alto de los controles según `size`. */

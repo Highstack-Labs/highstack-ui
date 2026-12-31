@@ -107,6 +107,7 @@
         >
           <div class="grid w-full max-w-xl gap-4 sm:grid-cols-2">
             <ui-number-input label="Con error" required error="Escribe una cantidad" />
+            <ui-number-input label="Error dentro" errorPlacement="inside" error="Mínimo 1" />
             <ui-number-input label="Vacío" placeholder="0" />
             <ui-number-input label="Deshabilitado" disabled [value]="8" />
             <ui-number-input label="Solo lectura" readonly [value]="8" />

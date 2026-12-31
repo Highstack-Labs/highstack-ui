@@ -263,11 +263,11 @@ export class ImageCropperComponent {
 
   protected readonly stageClasses = computed(
     () =>
-      `relative flex items-center justify-center overflow-hidden rounded-2xl bg-[#1c1c24] p-5 select-none ${CONTROL_FOCUS} ${this.ready() ? 'cursor-grab touch-none active:cursor-grabbing' : ''}`,
+      `relative flex items-center justify-center overflow-hidden rounded-xl bg-[#1c1c24] p-5 select-none ${CONTROL_FOCUS} ${this.ready() ? 'cursor-grab touch-none active:cursor-grabbing' : ''}`,
   );
   /** El marco oscurece lo que queda fuera con su propia sombra. */
   protected readonly maskClasses = computed(
     () =>
-      `pointer-events-none absolute inset-0 shadow-[0_0_0_100vmax_rgb(28_28_36/0.62)] outline-1 outline-white/70 ${this.shape() === 'round' ? 'rounded-full' : 'rounded-lg'}`,
+      `pointer-events-none absolute inset-0 shadow-[0_0_0_100vmax_rgb(28_28_36/0.62)] outline-1 outline-white/70 ${this.shape() === 'round' ? 'rounded-full' : 'rounded-md'}`,
   );
 }

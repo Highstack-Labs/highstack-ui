@@ -77,6 +77,44 @@
           </div>
         </app-demo-block>
 
+        <!-- Error dentro -->
+        <app-demo-block tray
+          id="error-inside"
+          title="Error dentro del campo"
+          [code]="errorInsideCode"
+          class="block scroll-mt-20"
+        >
+          <div class="w-full max-w-sm space-y-4">
+            <ui-input
+              label="Correo"
+              type="email"
+              errorPlacement="inside"
+              placeholder="tu@correo.com"
+              [error]="failing() ? 'Correo no válido' : ''"
+              [(value)]="insideEmail"
+            />
+            <ui-input
+              label="Contraseña"
+              type="password"
+              errorPlacement="inside"
+              hint="Al menos 8 caracteres."
+              [error]="failing() ? 'Muy corta' : ''"
+              value="1234"
+            />
+            <ui-input
+              label="Mensaje largo"
+              errorPlacement="inside"
+              [error]="failing() ? 'Ese nombre de usuario ya lo usa otra persona de tu equipo' : ''"
+              value="diego"
+            >
+              <ui-icon slot="prefix" [icon]="iconSearch" />
+            </ui-input>
+            <ui-button size="sm" variant="outline" (click)="failing.set(!failing())">
+              {{ failing() ? 'Quitar los errores' : 'Mostrar los errores' }}
+            </ui-button>
+          </div>
+        </app-demo-block>
+
         <!-- Password -->
         <app-demo-block tray
           id="password"

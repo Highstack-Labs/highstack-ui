@@ -190,25 +190,25 @@ export class ChatComponent {
   // --- Clases ---
 
   protected readonly small = computed(() => this.size() === 'sm');
-  protected readonly listClasses = `ui-scroll h-full overflow-y-auto overscroll-contain rounded-xl ${CONTROL_FOCUS}`;
+  protected readonly listClasses = `ui-scroll h-full overflow-y-auto overscroll-contain rounded-[10px] ${CONTROL_FOCUS}`;
   protected readonly jumpClasses = `absolute bottom-2 left-1/2 h-8 -translate-x-1/2 gap-1.5 px-3 text-xs font-medium ${PANEL_ROUND_KEY}`;
   protected readonly retryClasses = `ml-1 cursor-pointer rounded font-medium underline underline-offset-2 ${CONTROL_FOCUS}`;
 
   protected bubbleClasses(mine: boolean, first: boolean, last: boolean): string {
     const size = this.small()
-      ? 'rounded-[14px] px-2.5 py-1.5 text-xs'
-      : 'rounded-[18px] px-3.5 py-2 text-sm';
+      ? 'rounded-xl px-2.5 py-1.5 text-xs'
+      : 'rounded-[14px] px-3.5 py-2 text-sm';
     // Las esquinas del lado del autor se cierran dentro de una racha: se lee como un solo bloque.
     const corners = mine
-      ? `${first ? '' : 'rounded-tr-md'} ${last ? '' : 'rounded-br-md'}`
-      : `${first ? '' : 'rounded-tl-md'} ${last ? '' : 'rounded-bl-md'}`;
+      ? `${first ? '' : 'rounded-tr-[5px]'} ${last ? '' : 'rounded-br-[5px]'}`
+      : `${first ? '' : 'rounded-tl-[5px]'} ${last ? '' : 'rounded-bl-[5px]'}`;
     const paint = mine ? `${TONE.primary} ${TONE_SOLID}` : PANEL_SURFACE;
     return `w-fit max-w-full whitespace-pre-wrap [overflow-wrap:anywhere] ${size} ${corners} ${paint}`;
   }
 
   protected readonly composerClasses = computed(
     () =>
-      `mt-3 flex items-end gap-1 transition-[border-color] ${this.small() ? 'rounded-[14px] p-1' : 'rounded-[18px] p-1.5'} ${FIELD_WELL} ${FIELD_EDGE} focus-within:border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_45%)] ${this.disabled() ? 'opacity-50' : ''}`,
+      `mt-3 flex items-end gap-1 transition-[border-color] ${this.small() ? 'rounded-xl p-1' : 'rounded-[14px] p-1.5'} ${FIELD_WELL} ${FIELD_EDGE} focus-within:border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_45%)] ${this.disabled() ? 'opacity-50' : ''}`,
   );
   protected readonly boxClasses = computed(
     () =>

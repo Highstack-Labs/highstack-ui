@@ -8,7 +8,7 @@ import { PANEL_FLOAT, PANEL_SURFACE } from '../../shared/panel-styles';
 import { TONE } from '../../shared/tone-styles';
 
 // `relative`: ancla el texto oculto, que si no alargaría la página entera.
-const HOST = `relative flex flex-col rounded-[18px] p-5 ${PANEL_SURFACE}`;
+const HOST = `relative flex flex-col rounded-[14px] p-5 ${PANEL_SURFACE}`;
 
 /**
  * Tarjeta de métrica: un número, cuánto cambió y, opcional, una mini gráfica de su historia.
@@ -119,5 +119,5 @@ export class StatComponent {
 
   /** El área usa el matiz del tema: un primario casi negro, diluido, se ve gris sucio. */
   protected readonly drawingClasses = `size-full overflow-visible ${TONE.primary}`;
-  protected readonly tooltipClasses = `pointer-events-none absolute bottom-full z-10 mb-1.5 px-2.5 py-1.5 text-xs whitespace-nowrap ${PANEL_SURFACE} ${PANEL_FLOAT} rounded-[10px]!`;
+  protected readonly tooltipClasses = `pointer-events-none absolute bottom-full z-10 mb-1.5 px-2.5 py-1.5 text-xs whitespace-nowrap ${PANEL_SURFACE} ${PANEL_FLOAT} rounded-lg!`;
 }

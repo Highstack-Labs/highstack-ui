@@ -283,7 +283,7 @@ export class RichTextComponent extends FieldBase<string> implements ControlValue
     const edge = this.hasError()
       ? 'border-[var(--color-destructive)]'
       : `${FIELD_EDGE} focus-within:border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_45%)]`;
-    return `overflow-hidden rounded-xl transition-[border-color] ${FIELD_WELL} ${edge} ${this.isDisabled() ? 'opacity-50' : ''}`;
+    return `overflow-hidden rounded-[10px] transition-[border-color] ${FIELD_WELL} ${edge} ${this.isDisabled() ? 'opacity-50' : ''}`;
   });
   protected readonly barClasses = `flex flex-wrap items-center gap-0.5 border-b-[length:var(--hairline,1px)] p-1 ${PANEL_DIVIDER}`;
   protected readonly linkClasses = `flex items-start gap-2 border-b-[length:var(--hairline,1px)] p-2 ${PANEL_DIVIDER}`;
@@ -292,6 +292,6 @@ export class RichTextComponent extends FieldBase<string> implements ControlValue
       `ui-scroll relative max-h-96 overflow-y-auto px-3 py-2.5 outline-none ${PROSE} ${this.empty() ? 'before:pointer-events-none before:absolute before:text-[var(--color-muted-foreground)] before:content-[attr(data-placeholder)]' : ''}`,
   );
   protected toolClasses(on: boolean): string {
-    return `flex size-8 cursor-pointer items-center justify-center rounded-lg transition-colors disabled:pointer-events-none disabled:opacity-40 ${on ? 'bg-[color-mix(in_oklab,var(--color-foreground)_10%,transparent)] text-[var(--color-foreground)]' : 'text-[var(--color-muted-foreground)] hover:bg-[color-mix(in_oklab,var(--color-foreground)_5%,transparent)] hover:text-[var(--color-foreground)]'} ${CONTROL_FOCUS}`;
+    return `flex size-8 cursor-pointer items-center justify-center rounded-md transition-colors disabled:pointer-events-none disabled:opacity-40 ${on ? 'bg-[color-mix(in_oklab,var(--color-foreground)_10%,transparent)] text-[var(--color-foreground)]' : 'text-[var(--color-muted-foreground)] hover:bg-[color-mix(in_oklab,var(--color-foreground)_5%,transparent)] hover:text-[var(--color-foreground)]'} ${CONTROL_FOCUS}`;
   }
 }

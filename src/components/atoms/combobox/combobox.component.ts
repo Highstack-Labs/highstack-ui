@@ -241,9 +241,9 @@ export class ComboboxComponent<
 
   protected readonly fieldClasses = computed(() => {
     const sizeMap: Record<ComboboxSize, string> = {
-      sm: 'min-h-8 gap-1.5 pr-2 text-xs rounded-[10px]',
-      md: 'min-h-9 gap-1.5 pr-2.5 text-sm rounded-xl',
-      lg: 'min-h-10 gap-2 pr-3 text-base rounded-[14px]',
+      sm: 'min-h-8 gap-1.5 pr-2 text-xs rounded-lg',
+      md: 'min-h-9 gap-1.5 pr-2.5 text-sm rounded-[10px]',
+      lg: 'min-h-10 gap-2 pr-3 text-base rounded-xl',
     };
     const startMap: Record<ComboboxSize, string> = { sm: 'pl-2.5', md: 'pl-3', lg: 'pl-3.5' };
     const base = `flex w-full items-center py-[5px] transition-[color,background-color,border-color,opacity] ${FIELD_WELL}`;
@@ -267,9 +267,9 @@ export class ComboboxComponent<
 
   protected readonly tagClasses = computed(() => {
     const sizeMap: Record<ComboboxSize, string> = {
-      sm: 'h-5 gap-0.5 pl-1.5 pr-0.5 text-[11px] rounded-[6px]',
-      md: 'h-6 gap-1 pl-2 pr-1 text-xs rounded-[8px]',
-      lg: 'h-7 gap-1 pl-2.5 pr-1.5 text-sm rounded-[10px]',
+      sm: 'h-5 gap-0.5 pl-1.5 pr-0.5 text-[11px] rounded-[5px]',
+      md: 'h-6 gap-1 pl-2 pr-1 text-xs rounded-md',
+      lg: 'h-7 gap-1 pl-2.5 pr-1.5 text-sm rounded-lg',
     };
     return `inline-flex max-w-full items-center font-medium ${sizeMap[this.size()]} ${TONE.neutral} ${TONE_TEXT} ${TONE_SOFT}`;
   });

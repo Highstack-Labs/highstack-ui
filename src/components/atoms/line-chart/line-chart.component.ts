@@ -140,7 +140,7 @@ export class LineChartComponent extends ChartBase {
   protected readonly gridClasses = CHART_GRID;
   protected readonly baselineClasses = CHART_BASELINE;
   protected readonly activeLabel = CHART_LABEL_ACTIVE;
-  protected readonly plotClasses = `relative rounded-md outline-none ${CONTROL_FOCUS}`;
+  protected readonly plotClasses = `relative rounded-[5px] outline-none ${CONTROL_FOCUS}`;
   // La línea se descubre de izquierda a derecha. El recorte sobra por fuera para no cortar trazos.
   protected readonly drawingClasses = `${TONE.primary} absolute inset-0 size-full overflow-visible transition-[clip-path] duration-700 ease-out [clip-path:inset(-12px)] starting:[clip-path:inset(-12px_100%_-12px_-12px)] motion-reduce:transition-none`;
 }

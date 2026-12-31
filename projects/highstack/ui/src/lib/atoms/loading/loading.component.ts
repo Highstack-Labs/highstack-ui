@@ -184,7 +184,7 @@ export type SkeletonEffect = 'pulse' | 'shimmer';
     class:
       'block animate-pulse bg-[color-mix(in_oklab,color-mix(in_oklab,var(--color-foreground),oklch(0.55_0.12_286)_50%)_16%,transparent)]',
     '[class.rounded-full]': 'circle()',
-    '[class.rounded-lg]': '!circle()',
+    '[class.rounded-md]': '!circle()',
     '[style.width]': 'width()',
     '[style.height]': 'height()',
   },

@@ -135,7 +135,7 @@ export class GalleryComponent {
     };
     return `grid grid-cols-2 gap-2.5 ${columns[this.columns()]}`;
   });
-  protected readonly thumbClasses = `group/thumb relative block w-full cursor-zoom-in overflow-hidden rounded-2xl bg-[var(--color-muted)] ${CONTROL_FOCUS}`;
+  protected readonly thumbClasses = `group/thumb relative block w-full cursor-zoom-in overflow-hidden rounded-xl bg-[var(--color-muted)] ${CONTROL_FOCUS}`;
   protected readonly keyClasses =
     'flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/12 text-white transition-colors hover:bg-white/22 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
 }

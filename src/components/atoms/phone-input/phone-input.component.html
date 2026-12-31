@@ -24,7 +24,7 @@
     [attr.aria-expanded]="open()"
     [attr.aria-label]="triggerLabel()"
     (click)="toggle()"
-    class="ui-reset shrink-0 inline-flex items-center gap-1 rounded-md py-0.5 pe-1 text-[var(--color-foreground)] transition-colors hover:bg-[var(--color-muted)] cursor-pointer focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[color-mix(in_oklab,var(--color-ring),var(--color-foreground)_35%)] disabled:cursor-not-allowed disabled:hover:bg-transparent"
+    class="ui-reset shrink-0 inline-flex items-center gap-1 rounded-[5px] py-0.5 pe-1 text-[var(--color-foreground)] transition-colors hover:bg-[var(--color-muted)] cursor-pointer focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[color-mix(in_oklab,var(--color-ring),var(--color-foreground)_35%)] disabled:cursor-not-allowed disabled:hover:bg-transparent"
   >
     @if (selected()) {
       <!--
@@ -78,7 +78,7 @@
           [value]="search()"
           (input)="onSearch($any($event.target).value)"
           [class]="searchClasses + ' ' + noZoom"
-          class="ui-reset h-8 w-full rounded-[10px] px-2.5 text-sm text-[var(--color-foreground)] outline-none placeholder:text-[var(--color-muted-foreground)]"
+          class="ui-reset h-8 w-full rounded-lg px-2.5 text-sm text-[var(--color-foreground)] outline-none placeholder:text-[var(--color-muted-foreground)]"
         />
       </div>
     }
