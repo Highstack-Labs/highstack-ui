@@ -137,7 +137,7 @@
                     <ui-icon
                       [icon]="iconChevronRight"
                       size="14"
-                      class="transition-transform motion-reduce:transition-none"
+                      class="transition-transform duration-250 ease-(--motion-spring) motion-reduce:transition-none"
                       [class.rotate-90]="isExpanded(row)"
                     />
                   </button>
@@ -174,10 +174,12 @@
             @if (isExpanded(row) && canExpand(row)) {
               <tr class="ui-reset" [id]="detailId($index)" [class]="detailRowClasses">
                 <td class="ui-reset" [attr.colspan]="span()" [class]="bodyPad()">
-                  <ng-container
-                    [ngTemplateOutlet]="d.template"
-                    [ngTemplateOutletContext]="{ $implicit: row, index: $index }"
-                  />
+                  <div class="ui-motion-rise">
+                    <ng-container
+                      [ngTemplateOutlet]="d.template"
+                      [ngTemplateOutletContext]="{ $implicit: row, index: $index }"
+                    />
+                  </div>
                 </td>
               </tr>
             }

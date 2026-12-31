@@ -194,7 +194,8 @@ export class SliderComponent<
   );
   protected readonly thumbClasses = computed(() => {
     const sizeMap: Record<SliderSize, string> = { sm: 'size-4', md: 'size-5', lg: 'size-6' };
-    return `pointer-events-none absolute top-1/2 -translate-1/2 rounded-full ${sizeMap[this.size()]} ${CONTROL_KNOB} ${CONTROL_FOCUS_PEER}`;
+    const grabbed = this.dragging() !== null ? 'scale-115' : '';
+    return `pointer-events-none absolute top-1/2 -translate-1/2 rounded-full transition-[scale] duration-200 ease-(--motion-spring) motion-reduce:transition-none ${grabbed} ${sizeMap[this.size()]} ${CONTROL_KNOB} ${CONTROL_FOCUS_PEER}`;
   });
 
   // --- Teclado: lo resuelve el campo nativo, que avisa con `input` ---

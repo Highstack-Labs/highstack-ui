@@ -42,7 +42,7 @@ let nextId = 0;
     @if (errorMessage()) {
       <p
         [id]="describedById()"
-        class="ui-reset mt-1.5 text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]"
+        class="ui-reset ui-motion-error mt-1.5 text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]"
       >
         {{ errorMessage() }}
       </p>
@@ -161,7 +161,7 @@ export class RadioComponent {
   protected readonly dotClasses = computed(() => {
     const sizeMap: Record<RadioSize, string> = { sm: 'size-2.5', md: 'size-3' };
     const state = this.checked() ? 'scale-100 opacity-100' : 'scale-40 opacity-0';
-    return `rounded-full transition-[opacity,scale] duration-150 ease-out motion-reduce:transition-none ${CONTROL_PIECE} ${sizeMap[this.group.size()]} ${state}`;
+    return `rounded-full transition-[opacity,scale] duration-250 ease-(--motion-spring) motion-reduce:transition-none ${CONTROL_PIECE} ${sizeMap[this.group.size()]} ${state}`;
   });
 
   protected readonly cardClasses = computed(() => {

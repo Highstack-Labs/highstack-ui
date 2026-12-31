@@ -1,5 +1,12 @@
-import { DOCUMENT, Directive, ElementRef, OnDestroy, OnInit, inject } from '@angular/core';
+import { DOCUMENT, Directive, ElementRef, OnDestroy, OnInit, inject, input } from '@angular/core';
+import { canAnimate } from './motion';
 import { overlayContainer, setPortalOrigin } from './overlay-container';
+
+/** Cómo se va el panel: encogiéndose, solo desvaneciéndose, o de golpe. */
+export type OverlayLeave = 'panel' | 'fade' | 'none';
+
+/** Más que la salida más larga de `motion.css`. */
+const LEAVE_FOR = 200;
 
 /**
  * Mueve el elemento al que se aplica al contenedor de overlays (último hijo de
@@ -26,10 +33,22 @@ import { overlayContainer, setPortalOrigin } from './overlay-container';
  * }
  * ```
  */
-@Directive({ selector: '[uiOverlayPortal]' })
+@Directive({
+  selector: '[uiOverlayPortal]',
+  // Hace que Angular espere a que termine la salida antes de quitar el nodo.
+  host: { '[animate.leave]': 'leaveClass()' },
+})
 export class OverlayPortalDirective implements OnInit, OnDestroy {
   private readonly el = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly doc = inject(DOCUMENT);
+
+  readonly uiOverlayLeave = input<OverlayLeave>('panel');
+
+  protected leaveClass(): string {
+    return { panel: 'ui-motion-panel-out', fade: 'ui-motion-fade-out', none: '' }[
+      this.uiOverlayLeave()
+    ];
+  }
 
   /**
    * El traslado va en `ngOnInit`, no en el constructor: los constructores de las
@@ -65,8 +84,13 @@ export class OverlayPortalDirective implements OnInit, OnDestroy {
     // El @if que declaró el panel ya no puede quitarlo: su ancla está en otro
     // sitio del DOM. Hay que retirarlo a mano o el nodo queda huérfano dentro
     // del contenedor.
-    this.el.nativeElement.remove();
+    const el = this.el.nativeElement;
     // No retener el nodo donde se declaró, que ya no existe.
-    setPortalOrigin(this.el.nativeElement, null);
+    setPortalOrigin(el, null);
+    if (this.uiOverlayLeave() === 'none' || !el.isConnected || !canAnimate(el)) return el.remove();
+    // Mientras sale ya no cuenta: ni clics, ni foco, ni lector de pantalla.
+    el.inert = true;
+    el.classList.add(this.leaveClass());
+    setTimeout(() => el.remove(), LEAVE_FOR);
   }
 }

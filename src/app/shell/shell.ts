@@ -64,7 +64,7 @@ export class Shell {
   private readonly search = viewChild.required('search', { read: ElementRef<HTMLElement> });
   private readonly content = viewChild.required<ElementRef<HTMLElement>>('content');
 
-  protected readonly version = '2.3.0';
+  protected readonly version = '2.4.0';
 
   protected readonly menuOpen = signal(false);
   protected readonly query = signal('');

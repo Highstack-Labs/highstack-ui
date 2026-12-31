@@ -42,7 +42,7 @@
         }
       </tr>
     </thead>
-    <tbody class="ui-reset">
+    <tbody #days class="ui-reset">
       @for (week of weeks(); track $index) {
         <tr class="ui-reset" role="row">
           @for (day of week; track day.iso) {

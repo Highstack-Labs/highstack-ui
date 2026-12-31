@@ -8,6 +8,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { canAnimate } from './motion';
 
 /** Dónde se lee el error de un campo: debajo, o dentro de su caja. */
 export type ErrorPlacement = 'below' | 'inside';
@@ -80,7 +81,7 @@ export function describedBy(
       --from: 1.25rem calc(100% - 0.875rem);
     }
     .field-error-text {
-      animation: field-error-text 380ms 90ms cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+      animation: field-error-text 380ms 90ms var(--motion-out) backwards;
     }
     .field-error-icon {
       animation: field-error-icon 480ms cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
@@ -198,8 +199,7 @@ export class FieldErrorComponent {
   /** Con la API y no con una clase: así se repite cuando un error sustituye a otro. */
   private shake() {
     const field = this.host.parentElement;
-    if (typeof field?.animate !== 'function') return;
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    if (!canAnimate(field)) return;
     field.animate(
       [0, -6, 5, -4, 3, -1, 0].map((x) => ({ transform: `translateX(${x}px)` })),
       { duration: 420, easing: 'ease-out' },

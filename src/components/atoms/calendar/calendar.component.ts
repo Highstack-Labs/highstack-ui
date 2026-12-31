@@ -24,6 +24,7 @@ import {
   weekdayLabels,
 } from './date-utils';
 import { CONTROL_FOCUS, CONTROL_PIECE } from '../../shared/field-styles';
+import { slideOnChange } from '../../shared/motion';
 import { PANEL_ITEM_HOVER, PANEL_ROUND_KEY, PANEL_SURFACE } from '../../shared/panel-styles';
 import { IconComponent } from '../icon/icon.component';
 import { iconChevronLeft, iconChevronRight } from '../icon/icons';
@@ -93,6 +94,12 @@ export class CalendarComponent {
 
   private readonly injector = inject(Injector);
   private readonly gridRef = viewChild.required<ElementRef<HTMLElement>>('grid');
+
+  private readonly daysRef = viewChild.required<ElementRef<HTMLElement>>('days');
+
+  constructor() {
+    slideOnChange(this.month, () => [this.daysRef().nativeElement]);
+  }
 
   /** Fecha seleccionada en ISO 'YYYY-MM-DD', o '' si no hay. */
   readonly value = model<string>('');

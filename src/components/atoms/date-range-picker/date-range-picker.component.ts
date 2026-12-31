@@ -32,8 +32,9 @@ import {
 import { LabelComponent } from '../label/label.component';
 import { CONTROL_FOCUS, CONTROL_PIECE, FIELD_EDGE, FIELD_WELL } from '../../shared/field-styles';
 import { containsTarget } from '../../shared/overlay-container';
+import { slideOnChange } from '../../shared/motion';
 import { OverlayPortalDirective } from '../../shared/overlay-portal.directive';
-import { positionOverlay } from '../../shared/overlay-position';
+import { growFrom, panelSize, positionOverlay } from '../../shared/overlay-position';
 import { trackOverlay, visibleBottom } from '../../shared/overlay-track';
 import {
   PANEL_DIVIDER,
@@ -379,6 +380,7 @@ export class DateRangePickerComponent implements ControlValueAccessor {
   }
 
   constructor() {
+    slideOnChange(this.month, () => this.panelRef()?.nativeElement.querySelectorAll('tbody') ?? []);
     // Cambiar de uno a dos meses, o de sitio los atajos, cambia el tamaño del panel.
     afterRenderEffect(() => {
       if (!this.open()) return;
@@ -397,13 +399,14 @@ export class DateRangePickerComponent implements ControlValueAccessor {
   private place() {
     const panel = this.panelRef()?.nativeElement;
     if (!panel) return;
-    const { top, left } = positionOverlay(
-      this.fieldRef().nativeElement.getBoundingClientRect(),
-      panel.getBoundingClientRect(),
-      { width: window.innerWidth, height: visibleBottom() },
-    );
+    const field = this.fieldRef().nativeElement.getBoundingClientRect();
+    const { top, left } = positionOverlay(field, panelSize(panel), {
+      width: window.innerWidth,
+      height: visibleBottom(),
+    });
     panel.style.top = `${top}px`;
     panel.style.left = `${left}px`;
+    growFrom(panel, field, { top, left });
   }
 
   protected toggle() {

@@ -1,4 +1,4 @@
-import { positionBeside, positionOverlay, type Rect } from './overlay-position';
+import { growFrom, positionBeside, positionOverlay, type Rect } from './overlay-position';
 
 /** jsdom no hace layout, así que los rects se fabrican a mano. */
 function rect(left: number, top: number, width: number, height: number): Rect {
@@ -70,5 +70,27 @@ describe('positionBeside', () => {
   it('en una pantalla angosta va debajo, sin salirse', () => {
     const p = positionBeside(rect(80, 100, 208, 36), panel, { width: 375, height: 667 });
     expect(p).toEqual({ left: 96, top: 140 });
+  });
+});
+
+describe('growFrom', () => {
+  function origin(trigger: DOMRect, at: { top: number; left: number }) {
+    const panel = document.createElement('div');
+    vi.spyOn(panel, 'offsetWidth', 'get').mockReturnValue(300);
+    vi.spyOn(panel, 'offsetHeight', 'get').mockReturnValue(200);
+    growFrom(panel, trigger, at);
+    return panel.style.transformOrigin;
+  }
+
+  it('debajo del campo crece desde arriba, a la altura del centro del campo', () => {
+    expect(origin(new DOMRect(100, 100, 200, 36), { top: 142, left: 100 })).toBe('100px 0px');
+  });
+
+  it('encima del campo crece desde abajo', () => {
+    expect(origin(new DOMRect(100, 700, 200, 36), { top: 494, left: 100 })).toBe('100px 200px');
+  });
+
+  it('el origen no se sale del panel', () => {
+    expect(origin(new DOMRect(900, 100, 80, 36), { top: 142, left: 200 })).toBe('300px 0px');
   });
 });

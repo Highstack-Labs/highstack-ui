@@ -83,6 +83,13 @@ export class TreeComponent {
     return ids.includes(this.selected()) ? this.selected() : (ids[0] ?? '');
   });
 
+  /** Lo que ya estaba al aparecer no se anima; lo que se despliega después, sí. */
+  protected settled = false;
+
+  constructor() {
+    afterNextRender(() => (this.settled = true));
+  }
+
   protected toggle(row: TreeRow) {
     if (!row.branch) return;
     const { id } = row.node;

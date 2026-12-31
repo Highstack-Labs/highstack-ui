@@ -192,6 +192,7 @@ export class StepperComponent {
       <ng-content />
     }
   `,
+  host: { '[class.ui-motion-fade]': 'isActive()' },
 })
 export class StepComponent {
   readonly label = input<string>('');

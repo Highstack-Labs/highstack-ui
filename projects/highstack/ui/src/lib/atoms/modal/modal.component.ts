@@ -111,7 +111,7 @@ export class ModalComponent {
   protected readonly closeClasses = `absolute right-6 top-5 z-10 size-8 ${PANEL_ROUND_KEY}`;
 
   protected readonly panelClasses = computed(() => {
-    const base = `relative w-full flex flex-col gap-5 py-5 transition-[opacity,scale] duration-200 ease-out ${PANEL_SURFACE} ${PANEL_SHEET}`;
+    const base = `relative w-full flex flex-col gap-5 py-5 transition-[opacity,scale,translate] ${PANEL_SURFACE} ${PANEL_SHEET}`;
     const sizeMap: Record<ModalSize, string> = {
       sm: 'max-w-sm',
       md: 'max-w-md',
@@ -119,7 +119,9 @@ export class ModalComponent {
       xl: 'max-w-2xl',
       full: 'max-w-[calc(100vw-2rem)] h-[calc(100vh-2rem)]',
     };
-    const anim = this.shown() ? 'opacity-100 scale-100' : 'opacity-0 scale-95 motion-reduce:scale-100';
+    const anim = this.shown()
+      ? 'opacity-100 duration-[320ms] ease-(--motion-spring)'
+      : 'opacity-0 scale-95 translate-y-3 duration-150 ease-in motion-reduce:scale-100 motion-reduce:translate-y-0';
     return [base, sizeMap[this.size()], anim].join(' ');
   });
 
@@ -171,7 +173,7 @@ export class ModalComponent {
     this.closed.emit();
     this.previousActive?.focus?.();
 
-    // Quita del DOM cuando termina la transición (debe coincidir con duration-200).
+    // Quita del DOM cuando termina la transición (no menos que las de salida).
     setTimeout(() => this.visible.set(false), 200);
   }
 

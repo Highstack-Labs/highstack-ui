@@ -37,7 +37,11 @@
     (blur)="onBlur()"
   >
     @for (fill of fills(); track $index) {
-      <span class="relative flex px-0.5">
+      <span
+        data-star
+        class="relative flex px-0.5 transition-[scale] duration-200 ease-(--motion-spring) motion-reduce:transition-none"
+        [class.scale-115]="$index === pointed()"
+      >
         <ui-icon
           [icon]="iconStar"
           [size]="iconSize()"

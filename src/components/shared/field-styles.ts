@@ -56,6 +56,9 @@ export const SEGMENT_EDGE =
   'border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_4%)]';
 export const SEGMENT_KEY =
   'border-[length:var(--hairline,1px)] border-[color-mix(in_oklab,var(--color-foreground)_22%,transparent)] bg-[color-mix(in_oklab,var(--color-background),white_16%)] text-[var(--color-foreground)]';
+/** La elegida cuando el fondo lo pone una pieza que se desliza por debajo. */
+export const SEGMENT_ACTIVE_TEXT =
+  'border-[length:var(--hairline,1px)] border-transparent text-[var(--color-foreground)]';
 /** Texto de las opciones no elegidas: apenas más oscuro que el atenuado, para leerse sobre la pista. */
 export const SEGMENT_IDLE_TEXT =
   'text-[color-mix(in_oklab,var(--color-muted-foreground),var(--color-foreground)_10%)] hover:text-[var(--color-foreground)]';

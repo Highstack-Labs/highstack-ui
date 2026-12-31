@@ -13,6 +13,14 @@ export const SPACES: readonly { px: number; use: string }[] = [
   { px: 48, use: 'Secciones de una página larga de lectura.' },
 ];
 
+/** Las animaciones que comparte el kit. `name` es la clase, y `--motion-*` sus curvas. */
+export const MOTION: readonly { name: string; use: string }[] = [
+  { name: 'ui-motion-rise', use: 'Un mensaje, un aviso o el detalle de una fila que aparece.' },
+  { name: 'ui-motion-pop', use: 'Algo pequeño que confirma: un contador, una etiqueta, una palomita.' },
+  { name: 'ui-motion-error', use: 'El error debajo de un campo.' },
+  { name: 'ui-motion-fade', use: 'Contenido que cambia de golpe y no debe moverse.' },
+];
+
 /** Escala de texto. `sample` es la clase con la que se muestra. */
 export const TYPE: readonly {
   name: string;

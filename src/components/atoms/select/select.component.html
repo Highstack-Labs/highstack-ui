@@ -36,7 +36,7 @@
     [class]="panelClasses"
     [class.hidden]="!open()"
     [class.opacity-0]="!ready()"
-    [class.-translate-y-1]="!ready()"
+    [class.scale-95]="!ready()"
     [style.pointerEvents]="ready() ? 'auto' : 'none'"
   >
     <ng-content />
@@ -44,7 +44,7 @@
 </div>
 
 @if (errorMessage()) {
-  <p [id]="describedById()" class="ui-reset mt-1.5 text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]">{{ errorMessage() }}</p>
+  <p [id]="describedById()" class="ui-reset ui-motion-error mt-1.5 text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]">{{ errorMessage() }}</p>
 } @else if (hint()) {
   <p [id]="describedById()" class="ui-reset mt-1.5 text-xs text-[var(--color-muted-foreground)]">{{ hint() }}</p>
 }

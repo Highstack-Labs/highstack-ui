@@ -110,7 +110,11 @@ export class ChatComponent {
     this.unseen() === 1 ? '1 mensaje nuevo' : `${this.unseen()} mensajes nuevos`,
   );
 
+  /** La conversación que ya estaba no se anima; los mensajes que llegan después, sí. */
+  protected settled = false;
+
   constructor() {
+    afterNextRender(() => (this.settled = true));
     afterRenderEffect(() => {
       const messages = this.messages();
       this.typing();

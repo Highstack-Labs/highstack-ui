@@ -16,7 +16,7 @@ import {
 import { ControlValueAccessor } from '@angular/forms';
 import { FieldBase } from './field-base';
 import { containsTarget } from './overlay-container';
-import { positionOverlay } from './overlay-position';
+import { growFrom, panelSize, positionOverlay } from './overlay-position';
 import { trackOverlay, visibleBottom } from './overlay-track';
 import { PANEL_ENTER, PANEL_FLOAT, PANEL_SURFACE } from './panel-styles';
 
@@ -85,13 +85,14 @@ export abstract class PickerBase extends FieldBase<string> implements ControlVal
     // La caja del campo, sin la etiqueta ni el mensaje de abajo.
     const field = this.input()?.parentElement;
     if (!panel || !field) return;
-    const { top, left } = positionOverlay(
-      field.getBoundingClientRect(),
-      panel.getBoundingClientRect(),
-      { width: window.innerWidth, height: visibleBottom() },
-    );
+    const box = field.getBoundingClientRect();
+    const { top, left } = positionOverlay(box, panelSize(panel), {
+      width: window.innerWidth,
+      height: visibleBottom(),
+    });
     panel.style.top = `${top}px`;
     panel.style.left = `${left}px`;
+    growFrom(panel, box, { top, left });
   }
 
   protected toggle() {

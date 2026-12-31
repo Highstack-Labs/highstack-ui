@@ -194,6 +194,28 @@
       </div>
     </section>
 
+    <section id="movimiento" class="scroll-mt-16">
+      <h2 class="doc-h2">Movimiento</h2>
+      <p class="doc-p mt-1">
+        Los componentes ya traen sus animaciones, con las mismas curvas y tiempos. El movimiento
+        dice de dónde sale algo o que una acción funcionó; nunca hace esperar. Entrar dura menos de
+        medio segundo, y salir, menos que entrar.
+      </p>
+      <div class="hs-stage mt-4 p-6">
+        @for (take of takes(); track take) {
+          <ul class="grid gap-4 sm:grid-cols-2">
+            @for (m of motion; track m.name) {
+              <li class="p-4" [class]="resting">
+                <p class="text-sm font-medium" [class]="m.name">{{ m.name }}</p>
+                <p class="mt-1 text-xs text-[var(--color-muted-foreground)]">{{ m.use }}</p>
+              </li>
+            }
+          </ul>
+        }
+        <ui-button class="mt-4 block" variant="outline" (click)="replay()">Repetir</ui-button>
+      </div>
+    </section>
+
     <section id="composicion" class="scroll-mt-16">
       <h2 class="doc-h2">Composición</h2>
       <p class="doc-p mt-1">

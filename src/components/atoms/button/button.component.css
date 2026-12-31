@@ -20,7 +20,8 @@
   transition:
     background-color 160ms ease,
     color 160ms ease,
-    opacity 160ms ease;
+    opacity 160ms ease,
+    scale 220ms var(--motion-spring, ease-out);
 }
 
 /* Tinte de hover: capa entre el fondo y el contenido (z-index -1 dentro de isolation) */
@@ -65,6 +66,16 @@
 .ui-btn:active::before {
   opacity: 1;
   background: color-mix(in oklab, currentColor 16%, transparent);
+}
+
+/* Se hunde un poco. Dentro de un grupo no: se despegaría de sus vecinos. */
+.ui-btn:active {
+  scale: 0.97;
+  transition-duration: 160ms, 160ms, 160ms, 80ms;
+}
+:host-context(ui-button-group) .ui-btn:active,
+.ui-btn-link:active {
+  scale: none;
 }
 
 /* ---------- Rellenos con color ---------- */
@@ -160,5 +171,8 @@
   .ui-btn,
   .ui-btn::before {
     transition: none;
+  }
+  .ui-btn:active {
+    scale: none;
   }
 }
