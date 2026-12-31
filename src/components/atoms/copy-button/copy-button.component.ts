@@ -24,7 +24,7 @@ import { iconCheck, iconCopy } from '../icon/icons';
       [aria-label]="iconOnly() ? label() : ''"
       (click)="copy()"
     >
-      <ui-icon [icon]="copied() ? iconCheck : iconCopy" size="14" />
+      <ui-icon [class.ui-motion-pop]="copied()" [icon]="copied() ? iconCheck : iconCopy" size="14" />
       @if (!iconOnly()) {
         {{ copied() ? copiedLabel() : label() }}
       }

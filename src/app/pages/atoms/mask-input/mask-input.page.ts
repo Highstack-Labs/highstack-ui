@@ -63,7 +63,8 @@ cedula = signal('');`;
 
   readonly statesCode = `<ui-mask-input size="sm" label="Pequeño" [mask]="masks.cedulaDO" />
 <ui-mask-input label="Deshabilitado" disabled [mask]="masks.cedulaDO" value="00112345678" />
-<ui-mask-input label="Con error" error="Esa cédula ya está registrada" [mask]="masks.cedulaDO" />`;
+<ui-mask-input label="Con error" error="Esa cédula ya está registrada" [mask]="masks.cedulaDO" />
+<ui-mask-input label="Error dentro" errorPlacement="inside" error="Ya registrada" [mask]="masks.cedulaDO" />`;
 
   protected readonly apiRows: ApiRow[] = [
     ['mask', 'string (requerido): # número, A letra, * cualquiera', '—'],
@@ -74,6 +75,7 @@ cedula = signal('');`;
     ['placeholder', 'string', 'un ejemplo de la máscara'],
     ['autocomplete', 'string', `''`],
     ['label / hint / error', 'string', `''`],
+    ['errorPlacement', "'below' | 'inside': debajo o dentro del campo", "'below'"],
     ['size', `'sm' | 'md' | 'lg'`, `'md'`],
     ['disabled / readonly / required', 'boolean', 'false'],
   ];

@@ -2,7 +2,7 @@
   <ui-label [for]="id()" [required]="required()">{{ label() }}</ui-label>
 }
 
-<div [class]="fieldClasses()">
+<div [class]="fieldClasses()" [uiTooltip]="errorTip()" tooltipPlacement="bottom">
   @if (prefix()) {
     <span aria-hidden="true" class="shrink-0 text-[var(--color-muted-foreground)]">{{
       prefix()
@@ -42,6 +42,10 @@
     }}</span>
   }
 
+  @if (errorInside()) {
+    <ui-field-error [for]="id()" [message]="errorMessage()" />
+  }
+
   <!-- Fuera del Tab: con el teclado, las flechas hacen lo mismo desde el campo. -->
   <div class="flex h-full shrink-0">
     <button class="ui-reset"
@@ -77,15 +81,15 @@
   </div>
 </div>
 
-@if (errorMessage()) {
+@if (errorMessage() && !errorInside()) {
   <p
-    [id]="describedById()"
-    class="ui-reset mt-1.5 text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]"
+    [id]="id() + '-desc'"
+    class="ui-reset ui-motion-error mt-1.5 text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]"
   >
     {{ errorMessage() }}
   </p>
 } @else if (hint()) {
-  <p [id]="describedById()" class="ui-reset mt-1.5 text-xs text-[var(--color-muted-foreground)]">
+  <p [id]="id() + '-desc'" class="ui-reset mt-1.5 text-xs text-[var(--color-muted-foreground)]">
     {{ hint() }}
   </p>
 }

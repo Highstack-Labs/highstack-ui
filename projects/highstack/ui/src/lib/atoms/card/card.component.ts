@@ -14,7 +14,7 @@ export class CardComponent {
 
   protected readonly hostClasses = computed(() => {
     const base =
-      'flex flex-col gap-4 rounded-[18px] py-5';
+      'flex flex-col gap-4 rounded-[14px] py-5';
 
     const variantMap: Record<CardVariant, string> = {
       elevated: `${PANEL_SURFACE}`,

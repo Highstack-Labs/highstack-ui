@@ -107,5 +107,5 @@ export class DataItemComponent {
     () =>
       `text-[var(--color-muted-foreground)] ${this.list.layout() === 'stacked' ? 'text-xs' : ''}`,
   );
-  protected readonly copyClasses = `relative flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-md text-[var(--color-muted-foreground)] transition-colors after:absolute after:-inset-1 hover:text-[var(--color-foreground)] ${CONTROL_FOCUS}`;
+  protected readonly copyClasses = `relative flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-[5px] text-[var(--color-muted-foreground)] transition-colors after:absolute after:-inset-1 hover:text-[var(--color-foreground)] ${CONTROL_FOCUS}`;
 }

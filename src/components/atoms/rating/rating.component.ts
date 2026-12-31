@@ -11,6 +11,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FieldBase, FieldSize } from '../../shared/field-base';
 import { FieldMessageComponent } from '../../shared/field-message.component';
 import { CONTROL_FOCUS } from '../../shared/field-styles';
+import { canAnimate } from '../../shared/motion';
 import { IconComponent } from '../icon/icon.component';
 import { iconStar } from '../icon/icons';
 
@@ -49,6 +50,7 @@ export class RatingComponent extends FieldBase<number> implements ControlValueAc
 
   /** La que se está señalando con el ratón, antes de elegirla. */
   private readonly preview = signal<number | null>(null);
+  protected readonly pointed = computed(() => Math.ceil(this.preview() ?? 0) - 1);
   private readonly step = computed(() => (this.half() ? 0.5 : 1));
   protected readonly current = computed(() =>
     Math.min(this.stars(), Math.max(0, this.value() || 0)),
@@ -73,7 +75,7 @@ export class RatingComponent extends FieldBase<number> implements ControlValueAc
   );
   protected readonly trackClasses = computed(
     () =>
-      `inline-flex w-fit rounded-lg ${this.isDisabled() ? 'opacity-50' : ''} ${this.editable() ? `cursor-pointer touch-none ${CONTROL_FOCUS}` : ''}`,
+      `inline-flex w-fit rounded-md ${this.isDisabled() ? 'opacity-50' : ''} ${this.editable() ? `cursor-pointer touch-none ${CONTROL_FOCUS}` : ''}`,
   );
 
   /** La estrella (o media) que queda bajo el puntero. */
@@ -97,6 +99,20 @@ export class RatingComponent extends FieldBase<number> implements ControlValueAc
     // Pulsar la que ya estaba la quita: es la única forma de volver a «sin calificar» con el ratón.
     this.save(next === this.value() ? 0 : next);
     this.preview.set(null);
+    this.celebrate(event.currentTarget as HTMLElement);
+  }
+
+  /** Las estrellas elegidas saltan una tras otra. */
+  private celebrate(track: HTMLElement) {
+    const stars = [...track.querySelectorAll('[data-star]')].slice(0, Math.ceil(this.value()));
+    stars.forEach((star, i) => {
+      if (!canAnimate(star)) return;
+      star.animate([{ scale: 1 }, { scale: 1.3, offset: 0.4 }, { scale: 1 }], {
+        duration: 360,
+        delay: i * 45,
+        easing: 'ease-out',
+      });
+    });
   }
 
   protected onKeydown(event: KeyboardEvent) {

@@ -54,7 +54,7 @@
           <span class="absolute top-1/2 left-1.5 -translate-y-1/2">24</span>
           <div class="flex items-center justify-between bg-[var(--color-background)] p-1">
             <span class="h-3 w-28 rounded-[3px] bg-[var(--color-foreground)] opacity-80"></span>
-            <span class="h-6 w-16 rounded-lg bg-[var(--color-primary)]"></span>
+            <span class="h-6 w-16 rounded-md bg-[var(--color-primary)]"></span>
           </div>
           <p class="flex h-6 items-center justify-center">24</p>
           <div class="grid grid-cols-[1fr_1rem_1fr] items-center">
@@ -161,7 +161,7 @@
           <div>
             <span
               aria-hidden="true"
-              class="flex h-8 overflow-hidden rounded-[10px] border-[length:var(--hairline)] border-[var(--hs-line)]"
+              class="flex h-8 overflow-hidden rounded-lg border-[length:var(--hairline)] border-[var(--hs-line)]"
             >
               @for (swatch of c.swatches; track swatch) {
                 <span class="flex-1" [class]="swatch"></span>
@@ -191,6 +191,28 @@
           <p class="text-sm font-medium">Flota</p>
           <p class="mt-1 text-xs text-[var(--color-muted-foreground)]">Menú, aviso, ventana.</p>
         </div>
+      </div>
+    </section>
+
+    <section id="movimiento" class="scroll-mt-16">
+      <h2 class="doc-h2">Movimiento</h2>
+      <p class="doc-p mt-1">
+        Los componentes ya traen sus animaciones, con las mismas curvas y tiempos. El movimiento
+        dice de dónde sale algo o que una acción funcionó; nunca hace esperar. Entrar dura menos de
+        medio segundo, y salir, menos que entrar.
+      </p>
+      <div class="hs-stage mt-4 p-6">
+        @for (take of takes(); track take) {
+          <ul class="grid gap-4 sm:grid-cols-2">
+            @for (m of motion; track m.name) {
+              <li class="p-4" [class]="resting">
+                <p class="text-sm font-medium" [class]="m.name">{{ m.name }}</p>
+                <p class="mt-1 text-xs text-[var(--color-muted-foreground)]">{{ m.use }}</p>
+              </li>
+            }
+          </ul>
+        }
+        <ui-button class="mt-4 block" variant="outline" (click)="replay()">Repetir</ui-button>
       </div>
     </section>
 

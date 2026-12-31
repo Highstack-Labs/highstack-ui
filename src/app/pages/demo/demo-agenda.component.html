@@ -7,7 +7,7 @@
       class="grid grid-cols-[minmax(0,1fr)] items-start gap-4 @3xl:grid-cols-[auto_minmax(0,1fr)] @5xl:grid-cols-[minmax(0,1fr)]"
     >
       <!-- En pantallas muy angostas el calendario se desplaza dentro de su caja. -->
-      <div class="max-w-full overflow-x-auto rounded-2xl @max-3xl:mx-auto">
+      <div class="max-w-full overflow-x-auto rounded-xl @max-3xl:mx-auto">
         <ui-calendar [size]="size()" [value]="day()" (valueChange)="selectDay($event)" />
       </div>
 

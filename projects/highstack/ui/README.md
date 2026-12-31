@@ -113,9 +113,22 @@ Si ninguna paleta te sirve, redefine los tokens CSS **después** del import:
 }
 ```
 
-Tokens disponibles: `--color-background`, `--color-foreground`, `--color-primary(-foreground)`, `--color-destructive(-foreground)`, `--color-secondary(-foreground)`, `--color-accent(-foreground)`, `--color-muted(-foreground)`, `--color-border`, `--color-input`, `--color-ring`, `--radius`, `--hairline`.
+Tokens disponibles: `--color-background`, `--color-foreground`, `--color-primary(-foreground)`, `--color-destructive(-foreground)`, `--color-secondary(-foreground)`, `--color-accent(-foreground)`, `--color-muted(-foreground)`, `--color-border`, `--color-input`, `--color-ring`, `--radius` (def. `0.625rem`), `--hairline`, y las curvas `--motion-out`, `--motion-spring` y `--motion-slide`.
 
 Los componentes nunca hardcodean colores: todo sale de estos tokens.
+
+### Movimiento
+
+Los componentes ya traen sus animaciones: no les pongas otras encima. Para que lo que hagas a mano se mueva igual, `styles.css` incluye estas clases:
+
+| Clase | Para qué |
+|---|---|
+| `ui-motion-rise` | Un mensaje, un aviso o el detalle de una fila que aparece. |
+| `ui-motion-pop` | Algo pequeño que confirma: un contador, una etiqueta, una palomita. |
+| `ui-motion-error` | El error debajo de un campo. |
+| `ui-motion-fade` | Contenido que cambia de golpe y no debe moverse. |
+
+Para una transición propia, usa las curvas `var(--motion-out)` (deslizar o desplegar), `var(--motion-spring)` (algo pequeño que aparece) y `var(--motion-slide)` (un indicador que viaja). Las clases respetan «reducir movimiento»; en tus transiciones, contémplalo tú.
 
 ## Uso
 
@@ -178,6 +191,12 @@ Mismo contrato en Input, Textarea, Select, Combobox, Datepicker, Checkbox, Segme
 
 El mensaje se renderiza debajo del control (en Radio, debajo del grupo). Con Reactive Forms no hay cableado automático: pasa tú `[error]` o `[invalid]`/`[touched]`.
 
+En Input, Mask Input, Number Input y Textarea, `errorPlacement="inside"` lo pone **dentro del campo**, con una animación y sin cambiar su alto; el `hint` sigue debajo. Va mejor con mensajes cortos: los largos se cortan y se leen enteros en un tooltip al enfocar.
+
+```html
+<ui-input label="Correo" errorPlacement="inside" error="Correo no válido" />
+```
+
 ## Componentes
 
 ### `<ui-button>`
@@ -212,6 +231,7 @@ El mensaje se renderiza debajo del control (en Radio, debajo del grupo). Con Rea
 | `type`           | `'text' \| 'email' \| 'password' \| 'number' \| 'search' \| 'tel' \| 'url'` | `'text'` |
 | `size`           | `'sm' \| 'md' \| 'lg'`                                                  | `'md'`   |
 | `label`, `hint`, `error`, `placeholder`, `name`, `id` | `string`                           | `''`     |
+| `errorPlacement` | `'below' \| 'inside'` (error debajo o dentro del campo)                   | `'below'` |
 | `disabled`, `readonly`, `required`                    | `boolean`                          | `false`  |
 | `passwordToggle` | `boolean` (ojito para `type="password"`)                                  | `true`   |
 | `inputMode`, `autocomplete` | `string`: teclado del móvil y autocompletado del navegador    | `''`     |
@@ -239,6 +259,7 @@ Campo numérico con botones − y +. El valor es un `number`, o `null` si está 
 | `locale`           | `string`                 | `'es-MX'`        |
 | `size`             | `'sm' \| 'md' \| 'lg'`   | `'md'`           |
 | `placeholder`, `label`, `hint`, `error` | `string`  | `''`       |
+| `errorPlacement`   | `'below' \| 'inside'` (error debajo o dentro del campo) | `'below'` |
 | `disabled`, `readonly`, `required`      | `boolean` | `false`    |
 
 Lo escrito se ajusta a los límites al salir del campo o al pulsar Enter. Con `[formField]`, `min` y `max` salen de los validadores `min()` y `max()`.
@@ -248,7 +269,7 @@ Lo escrito se ajusta a los límites al salir del campo o al pulsar Enter. Con `[
 - Formato fijo con separadores automáticos. `mask` (**requerido**): `#` un número, `A` una letra, `*` cualquiera; lo demás se escribe solo.
 - `INPUT_MASKS` trae `cedulaDO`, `rncDO`, `card`, `cardExpiry` y `plate`.
 - **El valor es un string SIN separadores** (`'00112345678'`). Con `keepMask` se guarda como se ve.
-- Más: `placeholder`, `autocomplete`, `incompleteMessage` (def. `'Faltan caracteres'`, al salir a medias), output `(completed)`, y las comunes de un campo. Slots `[slot=prefix]`/`[slot=suffix]`.
+- Más: `placeholder`, `autocomplete`, `errorPlacement`, `incompleteMessage` (def. `'Faltan caracteres'`, al salir a medias), output `(completed)`, y las comunes de un campo. Slots `[slot=prefix]`/`[slot=suffix]`.
 - Solo revisa la forma. Para validar de verdad una cédula o una tarjeta, comprueba su dígito verificador.
 
 ```html
@@ -293,6 +314,7 @@ Etiqueta suelta para controles propios. `<ui-input>`, `<ui-textarea>` y `<ui-sel
 | `value`    | `string` (model)          | `''`    |
 | `rows`     | `number`                  | `4`     |
 | `autoGrow` | `boolean` (crece con el contenido) | `false` |
+| `errorPlacement` | `'below' \| 'inside'` (error debajo o dentro del campo) | `'below'` |
 
 Más `label`, `hint`, `error`, `placeholder`, `disabled`, `readonly`, `required` y el contrato de validación.
 

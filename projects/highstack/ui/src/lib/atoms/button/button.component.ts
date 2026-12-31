@@ -92,12 +92,12 @@ export class ButtonComponent {
     // Radio ligado al tamaño: menos alto → menos redondez (estilo shadcn).
     const pill = this.pill();
     const sizeMap: Record<ButtonSize, string> = {
-      xs: `h-6 px-2 gap-1 text-xs ${pill ? '' : 'rounded-lg'}`,
-      sm: `h-8 px-3.5 gap-1.5 text-xs ${pill ? '' : 'rounded-[10px]'}`,
-      md: `h-9 px-4.5 gap-2 text-sm ${pill ? '' : 'rounded-xl'}`,
-      lg: `h-10 px-5.5 gap-2 text-sm ${pill ? '' : 'rounded-[14px]'}`,
-      icon: `size-9 ${pill ? '' : 'rounded-xl'}`,
-      'icon-sm': `size-8 ${pill ? '' : 'rounded-[10px]'}`,
+      xs: `h-6 px-2 gap-1 text-xs ${pill ? '' : 'rounded-md'}`,
+      sm: `h-8 px-3.5 gap-1.5 text-xs ${pill ? '' : 'rounded-lg'}`,
+      md: `h-9 px-4.5 gap-2 text-sm ${pill ? '' : 'rounded-[10px]'}`,
+      lg: `h-10 px-5.5 gap-2 text-sm ${pill ? '' : 'rounded-xl'}`,
+      icon: `size-9 ${pill ? '' : 'rounded-[10px]'}`,
+      'icon-sm': `size-8 ${pill ? '' : 'rounded-lg'}`,
     };
 
     return [base, variantMap[this.variant()], sizeMap[this.size()]].join(' ');

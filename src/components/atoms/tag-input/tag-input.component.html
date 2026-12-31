@@ -4,6 +4,8 @@
 <div [class]="boxClasses()" (click)="focus()">
   @for (tag of tags(); track tag) {
     <ui-badge
+      animate.enter="ui-motion-pop"
+      animate.leave="ui-motion-pop-out"
       variant="plain"
       color="secondary"
       [size]="size() === 'sm' ? 'sm' : 'md'"

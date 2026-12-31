@@ -18,6 +18,7 @@ import {
 import { containsTarget } from '../../shared/overlay-container';
 import { onDocumentClick } from '../../shared/outside-click';
 import { OverlayPortalDirective } from '../../shared/overlay-portal.directive';
+import { growFrom, panelSize } from '../../shared/overlay-position';
 import { PANEL_ENTER, PANEL_FLOAT, PANEL_SURFACE } from '../../shared/panel-styles';
 import { announceTrigger, focusableIn } from '../../shared/trigger';
 import { MenuLevel, menuItemClasses } from './menu-level';
@@ -85,7 +86,7 @@ export class DropdownComponent extends MenuLevel {
       `fixed min-w-52 p-1.5 outline-none ${PANEL_ENTER} ${PANEL_SURFACE} ${PANEL_FLOAT}`;
     // `pointer-events-auto` reactiva los eventos que el contenedor de overlays
     // desactiva para no tapar la app entera.
-    const visibility = this.ready() ? 'opacity-100 pointer-events-auto' : 'opacity-0 -translate-y-1 pointer-events-none';
+    const visibility = this.ready() ? 'opacity-100 pointer-events-auto' : 'opacity-0 scale-95 pointer-events-none';
     return [base, visibility].join(' ');
   });
 
@@ -160,7 +161,7 @@ export class DropdownComponent extends MenuLevel {
     const host = this.point
       ? { top: y, bottom: y, left: x, right: x }
       : this.el.nativeElement.getBoundingClientRect();
-    const rect = panel.getBoundingClientRect();
+    const rect = panelSize(panel);
     const vw = window.innerWidth;
     const vh = window.innerHeight;
     const GAP = this.point ? 0 : 6;
@@ -189,6 +190,7 @@ export class DropdownComponent extends MenuLevel {
 
     this.panelLeft.set(left);
     this.panelTop.set(top);
+    growFrom(panel, host, { top, left });
     this.ready.set(true);
   }
 

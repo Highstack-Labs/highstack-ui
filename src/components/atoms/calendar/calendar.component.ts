@@ -24,6 +24,7 @@ import {
   weekdayLabels,
 } from './date-utils';
 import { CONTROL_FOCUS, CONTROL_PIECE } from '../../shared/field-styles';
+import { slideOnChange } from '../../shared/motion';
 import { PANEL_ITEM_HOVER, PANEL_ROUND_KEY, PANEL_SURFACE } from '../../shared/panel-styles';
 import { IconComponent } from '../icon/icon.component';
 import { iconChevronLeft, iconChevronRight } from '../icon/icons';
@@ -58,7 +59,7 @@ export class CalendarComponent {
   private readonly small = computed(() => this.size() === 'sm');
 
   protected readonly panelClasses = computed(
-    () => `inline-block rounded-2xl ${this.small() ? 'p-2.5' : 'p-3.5'} ${PANEL_SURFACE}`,
+    () => `inline-block rounded-xl ${this.small() ? 'p-2.5' : 'p-3.5'} ${PANEL_SURFACE}`,
   );
   protected readonly headerClasses = computed(
     () => `flex items-center justify-between gap-2 ${this.small() ? 'pb-1.5' : 'pb-3'}`,
@@ -76,7 +77,7 @@ export class CalendarComponent {
   );
 
   protected dayClasses(day: CalendarDay): string {
-    const base = `${this.small() ? 'size-7 rounded-lg text-xs' : 'size-9 rounded-[10px] text-sm'} transition-colors ${CONTROL_FOCUS}`;
+    const base = `${this.small() ? 'size-7 rounded-md text-xs' : 'size-9 rounded-lg text-sm'} transition-colors ${CONTROL_FOCUS}`;
     // Hoy lleva un punto bajo el número: un contorno competiría con el día elegido.
     const today = day.isToday
       ? `relative after:absolute after:left-1/2 after:-translate-x-1/2 after:rounded-full after:bg-current ${this.small() ? 'after:bottom-0.5 after:size-[3px]' : 'after:bottom-1 after:size-1'}`
@@ -93,6 +94,12 @@ export class CalendarComponent {
 
   private readonly injector = inject(Injector);
   private readonly gridRef = viewChild.required<ElementRef<HTMLElement>>('grid');
+
+  private readonly daysRef = viewChild.required<ElementRef<HTMLElement>>('days');
+
+  constructor() {
+    slideOnChange(this.month, () => [this.daysRef().nativeElement]);
+  }
 
   /** Fecha seleccionada en ISO 'YYYY-MM-DD', o '' si no hay. */
   readonly value = model<string>('');

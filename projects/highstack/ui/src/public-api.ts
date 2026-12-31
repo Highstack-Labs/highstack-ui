@@ -108,5 +108,6 @@ export * from './lib/atoms/tour/tour.component';
 export * from './lib/atoms/switch/switch.component';
 export type { ChartSeries } from './lib/shared/chart';
 export type { FieldSize, FieldSize as PickerSize } from './lib/shared/field-base';
+export type { ErrorPlacement } from './lib/shared/field-error.component';
 export * from './lib/providers';
 

@@ -32,8 +32,9 @@ import {
 import { LabelComponent } from '../label/label.component';
 import { CONTROL_FOCUS, CONTROL_PIECE, FIELD_EDGE, FIELD_WELL } from '../../shared/field-styles';
 import { containsTarget } from '../../shared/overlay-container';
+import { slideOnChange } from '../../shared/motion';
 import { OverlayPortalDirective } from '../../shared/overlay-portal.directive';
-import { positionOverlay } from '../../shared/overlay-position';
+import { growFrom, panelSize, positionOverlay } from '../../shared/overlay-position';
 import { trackOverlay, visibleBottom } from '../../shared/overlay-track';
 import {
   PANEL_DIVIDER,
@@ -250,7 +251,7 @@ export class DateRangePickerComponent implements ControlValueAccessor {
     const right = last || column === 6 || startOfMonth(addDays(iso, 1)) !== startOfMonth(iso);
     const band =
       inRange && start !== end
-        ? `${BAND} ${left ? 'rounded-l-[10px]' : ''} ${right ? 'rounded-r-[10px]' : ''}`
+        ? `${BAND} ${left ? 'rounded-l-lg' : ''} ${right ? 'rounded-r-lg' : ''}`
         : '';
     // Con el rango ya elegido, los extremos se nombran para el lector de pantalla.
     const edges = [first && ', inicio', last && ', fin'].filter(Boolean).join('');
@@ -309,9 +310,9 @@ export class DateRangePickerComponent implements ControlValueAccessor {
 
   protected readonly fieldClasses = computed(() => {
     const sizeMap: Record<DateRangePickerSize, string> = {
-      sm: 'h-8 gap-1.5 pr-2.5 text-xs rounded-[10px]',
-      md: 'h-9 gap-1.5 pr-3 text-sm rounded-xl',
-      lg: 'h-10 gap-2 pr-3.5 text-base rounded-[14px]',
+      sm: 'h-8 gap-1.5 pr-2.5 text-xs rounded-lg',
+      md: 'h-9 gap-1.5 pr-3 text-sm rounded-[10px]',
+      lg: 'h-10 gap-2 pr-3.5 text-base rounded-xl',
     };
     const lift =
       '';
@@ -364,7 +365,7 @@ export class DateRangePickerComponent implements ControlValueAccessor {
   }
 
   protected dayClasses(day: RangeDay): string {
-    const base = `${this.cellSize()} ${this.small() ? 'rounded-lg text-xs' : 'rounded-[10px] text-sm'} transition-colors ${CONTROL_FOCUS}`;
+    const base = `${this.cellSize()} ${this.small() ? 'rounded-md text-xs' : 'rounded-lg text-sm'} transition-colors ${CONTROL_FOCUS}`;
     const mark = day.isToday
       ? `relative after:absolute after:left-1/2 after:-translate-x-1/2 after:rounded-full after:bg-current ${this.small() ? 'after:bottom-0.5 after:size-[3px]' : 'after:bottom-1 after:size-1'}`
       : '';
@@ -379,6 +380,7 @@ export class DateRangePickerComponent implements ControlValueAccessor {
   }
 
   constructor() {
+    slideOnChange(this.month, () => this.panelRef()?.nativeElement.querySelectorAll('tbody') ?? []);
     // Cambiar de uno a dos meses, o de sitio los atajos, cambia el tamaño del panel.
     afterRenderEffect(() => {
       if (!this.open()) return;
@@ -397,13 +399,14 @@ export class DateRangePickerComponent implements ControlValueAccessor {
   private place() {
     const panel = this.panelRef()?.nativeElement;
     if (!panel) return;
-    const { top, left } = positionOverlay(
-      this.fieldRef().nativeElement.getBoundingClientRect(),
-      panel.getBoundingClientRect(),
-      { width: window.innerWidth, height: visibleBottom() },
-    );
+    const field = this.fieldRef().nativeElement.getBoundingClientRect();
+    const { top, left } = positionOverlay(field, panelSize(panel), {
+      width: window.innerWidth,
+      height: visibleBottom(),
+    });
     panel.style.top = `${top}px`;
     panel.style.left = `${left}px`;
+    growFrom(panel, field, { top, left });
   }
 
   protected toggle() {

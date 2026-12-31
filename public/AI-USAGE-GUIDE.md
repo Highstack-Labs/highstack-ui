@@ -102,7 +102,7 @@ O manual:
 
 - Clases de tema: `theme-indigo | theme-teal | theme-violet | theme-rose | theme-orange | theme-cyan | theme-lavender` (sin clase = default/zinc).
 - Modo oscuro: clase `dark`. Combinable con cualquier tema.
-- Tokens principales (redefinibles): `--color-background`, `--color-foreground`, `--color-primary`, `--color-primary-foreground`, `--color-secondary`, `--color-accent`, `--color-muted`, `--color-muted-foreground`, `--color-border`, `--color-input`, `--color-ring`, `--color-destructive`, `--radius`, `--hairline` (grosor de las líneas finas).
+- Tokens principales (redefinibles): `--color-background`, `--color-foreground`, `--color-primary`, `--color-primary-foreground`, `--color-secondary`, `--color-accent`, `--color-muted`, `--color-muted-foreground`, `--color-border`, `--color-input`, `--color-ring`, `--color-destructive`, `--radius` (def. `0.625rem`), `--hairline` (grosor de las líneas finas), y las curvas `--motion-out`, `--motion-spring` y `--motion-slide`.
 
 ---
 
@@ -155,12 +155,12 @@ Usar los componentes no basta: la pantalla entera tiene que verse **minimalista 
 
 | Radio (px) | Pieza |
 |---|---|
-| 7 | Badge y casilla |
-| 10 | Opción de una lista; control pequeño |
-| 12 | Botón y campo |
-| 16 | Menú, calendario y tabla |
-| 18 | Tarjeta |
-| 22 | Ventana y panel lateral |
+| 6 | Badge y casilla |
+| 8 | Opción de una lista; control pequeño |
+| 10 | Botón y campo |
+| 12 | Menú, calendario y tabla |
+| 14 | Tarjeta |
+| 18 | Ventana y panel lateral |
 
 - Líneas: `var(--hairline) solid var(--color-border)`. Nunca más gruesas para destacar.
 - Alto de los controles, en px: `sm` 32, `md` 36, `lg` 40. En una misma fila, todos con el mismo `size`. Si la pantalla es densa, usa `size="sm"` en toda ella, no en piezas sueltas.
@@ -171,6 +171,18 @@ Usar los componentes no basta: la pantalla entera tiene que verse **minimalista 
 - `--color-primary` solo en la acción principal, lo elegido y el avance.
 - Verde, ámbar, rojo y azul solo para estados, siempre con una palabra al lado. Lo normal va en `variant="plain"`.
 - **Sin degradados, brillos ni relieve.** Lo que se apoya en la página lleva borde y no sombra. Solo lo que flota (menús, avisos, ventanas) lleva sombra, y ya la trae.
+
+**Movimiento.** Los componentes ya traen sus animaciones: no les pongas otras encima. En lo que hagas a mano, usa estas clases, que vienen en `styles.css` y respetan «reducir movimiento»:
+
+| Clase | Para qué |
+|---|---|
+| `ui-motion-rise` | Un mensaje, un aviso o el detalle de una fila que aparece. |
+| `ui-motion-pop` | Algo pequeño que confirma: un contador, una etiqueta, una palomita. |
+| `ui-motion-error` | El error debajo de un campo. |
+| `ui-motion-fade` | Contenido que cambia de golpe y no debe moverse. |
+
+- Para una transición propia, las curvas son `var(--motion-out)` (deslizar o desplegar), `var(--motion-spring)` (algo pequeño que aparece) y `var(--motion-slide)` (un indicador que viaja).
+- Entrar dura menos de medio segundo, y salir, menos que entrar. Nada se anima en bucle, salvo una carga.
 
 **Composición**
 
@@ -281,6 +293,7 @@ Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Selec
 | `hint` | Texto de ayuda. Se muestra **solo cuando no hay error**. |
 
 - El mensaje se renderiza debajo del control. En Radio va debajo del **grupo**, no por opción.
+- **Error dentro del campo:** `errorPlacement="inside"` en Input, Mask Input, Number Input y Textarea (def. `'below'`). El mensaje entra animado en la caja, el alto no cambia y el `hint` sigue debajo. Úsalo con mensajes cortos, de dos a cuatro palabras: si no cabe, se corta y se lee entero en un tooltip al enfocar el campo. No mezcles las dos formas en un mismo formulario.
 - En Checkbox, `description` es el texto en línea junto al label; `hint` es el de abajo. Son slots distintos y pueden convivir.
 - Con Reactive Forms no hay cableado automático: pasa tú `[error]` o `[invalid]`/`[touched]`.
 
@@ -332,7 +345,7 @@ Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Selec
 ### Input
 `InputComponent` · `<ui-input>`
 - `value` (model, string), `type` (`'text'|'email'|'password'|'number'|'search'|'tel'|'url'`), `size` (`'sm'|'md'|'lg'`)
-- `label`, `hint`, `error`, `placeholder`, `name`, `id`: string
+- `label`, `hint`, `error`, `placeholder`, `name`, `id`: string · `errorPlacement`: `'below' | 'inside'` (def. `'below'`)
 - `disabled`, `readonly`, `required`, `passwordToggle` (def. true): boolean
 - `inputMode` (teclado del móvil: `'numeric'`, `'decimal'`…), `autocomplete` (`'email'`, `'one-time-code'`…) y `aria-label`, para cuando no hay `label` a la vista.
 - `invalid`, `touched`, `errors`: estado de validación
@@ -348,7 +361,7 @@ Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Selec
 `NumberInputComponent` · `<ui-number-input>`
 - Campo numérico con botones − y + (se pueden dejar pulsados). Úsalo en vez de `<ui-input type="number">`.
 - **El valor es un `number`, o `null` si está vacío. Nunca un string.** Tipa el signal como `signal<number | null>(null)`.
-- `value` (model), `min`, `max`, `step` (def. `1`), `decimals` (def. los de `step`), `prefix`, `suffix`, `locale` (def. `'es-MX'`), `placeholder`, `label`, `hint`, `error`, `size` (`'sm'|'md'|'lg'`), `id`, `disabled`, `readonly`, `required`, `invalid`, `touched`, `errors`.
+- `value` (model), `min`, `max`, `step` (def. `1`), `decimals` (def. los de `step`), `prefix`, `suffix`, `locale` (def. `'es-MX'`), `placeholder`, `label`, `hint`, `error`, `errorPlacement`, `size` (`'sm'|'md'|'lg'`), `id`, `disabled`, `readonly`, `required`, `invalid`, `touched`, `errors`.
 - **Sin `decimals`, un paso entero redondea lo escrito** (`4.6` → `5`). Para dinero pon `[decimals]="2"`.
 - Al escribir, el valor puede salirse un momento de los límites; al salir del campo o pulsar Enter se ajusta.
 - Con `[min]="0"` (o más) el móvil abre el teclado numérico; sin mínimo abre el normal, porque el numérico no trae el signo menos.
@@ -366,7 +379,7 @@ Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Selec
 - Formato fijo con separadores automáticos. `mask` (**requerido**): `#` un número, `A` una letra, `*` cualquiera; lo demás se escribe solo.
 - `INPUT_MASKS` trae `cedulaDO`, `rncDO`, `card`, `cardExpiry` y `plate`.
 - **El valor es un string SIN separadores** (`'00112345678'`). Con `keepMask` se guarda como se ve.
-- Más: `placeholder`, `autocomplete`, `incompleteMessage` (def. `'Faltan caracteres'`, al salir a medias), output `(completed)`, y las comunes de un campo. Slots `[slot=prefix]`/`[slot=suffix]`.
+- Más: `placeholder`, `autocomplete`, `errorPlacement`, `incompleteMessage` (def. `'Faltan caracteres'`, al salir a medias), output `(completed)`, y las comunes de un campo. Slots `[slot=prefix]`/`[slot=suffix]`.
 - Solo revisa la forma. Para validar de verdad una cédula o una tarjeta, comprueba su dígito verificador.
 
 ```html
@@ -388,7 +401,7 @@ Los componentes de formulario (**Input, Textarea, Checkbox, Switch, Radio, Selec
 
 ### Textarea
 `TextareaComponent` · `<ui-textarea>`
-- `value` (model), `label`, `hint`, `error`, `placeholder`, `rows` (def. 4), `disabled`, `readonly`, `required`, `autoGrow` (crece con el contenido).
+- `value` (model), `label`, `hint`, `error`, `errorPlacement`, `placeholder`, `rows` (def. 4), `disabled`, `readonly`, `required`, `autoGrow` (crece con el contenido).
 
 ```html
 <ui-textarea label="Biografía" [rows]="5" [autoGrow]="true" [(value)]="bio" />
@@ -1474,6 +1487,7 @@ cols: TableColumn[] = [
 - **Phone Input: un número incompleto o demasiado largo llega igual a tu `value`.** El campo pinta el error al salir del foco, pero sigue publicando el E.164, así que si tu botón de envío solo comprueba "no está vacío", `+3499388394824` acaba en el back-end. Cierra el botón con `checkE164(value) === 'ok'`.
 - **Phone Input: con prefijos compartidos (`+1` → US/CA/PR, `+7` → RU/KZ) el valor siempre es correcto, pero la bandera puede no serlo.** Si el usuario eligió el país, su elección se respeta; un número que llega de fuera sin elección previa se muestra con el país principal (Estados Unidos, Rusia). Distinguirlos exige la metadata de operadoras que este componente evita a propósito.
 - **Un select / combobox / datepicker / date range picker / month picker / date time picker / timepicker / phone input / dropdown / popover dentro de un modal o un drawer se ve correctamente por encima, sin recortes.** No hay que hacer nada: sus paneles se montan en un contenedor `[data-ui-overlay-root]` a nivel de `<body>`. Si necesitas cambiar las capas, redefine los tokens `--z-modal` (1000), `--z-overlay` (1100) y `--z-toast` (1200) — no pongas `z-index` a mano en los componentes.
+- **Una prueba en un navegador real encuentra el panel después de cerrarlo** → los paneles flotantes tardan hasta 200 ms en desaparecer, mientras se animan al salir. Espera a que desaparezcan en lugar de comprobarlo al instante. Con «reducir movimiento» se cierran enseguida.
 - **Radio/Select/Tabs/Dropdown/Accordion/Breadcrumb** son **compositional**: el contenedor (`ui-*-group`/`ui-*`) y los items deben importarse AMBOS y usarse juntos (los items se inyectan del padre por DI).
 
 ---

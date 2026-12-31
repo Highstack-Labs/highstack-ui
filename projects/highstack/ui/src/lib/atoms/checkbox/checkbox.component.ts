@@ -85,8 +85,8 @@ export class CheckboxComponent implements ControlValueAccessor {
   /** Contorno de la casilla vacía; al marcarla, la pieza lo cubre entero. */
   protected readonly boxClasses = computed(() => {
     const sizeMap: Record<CheckboxSize, string> = {
-      sm: 'size-4.5 rounded-[6px]',
-      md: 'size-5.5 rounded-[7px]',
+      sm: 'size-4.5 rounded-[5px]',
+      md: 'size-5.5 rounded-md',
     };
     const base = `relative block shrink-0 transition-[border-color,opacity] ${CONTROL_SOCKET} ${CONTROL_FOCUS_PEER}`;
     const edge = this.hasError() ? 'border-[var(--color-destructive)]' : CONTROL_EDGE;
@@ -98,9 +98,9 @@ export class CheckboxComponent implements ControlValueAccessor {
   protected readonly pieceClasses = computed(() => {
     const on = this.checked() || this.indeterminate();
     return [
-      'absolute -inset-[var(--hairline,1px)] flex items-center justify-center transition-[opacity,scale] duration-150 ease-out motion-reduce:transition-none',
+      'absolute -inset-[var(--hairline,1px)] flex items-center justify-center transition-[opacity,scale] duration-200 ease-(--motion-spring) motion-reduce:transition-none',
       CONTROL_PIECE,
-      this.size() === 'sm' ? 'rounded-[6px]' : 'rounded-[7px]',
+      this.size() === 'sm' ? 'rounded-[5px]' : 'rounded-md',
       on ? 'scale-100 opacity-100' : 'scale-60 opacity-0',
     ].join(' ');
   });

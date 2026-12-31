@@ -45,6 +45,22 @@ describe('SegmentedComponent', () => {
     expect(host.querySelector('[role="radiogroup"]')?.getAttribute('aria-describedby')).toBeNull();
   });
 
+  it('la pieza se coloca sobre la opción elegida', () => {
+    vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(60);
+    vi.spyOn(HTMLElement.prototype, 'offsetLeft', 'get').mockImplementation(function (
+      this: HTMLElement,
+    ) {
+      return this.textContent?.includes('Mes') ? 62 : 2;
+    });
+    const fixture = TestBed.createComponent(SegmentedComponent);
+    fixture.componentRef.setInput('options', OPTIONS);
+    fixture.componentRef.setInput('value', 'mes');
+    fixture.detectChanges();
+    const piece = fixture.nativeElement.querySelector('[role="radiogroup"] > span') as HTMLElement;
+    expect([piece.style.left, piece.style.width]).toEqual(['62px', '60px']);
+    vi.restoreAllMocks();
+  });
+
   it('comparte la altura de ui-button en cada tamaño', () => {
     const alturas = { xs: 'h-6', sm: 'h-8', md: 'h-9', lg: 'h-10' };
     for (const [size, altura] of Object.entries(alturas)) {

@@ -89,11 +89,11 @@ export class SidebarComponent {
   protected readonly asideClasses = computed(() => {
     const surface =
       this.variant() === 'floating'
-        ? `m-2.5 rounded-[18px] ${PANEL_SURFACE}`
+        ? `m-2.5 rounded-[14px] ${PANEL_SURFACE}`
         : `border-r-[length:var(--hairline,1px)] bg-[var(--color-background)] text-[var(--color-foreground)] ${PANEL_DIVIDER}`;
-    return `flex shrink-0 flex-col overflow-hidden transition-[width] duration-200 ease-out motion-reduce:transition-none ${this.compact() ? 'w-16' : 'w-60'} ${surface}`;
+    return `flex shrink-0 flex-col overflow-hidden transition-[width] duration-300 ease-(--motion-out) motion-reduce:transition-none ${this.compact() ? 'w-16' : 'w-60'} ${surface}`;
   });
-  protected readonly toggleClasses = `flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[10px] text-[var(--color-muted-foreground)] transition-colors hover:text-[var(--color-foreground)] ${ITEM_HOVER} ${CONTROL_FOCUS}`;
+  protected readonly toggleClasses = `flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-[var(--color-muted-foreground)] transition-colors hover:text-[var(--color-foreground)] ${ITEM_HOVER} ${CONTROL_FOCUS}`;
 }
 
 /** Fondo al pasar el ratón: translúcido, para verse sobre cualquier superficie. */
@@ -191,7 +191,7 @@ export class SidebarItemComponent {
       ? `font-medium ${PANEL_ITEM_ACTIVE}`
       : `text-[var(--color-muted-foreground)] hover:text-[var(--color-foreground)] ${ITEM_HOVER}`;
     const disabled = this.disabled() ? 'pointer-events-none opacity-50' : 'cursor-pointer';
-    return `relative flex h-9 w-full items-center gap-2.5 rounded-[10px] text-left text-sm transition-colors ${layout} ${state} ${disabled} ${CONTROL_FOCUS}`;
+    return `relative flex h-9 w-full items-center gap-2.5 rounded-lg text-left text-sm transition-colors ${layout} ${state} ${disabled} ${CONTROL_FOCUS}`;
   });
   protected readonly badgeClasses = computed(() =>
     this.compact()

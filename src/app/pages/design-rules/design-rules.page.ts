@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { AfterViewInit, Component, DestroyRef, inject } from '@angular/core';
+import { AfterViewInit, Component, DestroyRef, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { BadgeComponent } from '../../../components/atoms/badge/badge.component';
 import { ButtonComponent } from '../../../components/atoms/button/button.component';
@@ -16,7 +16,7 @@ import { FLOAT_SHADOW, PANEL_SURFACE } from '../../../components/shared/panel-st
 import { IconComponent } from '../../shared/icon/icon.component';
 import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
 import { PageNavService, PageSection } from '../../shared/page-nav.service';
-import { CHECKLIST, HEIGHTS, RADII, SPACES, TYPE } from './design-rules';
+import { CHECKLIST, HEIGHTS, MOTION, RADII, SPACES, TYPE } from './design-rules';
 
 /** Las reglas que mantienen coherente una pantalla hecha con el kit. */
 @Component({
@@ -46,10 +46,13 @@ export class DesignRulesPage implements AfterViewInit {
   protected readonly type = TYPE;
   protected readonly radii = RADII;
   protected readonly heights = HEIGHTS;
+  protected readonly motion = MOTION;
+  /** Cambia con cada pulsación: al volver a crearse, las muestras se animan otra vez. */
+  protected readonly takes = signal([0]);
   protected readonly checklist = CHECKLIST;
 
-  protected readonly resting = `rounded-[18px] ${PANEL_SURFACE}`;
-  protected readonly floating = `rounded-2xl ${PANEL_SURFACE} ${FLOAT_SHADOW}`;
+  protected readonly resting = `rounded-[14px] ${PANEL_SURFACE}`;
+  protected readonly floating = `rounded-xl ${PANEL_SURFACE} ${FLOAT_SHADOW}`;
 
   protected readonly principles = [
     {
@@ -103,9 +106,14 @@ export class DesignRulesPage implements AfterViewInit {
     { id: 'bordes', label: 'Bordes y tamaños' },
     { id: 'color', label: 'Color' },
     { id: 'sombras', label: 'Sombras' },
+    { id: 'movimiento', label: 'Movimiento' },
     { id: 'composicion', label: 'Composición' },
     { id: 'revision', label: 'Antes de terminar' },
   ];
+
+  protected replay() {
+    this.takes.update(([take]) => [take + 1]);
+  }
 
   ngAfterViewInit() {
     this.pageNav.startSpy(this.sections);

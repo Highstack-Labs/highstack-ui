@@ -210,9 +210,9 @@ export class OtpInputComponent implements ControlValueAccessor {
   protected cellClasses(active: boolean): string {
     // `min-w-0` y `flex-1`: en pantallas muy angostas se encogen en vez de salirse.
     const sizeMap: Record<OtpInputSize, string> = {
-      sm: 'h-9 w-8 text-sm rounded-[10px]',
-      md: 'h-11 w-10 text-lg rounded-xl',
-      lg: 'h-13 w-12 text-xl rounded-[14px]',
+      sm: 'h-9 w-8 text-sm rounded-lg',
+      md: 'h-11 w-10 text-lg rounded-[10px]',
+      lg: 'h-13 w-12 text-xl rounded-xl',
     };
     const edge = this.hasError()
       ? 'border-[var(--color-destructive)]'

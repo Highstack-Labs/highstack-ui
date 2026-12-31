@@ -83,6 +83,13 @@ export class TreeComponent {
     return ids.includes(this.selected()) ? this.selected() : (ids[0] ?? '');
   });
 
+  /** Lo que ya estaba al aparecer no se anima; lo que se despliega después, sí. */
+  protected settled = false;
+
+  constructor() {
+    afterNextRender(() => (this.settled = true));
+  }
+
   protected toggle(row: TreeRow) {
     if (!row.branch) return;
     const { id } = row.node;
@@ -173,9 +180,9 @@ export class TreeComponent {
       ? `font-medium ${PANEL_ITEM_ACTIVE}`
       : 'hover:bg-[color-mix(in_oklab,var(--color-foreground)_5%,transparent)]';
     const disabled = row.node.disabled ? 'opacity-50 cursor-default' : 'cursor-pointer';
-    return `flex h-8 items-center gap-1.5 rounded-[10px] pr-2.5 text-sm text-[var(--color-foreground)] select-none ${state} ${disabled} ${CONTROL_FOCUS}`;
+    return `flex h-8 items-center gap-1.5 rounded-lg pr-2.5 text-sm text-[var(--color-foreground)] select-none ${state} ${disabled} ${CONTROL_FOCUS}`;
   }
   protected boxClasses(on: boolean): string {
-    return `flex size-4 shrink-0 items-center justify-center rounded-[5px] ${on ? CONTROL_PIECE : `${CONTROL_SOCKET} ${FIELD_EDGE}`}`;
+    return `flex size-4 shrink-0 items-center justify-center rounded-sm ${on ? CONTROL_PIECE : `${CONTROL_SOCKET} ${FIELD_EDGE}`}`;
   }
 }

@@ -191,9 +191,9 @@ export class FileUploadComponent implements ControlValueAccessor {
 
   protected readonly zoneClasses = computed(() => {
     const sizeMap: Record<FileUploadSize, string> = {
-      sm: 'gap-2.5 px-3 py-2.5 text-xs rounded-xl',
-      md: 'flex-col gap-2 px-4 py-6 text-center text-sm rounded-2xl',
-      lg: 'flex-col gap-2.5 px-6 py-10 text-center text-base rounded-[18px]',
+      sm: 'gap-2.5 px-3 py-2.5 text-xs rounded-[10px]',
+      md: 'flex-col gap-2 px-4 py-6 text-center text-sm rounded-xl',
+      lg: 'flex-col gap-2.5 px-6 py-10 text-center text-base rounded-[14px]',
     };
     // Con foco se eleva como los demás campos, y la línea se vuelve continua.
     const base = `flex w-full items-center border-dashed transition-[color,background-color,border-color,opacity] ${FIELD_WELL} peer-focus-visible:border-solid`;
@@ -213,8 +213,8 @@ export class FileUploadComponent implements ControlValueAccessor {
     return [base, sizeMap[this.size()], state, cursor].join(' ');
   });
 
-  protected readonly rowClasses = `flex items-center gap-2.5 rounded-xl py-2 pr-2 pl-3 text-sm ${PANEL_SURFACE}`;
-  protected readonly removeClasses = `flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-lg text-[var(--color-muted-foreground)] transition-colors hover:text-[var(--color-foreground)] disabled:cursor-not-allowed disabled:opacity-50 ${CONTROL_FOCUS}`;
+  protected readonly rowClasses = `flex items-center gap-2.5 rounded-[10px] py-2 pr-2 pl-3 text-sm ${PANEL_SURFACE}`;
+  protected readonly removeClasses = `flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-[var(--color-muted-foreground)] transition-colors hover:text-[var(--color-foreground)] disabled:cursor-not-allowed disabled:opacity-50 ${CONTROL_FOCUS}`;
 
   // --- Elegir y soltar ---
 

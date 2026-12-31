@@ -57,6 +57,23 @@ export function positionOverlay(
   };
 }
 
+/** Lo que mide un panel, sin contar la escala con la que está entrando. */
+export function panelSize(panel: HTMLElement): { width: number; height: number } {
+  return { width: panel.offsetWidth, height: panel.offsetHeight };
+}
+
+/** Hace que el panel crezca desde el punto que queda más cerca de su disparador. */
+export function growFrom(
+  panel: HTMLElement,
+  trigger: { top: number; bottom: number; left: number; right: number },
+  at: { top: number; left: number },
+): void {
+  const { width, height } = panelSize(panel);
+  const x = clamp((trigger.left + trigger.right) / 2 - at.left, 0, width);
+  const y = clamp((trigger.top + trigger.bottom) / 2 - at.top, 0, height);
+  panel.style.transformOrigin = `${x}px ${y}px`;
+}
+
 /** Lo que sube el submenú para que su primera opción quede a la altura de la que lo abre. */
 const SUB_INSET = 7;
 const SUB_GAP = 4;

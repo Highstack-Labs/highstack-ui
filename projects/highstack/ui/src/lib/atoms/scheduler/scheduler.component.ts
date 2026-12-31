@@ -414,10 +414,10 @@ export class SchedulerComponent {
 
   // --- Clases ---
 
-  protected readonly surfaceClasses = `overflow-hidden rounded-2xl ${PANEL_SURFACE}`;
+  protected readonly surfaceClasses = `overflow-hidden rounded-xl ${PANEL_SURFACE}`;
   protected readonly lineClasses = PANEL_DIVIDER;
   protected eventClasses(event: SchedulerEvent): string {
-    return `cursor-pointer overflow-hidden rounded-lg text-left ${this.small() ? 'text-[0.6875rem] leading-[0.9375rem]' : 'text-xs'} ${TONE[(event.color ?? 'primary') as Tone] ?? ''} ${event.state ? 'opacity-60' : ''} ${event.state === 'cancelled' ? 'line-through' : ''} ${TONE_SOFT} ${TONE_TEXT} ${CONTROL_FOCUS}`;
+    return `cursor-pointer overflow-hidden rounded-md text-left ${this.small() ? 'text-[0.6875rem] leading-[0.9375rem]' : 'text-xs'} ${TONE[(event.color ?? 'primary') as Tone] ?? ''} ${event.state ? 'opacity-60' : ''} ${event.state === 'cancelled' ? 'line-through' : ''} ${TONE_SOFT} ${TONE_TEXT} ${CONTROL_FOCUS}`;
   }
   /** Un color propio hace de tono: los acabados salen de él, como con los de la librería. */
   protected toneOf(event: SchedulerEvent): Record<string, string> | null {
@@ -435,8 +435,8 @@ export class SchedulerComponent {
   }
   protected readonly slotClasses = `group absolute inset-x-0 cursor-pointer px-2 text-left text-xs font-medium text-transparent transition-colors hover:bg-[color-mix(in_oklab,var(--color-primary)_9%,transparent)] hover:text-[color-mix(in_oklab,var(--color-primary),var(--color-foreground)_var(--primary-ink,0%))] focus-visible:text-[color-mix(in_oklab,var(--color-primary),var(--color-foreground)_var(--primary-ink,0%))] ${CONTROL_FOCUS}`;
   protected readonly blockClasses =
-    'absolute inset-x-0.5 overflow-hidden rounded-lg border-[length:var(--hairline,1px)] border-dashed border-[color-mix(in_oklab,var(--color-foreground)_22%,transparent)] bg-[color-mix(in_oklab,var(--color-background),var(--color-foreground)_6%)] px-2 py-1 text-xs text-[var(--color-muted-foreground)]';
-  protected readonly moreClasses = `cursor-pointer rounded-md px-1.5 text-left text-[0.6875rem] text-[var(--color-muted-foreground)] hover:text-[var(--color-foreground)] ${CONTROL_FOCUS}`;
+    'absolute inset-x-0.5 overflow-hidden rounded-md border-[length:var(--hairline,1px)] border-dashed border-[color-mix(in_oklab,var(--color-foreground)_22%,transparent)] bg-[color-mix(in_oklab,var(--color-background),var(--color-foreground)_6%)] px-2 py-1 text-xs text-[var(--color-muted-foreground)]';
+  protected readonly moreClasses = `cursor-pointer rounded-[5px] px-1.5 text-left text-[0.6875rem] text-[var(--color-muted-foreground)] hover:text-[var(--color-foreground)] ${CONTROL_FOCUS}`;
 }
 
 const pad = (n: number) => String(n).padStart(2, '0');

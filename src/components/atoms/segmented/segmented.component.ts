@@ -1,5 +1,6 @@
 import {
   Component,
+  ElementRef,
   booleanAttribute,
   computed,
   forwardRef,
@@ -7,6 +8,8 @@ import {
   input,
   model,
   signal,
+  viewChild,
+  viewChildren,
 } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
@@ -15,10 +18,12 @@ import { IconData } from '../icon/icons';
 import {
   CONTROL_FOCUS,
   SEGMENT_EDGE,
+  SEGMENT_ACTIVE_TEXT,
   SEGMENT_IDLE,
   SEGMENT_KEY,
   SEGMENT_TRACK,
 } from '../../shared/field-styles';
+import { slidingIndicator } from '../../shared/motion';
 
 /** Mismas alturas que ui-button, para que alineen al ponerlos juntos. */
 export type SegmentedSize = 'xs' | 'sm' | 'md' | 'lg';
@@ -113,15 +118,36 @@ export class SegmentedComponent implements ControlValueAccessor {
     return safe;
   }
 
+  private readonly trackRef = viewChild.required<ElementRef<HTMLElement>>('track');
+  private readonly segmentRefs = viewChildren<ElementRef<HTMLElement>>('segment');
+  private readonly slider = slidingIndicator(
+    this.trackRef,
+    this.segmentRefs,
+    () => this.options().findIndex((option) => option.value === this.value()),
+  );
+  protected readonly indicator = this.slider.at;
+  protected readonly indicatorClasses = computed(() => {
+    const shape: Record<SegmentedSize, string> = {
+      xs: 'inset-y-px rounded-[5px]',
+      sm: 'inset-y-0.5 rounded-md',
+      md: 'inset-y-0.5 rounded-lg',
+      lg: 'inset-y-0.5 rounded-[10px]',
+    };
+    const motion = this.slider.sliding()
+      ? 'transition-[left,width] duration-300 ease-(--motion-slide) motion-reduce:transition-none'
+      : '';
+    return `pointer-events-none absolute ${shape[this.size()]} ${SEGMENT_KEY} ${motion}`;
+  });
+
   protected readonly trackClasses = computed(() => {
     const sizeMap: Record<SegmentedSize, string> = {
-      xs: 'h-6 p-px gap-px text-xs rounded-lg',
-      sm: 'h-8 p-0.5 gap-0.5 text-xs rounded-[10px]',
-      md: 'h-9 p-0.5 gap-0.5 text-sm rounded-xl',
-      lg: 'h-10 p-0.5 gap-0.5 text-sm rounded-[14px]',
+      xs: 'h-6 p-px gap-px text-xs rounded-md',
+      sm: 'h-8 p-0.5 gap-0.5 text-xs rounded-lg',
+      md: 'h-9 p-0.5 gap-0.5 text-sm rounded-[10px]',
+      lg: 'h-10 p-0.5 gap-0.5 text-sm rounded-xl',
     };
     const layout = this.fullWidth() ? 'flex w-full' : 'inline-flex';
-    const base = `items-center transition-colors ${SEGMENT_TRACK}`;
+    const base = `relative items-center transition-colors ${SEGMENT_TRACK}`;
     const state = this.hasError()
       ? 'border-[var(--color-destructive)]'
       : SEGMENT_EDGE;
@@ -133,15 +159,18 @@ export class SegmentedComponent implements ControlValueAccessor {
     const active = this.value() === option.value;
     const optDisabled = this.isDisabled() || !!option.disabled;
     const sizeMap: Record<SegmentedSize, string> = {
-      xs: 'gap-1 px-2 rounded-[6px]',
-      sm: 'gap-1.5 px-3 rounded-[7px]',
-      md: 'gap-1.5 px-3.5 rounded-[9px]',
-      lg: 'gap-2 px-4 rounded-[11px]',
+      xs: 'gap-1 px-2 rounded-[5px]',
+      sm: 'gap-1.5 px-3 rounded-md',
+      md: 'gap-1.5 px-3.5 rounded-lg',
+      lg: 'gap-2 px-4 rounded-[10px]',
     };
-    const base = `inline-flex items-center justify-center h-full font-medium whitespace-nowrap transition-[color,background-color,border-color,opacity] ${CONTROL_FOCUS}`;
+    const base = `relative inline-flex items-center justify-center h-full font-medium whitespace-nowrap transition-[color,background-color,border-color,opacity] ${CONTROL_FOCUS}`;
     const grow = this.fullWidth() ? 'flex-1' : '';
+    // Hasta poder medir la pista, la elegida lleva ella misma el fondo.
     const state = active
-      ? SEGMENT_KEY
+      ? this.indicator()
+        ? SEGMENT_ACTIVE_TEXT
+        : SEGMENT_KEY
       : SEGMENT_IDLE;
     const disabled = optDisabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer';
     return [base, sizeMap[this.size()], grow, state, disabled].join(' ');

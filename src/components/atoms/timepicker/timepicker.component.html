@@ -52,7 +52,7 @@
     [style.top.px]="panelTop()"
     [style.left.px]="panelLeft()"
     [class.opacity-0]="!ready()"
-    [class.-translate-y-1]="!ready()"
+    [class.scale-95]="!ready()"
     [style.pointerEvents]="ready() ? 'auto' : 'none'"
     [class]="panelClasses"
   >
@@ -77,7 +77,7 @@
         type="button"
         data-action="now"
         (click)="pickNow()"
-        class="ui-reset rounded-lg px-2.5 py-1 text-xs font-medium text-[var(--color-muted-foreground)] transition-colors hover:text-[var(--color-foreground)] cursor-pointer"
+        class="ui-reset rounded-md px-2.5 py-1 text-xs font-medium text-[var(--color-muted-foreground)] transition-colors hover:text-[var(--color-foreground)] cursor-pointer"
       >
         Ahora
       </button>

@@ -6,6 +6,7 @@
 >
   @for (row of rows(); track row.node.id) {
     <div
+      [animate.enter]="settled ? 'ui-motion-rise' : ''"
       role="treeitem"
       [attr.aria-level]="row.level"
       [attr.aria-posinset]="row.position"
@@ -24,14 +25,14 @@
       <!-- La flecha es para el ratón; con el teclado se abre con →. -->
       <span
         aria-hidden="true"
-        class="flex size-5 shrink-0 items-center justify-center rounded-md text-[var(--color-muted-foreground)]"
+        class="flex size-5 shrink-0 items-center justify-center rounded-[5px] text-[var(--color-muted-foreground)]"
         [class.invisible]="!row.branch"
         (click)="toggle(row); $event.stopPropagation()"
       >
         <ui-icon
           [icon]="iconChevron"
           size="13"
-          class="transition-transform motion-reduce:transition-none"
+          class="transition-transform duration-250 ease-(--motion-spring) motion-reduce:transition-none"
           [class.rotate-90]="row.expanded"
         />
       </span>

@@ -12,7 +12,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { OverlayPortalDirective } from '../../shared/overlay-portal.directive';
-import { positionBeside } from '../../shared/overlay-position';
+import { growFrom, panelSize, positionBeside } from '../../shared/overlay-position';
 import { trackOverlay } from '../../shared/overlay-track';
 import { PANEL_ENTER, PANEL_FLOAT, PANEL_SURFACE } from '../../shared/panel-styles';
 import { MenuLevel, menuItemClasses } from './menu-level';
@@ -98,12 +98,13 @@ export class DropdownSubComponent extends MenuLevel {
   private place() {
     const panel = this.panel();
     if (!panel) return;
-    const { top, left } = positionBeside(
-      this.triggerRef().nativeElement.getBoundingClientRect(),
-      panel.getBoundingClientRect(),
-      { width: window.innerWidth, height: window.innerHeight },
-    );
+    const trigger = this.triggerRef().nativeElement.getBoundingClientRect();
+    const { top, left } = positionBeside(trigger, panelSize(panel), {
+      width: window.innerWidth,
+      height: window.innerHeight,
+    });
     panel.style.top = `${top}px`;
     panel.style.left = `${left}px`;
+    growFrom(panel, trigger, { top, left });
   }
 }

@@ -1,5 +1,37 @@
 # Cambios
 
+## 2.4.0
+
+### Animaciones en todo el kit, con el mismo lenguaje
+
+Solo cambia cómo se mueve: la API es la misma. Con «reducir movimiento» nada se desplaza ni crece.
+
+- **Paneles flotantes** (Select, Dropdown, Popover, Combobox y los selectores de fecha, hora, mes, color y teléfono): crecen desde el campo o botón que los abre, y ahora también se animan al cerrarse.
+- **Modal y Drawer:** entran con más vida y salen más rápido.
+- **Segmented:** la opción elegida se desliza, como en Tabs.
+- **Controles:** la palomita del checkbox se dibuja, el radio rebota, el switch se estira al pulsarlo, el botón se hunde, el tirador del slider crece al agarrarlo y las estrellas saltan al calificar.
+- **Errores debajo del campo:** entran deslizándose, a juego con los que van dentro.
+- **Calendar, Date Range Picker y Month Picker:** el contenido se desliza hacia el lado al que avanzas.
+- **Lo que aparece y desaparece:** etiquetas, archivos, avisos, mensajes del chat, ramas del árbol, submenús del sidebar, detalle de las filas y pasos del stepper.
+- **Clases `ui-motion-*` y variables `--motion-*`** en `styles.css`, para animar lo tuyo igual.
+- **Si tienes pruebas en un navegador real:** los paneles flotantes tardan hasta 200 ms en desaparecer al cerrarse. Espera a que desaparezcan en lugar de comprobarlo al instante.
+
+## 2.3.0
+
+### Error dentro del campo
+
+- **`errorPlacement="inside"`** en `ui-input`, `ui-mask-input`, `ui-number-input` y `ui-textarea`: el mensaje aparece dentro de la caja, con una animación, y el campo no cambia de alto. La ayuda (`hint`) sigue debajo. Por defecto, el error se queda debajo, como hasta ahora.
+- Si el mensaje no cabe, se corta y se lee entero en un tooltip al enfocar el campo o pasar el ratón. Con movimiento reducido, aparece sin animación.
+- **`uiTooltip`:** si el texto cambia con el tooltip abierto, se actualiza; si se queda vacío, se cierra.
+
+### Esquinas un poco más cuadradas
+
+Solo cambia el aspecto: la API es la misma.
+
+- **Radios nuevos, en px:** badge y casilla 6 (antes 7), opción de lista y control pequeño 8 (10), botón y campo 10 (12), menú, calendario y tabla 12 (16), tarjeta 14 (18), ventana y panel lateral 18 (22).
+- **`--radius` pasa de `0.75rem` a `0.625rem`.** Si tu app lo usa en piezas propias, también cambian. Para conservar el de antes en ellas, defínelo en tu CSS.
+- Sigue redondo lo que lo es por su forma: avatares, radios, switches, sliders y botones con `pill`.
+
 ## 2.2.1
 
 ### Correcciones

@@ -22,17 +22,22 @@ export const FLOAT_SHADOW =
   'shadow-[0_1px_2px_rgb(16_16_24/0.04),0_6px_16px_-8px_rgb(16_16_24/0.12)]';
 
 /** Paneles pequeños anclados a un disparador. */
-export const PANEL_FLOAT = `[--panel-lift:10%] rounded-2xl ${FLOAT_SHADOW}`;
+export const PANEL_FLOAT = `[--panel-lift:10%] rounded-xl ${FLOAT_SHADOW}`;
 
 /**
- * Entrada de los paneles pequeños: aparecen y bajan hasta su sitio. Los que se miden antes de
- * colocarse esperan con `opacity-0 -translate-y-1`, y al quitarlo hacen este mismo recorrido.
+ * Entrada de los paneles pequeños: crecen desde su disparador (`growFrom` pone el origen). Los que se
+ * miden antes de colocarse esperan con `opacity-0 scale-95`, y al quitarlo hacen este mismo recorrido.
+ * La salida la pone `uiOverlayPortal`.
  */
 export const PANEL_ENTER =
-  'transition-[opacity,translate] duration-150 ease-out starting:opacity-0 starting:-translate-y-1 motion-reduce:transition-none';
+  'transition-[opacity,scale] duration-200 ease-(--motion-spring) starting:opacity-0 starting:scale-95 motion-reduce:transition-none';
+
+/** Igual, para el que no se crea al abrir y se oculta con `hidden`: así también se ve su salida. */
+export const PANEL_ENTER_KEPT =
+  'transition-[opacity,scale,display] transition-discrete duration-200 ease-(--motion-spring) motion-reduce:transition-none';
 
 /** Modal y drawer: más redondos. */
-export const PANEL_SHEET = `[--panel-lift:8%] rounded-[22px] ${FLOAT_SHADOW}`;
+export const PANEL_SHEET = `[--panel-lift:8%] rounded-[18px] ${FLOAT_SHADOW}`;
 
 /** Línea divisoria dentro de una superficie. */
 export const PANEL_DIVIDER = 'border-[color-mix(in_oklab,var(--color-foreground)_10%,transparent)]';
@@ -41,7 +46,7 @@ export const PANEL_DIVIDER = 'border-[color-mix(in_oklab,var(--color-foreground)
 export const PANEL_BACKDROP = 'absolute inset-0 bg-[rgb(16_16_24/0.3)] backdrop-blur-[3px]';
 
 /** Forma de cada opción de una lista; el color de estado va aparte. */
-export const PANEL_ITEM = 'rounded-[10px] px-2.5 py-2 text-sm transition-colors';
+export const PANEL_ITEM = 'rounded-lg px-2.5 py-2 text-sm transition-colors';
 export const PANEL_ITEM_ACTIVE =
   'bg-[color-mix(in_oklab,var(--color-accent),oklch(0.55_0.07_286)_2%)] text-[var(--color-foreground)]';
 export const PANEL_ITEM_HOVER =

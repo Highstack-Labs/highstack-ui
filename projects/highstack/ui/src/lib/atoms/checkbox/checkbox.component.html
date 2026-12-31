@@ -21,9 +21,9 @@
     <span [class]="boxClasses()">
       <span [class]="pieceClasses()">
         @if (indeterminate()) {
-          <svg class="ui-reset" xmlns="http://www.w3.org/2000/svg" [attr.width]="size() === 'sm' ? 10 : 12" [attr.height]="size() === 'sm' ? 10 : 12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12" /></svg>
+          <svg class="ui-reset" xmlns="http://www.w3.org/2000/svg" [attr.width]="size() === 'sm' ? 10 : 12" [attr.height]="size() === 'sm' ? 10 : 12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line pathLength="1" class="ui-motion-draw" x1="5" y1="12" x2="19" y2="12" /></svg>
         } @else if (checked()) {
-          <svg class="ui-reset" xmlns="http://www.w3.org/2000/svg" [attr.width]="size() === 'sm' ? 10 : 12" [attr.height]="size() === 'sm' ? 10 : 12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+          <svg class="ui-reset" xmlns="http://www.w3.org/2000/svg" [attr.width]="size() === 'sm' ? 10 : 12" [attr.height]="size() === 'sm' ? 10 : 12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline pathLength="1" class="ui-motion-draw" points="20 6 9 17 4 12" /></svg>
         }
       </span>
     </span>
@@ -47,7 +47,7 @@
 </label>
 
 @if (errorMessage()) {
-  <p [id]="describedById()" class="ui-reset mt-1.5 text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]">{{ errorMessage() }}</p>
+  <p [id]="describedById()" class="ui-reset ui-motion-error mt-1.5 text-xs text-[color-mix(in_oklab,var(--color-destructive),var(--color-foreground)_var(--destructive-ink,0%))]">{{ errorMessage() }}</p>
 } @else if (hint()) {
   <p [id]="describedById()" class="ui-reset mt-1.5 text-xs text-[var(--color-muted-foreground)]">{{ hint() }}</p>
 }

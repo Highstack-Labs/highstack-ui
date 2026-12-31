@@ -21,8 +21,9 @@ import { FIELD_EDGE, FIELD_WELL } from '../../shared/field-styles';
 import { containsTarget } from '../../shared/overlay-container';
 import { onDocumentClick } from '../../shared/outside-click';
 import { OverlayPortalDirective } from '../../shared/overlay-portal.directive';
+import { growFrom, panelSize } from '../../shared/overlay-position';
 import {
-  PANEL_ENTER, PANEL_FLOAT,
+  PANEL_ENTER_KEPT, PANEL_FLOAT,
   PANEL_ITEM,
   PANEL_ITEM_HOVER,
   PANEL_SURFACE,
@@ -75,7 +76,7 @@ export class SelectComponent implements ControlValueAccessor {
   readonly errors = input<readonly SelectValidationError[]>([]);
 
   readonly open = signal(false);
-  protected readonly panelClasses = `fixed max-h-60 overflow-y-auto p-1.5 outline-none ${PANEL_ENTER} ${PANEL_SURFACE} ${PANEL_FLOAT}`;
+  protected readonly panelClasses = `fixed max-h-60 overflow-y-auto p-1.5 outline-none ${PANEL_ENTER_KEPT} ${PANEL_SURFACE} ${PANEL_FLOAT}`;
 
   /** Oculta el panel un frame hasta posicionarlo, para que no salte. */
   protected readonly ready = signal(false);
@@ -117,9 +118,9 @@ export class SelectComponent implements ControlValueAccessor {
 
   protected readonly triggerClasses = computed(() => {
     const sizeMap: Record<SelectSize, string> = {
-      sm: 'h-8 px-2.5 text-xs rounded-[10px]',
-      md: 'h-9 px-3 text-sm rounded-xl',
-      lg: 'h-10 px-3.5 text-base rounded-[14px]',
+      sm: 'h-8 px-2.5 text-xs rounded-lg',
+      md: 'h-9 px-3 text-sm rounded-[10px]',
+      lg: 'h-10 px-3.5 text-base rounded-xl',
     };
     const base =
       `flex w-full items-center justify-between gap-2 transition-[color,background-color,border-color,opacity] outline-none cursor-pointer text-left ${FIELD_WELL}`;
@@ -199,7 +200,7 @@ export class SelectComponent implements ControlValueAccessor {
 
     // Fijar el ancho al del trigger ANTES de medir la altura (evita medir mal).
     panel.style.width = `${host.width}px`;
-    const rect = panel.getBoundingClientRect();
+    const rect = panelSize(panel);
 
     const spaceBelow = vh - host.bottom;
     const spaceAbove = host.top;
@@ -211,6 +212,7 @@ export class SelectComponent implements ControlValueAccessor {
 
     panel.style.left = `${left}px`;
     panel.style.top = `${top}px`;
+    growFrom(panel, host, { top, left });
     this.ready.set(true);
   }
 

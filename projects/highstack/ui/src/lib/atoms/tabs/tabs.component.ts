@@ -1,6 +1,5 @@
 import {
   Component,
-  DestroyRef,
   ElementRef,
   TemplateRef,
   afterRenderEffect,
@@ -25,6 +24,7 @@ import {
   SEGMENT_KEY,
   SEGMENT_TRACK,
 } from '../../shared/field-styles';
+import { slidingIndicator } from '../../shared/motion';
 import { PANEL_DIVIDER } from '../../shared/panel-styles';
 
 /** `underline`: línea bajo la activa. `pills`: tecla clara. `solid`: pieza del color primario. */
@@ -71,10 +71,17 @@ export class TabsComponent {
       : null,
   );
 
-  /** Posición del indicador dentro de la barra; null hasta poder medirla. */
-  protected readonly indicator = signal<{ left: number; width: number } | null>(null);
-  /** El primer posicionamiento es inmediato; a partir de ahí se desliza. */
-  protected readonly sliding = signal(false);
+  private readonly slider = slidingIndicator(
+    this.bar,
+    this.buttons,
+    () => {
+      this.variant();
+      return this.tabs().findIndex((t) => t.value() === this.value());
+    },
+    () => this.measureEdges(),
+  );
+  protected readonly indicator = this.slider.at;
+  protected readonly sliding = this.slider.sliding;
 
   constructor() {
     // Selecciona la primera pestaña si no hay valor.
@@ -83,22 +90,11 @@ export class TabsComponent {
       if (!this.value() && list.length) this.value.set(list[0].value());
     });
 
-    // El ancho de una pestaña también cambia al cargar la tipografía o al redimensionar.
-    const resize =
-      typeof ResizeObserver === 'function' ? new ResizeObserver(() => this.measure()) : null;
-    afterRenderEffect((onCleanup) => {
+    afterRenderEffect(() => {
       this.value();
-      this.variant();
-      const buttons = this.buttons();
-      untracked(() => {
-        this.measure();
-        this.reveal();
-      });
-      resize?.observe(this.bar().nativeElement);
-      for (const b of buttons) resize?.observe(b.nativeElement);
-      onCleanup(() => resize?.disconnect());
+      this.buttons();
+      untracked(() => this.reveal());
     });
-    inject(DestroyRef).onDestroy(() => resize?.disconnect());
   }
 
   protected measureEdges() {
@@ -118,41 +114,23 @@ export class TabsComponent {
     });
   }
 
-  private measure() {
-    this.measureEdges();
-    const index = this.tabs().findIndex((t) => t.value() === this.value());
-    const button = this.buttons()[index]?.nativeElement;
-    // Sin ancho (oculto, p. ej. dentro de otro panel): se mide cuando aparezca.
-    if (!button?.offsetWidth) {
-      this.indicator.set(null);
-      this.sliding.set(false);
-      return;
-    }
-
-    const next = { left: button.offsetLeft, width: button.offsetWidth };
-    const last = this.indicator();
-    if (last?.left === next.left && last.width === next.width) return;
-    this.indicator.set(next);
-    if (!last) requestAnimationFrame(() => this.sliding.set(true));
-  }
-
   protected readonly listClasses = computed(() => {
     const layout = this.fullWidth() ? 'flex w-full' : 'inline-flex min-w-full';
     if (this.variant() === 'underline') {
       return `relative ${layout} items-center gap-1 border-b-[length:var(--hairline,1px)] ${PANEL_DIVIDER}`;
     }
     const track = this.fullWidth() ? 'flex w-full' : 'inline-flex';
-    return `relative ${track} items-center gap-0.5 rounded-xl p-0.5 ${SEGMENT_TRACK} ${SEGMENT_EDGE}`;
+    return `relative ${track} items-center gap-0.5 rounded-[10px] p-0.5 ${SEGMENT_TRACK} ${SEGMENT_EDGE}`;
   });
 
   protected readonly indicatorClasses = computed(() => {
     const motion = this.sliding()
-      ? 'transition-[left,width] duration-300 ease-[cubic-bezier(0.3,1.15,0.4,1)] motion-reduce:transition-none'
+      ? 'transition-[left,width] duration-300 ease-(--motion-slide) motion-reduce:transition-none'
       : '';
     const shape: Record<TabsVariant, string> = {
       underline: '-bottom-px h-0.5 rounded-full bg-[var(--color-primary)]',
-      pills: `inset-y-0.5 rounded-[9px] ${SEGMENT_KEY}`,
-      solid: `inset-y-0.5 rounded-[9px] ${CONTROL_PIECE}`,
+      pills: `inset-y-0.5 rounded-lg ${SEGMENT_KEY}`,
+      solid: `inset-y-0.5 rounded-lg ${CONTROL_PIECE}`,
     };
     return `pointer-events-none absolute ${motion} ${shape[this.variant()]}`;
   });
@@ -181,7 +159,7 @@ export class TabsComponent {
   protected tabClasses(tab: TabComponent) {
     const active = this.value() === tab.value();
     const size = this.size() === 'sm' ? 'h-7 px-2.5 text-xs gap-1.5' : 'h-8 px-3.5 text-sm gap-2';
-    const base = `relative z-10 inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-[9px] font-medium transition-colors cursor-pointer disabled:opacity-50 disabled:pointer-events-none ${CONTROL_FOCUS}`;
+    const base = `relative z-10 inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-lg font-medium transition-colors cursor-pointer disabled:opacity-50 disabled:pointer-events-none ${CONTROL_FOCUS}`;
     const color = active
       ? this.variant() === 'solid'
         ? 'text-[var(--color-primary-foreground)]'
@@ -217,7 +195,7 @@ export class TabsComponent {
   `,
   styles: `
     .panel {
-      animation: tab-panel 220ms ease-out;
+      animation: tab-panel 280ms var(--motion-out);
     }
     @keyframes tab-panel {
       from {

@@ -14,6 +14,7 @@ import { containsTarget } from '../../shared/overlay-container';
 import { onDocumentClick } from '../../shared/outside-click';
 import { overlayLayer } from '../../shared/overlay-layer';
 import { OverlayPortalDirective } from '../../shared/overlay-portal.directive';
+import { growFrom, panelSize } from '../../shared/overlay-position';
 import { announceTrigger, focusableIn } from '../../shared/trigger';
 import { PANEL_ENTER, PANEL_FLOAT, PANEL_SURFACE } from '../../shared/panel-styles';
 
@@ -105,7 +106,7 @@ export class PopoverComponent {
   protected readonly panelClasses = computed(() => {
     const base =
       `fixed w-72 max-w-[calc(100vw-2rem)] p-4 ${PANEL_ENTER} ${PANEL_SURFACE} ${PANEL_FLOAT}`;
-    return [base, this.ready() ? 'opacity-100' : 'opacity-0 -translate-y-1'].join(' ');
+    return [base, this.ready() ? 'opacity-100' : 'opacity-0 scale-95'].join(' ');
   });
 
   toggle() {
@@ -147,7 +148,7 @@ export class PopoverComponent {
     if (!panel || !this.open()) return;
 
     const host = this.el.nativeElement.getBoundingClientRect();
-    const rect = panel.getBoundingClientRect();
+    const rect = panelSize(panel);
     const vw = window.innerWidth;
     const vh = window.innerHeight;
 
@@ -223,6 +224,7 @@ export class PopoverComponent {
     // Fijar a los bordes del viewport (respeta solo los límites de la pantalla).
     this.panelTop.set(clamp(top, MARGIN, vh - rect.height - MARGIN));
     this.panelLeft.set(clamp(left, MARGIN, vw - rect.width - MARGIN));
+    growFrom(panel, host, { top: this.panelTop(), left: this.panelLeft() });
     this.ready.set(true);
   }
 

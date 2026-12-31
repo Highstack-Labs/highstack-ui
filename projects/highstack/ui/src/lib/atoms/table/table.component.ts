@@ -153,10 +153,10 @@ export class TableComponent {
   protected readonly skeletonRows = [0, 1, 2, 3, 4];
 
   // `relative`: ancla el texto oculto, que si no alargaría la página entera.
-  protected readonly surfaceClasses = `ui-scroll relative w-full overflow-x-auto rounded-2xl ${PANEL_SURFACE} ${CONTROL_FOCUS}`;
+  protected readonly surfaceClasses = `ui-scroll relative w-full overflow-x-auto rounded-xl ${PANEL_SURFACE} ${CONTROL_FOCUS}`;
   protected readonly detailRowClasses =
     'bg-[color-mix(in_oklab,oklch(0.55_0.07_286)_4%,transparent)]';
-  protected readonly toggleClasses = `flex size-7 cursor-pointer items-center justify-center rounded-lg text-[var(--color-muted-foreground)] transition-colors hover:text-[var(--color-foreground)] ${CONTROL_FOCUS}`;
+  protected readonly toggleClasses = `flex size-7 cursor-pointer items-center justify-center rounded-md text-[var(--color-muted-foreground)] transition-colors hover:text-[var(--color-foreground)] ${CONTROL_FOCUS}`;
   protected readonly rowClasses = `border-t-[length:var(--hairline,1px)] transition-colors ${PANEL_DIVIDER}`;
 
   // --- Densidad (tamaño) ---

@@ -1,8 +1,9 @@
-import { Component, computed, forwardRef, input, signal } from '@angular/core';
+import { Component, ElementRef, computed, forwardRef, input, signal, viewChild } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { addMonths, isValidIso, monthLabel, today } from '../calendar/date-utils';
 import { InputComponent } from '../input/input.component';
 import { CONTROL_FOCUS, CONTROL_PIECE } from '../../shared/field-styles';
+import { slideOnChange } from '../../shared/motion';
 import { OverlayPortalDirective } from '../../shared/overlay-portal.directive';
 import { PANEL_ITEM_HOVER, PANEL_ROUND_KEY } from '../../shared/panel-styles';
 import { PickerBase } from '../../shared/picker-base';
@@ -83,6 +84,17 @@ export class MonthPickerComponent extends PickerBase {
       ? String(this.year())
       : `${this.firstYear()} – ${this.firstYear() + YEARS - 1}`,
   );
+
+  private readonly cellsRef = viewChild<ElementRef<HTMLElement>>('cells');
+
+  constructor() {
+    super();
+    const period = computed(() => (this.view() === 'months' ? this.year() : this.firstYear()));
+    slideOnChange(period, () => {
+      const cells = this.cellsRef();
+      return cells ? [cells.nativeElement] : [];
+    });
+  }
 
   protected readonly rows = computed(() => {
     const cells = this.view() === 'months' ? this.monthCells() : this.yearCells();
@@ -204,11 +216,11 @@ export class MonthPickerComponent extends PickerBase {
   );
   protected readonly headingClasses = computed(
     () =>
-      `flex cursor-pointer items-center gap-1 px-2.5 font-semibold tabular-nums ${this.small() ? 'h-7 rounded-lg text-xs' : 'h-8 rounded-[10px] text-sm'} ${PANEL_ITEM_HOVER} ${CONTROL_FOCUS}`,
+      `flex cursor-pointer items-center gap-1 px-2.5 font-semibold tabular-nums ${this.small() ? 'h-7 rounded-md text-xs' : 'h-8 rounded-lg text-sm'} ${PANEL_ITEM_HOVER} ${CONTROL_FOCUS}`,
   );
 
   protected cellClasses(cell: PeriodCell): string {
-    const base = `w-full ${this.small() ? 'h-8 rounded-lg text-xs' : 'h-10 rounded-[10px] text-sm'} capitalize transition-colors ${CONTROL_FOCUS}`;
+    const base = `w-full ${this.small() ? 'h-8 rounded-md text-xs' : 'h-10 rounded-lg text-sm'} capitalize transition-colors ${CONTROL_FOCUS}`;
     // El actual lleva un punto, igual que hoy en el calendario.
     const mark = cell.current
       ? `relative after:absolute after:left-1/2 after:-translate-x-1/2 after:rounded-full after:bg-current ${this.small() ? 'after:bottom-0.5 after:size-[3px]' : 'after:bottom-1 after:size-1'}`
