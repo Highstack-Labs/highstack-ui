@@ -102,7 +102,7 @@ O manual:
 
 - Clases de tema: `theme-indigo | theme-teal | theme-violet | theme-rose | theme-orange | theme-cyan | theme-lavender` (sin clase = default/zinc).
 - Modo oscuro: clase `dark`. Combinable con cualquier tema.
-- Tokens principales (redefinibles): `--color-background`, `--color-foreground`, `--color-primary`, `--color-primary-foreground`, `--color-secondary`, `--color-accent`, `--color-muted`, `--color-muted-foreground`, `--color-border`, `--color-input`, `--color-ring`, `--color-destructive`, `--radius`, `--hairline` (grosor de las líneas finas).
+- Tokens principales (redefinibles): `--color-background`, `--color-foreground`, `--color-primary`, `--color-primary-foreground`, `--color-secondary`, `--color-accent`, `--color-muted`, `--color-muted-foreground`, `--color-border`, `--color-input`, `--color-ring`, `--color-destructive`, `--radius` (def. `0.625rem`), `--hairline` (grosor de las líneas finas), y las curvas `--motion-out`, `--motion-spring` y `--motion-slide`.
 
 ---
 
@@ -1487,6 +1487,7 @@ cols: TableColumn[] = [
 - **Phone Input: un número incompleto o demasiado largo llega igual a tu `value`.** El campo pinta el error al salir del foco, pero sigue publicando el E.164, así que si tu botón de envío solo comprueba "no está vacío", `+3499388394824` acaba en el back-end. Cierra el botón con `checkE164(value) === 'ok'`.
 - **Phone Input: con prefijos compartidos (`+1` → US/CA/PR, `+7` → RU/KZ) el valor siempre es correcto, pero la bandera puede no serlo.** Si el usuario eligió el país, su elección se respeta; un número que llega de fuera sin elección previa se muestra con el país principal (Estados Unidos, Rusia). Distinguirlos exige la metadata de operadoras que este componente evita a propósito.
 - **Un select / combobox / datepicker / date range picker / month picker / date time picker / timepicker / phone input / dropdown / popover dentro de un modal o un drawer se ve correctamente por encima, sin recortes.** No hay que hacer nada: sus paneles se montan en un contenedor `[data-ui-overlay-root]` a nivel de `<body>`. Si necesitas cambiar las capas, redefine los tokens `--z-modal` (1000), `--z-overlay` (1100) y `--z-toast` (1200) — no pongas `z-index` a mano en los componentes.
+- **Una prueba en un navegador real encuentra el panel después de cerrarlo** → los paneles flotantes tardan hasta 200 ms en desaparecer, mientras se animan al salir. Espera a que desaparezcan en lugar de comprobarlo al instante. Con «reducir movimiento» se cierran enseguida.
 - **Radio/Select/Tabs/Dropdown/Accordion/Breadcrumb** son **compositional**: el contenedor (`ui-*-group`/`ui-*`) y los items deben importarse AMBOS y usarse juntos (los items se inyectan del padre por DI).
 
 ---

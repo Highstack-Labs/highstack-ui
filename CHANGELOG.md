@@ -14,6 +14,7 @@ Solo cambia cómo se mueve: la API es la misma. Con «reducir movimiento» nada 
 - **Calendar, Date Range Picker y Month Picker:** el contenido se desliza hacia el lado al que avanzas.
 - **Lo que aparece y desaparece:** etiquetas, archivos, avisos, mensajes del chat, ramas del árbol, submenús del sidebar, detalle de las filas y pasos del stepper.
 - **Clases `ui-motion-*` y variables `--motion-*`** en `styles.css`, para animar lo tuyo igual.
+- **Si tienes pruebas en un navegador real:** los paneles flotantes tardan hasta 200 ms en desaparecer al cerrarse. Espera a que desaparezcan en lugar de comprobarlo al instante.
 
 ## 2.3.0
 
