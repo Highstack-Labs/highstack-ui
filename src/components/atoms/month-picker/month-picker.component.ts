@@ -1,8 +1,9 @@
-import { Component, computed, forwardRef, input, signal } from '@angular/core';
+import { Component, ElementRef, computed, forwardRef, input, signal, viewChild } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { addMonths, isValidIso, monthLabel, today } from '../calendar/date-utils';
 import { InputComponent } from '../input/input.component';
 import { CONTROL_FOCUS, CONTROL_PIECE } from '../../shared/field-styles';
+import { slideOnChange } from '../../shared/motion';
 import { OverlayPortalDirective } from '../../shared/overlay-portal.directive';
 import { PANEL_ITEM_HOVER, PANEL_ROUND_KEY } from '../../shared/panel-styles';
 import { PickerBase } from '../../shared/picker-base';
@@ -83,6 +84,17 @@ export class MonthPickerComponent extends PickerBase {
       ? String(this.year())
       : `${this.firstYear()} – ${this.firstYear() + YEARS - 1}`,
   );
+
+  private readonly cellsRef = viewChild<ElementRef<HTMLElement>>('cells');
+
+  constructor() {
+    super();
+    const period = computed(() => (this.view() === 'months' ? this.year() : this.firstYear()));
+    slideOnChange(period, () => {
+      const cells = this.cellsRef();
+      return cells ? [cells.nativeElement] : [];
+    });
+  }
 
   protected readonly rows = computed(() => {
     const cells = this.view() === 'months' ? this.monthCells() : this.yearCells();

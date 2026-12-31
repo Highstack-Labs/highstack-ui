@@ -47,7 +47,8 @@ describe('PopoverComponent placement', () => {
     panelRect: DOMRect,
   ) {
     vi.spyOn(fixture.nativeElement, 'getBoundingClientRect').mockReturnValue(host);
-    vi.spyOn(panel, 'getBoundingClientRect').mockReturnValue(panelRect);
+    vi.spyOn(panel, 'offsetWidth', 'get').mockReturnValue(panelRect.width);
+    vi.spyOn(panel, 'offsetHeight', 'get').mockReturnValue(panelRect.height);
   }
 
   it('monta el panel en el contenedor de overlays, fuera del host', () => {

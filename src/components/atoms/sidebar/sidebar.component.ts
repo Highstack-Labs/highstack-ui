@@ -91,7 +91,7 @@ export class SidebarComponent {
       this.variant() === 'floating'
         ? `m-2.5 rounded-[14px] ${PANEL_SURFACE}`
         : `border-r-[length:var(--hairline,1px)] bg-[var(--color-background)] text-[var(--color-foreground)] ${PANEL_DIVIDER}`;
-    return `flex shrink-0 flex-col overflow-hidden transition-[width] duration-200 ease-out motion-reduce:transition-none ${this.compact() ? 'w-16' : 'w-60'} ${surface}`;
+    return `flex shrink-0 flex-col overflow-hidden transition-[width] duration-300 ease-(--motion-out) motion-reduce:transition-none ${this.compact() ? 'w-16' : 'w-60'} ${surface}`;
   });
   protected readonly toggleClasses = `flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-[var(--color-muted-foreground)] transition-colors hover:text-[var(--color-foreground)] ${ITEM_HOVER} ${CONTROL_FOCUS}`;
 }

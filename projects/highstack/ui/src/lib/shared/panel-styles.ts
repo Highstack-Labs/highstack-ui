@@ -25,11 +25,16 @@ export const FLOAT_SHADOW =
 export const PANEL_FLOAT = `[--panel-lift:10%] rounded-xl ${FLOAT_SHADOW}`;
 
 /**
- * Entrada de los paneles pequeños: aparecen y bajan hasta su sitio. Los que se miden antes de
- * colocarse esperan con `opacity-0 -translate-y-1`, y al quitarlo hacen este mismo recorrido.
+ * Entrada de los paneles pequeños: crecen desde su disparador (`growFrom` pone el origen). Los que se
+ * miden antes de colocarse esperan con `opacity-0 scale-95`, y al quitarlo hacen este mismo recorrido.
+ * La salida la pone `uiOverlayPortal`.
  */
 export const PANEL_ENTER =
-  'transition-[opacity,translate] duration-150 ease-out starting:opacity-0 starting:-translate-y-1 motion-reduce:transition-none';
+  'transition-[opacity,scale] duration-200 ease-(--motion-spring) starting:opacity-0 starting:scale-95 motion-reduce:transition-none';
+
+/** Igual, para el que no se crea al abrir y se oculta con `hidden`: así también se ve su salida. */
+export const PANEL_ENTER_KEPT =
+  'transition-[opacity,scale,display] transition-discrete duration-200 ease-(--motion-spring) motion-reduce:transition-none';
 
 /** Modal y drawer: más redondos. */
 export const PANEL_SHEET = `[--panel-lift:8%] rounded-[18px] ${FLOAT_SHADOW}`;

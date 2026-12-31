@@ -30,6 +30,9 @@
 /* Barra de scroll: la clase `ui-scroll`. */
 @import './scroll.css';
 
+/* Curvas y animaciones compartidas: las clases `ui-motion-*`. */
+@import './motion.css';
+
 /*
  * Autofill del navegador.
  *

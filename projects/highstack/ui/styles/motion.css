@@ -1,0 +1,131 @@
+/*
+ * Movimiento del kit. Todo lo que se anima usa estas curvas y tiempos, para sentirse como una pieza.
+ *
+ *   --motion-out     llega rápido y frena: lo que se desliza o se despliega
+ *   --motion-spring  se pasa un poco y vuelve: lo pequeño que aparece o responde al dedo
+ *   --motion-slide   el indicador que viaja entre opciones
+ *
+ * Salir dura menos que entrar. Con «reducir movimiento», nada se desplaza ni crece.
+ */
+:root {
+  --motion-out: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --motion-spring: cubic-bezier(0.3, 1.5, 0.5, 1);
+  --motion-slide: cubic-bezier(0.3, 1.15, 0.4, 1);
+}
+
+/* Aparece subiendo: un aviso, un mensaje, el detalle de una fila. */
+.ui-motion-rise {
+  animation: ui-motion-rise 280ms var(--motion-out) backwards;
+}
+/* Aparece sin moverse: contenido cuya caja no controla el kit. */
+.ui-motion-fade {
+  animation: ui-motion-fade 240ms ease-out backwards;
+}
+/* Aparece con un rebote: contadores, etiquetas, palomitas. */
+.ui-motion-pop {
+  animation: ui-motion-pop 320ms var(--motion-spring) backwards;
+}
+.ui-motion-pop-out {
+  animation: ui-motion-pop-out 130ms ease-in forwards;
+}
+/* El error debajo de un campo: entra desde la derecha, como el que va dentro. */
+.ui-motion-error {
+  animation: ui-motion-error 320ms var(--motion-out) backwards;
+}
+/* Un trazo que se dibuja. El elemento lleva pathLength="1". */
+.ui-motion-draw {
+  animation: ui-motion-draw 260ms 60ms ease-out backwards;
+}
+/* Una fila que se quita: se va hacia un lado y las demás ocupan su sitio. */
+.ui-motion-row-out {
+  overflow: hidden;
+  pointer-events: none;
+  interpolate-size: allow-keywords;
+  animation: ui-motion-row-out 220ms ease-in-out forwards;
+}
+/* Los paneles flotantes al cerrarse. Los pone `uiOverlayPortal`. */
+.ui-motion-panel-out {
+  animation: ui-motion-panel-out 130ms ease-in forwards;
+}
+.ui-motion-fade-out {
+  animation: ui-motion-fade-out 150ms ease-in forwards;
+}
+
+@keyframes ui-motion-rise {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+@keyframes ui-motion-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ui-motion-pop {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+}
+@keyframes ui-motion-pop-out {
+  to {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+@keyframes ui-motion-error {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+    translate: 12px;
+  }
+}
+@keyframes ui-motion-draw {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes ui-motion-row-out {
+  50% {
+    opacity: 0;
+    translate: 16px;
+  }
+  to {
+    height: 0;
+    margin-block: 0;
+    padding-block: 0;
+    opacity: 0;
+    translate: 16px;
+  }
+}
+@keyframes ui-motion-panel-out {
+  to {
+    opacity: 0;
+    scale: 0.97;
+  }
+}
+@keyframes ui-motion-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-motion-rise,
+  .ui-motion-fade,
+  .ui-motion-pop,
+  .ui-motion-pop-out,
+  .ui-motion-error,
+  .ui-motion-draw,
+  .ui-motion-row-out,
+  .ui-motion-panel-out,
+  .ui-motion-fade-out {
+    animation: none;
+  }
+}

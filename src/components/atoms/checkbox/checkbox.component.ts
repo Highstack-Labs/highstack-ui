@@ -98,7 +98,7 @@ export class CheckboxComponent implements ControlValueAccessor {
   protected readonly pieceClasses = computed(() => {
     const on = this.checked() || this.indeterminate();
     return [
-      'absolute -inset-[var(--hairline,1px)] flex items-center justify-center transition-[opacity,scale] duration-150 ease-out motion-reduce:transition-none',
+      'absolute -inset-[var(--hairline,1px)] flex items-center justify-center transition-[opacity,scale] duration-200 ease-(--motion-spring) motion-reduce:transition-none',
       CONTROL_PIECE,
       this.size() === 'sm' ? 'rounded-[5px]' : 'rounded-md',
       on ? 'scale-100 opacity-100' : 'scale-60 opacity-0',

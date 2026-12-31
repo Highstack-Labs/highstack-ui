@@ -63,14 +63,20 @@ export class SwitchComponent implements ControlValueAccessor {
       : sm
         ? 'left-[calc(100%-19px)]'
         : 'left-[calc(100%-24px)]';
+    // Al pulsarlo se estira hacia el lado al que va a moverse.
+    const pressed = this.isDisabled()
+      ? ''
+      : sm
+        ? `group-active/switch:w-5 ${this.checked() ? 'group-active/switch:left-[calc(100%-22px)]' : ''}`
+        : `group-active/switch:w-[26px] ${this.checked() ? 'group-active/switch:left-[calc(100%-28px)]' : ''}`;
     const base =
-      'absolute top-1/2 -translate-y-1/2 rounded-full transition-[left,background-color] duration-200 ease-out motion-reduce:transition-none';
+      'absolute top-1/2 -translate-y-1/2 rounded-full transition-[left,width,background-color] duration-250 ease-(--motion-spring) motion-reduce:transition-none';
     // En oscuro, apagada va en gris: en blanco llamaría más la atención que encendida.
     // Encendida toma el color de contraste del tema: con primarios claros, el blanco se perdería.
     const state = this.checked()
       ? 'bg-[var(--color-primary-foreground)]'
       : 'bg-white in-[.dark]:bg-[oklch(0.7_0.01_286)]';
-    return [base, dims, position, state].join(' ');
+    return [base, dims, position, pressed, state].join(' ');
   });
 
   // --- ControlValueAccessor ---

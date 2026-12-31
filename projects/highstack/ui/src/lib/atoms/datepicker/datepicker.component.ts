@@ -19,7 +19,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { CalendarComponent } from '../calendar/calendar.component';
 import { InputComponent } from '../input/input.component';
 import { formatForDisplay, isValidIso, parseLocalized } from '../calendar/date-utils';
-import { positionOverlay } from '../../shared/overlay-position';
+import { growFrom, panelSize, positionOverlay } from '../../shared/overlay-position';
 import { containsTarget } from '../../shared/overlay-container';
 import { onDocumentClick } from '../../shared/outside-click';
 import { OverlayPortalDirective } from '../../shared/overlay-portal.directive';
@@ -318,16 +318,16 @@ export class DatepickerComponent implements ControlValueAccessor {
     // Se ancla a la caja del campo y no al botón, que es más bajo: así el panel no pisa el borde.
     const field = trigger.closest('ui-input')?.querySelector('input')?.parentElement ?? trigger;
     const t = field.getBoundingClientRect();
-    const p = panel.getBoundingClientRect();
     const placement = positionOverlay(
       { top: t.top, left: t.left, width: t.width, height: t.height },
-      { width: p.width, height: p.height },
+      panelSize(panel),
       { width: window.innerWidth, height: window.innerHeight },
       'end',
     );
 
     this.panelTop.set(placement.top);
     this.panelLeft.set(placement.left);
+    growFrom(panel, t, placement);
   }
 
   @HostListener('window:resize')

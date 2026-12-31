@@ -1,5 +1,20 @@
 # Cambios
 
+## 2.4.0
+
+### Animaciones en todo el kit, con el mismo lenguaje
+
+Solo cambia cómo se mueve: la API es la misma. Con «reducir movimiento» nada se desplaza ni crece.
+
+- **Paneles flotantes** (Select, Dropdown, Popover, Combobox y los selectores de fecha, hora, mes, color y teléfono): crecen desde el campo o botón que los abre, y ahora también se animan al cerrarse.
+- **Modal y Drawer:** entran con más vida y salen más rápido.
+- **Segmented:** la opción elegida se desliza, como en Tabs.
+- **Controles:** la palomita del checkbox se dibuja, el radio rebota, el switch se estira al pulsarlo, el botón se hunde, el tirador del slider crece al agarrarlo y las estrellas saltan al calificar.
+- **Errores debajo del campo:** entran deslizándose, a juego con los que van dentro.
+- **Calendar, Date Range Picker y Month Picker:** el contenido se desliza hacia el lado al que avanzas.
+- **Lo que aparece y desaparece:** etiquetas, archivos, avisos, mensajes del chat, ramas del árbol, submenús del sidebar, detalle de las filas y pasos del stepper.
+- **Clases `ui-motion-*` y variables `--motion-*`** en `styles.css`, para animar lo tuyo igual.
+
 ## 2.3.0
 
 ### Error dentro del campo

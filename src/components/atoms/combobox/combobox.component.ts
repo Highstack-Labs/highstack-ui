@@ -21,7 +21,7 @@ import { SpinnerComponent } from '../loading/loading.component';
 import { CONTROL_FOCUS, FIELD_EDGE, FIELD_WELL } from '../../shared/field-styles';
 import { containsTarget } from '../../shared/overlay-container';
 import { OverlayPortalDirective } from '../../shared/overlay-portal.directive';
-import { positionOverlay } from '../../shared/overlay-position';
+import { growFrom, panelSize, positionOverlay } from '../../shared/overlay-position';
 import { trackOverlay, visibleBottom } from '../../shared/overlay-track';
 import {
   PANEL_ENTER,
@@ -314,12 +314,13 @@ export class ComboboxComponent<
 
     panel.style.width = `${field.width}px`;
     panel.style.maxHeight = `${Math.max(96, Math.min(MAX_HEIGHT, room))}px`;
-    const { top, left } = positionOverlay(field, panel.getBoundingClientRect(), {
+    const { top, left } = positionOverlay(field, panelSize(panel), {
       width: window.innerWidth,
       height: bottom,
     });
     panel.style.top = `${top}px`;
     panel.style.left = `${left}px`;
+    growFrom(panel, field, { top, left });
   }
 
   private show() {

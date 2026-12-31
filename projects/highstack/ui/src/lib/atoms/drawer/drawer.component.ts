@@ -108,7 +108,7 @@ export class DrawerComponent {
 
   protected readonly panelClasses = computed(() => {
     const side = this.side();
-    const base = `relative flex flex-col gap-5 py-5 transition-transform duration-300 ease-out motion-reduce:transition-none ${PANEL_SURFACE} ${PANEL_SHEET}`;
+    const base = `relative flex flex-col gap-5 py-5 transition-transform motion-reduce:transition-none ${PANEL_SURFACE} ${PANEL_SHEET}`;
 
     // Posición. El panel flota: la separación del borde es el `p-2` del contenedor.
     const sideMap: Record<DrawerSide, string> = {
@@ -142,7 +142,9 @@ export class DrawerComponent {
       top: '-translate-y-[calc(100%+0.5rem)]',
       bottom: 'translate-y-[calc(100%+0.5rem)]',
     };
-    const anim = this.shown() ? 'translate-x-0 translate-y-0' : closedMap[side];
+    const anim = this.shown()
+      ? 'translate-x-0 translate-y-0 duration-[420ms] ease-(--motion-out)'
+      : `${closedMap[side]} duration-250 ease-in`;
 
     return [base, sideMap[side], sizeClass, anim].join(' ');
   });
@@ -187,7 +189,7 @@ export class DrawerComponent {
     this.closed.emit();
     this.previousActive?.focus?.();
 
-    // Debe coincidir con duration-300.
+    // No menos que las transiciones de salida.
     setTimeout(() => this.visible.set(false), 300);
   }
 

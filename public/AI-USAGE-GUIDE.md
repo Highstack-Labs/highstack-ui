@@ -172,6 +172,18 @@ Usar los componentes no basta: la pantalla entera tiene que verse **minimalista 
 - Verde, ámbar, rojo y azul solo para estados, siempre con una palabra al lado. Lo normal va en `variant="plain"`.
 - **Sin degradados, brillos ni relieve.** Lo que se apoya en la página lleva borde y no sombra. Solo lo que flota (menús, avisos, ventanas) lleva sombra, y ya la trae.
 
+**Movimiento.** Los componentes ya traen sus animaciones: no les pongas otras encima. En lo que hagas a mano, usa estas clases, que vienen en `styles.css` y respetan «reducir movimiento»:
+
+| Clase | Para qué |
+|---|---|
+| `ui-motion-rise` | Un mensaje, un aviso o el detalle de una fila que aparece. |
+| `ui-motion-pop` | Algo pequeño que confirma: un contador, una etiqueta, una palomita. |
+| `ui-motion-error` | El error debajo de un campo. |
+| `ui-motion-fade` | Contenido que cambia de golpe y no debe moverse. |
+
+- Para una transición propia, las curvas son `var(--motion-out)` (deslizar o desplegar), `var(--motion-spring)` (algo pequeño que aparece) y `var(--motion-slide)` (un indicador que viaja).
+- Entrar dura menos de medio segundo, y salir, menos que entrar. Nada se anima en bucle, salvo una carga.
+
 **Composición**
 
 - Orden de cada pantalla: título y acción principal, lo más importante, y después el detalle.

@@ -55,7 +55,7 @@ export type SelectionBarSize = 'sm' | 'md';
   `,
   styles: `
     .bar {
-      animation: selection-bar 180ms ease-out;
+      animation: selection-bar 280ms var(--motion-out);
     }
     @keyframes selection-bar {
       from {

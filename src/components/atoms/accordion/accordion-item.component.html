@@ -12,7 +12,7 @@
       <ui-icon
         [icon]="iconChevronDown"
         size="14"
-        class="transition-transform duration-200 motion-reduce:transition-none"
+        class="transition-transform duration-300 ease-(--motion-spring) motion-reduce:transition-none"
         [class.rotate-180]="open()"
       />
     </span>
@@ -22,7 +22,7 @@
 <div
   [id]="contentId"
   role="region"
-  class="grid transition-[grid-template-rows,opacity,visibility] duration-200 ease-out motion-reduce:transition-none"
+  class="grid transition-[grid-template-rows,opacity,visibility] duration-300 ease-(--motion-out) motion-reduce:transition-none"
   [class.grid-rows-[1fr]]="open()"
   [class.grid-rows-[0fr]]="!open()"
   [class.opacity-100]="open()"
