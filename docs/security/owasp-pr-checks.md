@@ -8,7 +8,7 @@ One row per pull request, most recent on top, added by the `owasp-top-10` skill 
 
 | Date | PR | Branch | Verdict | Categories | Open findings |
 |------|----|--------|---------|------------|---------------|
-| 2026-12-31 | #23 | feat/squarer-corners | PASS | none | none |
+| 2026-12-31 | #23 | feat/squarer-corners | PASS | A05 | none |
 | 2026-12-28 | #19 | feat/scheduler-resources | PASS | A05, A06 | none |
 | 2026-12-28 | #17 | feat/entry-points | PASS | none | none |
 | 2026-12-28 | #15 | fix/no-tailwind-reset | PASS | none | none |

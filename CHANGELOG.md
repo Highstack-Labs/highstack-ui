@@ -2,6 +2,12 @@
 
 ## 2.3.0
 
+### Error dentro del campo
+
+- **`errorPlacement="inside"`** en `ui-input`, `ui-mask-input`, `ui-number-input` y `ui-textarea`: el mensaje aparece dentro de la caja, con una animación, y el campo no cambia de alto. La ayuda (`hint`) sigue debajo. Por defecto, el error se queda debajo, como hasta ahora.
+- Si el mensaje no cabe, se corta y se lee entero en un tooltip al enfocar el campo o pasar el ratón. Con movimiento reducido, aparece sin animación.
+- **`uiTooltip`:** si el texto cambia con el tooltip abierto, se actualiza; si se queda vacío, se cierra.
+
 ### Esquinas un poco más cuadradas
 
 Solo cambia el aspecto: la API es la misma.

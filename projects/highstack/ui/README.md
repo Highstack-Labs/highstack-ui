@@ -178,6 +178,12 @@ Mismo contrato en Input, Textarea, Select, Combobox, Datepicker, Checkbox, Segme
 
 El mensaje se renderiza debajo del control (en Radio, debajo del grupo). Con Reactive Forms no hay cableado automático: pasa tú `[error]` o `[invalid]`/`[touched]`.
 
+En Input, Mask Input, Number Input y Textarea, `errorPlacement="inside"` lo pone **dentro del campo**, con una animación y sin cambiar su alto; el `hint` sigue debajo. Va mejor con mensajes cortos: los largos se cortan y se leen enteros en un tooltip al enfocar.
+
+```html
+<ui-input label="Correo" errorPlacement="inside" error="Correo no válido" />
+```
+
 ## Componentes
 
 ### `<ui-button>`
@@ -212,6 +218,7 @@ El mensaje se renderiza debajo del control (en Radio, debajo del grupo). Con Rea
 | `type`           | `'text' \| 'email' \| 'password' \| 'number' \| 'search' \| 'tel' \| 'url'` | `'text'` |
 | `size`           | `'sm' \| 'md' \| 'lg'`                                                  | `'md'`   |
 | `label`, `hint`, `error`, `placeholder`, `name`, `id` | `string`                           | `''`     |
+| `errorPlacement` | `'below' \| 'inside'` (error debajo o dentro del campo)                   | `'below'` |
 | `disabled`, `readonly`, `required`                    | `boolean`                          | `false`  |
 | `passwordToggle` | `boolean` (ojito para `type="password"`)                                  | `true`   |
 | `inputMode`, `autocomplete` | `string`: teclado del móvil y autocompletado del navegador    | `''`     |

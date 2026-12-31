@@ -67,6 +67,7 @@ export class TextareaPage implements AfterViewInit {
 />`;
 
   readonly statesCode = `<ui-textarea label="Error" [error]="'Este campo es obligatorio'" />
+<ui-textarea label="Error dentro" errorPlacement="inside" error="Cuéntanos un poco más" />
 <ui-textarea label="Deshabilitado" [disabled]="true" value="No editable" />
 <ui-textarea label="Solo lectura" [readonly]="true" value="Solo lectura" />`;
 
@@ -84,6 +85,7 @@ form = form(this.model, (path) => {
   protected readonly apiRows: ApiRow[] = [
     ['value', 'string (model)', "''"],
     ['label / hint / error / placeholder', 'string', '—'],
+    ['errorPlacement', "'below' | 'inside': debajo o dentro del campo", "'below'"],
     ['rows', 'number', '4'],
     ['autoGrow', 'boolean', 'false'],
     ['disabled / readonly / required', 'boolean', 'false'],

@@ -39,6 +39,7 @@
         <app-demo-block tray id="states" title="Estados" [code]="statesCode" class="block scroll-mt-20">
           <div class="w-full max-w-md space-y-4">
             <ui-textarea label="Error" error="Este campo es obligatorio" value="texto inválido" />
+            <ui-textarea label="Error dentro" errorPlacement="inside" error="Cuéntanos un poco más" />
             <ui-textarea label="Deshabilitado" [disabled]="true" value="No editable" />
             <ui-textarea label="Solo lectura" [readonly]="true" value="Contenido de solo lectura" />
           </div>

@@ -7,6 +7,7 @@ import {
   OnDestroy,
   Renderer2,
   booleanAttribute,
+  effect,
   numberAttribute,
   DOCUMENT,
 } from '@angular/core';
@@ -88,6 +89,19 @@ export class TooltipDirective implements OnDestroy {
   @HostListener('document:keydown.escape')
   protected onEscape() {
     this.hide();
+  }
+
+  constructor() {
+    // Si el texto cambia con el tooltip abierto, se actualiza; si se queda vacío, se cierra.
+    effect(() => {
+      const text = this.disabled() ? '' : this.text();
+      const label = this.tooltipEl?.firstChild;
+      if (!label) return;
+      if (!text) return this.hide();
+      if (label.textContent === text) return;
+      label.textContent = text;
+      this.position();
+    });
   }
 
   private scheduleShow() {

@@ -3,6 +3,7 @@ import { PageHeaderComponent } from '../../../shared/page-header/page-header.com
 import { ReactiveFormsModule, FormControl, FormGroup, Validators } from '@angular/forms';
 import { form, required, email, minLength, FormField } from '@angular/forms/signals';
 
+import { ButtonComponent } from '../../../../components/atoms/button/button.component';
 import { InputComponent } from '../../../../components/atoms/input/input.component';
 import { DemoBlockComponent } from '../../../shared/demo-block/demo-block.component';
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
@@ -14,6 +15,7 @@ import { iconCheck, iconSearch } from '../../../../components/atoms/icon/icons';
 @Component({
   selector: 'app-input-page',
   imports: [
+    ButtonComponent,
     IconComponent,
     ApiTableComponent,
     PageHeaderComponent,
@@ -34,6 +36,10 @@ export class InputPage implements AfterViewInit {
 
   // --- Demo two-way simple ---
   readonly demoValue = signal('');
+
+  // --- Demo del error dentro ---
+  readonly failing = signal(true);
+  readonly insideEmail = signal('correo@');
 
   // --- Demo Signal Forms ---
   readonly signalModel = signal({ email: '', password: '' });
@@ -63,6 +69,7 @@ export class InputPage implements AfterViewInit {
     { id: 'icons', label: 'Con íconos' },
     { id: 'sizes', label: 'Tamaños' },
     { id: 'states', label: 'Estados' },
+    { id: 'error-inside', label: 'Error dentro del campo' },
     { id: 'password', label: 'Contraseña' },
     { id: 'signal-forms', label: 'Signal Forms' },
     { id: 'reactive-forms', label: 'Reactive Forms' },
@@ -105,6 +112,22 @@ export class InputPage implements AfterViewInit {
   readonly statesCode = `<ui-input label="Error" [error]="'Este campo es obligatorio'" />
 <ui-input label="Deshabilitado" [disabled]="true" value="No editable" />
 <ui-input label="Solo lectura" [readonly]="true" value="Solo lectura" />`;
+
+  readonly errorInsideCode = `<ui-input
+  label="Correo"
+  errorPlacement="inside"
+  [error]="fallo() ? 'Correo no válido' : ''"
+  [(value)]="correo"
+/>
+
+<!-- La ayuda sigue debajo, junto con el error -->
+<ui-input
+  label="Contraseña"
+  type="password"
+  errorPlacement="inside"
+  hint="Al menos 8 caracteres."
+  error="Muy corta"
+/>`;
 
   readonly passwordCode = `<!-- Con ojito (por defecto) -->
 <ui-input label="Contraseña" type="password" placeholder="••••••••" />
@@ -154,6 +177,7 @@ form = new FormGroup({
     ['label', 'string', '—'],
     ['hint', 'string', '—'],
     ['error', 'string', '—'],
+    ['errorPlacement', "'below' | 'inside': debajo o dentro del campo", "'below'"],
     ['disabled', 'boolean', 'false'],
     ['readonly', 'boolean', 'false'],
     ['required', 'boolean', 'false'],

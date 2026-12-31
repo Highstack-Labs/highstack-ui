@@ -1,7 +1,13 @@
-import { Component, booleanAttribute, computed, forwardRef, input, model, signal } from '@angular/core';
+import { Component, booleanAttribute, computed, forwardRef, input, model, signal, viewChild } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { LabelComponent } from '../label/label.component';
 import { FIELD_EDGE, FIELD_NO_ZOOM, FIELD_WELL } from '../../shared/field-styles';
+import {
+  ErrorPlacement,
+  FieldErrorComponent,
+  describedBy,
+} from '../../shared/field-error.component';
+import { TooltipDirective } from '../tooltip/tooltip.directive';
 import { IconComponent } from '../icon/icon.component';
 import { iconEye, iconEyeOff } from '../icon/icons';
 
@@ -26,7 +32,7 @@ let nextId = 0;
 @Component({
   selector: 'ui-input',
   templateUrl: './input.component.html',
-  imports: [IconComponent, LabelComponent],
+  imports: [FieldErrorComponent, IconComponent, LabelComponent, TooltipDirective],
   // El nombre va en el <input> de dentro: en el host, el lector de pantalla no lo leería.
   host: { class: 'block', '[attr.aria-label]': 'null' },
   providers: [
@@ -63,6 +69,8 @@ export class InputComponent implements ControlValueAccessor {
 
   /** Mensaje de error manual (tiene prioridad sobre los errors de Signal Forms). */
   readonly error = input<string>('');
+  /** Dónde se lee el error: debajo del campo o dentro de su caja. */
+  readonly errorPlacement = input<ErrorPlacement>('below');
   /** Estado de validación que cablea Signal Forms automáticamente. */
   readonly invalid = input(false, { transform: booleanAttribute });
   readonly touched = input(false, { transform: booleanAttribute });
@@ -94,9 +102,15 @@ export class InputComponent implements ControlValueAccessor {
     () => !!this.errorMessage() || (this.invalid() && this.touched()),
   );
 
-  /** Solo apunta a un `<p>` que realmente se renderiza (error con texto o hint). */
+  /** Solo apunta a textos que realmente se renderizan (error con texto o hint). */
   protected readonly describedById = computed(() =>
-    this.errorMessage() || this.hint() ? `${this.id()}-desc` : null,
+    describedBy(this.id(), this.errorPlacement(), this.errorMessage(), this.hint()),
+  );
+  protected readonly errorInside = computed(() => this.errorPlacement() === 'inside');
+  private readonly insideError = viewChild(FieldErrorComponent);
+  /** El mensaje entero, si dentro del campo no cabe. */
+  protected readonly errorTip = computed(() =>
+    this.insideError()?.clipped() ? this.errorMessage() : '',
   );
 
   protected readonly wrapperClasses = computed(() => {
@@ -107,7 +121,7 @@ export class InputComponent implements ControlValueAccessor {
       lg: 'h-10 px-3.5 gap-2 text-base rounded-xl',
     };
 
-    const base = `flex items-center transition-[color,background-color,border-color,opacity] ${FIELD_WELL}`;
+    const base = `relative flex items-center transition-[color,background-color,border-color,opacity] ${FIELD_WELL}`;
 
     const state = this.hasError()
       ? 'border-[var(--color-destructive)]'

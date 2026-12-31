@@ -13,6 +13,7 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FieldBase } from '../../shared/field-base';
+import { ErrorPlacement } from '../../shared/field-error.component';
 import { InputComponent } from '../input/input.component';
 import { applyMask, caretAfter, maskLength, parseMasked, unmask } from './mask';
 
@@ -44,6 +45,7 @@ let nextId = 0;
       [label]="label()"
       [hint]="hint()"
       [error]="message()"
+      [errorPlacement]="errorPlacement()"
       [size]="size()"
       [placeholder]="placeholder() || example()"
       [inputMode]="onlyDigits() ? 'numeric' : ''"
@@ -75,6 +77,8 @@ export class MaskInputComponent extends FieldBase<string> implements ControlValu
   /** Guarda el valor con sus separadores. */
   readonly keepMask = input(false, { transform: booleanAttribute });
   readonly placeholder = input<string>('');
+  /** Dónde se lee el error: debajo del campo o dentro de su caja. */
+  readonly errorPlacement = input<ErrorPlacement>('below');
   readonly autocomplete = input<string>('');
   /** Se muestra al salir del campo con la máscara a medias. Vacío para no mostrar nada. */
   readonly incompleteMessage = input<string>('Faltan caracteres');
