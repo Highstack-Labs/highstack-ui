@@ -22,7 +22,7 @@ const GAP = 10; // separación entre trigger y tooltip, con sitio para la flecha
 const MARGIN = 8; // margen mínimo al borde del viewport (px)
 const ARROW = { width: 18, height: 8, inset: 16 }; // inset: lo más cerca que llega a una esquina
 
-const BASE = `fixed w-max max-w-64 rounded-[10px] border-[length:var(--hairline,1px)] border-[var(--tip-line)] bg-[var(--tip)] px-2.5 py-1.5 text-xs leading-snug font-medium text-pretty pointer-events-none ${FLOAT_SHADOW}`;
+const BASE = `fixed w-max max-w-64 rounded-lg border-[length:var(--hairline,1px)] border-[var(--tip-line)] bg-[var(--tip)] px-2.5 py-1.5 text-xs leading-snug font-medium text-pretty pointer-events-none ${FLOAT_SHADOW}`;
 
 /** Cada estilo define los colores de la superficie; la flecha los reutiliza. */
 const VARIANT: Record<TooltipVariant, string> = {

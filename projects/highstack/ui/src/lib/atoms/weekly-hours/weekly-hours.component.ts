@@ -143,7 +143,7 @@ export class WeeklyHoursComponent extends FieldBase<WeeklyHours> implements Cont
   );
   protected readonly listClasses = computed(
     () =>
-      `overflow-hidden rounded-2xl ${PANEL_SURFACE} ${this.isDisabled() ? 'opacity-50' : ''} ${this.hasError() ? 'border-[var(--color-destructive)]' : ''}`,
+      `overflow-hidden rounded-xl ${PANEL_SURFACE} ${this.isDisabled() ? 'opacity-50' : ''} ${this.hasError() ? 'border-[var(--color-destructive)]' : ''}`,
   );
   protected readonly rowClasses = computed(
     () =>

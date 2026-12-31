@@ -82,7 +82,7 @@ export class TimepickerComponent implements ControlValueAccessor {
   protected readonly iconClock = iconClock;
 
   protected readonly panelClasses = `fixed outline-none ${PANEL_ENTER} ${PANEL_SURFACE} ${PANEL_FLOAT}`;
-  protected readonly doneClasses = `cursor-pointer rounded-lg px-3 py-1 text-xs font-medium ${CONTROL_PIECE} ${CONTROL_FOCUS}`;
+  protected readonly doneClasses = `cursor-pointer rounded-md px-3 py-1 text-xs font-medium ${CONTROL_PIECE} ${CONTROL_FOCUS}`;
 
   /** Hora en 24h: `'HH:mm'`, o `'HH:mm:ss'` con `showSeconds`. `''` si no hay. */
   readonly value = model<string>('');

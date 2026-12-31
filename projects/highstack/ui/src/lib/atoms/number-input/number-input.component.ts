@@ -163,9 +163,9 @@ export class NumberInputComponent implements ControlValueAccessor {
 
   protected readonly fieldClasses = computed(() => {
     const sizeMap: Record<NumberInputSize, string> = {
-      sm: 'h-8 pl-2.5 text-xs rounded-[10px]',
-      md: 'h-9 pl-3 text-sm rounded-xl',
-      lg: 'h-10 pl-3.5 text-base rounded-[14px]',
+      sm: 'h-8 pl-2.5 text-xs rounded-lg',
+      md: 'h-9 pl-3 text-sm rounded-[10px]',
+      lg: 'h-10 pl-3.5 text-base rounded-xl',
     };
     // `overflow-hidden`: el fondo de los botones sigue las esquinas del campo.
     const base = `flex items-center gap-1.5 overflow-hidden transition-[color,background-color,border-color,opacity] ${FIELD_WELL}`;

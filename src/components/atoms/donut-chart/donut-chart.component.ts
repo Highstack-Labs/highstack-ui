@@ -181,7 +181,7 @@ export class DonutChartComponent {
   protected readonly ringClasses =
     'size-full overflow-visible transition-[rotate,scale,opacity] duration-700 ease-[cubic-bezier(0.3,0.9,0.4,1)] starting:-rotate-90 starting:scale-95 starting:opacity-0 motion-reduce:transition-none';
   protected rowClasses(index: number): string {
-    return `-mx-2 flex items-center gap-2 rounded-lg px-2 py-1.5 transition-colors ${this.active() === index ? PANEL_ITEM_ACTIVE : ''}`;
+    return `-mx-2 flex items-center gap-2 rounded-md px-2 py-1.5 transition-colors ${this.active() === index ? PANEL_ITEM_ACTIVE : ''}`;
   }
   protected readonly valueClasses = computed(() => {
     const text = this.center().value.length > 7;

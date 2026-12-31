@@ -4,7 +4,7 @@
 
 @if (empty() && loading()) {
   <span role="status" class="sr-only">Cargando</span>
-  <ui-skeleton class="rounded-xl!" [height]="height() + 'px'" />
+  <ui-skeleton class="rounded-[10px]!" [height]="height() + 'px'" />
 } @else if (empty()) {
   <p
     class="ui-reset flex items-center justify-center text-sm text-[var(--color-muted-foreground)]"

@@ -48,8 +48,8 @@ export class DesignRulesPage implements AfterViewInit {
   protected readonly heights = HEIGHTS;
   protected readonly checklist = CHECKLIST;
 
-  protected readonly resting = `rounded-[18px] ${PANEL_SURFACE}`;
-  protected readonly floating = `rounded-2xl ${PANEL_SURFACE} ${FLOAT_SHADOW}`;
+  protected readonly resting = `rounded-[14px] ${PANEL_SURFACE}`;
+  protected readonly floating = `rounded-xl ${PANEL_SURFACE} ${FLOAT_SHADOW}`;
 
   protected readonly principles = [
     {

@@ -7,7 +7,7 @@ import { iconInbox } from '../icon/icons';
 export type EmptyStateSize = 'sm' | 'md' | 'lg';
 
 /** Tarjeta en miniatura. Al aparecer se despliega desde el centro, salvo con movimiento reducido. */
-const CARD = `absolute flex flex-col gap-[0.5em] rounded-[1em] p-[0.8em] transition-[translate,rotate] duration-500 ease-[cubic-bezier(0.3,1.15,0.4,1)] motion-reduce:transition-none ${PANEL_SURFACE}`;
+const CARD = `absolute flex flex-col gap-[0.5em] rounded-[0.8em] p-[0.8em] transition-[translate,rotate] duration-500 ease-[cubic-bezier(0.3,1.15,0.4,1)] motion-reduce:transition-none ${PANEL_SURFACE}`;
 const SIDE_CARD = `${CARD} top-[1em] h-[4.8em] w-[4.6em]`;
 
 /**

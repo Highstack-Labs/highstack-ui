@@ -50,7 +50,7 @@ export class AlertComponent {
 
   protected readonly hostClasses = computed(
     () =>
-      `flex items-start ${this.small() ? 'gap-2 rounded-[14px] py-1.5 pr-2 pl-2.5 text-xs' : 'gap-3 rounded-[18px] py-3 pr-3 pl-3.5 text-sm'} ${NOTICE_TONE[this.type()]} ${FINISH[this.variant()]}`,
+      `flex items-start ${this.small() ? 'gap-2 rounded-xl py-1.5 pr-2 pl-2.5 text-xs' : 'gap-3 rounded-[14px] py-3 pr-3 pl-3.5 text-sm'} ${NOTICE_TONE[this.type()]} ${FINISH[this.variant()]}`,
   );
 
   protected readonly bodyClasses = computed(() => {

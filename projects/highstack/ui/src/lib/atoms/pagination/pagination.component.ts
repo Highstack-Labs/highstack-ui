@@ -49,10 +49,10 @@ export class PaginationComponent {
 
   readonly disabled = input(false, { transform: booleanAttribute });
 
-  protected readonly arrowClasses = `inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[10px] disabled:pointer-events-none disabled:opacity-40 ${SEGMENT_KEY} ${CONTROL_FOCUS}`;
+  protected readonly arrowClasses = `inline-flex shrink-0 cursor-pointer items-center justify-center rounded-lg disabled:pointer-events-none disabled:opacity-40 ${SEGMENT_KEY} ${CONTROL_FOCUS}`;
 
   protected pageClasses(p: number): string {
-    const base = `inline-flex min-w-0 cursor-pointer items-center justify-center rounded-[10px] font-medium tabular-nums transition-colors ${CONTROL_FOCUS}`;
+    const base = `inline-flex min-w-0 cursor-pointer items-center justify-center rounded-lg font-medium tabular-nums transition-colors ${CONTROL_FOCUS}`;
     return p === this.page() ? `${base} ${CONTROL_PIECE}` : `${base} ${PANEL_ITEM_HOVER}`;
   }
 

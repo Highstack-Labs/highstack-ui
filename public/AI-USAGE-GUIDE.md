@@ -155,12 +155,12 @@ Usar los componentes no basta: la pantalla entera tiene que verse **minimalista 
 
 | Radio (px) | Pieza |
 |---|---|
-| 7 | Badge y casilla |
-| 10 | Opción de una lista; control pequeño |
-| 12 | Botón y campo |
-| 16 | Menú, calendario y tabla |
-| 18 | Tarjeta |
-| 22 | Ventana y panel lateral |
+| 6 | Badge y casilla |
+| 8 | Opción de una lista; control pequeño |
+| 10 | Botón y campo |
+| 12 | Menú, calendario y tabla |
+| 14 | Tarjeta |
+| 18 | Ventana y panel lateral |
 
 - Líneas: `var(--hairline) solid var(--color-border)`. Nunca más gruesas para destacar.
 - Alto de los controles, en px: `sm` 32, `md` 36, `lg` 40. En una misma fila, todos con el mismo `size`. Si la pantalla es densa, usa `size="sm"` en toda ella, no en piezas sueltas.

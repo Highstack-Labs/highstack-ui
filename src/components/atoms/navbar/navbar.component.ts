@@ -78,7 +78,7 @@ export class NavbarComponent {
   protected readonly hostClasses = computed(() => {
     const surface =
       this.variant() === 'floating'
-        ? `m-2.5 rounded-[18px] ${PANEL_SURFACE}`
+        ? `m-2.5 rounded-[14px] ${PANEL_SURFACE}`
         : `border-b-[length:var(--hairline,1px)] bg-[var(--color-background)] text-[var(--color-foreground)] ${PANEL_DIVIDER}`;
     const place = this.sticky()
       ? `sticky z-30 ${this.variant() === 'floating' ? 'top-2.5' : 'top-0'}`
@@ -137,6 +137,6 @@ export class NavbarItemComponent {
       ? `font-medium ${PANEL_ITEM_ACTIVE}`
       : 'text-[var(--color-muted-foreground)] hover:text-[var(--color-foreground)] hover:bg-[color-mix(in_oklab,var(--color-foreground)_5%,transparent)]';
     const disabled = this.disabled() ? 'pointer-events-none opacity-50' : 'cursor-pointer';
-    return `flex h-8 items-center gap-2 rounded-[10px] px-3 text-sm whitespace-nowrap transition-colors ${state} ${disabled} ${CONTROL_FOCUS}`;
+    return `flex h-8 items-center gap-2 rounded-lg px-3 text-sm whitespace-nowrap transition-colors ${state} ${disabled} ${CONTROL_FOCUS}`;
   });
 }

@@ -78,7 +78,7 @@ export class TextareaComponent implements ControlValueAccessor {
 
   protected readonly fieldClasses = computed(() => {
     const base =
-      `block w-full rounded-xl ${FIELD_WELL} px-3 py-2 text-sm ${FIELD_NO_ZOOM} text-[var(--color-foreground)] placeholder:text-[var(--color-muted-foreground)] transition-[color,background-color,border-color,opacity] outline-none resize-y disabled:cursor-not-allowed`;
+      `block w-full rounded-[10px] ${FIELD_WELL} px-3 py-2 text-sm ${FIELD_NO_ZOOM} text-[var(--color-foreground)] placeholder:text-[var(--color-muted-foreground)] transition-[color,background-color,border-color,opacity] outline-none resize-y disabled:cursor-not-allowed`;
     const state = this.hasError()
       ? 'border-[var(--color-destructive)]'
       : `${FIELD_EDGE} focus:border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_45%)]`;

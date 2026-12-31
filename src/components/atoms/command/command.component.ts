@@ -134,7 +134,7 @@ export class CommandComponent {
   protected readonly searchClasses = `flex items-center gap-3 border-b-[length:var(--hairline,1px)] px-4.5 ${PANEL_DIVIDER}`;
   protected readonly footerClasses = `flex items-center gap-4 border-t-[length:var(--hairline,1px)] px-4.5 py-2.5 text-xs text-[var(--color-muted-foreground)] ${PANEL_DIVIDER}`;
   protected readonly keyClasses =
-    'inline-flex h-5 min-w-5 items-center justify-center rounded-md border-[length:var(--hairline,1px)] border-[color-mix(in_oklab,var(--color-foreground)_14%,transparent)] px-1 font-sans text-[11px] leading-none text-[var(--color-muted-foreground)]';
+    'inline-flex h-5 min-w-5 items-center justify-center rounded-[5px] border-[length:var(--hairline,1px)] border-[color-mix(in_oklab,var(--color-foreground)_14%,transparent)] px-1 font-sans text-[11px] leading-none text-[var(--color-muted-foreground)]';
   protected optionClasses(item: CommandItem, index: number) {
     const state = item.disabled
       ? 'pointer-events-none opacity-50'

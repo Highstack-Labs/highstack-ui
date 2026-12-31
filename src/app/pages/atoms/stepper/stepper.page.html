@@ -64,17 +64,17 @@
           <div class="w-full max-w-md space-y-6">
             <ui-stepper [(active)]="compositional">
               <ui-step label="Cuenta" description="Email y contraseña">
-                <div class="mt-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-background)] p-4 text-sm">
+                <div class="mt-6 rounded-xl border border-[var(--color-border)] bg-[var(--color-background)] p-4 text-sm">
                   Formulario de la <strong>cuenta</strong>.
                 </div>
               </ui-step>
               <ui-step label="Perfil" description="Tus datos">
-                <div class="mt-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-background)] p-4 text-sm">
+                <div class="mt-6 rounded-xl border border-[var(--color-border)] bg-[var(--color-background)] p-4 text-sm">
                   Formulario del <strong>perfil</strong>.
                 </div>
               </ui-step>
               <ui-step label="Confirmar">
-                <div class="mt-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-background)] p-4 text-sm">
+                <div class="mt-6 rounded-xl border border-[var(--color-border)] bg-[var(--color-background)] p-4 text-sm">
                   Resumen y <strong>envío</strong>.
                 </div>
               </ui-step>
@@ -106,7 +106,7 @@
             <ui-stepper [(active)]="wizard" [steps]="wizardSteps" [linear]="true" />
 
             <div
-              class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-background)] p-4 text-sm text-[var(--color-foreground)]"
+              class="rounded-xl border border-[var(--color-border)] bg-[var(--color-background)] p-4 text-sm text-[var(--color-foreground)]"
             >
               Paso {{ wizard() + 1 }}: <strong>{{ wizardSteps[wizard()].label }}</strong>
             </div>

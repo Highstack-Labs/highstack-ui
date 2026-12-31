@@ -4,7 +4,7 @@
     <ui-icon slot="icon" [icon]="icons.profile" size="15" />
     <div class="grid items-start gap-4 @3xl:grid-cols-2">
       <ui-loading-overlay
-        class="rounded-[18px]"
+        class="rounded-[14px]"
         [active]="saving()"
         label="Guardando…"
         variant="dots"
@@ -174,7 +174,7 @@
         />
         <!-- El color cambia dos variables, y los componentes de dentro las siguen. -->
         <div
-          class="flex flex-wrap items-center gap-4 rounded-xl border border-[var(--color-border)] p-4"
+          class="flex flex-wrap items-center gap-4 rounded-[10px] border border-[var(--color-border)] p-4"
           [style.--color-primary]="brand() || null"
           [style.--color-primary-foreground]="brandInk()"
         >

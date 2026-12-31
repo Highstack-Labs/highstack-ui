@@ -344,11 +344,11 @@ export class SortableComponent<T> {
   protected readonly small = computed(() => this.size() === 'sm');
   protected readonly handleClasses = computed(
     () =>
-      `flex shrink-0 cursor-grab touch-none items-center justify-center text-[var(--color-muted-foreground)] transition-colors hover:text-[var(--color-foreground)] active:cursor-grabbing pointer-coarse:size-10 ${this.small() ? 'size-6 rounded-md' : 'size-8 rounded-lg'} ${CONTROL_FOCUS}`,
+      `flex shrink-0 cursor-grab touch-none items-center justify-center text-[var(--color-muted-foreground)] transition-colors hover:text-[var(--color-foreground)] active:cursor-grabbing pointer-coarse:size-10 ${this.small() ? 'size-6 rounded-[5px]' : 'size-8 rounded-md'} ${CONTROL_FOCUS}`,
   );
   private readonly rowBase = computed(
     () =>
-      `flex items-center ${this.small() ? 'gap-1 rounded-lg p-1 text-xs' : 'gap-1.5 rounded-xl p-1.5 text-sm'} ${this.readonly() ? (this.small() ? 'px-2.5 py-2' : 'px-3.5 py-3') : 'pr-3'} ${PANEL_SURFACE}`,
+      `flex items-center ${this.small() ? 'gap-1 rounded-md p-1 text-xs' : 'gap-1.5 rounded-[10px] p-1.5 text-sm'} ${this.readonly() ? (this.small() ? 'px-2.5 py-2' : 'px-3.5 py-3') : 'pr-3'} ${PANEL_SURFACE}`,
   );
   protected rowClasses(index: number): string {
     const lifted = this.lifted();

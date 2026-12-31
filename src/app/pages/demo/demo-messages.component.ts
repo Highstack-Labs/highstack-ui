@@ -26,7 +26,7 @@ import { CUSTOMERS, DemoSize, emailOf } from './demo-data';
     <!-- Bandeja de tres paneles: conversaciones, la abierta y quién es. -->
     <div class="@container">
       <div
-        class="grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-[18px] border-[length:var(--hairline,1px)] border-[var(--color-border)] divide-[var(--color-border)] max-md:divide-y-[length:var(--hairline,1px)] md:h-[34rem] md:grid-cols-[15rem_minmax(0,1fr)] md:divide-x-[length:var(--hairline,1px)] @4xl:grid-cols-[15rem_minmax(0,1fr)_16rem]"
+        class="grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-[14px] border-[length:var(--hairline,1px)] border-[var(--color-border)] divide-[var(--color-border)] max-md:divide-y-[length:var(--hairline,1px)] md:h-[34rem] md:grid-cols-[15rem_minmax(0,1fr)] md:divide-x-[length:var(--hairline,1px)] @4xl:grid-cols-[15rem_minmax(0,1fr)_16rem]"
       >
         <div
           role="group"
@@ -36,7 +36,7 @@ import { CUSTOMERS, DemoSize, emailOf } from './demo-data';
           @for (person of people; track person.name) {
             <button
               type="button"
-              class="hs-focus flex w-full cursor-pointer items-center gap-2 rounded-xl px-2.5 py-2 text-left transition-colors hover:bg-[var(--color-accent)]"
+              class="hs-focus flex w-full cursor-pointer items-center gap-2 rounded-[10px] px-2.5 py-2 text-left transition-colors hover:bg-[var(--color-accent)]"
               [class.bg-[var(--color-accent)]]="current() === person.name"
               [attr.aria-pressed]="current() === person.name"
               (click)="open(person.name)"

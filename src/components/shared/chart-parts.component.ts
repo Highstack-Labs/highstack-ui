@@ -62,7 +62,7 @@ export class ChartLegendComponent {
   host: {
     'data-tooltip': '',
     'aria-hidden': 'true',
-    class: `pointer-events-none absolute z-10 block min-w-32 space-y-1.5 px-3 py-2.5 text-xs whitespace-nowrap text-[var(--color-muted-foreground)] tabular-nums ${PANEL_SURFACE} ${PANEL_FLOAT} rounded-xl!`,
+    class: `pointer-events-none absolute z-10 block min-w-32 space-y-1.5 px-3 py-2.5 text-xs whitespace-nowrap text-[var(--color-muted-foreground)] tabular-nums ${PANEL_SURFACE} ${PANEL_FLOAT} rounded-[10px]!`,
   },
 })
 export class ChartTooltipComponent {
