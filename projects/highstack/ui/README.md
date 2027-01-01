@@ -113,7 +113,7 @@ Si ninguna paleta te sirve, redefine los tokens CSS **después** del import:
 }
 ```
 
-Tokens disponibles: `--color-background`, `--color-foreground`, `--color-primary(-foreground)`, `--color-destructive(-foreground)`, `--color-secondary(-foreground)`, `--color-accent(-foreground)`, `--color-muted(-foreground)`, `--color-border`, `--color-input`, `--color-ring`, `--radius` (def. `0.625rem`), `--hairline`, y las curvas `--motion-out`, `--motion-spring` y `--motion-slide`.
+Tokens disponibles: `--color-background`, `--color-foreground`, `--color-primary(-foreground)`, `--color-destructive(-foreground)`, `--color-secondary(-foreground)`, `--color-accent(-foreground)`, `--color-muted(-foreground)`, `--color-border`, `--color-input`, `--color-ring`, `--radius` (def. `0.625rem`), `--hairline`, la fuerza de las líneas `--field-edge`, `--button-edge` y `--divider-edge`, el tinte de la pista del segmented `--segment-tint`, el cuerpo de los botones `--button-light`, `--button-key-light`, `--button-shadow` y `--button-key-shadow`, y las curvas `--motion-out`, `--motion-spring` y `--motion-slide`.
 
 Los componentes nunca hardcodean colores: todo sale de estos tokens.
 

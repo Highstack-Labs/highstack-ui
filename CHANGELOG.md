@@ -1,5 +1,16 @@
 # Cambios
 
+## 2.6.0
+
+### Bordes más suaves, botones con cuerpo y un gris más limpio
+
+Solo cambia el aspecto, en claro y en oscuro: la API es la misma.
+
+- **Bordes:** campos, botones, tarjetas, tablas, paneles y divisores llevan una línea más clara, que en pantallas de densidad normal también se ve más limpia en las curvas. Las casillas, los radios y el switch conservan su contorno.
+- **Botones:** un solo color, sin degradado, con una luz de 1 px arriba y una sombra mínima debajo. `outline` gana un punto de relleno.
+- **Segmented y tabs `pills`:** la pista es translúcida y toma el tono de lo que tiene detrás.
+- **Variables nuevas** para ajustarlo: `--field-edge`, `--button-edge`, `--divider-edge`, `--segment-tint`, `--button-light`, `--button-key-light`, `--button-shadow` y `--button-key-shadow`.
+
 ## 2.5.0
 
 ### 29 iconos nuevos

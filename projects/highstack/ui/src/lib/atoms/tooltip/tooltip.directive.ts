@@ -29,7 +29,7 @@ const BASE = `fixed w-max max-w-64 rounded-lg border-[length:var(--hairline,1px)
 const VARIANT: Record<TooltipVariant, string> = {
   dark: '[--tip:color-mix(in_oklab,var(--color-foreground),white_8%)] [--tip-line:color-mix(in_oklab,var(--color-foreground),var(--color-background)_12%)] text-[var(--color-background)]',
   light:
-    '[--tip:color-mix(in_oklab,var(--color-background),white_10%)] [--tip-line:color-mix(in_oklab,var(--color-input),var(--color-foreground)_10%)] text-[var(--color-foreground)]',
+    '[--tip:color-mix(in_oklab,var(--color-background),white_10%)] [--tip-line:color-mix(in_oklab,var(--color-input),var(--color-foreground)_5%)] text-[var(--color-foreground)]',
 };
 
 /** Hacia dónde queda el trigger: de ahí nace la animación. */
