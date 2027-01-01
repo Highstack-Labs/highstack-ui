@@ -20,6 +20,9 @@ export interface IconData {
  * Una constante por icono, y no un mapa con nombres: así cada app carga solo los que importa.
  */
 
+/* Los que vienen de Lucide, aparte por su licencia. */
+export * from './lucide-icons';
+
 // --- Navegación ---
 
 export const iconHome: IconData = {
@@ -881,6 +884,10 @@ export const iconThermometer: IconData = {
 export const iconTooth: IconData = {
   body: 'M12 5c1.5-1 3-1.5 4.25-1.5A4 4 0 0 1 20 7.75c0 3-1.5 4.25-1.9 7.25-.4 3-.85 5.5-2.1 5.5-1.6 0-1.5-5.75-4-5.75s-2.4 5.75-4 5.75c-1.25 0-1.7-2.5-2.1-5.5C5.5 12 4 10.75 4 7.75A4 4 0 0 1 7.75 3.5C9 3.5 10.5 4 12 5Z',
 };
+export const iconDentalBraces: IconData = {
+  detail:
+    'M3 9h1.5M8.5 9H10M14 9h1.5M19.5 9H21M5.5 7h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1ZM11 7h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1ZM16.5 7h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1ZM5 15.5c2 1.7 4.4 2.5 7 2.5s5-.8 7-2.5',
+};
 export const iconFlask: IconData = {
   body: 'M9.75 3.5v6L4.6 17.6a1.9 1.9 0 0 0 1.6 2.9h11.6a1.9 1.9 0 0 0 1.6-2.9L14.25 9.5v-6Z',
   detail: 'M8.5 3.5h7M7 14.5h10',
@@ -921,6 +928,7 @@ export const iconBulb: IconData = {
   body: 'M12 3a6.5 6.5 0 0 0-3.75 11.8c.6.45 1 1.1 1 1.85v.6h5.5v-.6c0-.75.4-1.4 1-1.85A6.5 6.5 0 0 0 12 3Z',
   detail: 'M10 20.5h4',
 };
+export const iconCircle: IconData = { body: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z' };
 export const iconLoader: IconData = {
   detail:
     'M12 3v3.5M12 17.5V21M3 12h3.5M17.5 12H21M5.65 5.65 8.1 8.1M15.9 15.9l2.45 2.45M5.65 18.35 8.1 15.9M15.9 8.1l2.45-2.45',

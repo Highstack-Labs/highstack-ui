@@ -93,7 +93,8 @@
             "tsConfig": "projects/highstack/ui/tsconfig.lib.json",
             "outputPath": "dist/highstack/ui",
             "assets": [
-              "projects/highstack/ui/styles.css"
+              "projects/highstack/ui/styles.css",
+              "projects/highstack/ui/THIRD-PARTY-LICENSES.md"
             ]
           }
         },

@@ -49,7 +49,7 @@ Esto hace, en orden:
 
 > ⚠️ El CSS se genera **antes** de `ng build` a propósito: el builder limpia `dist/` en cada build, así que el `styles.css` tiene que existir como asset de origen al momento de compilar.
 
-Artefactos publicables → **`dist/highstack/ui`** (contiene `fesm2022/`, `types/`, `styles.css`, `package.json`, `README.md`).
+Artefactos publicables → **`dist/highstack/ui`** (contiene `fesm2022/`, `types/`, `styles.css`, `package.json`, `README.md`, `THIRD-PARTY-LICENSES.md`).
 
 ## 3. Verifica el contenido (opcional pero recomendado)
 
@@ -57,7 +57,7 @@ Artefactos publicables → **`dist/highstack/ui`** (contiene `fesm2022/`, `types
 npm pack dist/highstack/ui --dry-run
 ```
 
-Confirma que aparezcan `styles.css`, `fesm2022/`, `types/`, `package.json` y `README.md`, y que la versión listada sea la correcta.
+Confirma que aparezcan `styles.css`, `fesm2022/`, `types/`, `package.json`, `README.md` y `THIRD-PARTY-LICENSES.md`, y que la versión listada sea la correcta.
 
 `fesm2022/` lleva más de 200 archivos: la entrada general, una por componente y los trozos que comparten.
 
