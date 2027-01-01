@@ -21,6 +21,16 @@ export type IconLook = 'line' | 'soft';
 @Component({
   selector: 'ui-icon',
   templateUrl: './icon.component.html',
+  // En pantallas de densidad 1x, una línea de un píxel cae entre dos y se ve borrosa: ahí mide
+  // 1,5 px a cualquier tamaño, aunque el CSS del contenedor lo cambie.
+  styles: `
+    @media (max-resolution: 1.49dppx) {
+      path {
+        stroke-width: 1.5px;
+        vector-effect: non-scaling-stroke;
+      }
+    }
+  `,
   host: {
     '[class]': 'hostClasses()',
     '[attr.role]': "label() ? 'img' : null",
@@ -41,7 +51,7 @@ export class IconComponent {
 
   private readonly themed = computed(() => this.look() === 'soft' && !this.inherit());
 
-  /** Compensa el tamaño para que la línea mida siempre alrededor de un píxel. */
+  /** Compensa el tamaño para que la línea mida siempre alrededor de un píxel. En 1x manda `styles`. */
   protected readonly strokeWidth = computed(() => {
     const size = this.size();
     if (size < 12) return 2.25;

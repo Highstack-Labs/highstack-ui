@@ -637,7 +637,11 @@ export class Ejemplo {
 | `inherit` | `boolean`             | `false`  |
 | `label`   | `string`              | `''`     |
 
-Cada icono es una constante (`iconPlus`, `iconSearch`…): tu app solo carga los que importes. `line` es para controles; `soft`, con un relleno tenue del color del tema, luce desde 20 px. `inherit` hace que el suave use el color del texto, para ponerlo sobre un relleno de color. El set completo está en la página Iconos del sitio.
+Cada icono es una constante (`iconPlus`, `iconSearch`…): tu app solo carga los que importes. `line` es para controles; `soft`, con un relleno tenue del color del tema, luce desde 20 px. `inherit` hace que el suave use el color del texto, para ponerlo sobre un relleno de color. El set completo, con 290 iconos, está en la página Iconos del sitio.
+
+El grosor de la línea se ajusta solo al tamaño. En pantallas de densidad 1x mide siempre 1,5 px, para que no se vea borrosa; en Retina es más fina.
+
+27 iconos son formas de [Lucide](https://lucide.dev), con licencia ISC. El aviso va en el paquete, en `THIRD-PARTY-LICENSES.md`.
 
 Dónde va en cada componente:
 

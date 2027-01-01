@@ -31,6 +31,17 @@ let nextId = 0;
 @Component({
   selector: 'ui-checkbox',
   templateUrl: './checkbox.component.html',
+  // 1,5 px reales en pantallas 1x, como ui-icon. Sin vector-effect: rompería el visto animado.
+  styles: `
+    @media (max-resolution: 1.49dppx) {
+      svg {
+        stroke-width: 3;
+      }
+      svg[width='10'] {
+        stroke-width: 3.6;
+      }
+    }
+  `,
   host: { class: 'block', '[attr.aria-label]': 'null' },
   providers: [
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => CheckboxComponent), multi: true },

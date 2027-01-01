@@ -58,6 +58,15 @@ import { NoticeType } from './notice-styles';
     }
   `,
   styles: `
+    /* 1,5 px reales en pantallas 1x, como ui-icon. Sin vector-effect: rompería el visto animado. */
+    @media (max-resolution: 1.49dppx) {
+      :host {
+        stroke-width: 1.5;
+      }
+      :host(.size-5) {
+        stroke-width: 1.8;
+      }
+    }
     :host(.notice-animate) {
       animation: notice-icon 460ms 110ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
     }
