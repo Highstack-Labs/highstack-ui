@@ -105,7 +105,7 @@ export const CHECKLIST: readonly string[] = [
   'Los controles de una misma fila tienen el mismo tamaño.',
   'Ninguna tarjeta está dentro de otra.',
   'El color señala un estado o una acción; nunca adorna.',
-  'No hay degradados ni relieve, y solo lo que flota lleva sombra.',
+  'No hay degradados, y solo lo que flota lleva sombra, aparte de la mínima que ya traen los botones.',
   'Se entiende en gris: ningún dato depende solo del color.',
   'Existen el estado vacío, el de carga y el de error.',
   'Se ve bien en claro, en oscuro y a 375 px de ancho.',

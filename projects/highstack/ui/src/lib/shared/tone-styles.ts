@@ -33,11 +33,11 @@ export const TONE_TEXT =
 
 /** Teñido para piezas pequeñas. */
 export const TONE_SOFT =
-  'border-[length:var(--hairline,1px)] border-[color-mix(in_oklab,var(--edge,var(--tone))_30%,var(--color-background))] bg-[color-mix(in_oklab,var(--color-background),var(--wash,var(--tone))_12%)]';
+  'border-[length:var(--hairline,1px)] border-[color-mix(in_oklab,var(--edge,var(--tone))_24%,var(--color-background))] bg-[color-mix(in_oklab,var(--color-background),var(--wash,var(--tone))_12%)]';
 
 /** Claro y neutro: el color queda para el punto o el ícono. */
 export const TONE_PLAIN =
-  'border-[length:var(--hairline,1px)] border-[color-mix(in_oklab,var(--color-foreground)_12%,transparent)] bg-[color-mix(in_oklab,color-mix(in_oklab,var(--color-background),white_8%),oklch(0.55_0.07_286)_4%)] text-[var(--color-foreground)]';
+  'border-[length:var(--hairline,1px)] border-[color-mix(in_oklab,var(--color-foreground)_9%,transparent)] bg-[color-mix(in_oklab,color-mix(in_oklab,var(--color-background),white_8%),oklch(0.55_0.07_286)_4%)] text-[var(--color-foreground)]';
 
 /** Relleno pleno. */
 export const TONE_SOLID =

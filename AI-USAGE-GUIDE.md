@@ -102,7 +102,7 @@ O manual:
 
 - Clases de tema: `theme-indigo | theme-teal | theme-violet | theme-rose | theme-orange | theme-cyan | theme-lavender` (sin clase = default/zinc).
 - Modo oscuro: clase `dark`. Combinable con cualquier tema.
-- Tokens principales (redefinibles): `--color-background`, `--color-foreground`, `--color-primary`, `--color-primary-foreground`, `--color-secondary`, `--color-accent`, `--color-muted`, `--color-muted-foreground`, `--color-border`, `--color-input`, `--color-ring`, `--color-destructive`, `--radius` (def. `0.625rem`), `--hairline` (grosor de las líneas finas), y las curvas `--motion-out`, `--motion-spring` y `--motion-slide`.
+- Tokens principales (redefinibles): `--color-background`, `--color-foreground`, `--color-primary`, `--color-primary-foreground`, `--color-secondary`, `--color-accent`, `--color-muted`, `--color-muted-foreground`, `--color-border`, `--color-input`, `--color-ring`, `--color-destructive`, `--radius` (def. `0.625rem`), `--hairline` (grosor de las líneas finas), `--field-edge`, `--button-edge` y `--divider-edge` (fuerza de esas líneas), `--segment-tint` (tinte de la pista del segmented), y las curvas `--motion-out`, `--motion-spring` y `--motion-slide`.
 
 ---
 
@@ -170,7 +170,7 @@ Usar los componentes no basta: la pantalla entera tiene que verse **minimalista 
 - La pantalla es neutra: `--color-foreground` para el texto y `--color-muted-foreground` para lo secundario.
 - `--color-primary` solo en la acción principal, lo elegido y el avance.
 - Verde, ámbar, rojo y azul solo para estados, siempre con una palabra al lado. Lo normal va en `variant="plain"`.
-- **Sin degradados, brillos ni relieve.** Lo que se apoya en la página lleva borde y no sombra. Solo lo que flota (menús, avisos, ventanas) lleva sombra, y ya la trae.
+- **Sin degradados ni relieve añadido.** Los botones y el segmented ya traen una luz de 1 px y una sombra mínima: no les pongas otra. Lo demás que se apoya en la página lleva borde y no sombra. Solo lo que flota (menús, avisos, ventanas) lleva sombra, y ya la trae.
 
 **Movimiento.** Los componentes ya traen sus animaciones: no les pongas otras encima. En lo que hagas a mano, usa estas clases, que vienen en `styles.css` y respetan «reducir movimiento»:
 
@@ -257,7 +257,7 @@ Punto de partida de una pantalla (CSS propio; el paquete no trae clases de maque
 4. Los controles de una misma fila tienen el mismo tamaño.
 5. Ninguna tarjeta está dentro de otra.
 6. El color señala un estado o una acción; nunca adorna.
-7. No hay degradados ni relieve, y solo lo que flota lleva sombra.
+7. No hay degradados, y solo lo que flota lleva sombra, aparte de la mínima que ya traen los botones.
 8. Se entiende en gris: ningún dato depende solo del color.
 9. Existen el estado vacío, el de carga y el de error.
 10. Se ve bien en claro, en oscuro y a 375 px de ancho.

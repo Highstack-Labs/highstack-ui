@@ -17,10 +17,10 @@ export const NOTICE_TONE: Record<NoticeType, string> = {
 
 /** Teñido del color del tipo. */
 export const NOTICE_SOFT =
-  'border-[length:var(--hairline,1px)] text-[color-mix(in_oklab,var(--ink,var(--tone)),var(--color-foreground)_25%)] border-[color-mix(in_oklab,var(--tone)_31%,var(--color-background))] bg-[color-mix(in_oklab,var(--color-background),var(--wash,var(--tone))_12%)]';
+  'border-[length:var(--hairline,1px)] text-[color-mix(in_oklab,var(--ink,var(--tone)),var(--color-foreground)_25%)] border-[color-mix(in_oklab,var(--tone)_24%,var(--color-background))] bg-[color-mix(in_oklab,var(--color-background),var(--wash,var(--tone))_12%)]';
 /** Claro y neutro: solo el ícono lleva color. */
 export const NOTICE_PLAIN =
-  'border-[length:var(--hairline,1px)] text-[var(--color-foreground)] border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_3%)] bg-[color-mix(in_oklab,color-mix(in_oklab,var(--color-background),white_6%),oklch(0.55_0.07_286)_5%)]';
+  'border-[length:var(--hairline,1px)] text-[var(--color-foreground)] border-[var(--color-input)] bg-[color-mix(in_oklab,color-mix(in_oklab,var(--color-background),white_6%),oklch(0.55_0.07_286)_5%)]';
 
 /** Botón de acción dentro de un aviso teñido. */
 export const NOTICE_SOFT_KEY =
