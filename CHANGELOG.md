@@ -17,6 +17,10 @@ Solo cambia el aspecto, y solo en pantallas de densidad 1x: en Retina todo se ve
 - **La línea mide 1,5 px a cualquier tamaño.** Antes medía alrededor de 1 px, caía entre dos píxeles y se veía borrosa.
 - También en los iconos de dentro de los componentes: flechas de los selectores, Segmented, Checkbox, Alert, Toast y el error dentro del campo.
 
+### Correcciones
+
+- **Primer día de la semana en navegadores de hace unos años** (Chrome y Edge anteriores a 130, Safari anterior a 17): con un idioma que empieza en lunes, como `es-ES`, los calendarios y la agenda empezaban en domingo. Con `es-MX`, el de por defecto, no cambia nada.
+
 ## 2.4.0
 
 ### Animaciones en todo el kit, con el mismo lenguaje
