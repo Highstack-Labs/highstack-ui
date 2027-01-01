@@ -1,5 +1,22 @@
 # Cambios
 
+## 2.5.0
+
+### 29 iconos nuevos
+
+- **Navegación y acciones:** `iconMove3d`, `iconRotate3d`, `iconSearchX`, `iconFilterOff`, `iconEraser`, `iconImagePlus`, `iconScanSearch`, `iconPauseCircle`.
+- **Personas y comunicación:** `iconBellRing`, `iconUserX`, `iconUserSearch`, `iconContact`, `iconPhoneOutgoing`, `iconHandshake`, `iconScanFace`, `iconBaby`, `iconGraduation`.
+- **Salud:** `iconHospital`, `iconDentalBraces`, `iconGlasses`, `iconClipboardPlus`, `iconSiren`.
+- **Otros:** `iconHandCoins`, `iconCloudOff`, `iconGauge`, `iconWind`, `iconCake`, `iconAlertOctagon`, `iconCircle`.
+- 27 son formas de Lucide (licencia ISC). El aviso va en el paquete, en `THIRD-PARTY-LICENSES.md`.
+
+### Iconos más nítidos en pantallas que no son Retina
+
+Solo cambia el aspecto, y solo en pantallas de densidad 1x: en Retina todo se ve igual.
+
+- **La línea mide 1,5 px a cualquier tamaño.** Antes medía alrededor de 1 px, caía entre dos píxeles y se veía borrosa.
+- También en los iconos de dentro de los componentes: flechas de los selectores, Segmented, Checkbox, Alert, Toast y el error dentro del campo.
+
 ## 2.4.0
 
 ### Animaciones en todo el kit, con el mismo lenguaje

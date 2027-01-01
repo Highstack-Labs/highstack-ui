@@ -73,6 +73,12 @@ export function describedBy(
     }
   `,
   styles: `
+    /* 1,5 px reales en pantallas 1x, como ui-icon. */
+    @media (max-resolution: 1.49dppx) {
+      .field-error-mark {
+        stroke-width: 1.5;
+      }
+    }
     .field-error-wash {
       animation: field-error-wash 520ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
       --from: calc(100% - 1.25rem) 50%;
