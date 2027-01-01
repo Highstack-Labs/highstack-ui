@@ -8,6 +8,7 @@ One row per pull request, most recent on top, added by the `owasp-top-10` skill 
 
 | Date | PR | Branch | Verdict | Categories | Open findings |
 |------|----|--------|---------|------------|---------------|
+| 2027-01-01 | #28 | claude/project-thread-kldbs2 | PASS | none | none |
 | 2027-01-01 | #27 | claude/project-thread-kldbs2 | PASS | A03, A05 | none |
 | 2026-12-31 | #26 | docs/errors-and-motion-in-readme | PASS | none | none |
 | 2026-12-31 | #24 | feat/motion | PASS | none | none |

@@ -125,13 +125,16 @@ function utcNoon(y: number, m: number, d: number): Date {
  * domingo), distinta a la de `Date.getDay()`. Esta función es el único lugar
  * donde se hace la conversión.
  *
- * `getWeekInfo` es API reciente; si no existe, se asume domingo.
+ * Chrome y Edge anteriores a 130, Safari anterior a 17 y Node anterior a 24 traen el mismo dato en la
+ * propiedad `weekInfo`. Si no hay ninguno de los dos, se asume domingo.
  */
 export function resolveWeekStart(locale: string): number {
   try {
-    const info = (
-      new Intl.Locale(locale) as Intl.Locale & { getWeekInfo?: () => { firstDay: number } }
-    ).getWeekInfo?.();
+    const intl = new Intl.Locale(locale) as Intl.Locale & {
+      getWeekInfo?: () => { firstDay: number };
+      weekInfo?: { firstDay: number };
+    };
+    const info = intl.getWeekInfo?.() ?? intl.weekInfo;
     if (!info) return 0;
     return info.firstDay === 7 ? 0 : info.firstDay;
   } catch {

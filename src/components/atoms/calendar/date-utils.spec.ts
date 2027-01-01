@@ -168,6 +168,30 @@ describe('resolveWeekStart', () => {
     expect(resolveWeekStart('en-GB')).toBe(1);
   });
 
+  it.each(['getWeekInfo', 'weekInfo'])('lee el dato si el navegador solo trae `%s`', (api) => {
+    const week = { firstDay: 1 };
+    vi.stubGlobal('Intl', {
+      Locale: class {
+        getWeekInfo = api === 'getWeekInfo' ? () => week : undefined;
+        weekInfo = api === 'weekInfo' ? week : undefined;
+      },
+    });
+    try {
+      expect(resolveWeekStart('es-ES')).toBe(1);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('cae en domingo si el navegador no trae ninguno', () => {
+    vi.stubGlobal('Intl', { Locale: class {} });
+    try {
+      expect(resolveWeekStart('es-ES')).toBe(0);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('cae en domingo si el locale es basura', () => {
     // Tiene que ser un tag malformado de verdad: uno bien formado pero
     // desconocido ('xx-YY-nonsense') Intl lo acepta y responde lunes.
