@@ -17,11 +17,28 @@
   --color-muted: oklch(0.965 0.003 285.82);
   --color-muted-foreground: oklch(0.52 0.015 285.82); /* 4.5 de contraste también sobre gris */
 
-  --color-border: oklch(0.922 0.005 285.82);
-  --color-input: oklch(0.922 0.005 285.82);
+  --color-border: oklch(0.932 0.005 285.82);
+  --color-input: oklch(0.932 0.005 285.82);
   --color-ring: oklch(0.705 0.015 285.82);
 
   --radius: 0.625rem; /* 10px, el mismo radio que botones y campos */
+
+  /*
+   * Fuerza de las líneas: cuánto del color del texto llevan. Suaves, porque en pantallas de densidad
+   * normal una línea marcada se ve dentada en las curvas.
+   */
+  --field-edge: 6%;
+  --button-edge: 12%;
+  --divider-edge: 7%;
+
+  /* Cuerpo de los botones, sin degradado: una luz de 1 px arriba y una sombra mínima debajo. */
+  --button-light: rgb(255 255 255 / 0.16);
+  --button-key-light: rgb(255 255 255 / 0.9);
+  --button-shadow: 0 1px 2px rgb(16 16 24 / 0.12);
+  --button-key-shadow: 0 1px 2px rgb(16 16 24 / 0.05);
+
+  /* Pista de segmented y tabs `pills`: cuánto tiñe lo que tiene detrás. */
+  --segment-tint: 7%;
 
   /* Grosor de las líneas finas: un píxel físico (ver la regla 2dppx de abajo). */
   --hairline: 1px;
@@ -79,7 +96,13 @@
   --tone-ink: 50%;
   --destructive-ink: 18%;
   /* Lo mismo para el contorno de casillas, radios y switches, que vacíos apenas se veían. */
-  --control-edge: 26%;
+  --control-edge: 29%;
+
+  /* Sobre oscuro la luz de los botones claros apenas asoma, y la pista necesita más tinte. */
+  --button-key-light: rgb(255 255 255 / 0.06);
+  --button-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+  --button-key-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+  --segment-tint: 13%;
 
   --color-background: oklch(0.145 0.005 285.82);
   --color-foreground: oklch(0.985 0 0);
@@ -100,8 +123,8 @@
   --color-muted: oklch(0.27 0.006 286);
   --color-muted-foreground: oklch(0.71 0.015 286);
 
-  --color-border: oklch(0.30 0.006 286);
-  --color-input: oklch(0.33 0.006 286);
+  --color-border: oklch(0.275 0.006 286);
+  --color-input: oklch(0.30 0.006 286);
   --color-ring: oklch(0.55 0.013 286);
 
   --chart-violet: oklch(0.6 0.18 285);

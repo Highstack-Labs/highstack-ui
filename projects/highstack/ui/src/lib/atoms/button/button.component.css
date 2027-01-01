@@ -1,6 +1,7 @@
 /*
  * Superficies del botón. Tamaño, radio y tipografía siguen en Tailwind (ver hostClasses);
- * aquí viven el relleno, el borde y los estados. Todo es plano: sin sombras ni degradados.
+ * aquí viven el relleno, el borde y los estados. El relleno es un solo color, sin degradado: el cuerpo
+ * lo dan una luz de 1 px arriba y una sombra mínima debajo (`--button-*`, en tokens.css).
  * Los colores derivan de los tokens con color-mix(), así el efecto se adapta solo
  * a modo claro/oscuro y a cada .theme-* sin reglas específicas.
  */
@@ -21,6 +22,7 @@
     background-color 160ms ease,
     color 160ms ease,
     opacity 160ms ease,
+    box-shadow 160ms ease,
     scale 220ms var(--motion-spring, ease-out);
 }
 
@@ -59,6 +61,7 @@
   inset: 0;
   border: var(--btn-hair) solid var(--btn-edge);
   border-radius: inherit;
+  box-shadow: inset 0 1px 0 var(--btn-light, transparent);
   pointer-events: none;
 }
 
@@ -71,7 +74,8 @@
 /* Se hunde un poco. Dentro de un grupo no: se despegaría de sus vecinos. */
 .ui-btn:active {
   scale: 0.97;
-  transition-duration: 160ms, 160ms, 160ms, 80ms;
+  transition-duration: 160ms, 160ms, 160ms, 80ms, 80ms;
+  box-shadow: none;
 }
 :host-context(ui-button-group) .ui-btn:active,
 .ui-btn-link:active {
@@ -80,10 +84,12 @@
 
 /* ---------- Rellenos con color ---------- */
 .ui-btn-solid {
-  --btn-edge: transparent;
+  --btn-edge: rgb(0 0 0 / 0.1);
+  --btn-light: var(--button-light);
   --btn-sheen: color-mix(in oklab, var(--btn-fg) 12%, transparent);
   color: var(--btn-fg);
   background: var(--btn-bg);
+  box-shadow: var(--button-shadow);
 }
 
 .ui-btn-default {
@@ -114,17 +120,20 @@
 /* ---------- Claros: secondary (gris) y outline (superficie del fondo) ----------
    Se aclaran con blanco: en modo claro no cambia nada y en oscuro las despega del fondo. */
 .ui-btn-key {
-  --btn-edge: color-mix(in oklab, var(--color-foreground) 20%, transparent);
+  --btn-light: var(--button-key-light);
+  --btn-edge: color-mix(in oklab, var(--color-foreground) var(--button-edge, 12%), transparent);
   --btn-sheen: color-mix(in oklab, var(--color-foreground) 4%, transparent);
   color: var(--btn-fg);
   background: color-mix(in oklab, var(--btn-bg), white 9%);
+  box-shadow: var(--button-key-shadow);
 }
 .ui-btn-secondary {
   --btn-bg: color-mix(in oklab, var(--color-secondary), var(--color-foreground) 1.5%);
   --btn-fg: var(--color-secondary-foreground);
 }
 .ui-btn-outline {
-  --btn-bg: var(--color-background);
+  /* Un punto de relleno: sobre blanco deja de ser solo una línea. */
+  --btn-bg: color-mix(in oklab, var(--color-background), var(--color-foreground) 2%);
   --btn-fg: var(--color-foreground);
 }
 
@@ -147,7 +156,7 @@
 
 /* Solo contorno y texto rojo: para cancelar o descartar junto a la acción principal */
 .ui-btn-outline-destructive {
-  --btn-edge: color-mix(in oklab, var(--color-foreground) 20%, transparent);
+  --btn-edge: color-mix(in oklab, var(--color-foreground) var(--button-edge, 12%), transparent);
   --btn-ring: var(--color-destructive);
   color: color-mix(
     in oklab,

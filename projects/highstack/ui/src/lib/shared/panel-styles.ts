@@ -12,11 +12,11 @@
  * avatar.
  */
 export const PANEL_SURFACE =
-  'border-[length:var(--hairline,1px)] border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_3%)] [--surface:color-mix(in_oklab,var(--color-background),white_var(--panel-lift,6%))] bg-[var(--surface)] text-[var(--color-foreground)]';
+  'border-[length:var(--hairline,1px)] border-[var(--color-input)] [--surface:color-mix(in_oklab,var(--color-background),white_var(--panel-lift,6%))] bg-[var(--surface)] text-[var(--color-foreground)]';
 
 /**
- * El kit es plano: lo que va apoyado en la página se separa con su borde. Esta es la única sombra, y
- * solo la llevan las piezas que flotan sobre otras.
+ * El kit es plano: lo que va apoyado en la página se separa con su borde. Esta sombra solo la llevan
+ * las piezas que flotan sobre otras; la mínima de botones y segmented es aparte (tokens.css).
  */
 export const FLOAT_SHADOW =
   'shadow-[0_1px_2px_rgb(16_16_24/0.04),0_6px_16px_-8px_rgb(16_16_24/0.12)]';
@@ -40,7 +40,7 @@ export const PANEL_ENTER_KEPT =
 export const PANEL_SHEET = `[--panel-lift:8%] rounded-[18px] ${FLOAT_SHADOW}`;
 
 /** Línea divisoria dentro de una superficie. */
-export const PANEL_DIVIDER = 'border-[color-mix(in_oklab,var(--color-foreground)_10%,transparent)]';
+export const PANEL_DIVIDER = 'border-[color-mix(in_oklab,var(--color-foreground)_var(--divider-edge,7%),transparent)]';
 
 /** Velo detrás de modal y drawer. */
 export const PANEL_BACKDROP = 'absolute inset-0 bg-[rgb(16_16_24/0.3)] backdrop-blur-[3px]';
@@ -54,4 +54,4 @@ export const PANEL_ITEM_HOVER =
 
 /** Botón redondo pequeño (cerrar, mes anterior y siguiente). El tamaño lo pone cada uno. */
 export const PANEL_ROUND_KEY =
-  'flex shrink-0 cursor-pointer items-center justify-center rounded-full border-[length:var(--hairline,1px)] border-[color-mix(in_oklab,var(--color-foreground)_12%,transparent)] bg-[color-mix(in_oklab,var(--color-background),white_10%)] text-[var(--color-muted-foreground)] transition-colors hover:bg-[var(--color-accent)] hover:text-[var(--color-foreground)]';
+  'flex shrink-0 cursor-pointer items-center justify-center rounded-full border-[length:var(--hairline,1px)] border-[color-mix(in_oklab,var(--color-foreground)_9%,transparent)] bg-[color-mix(in_oklab,var(--color-background),white_10%)] text-[var(--color-muted-foreground)] transition-colors hover:bg-[var(--color-accent)] hover:text-[var(--color-foreground)]';

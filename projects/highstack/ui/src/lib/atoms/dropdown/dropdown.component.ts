@@ -295,6 +295,6 @@ export class DropdownLabelComponent {}
 @Component({
   selector: 'ui-dropdown-separator',
   template: '',
-  host: { class: 'mx-2.5 my-1.5 block h-[var(--hairline,1px)] bg-[color-mix(in_oklab,var(--color-foreground)_14%,transparent)]' },
+  host: { class: 'mx-2.5 my-1.5 block h-[var(--hairline,1px)] bg-[color-mix(in_oklab,var(--color-foreground)_8%,transparent)]' },
 })
 export class DropdownSeparatorComponent {}

@@ -20,7 +20,7 @@ export class CardComponent {
       elevated: `${PANEL_SURFACE}`,
       // Sin relleno: deja ver el fondo donde se apoya.
       outline:
-        'border-[length:var(--hairline,1px)] border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_3%)] text-[var(--color-foreground)]',
+        'border-[length:var(--hairline,1px)] border-[var(--color-input)] text-[var(--color-foreground)]',
       soft:
         'border-[length:var(--hairline,1px)] border-transparent bg-[color-mix(in_oklab,var(--color-background),oklch(0.55_0.07_286)_5%)] text-[var(--color-foreground)]',
       interactive: `${PANEL_SURFACE} cursor-pointer transition-colors hover:border-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_30%)]`,
